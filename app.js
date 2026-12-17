@@ -27,6 +27,8 @@
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 
   const app = $("app"), bar = $("split"), stacked = matchMedia("(max-width: 559px), (max-width: 820px) and (orientation: portrait)");
+  // Phones show one thing at a time: the plan or the map, each full screen. Wider screens show both.
+  const phone = matchMedia("(max-width: 559px)");
   let share; // Percent of the screen: list width side by side, map height when stacked.
   const key = () => (stacked.matches ? "trip-map-height" : "trip-list-width");
   function setShare(v) {
@@ -96,12 +98,13 @@
   function popup(id, extra) {
     return `${collage(id)}<b>${esc(place(id).name)}</b><span class="long"><br>${esc(place(id).about)}</span><br>${extra ? `${esc(extra)}. ` : ""}<a href="${esc(spot(id))}" target="_blank" rel="noopener">Open in Google Maps</a>`;
   }
-  const openPopup = (id, extra) => L.popup({ offset: [0, -8], minWidth: 230, maxWidth: 230, autoPanPaddingTopLeft: [12, 12], autoPanPaddingBottomRight: [12, 72] }).setLatLng(place(id).at).setContent(popup(id, extra)).openOn(map);
+  const CARD = 215; // Phone: space at the bottom of the map taken by the stop card and the Plan/Map switch.
+  const openPopup = (id, extra) => L.popup({ offset: [0, -8], minWidth: 230, maxWidth: 230, autoPanPaddingTopLeft: [12, phone.matches ? 54 : 12], autoPanPaddingBottomRight: [12, phone.matches ? CARD : 72] }).setLatLng(place(id).at).setContent(popup(id, extra)).openOn(map);
   function pin(at, html, cls, title, z) {
     return L.marker(at, { icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="pin ${cls}">${html}</div>` }), title, alt: title, zIndexOffset: z });
   }
 
-  function drawMap(move = true) {
+  function drawMap(move = true, refit = false) {
     map.closePopup(); pins.clearLayers(); nearPins.clearLayers(); lines.clearLayers();
     if (!view) return drawTripMap(move);
     const list = items(), here = new Map();
@@ -110,7 +113,7 @@
     here.forEach((idx, id) => {
       const on = idx.includes(selected);
       const m = pin(place(id).at, idx.map((i) => i + 1).join(", "), on ? "on" : "", place(id).name, on ? 1000 : 0)
-        .on("click", () => { select(idx[(idx.indexOf(selected) + 1) % idx.length], true); openPopup(id); }).addTo(pins);
+        .on("click", () => { select(idx[(idx.indexOf(selected) + 1) % idx.length], true); if (!phone.matches) openPopup(id); }).addTo(pins);
       m.getElement().style.setProperty("--accent", owner[id].color);
     });
     if (isDay()) list.slice(1).forEach((s, i) => {
@@ -129,7 +132,7 @@
         if (altOpen && !here.has(id)) nearMarker(id, min, note);
       });
     }
-    if (move) frame(pts, !!sel);
+    if (move) frame(pts, !!sel && !refit);
   }
   // The overview map: one pin per stay.
   function drawTripMap(move) {
@@ -144,13 +147,13 @@
   // With "calm" on, the map stays still if everything is already in view at a useful zoom.
   function frame(pts, calm) {
     map.invalidateSize(false);
-    const size = map.getSize(), pad = size.y < 400 ? 34 : 70, b = L.latLngBounds(pts);
+    const size = map.getSize(), pad = phone.matches ? 48 : size.y < 400 ? 34 : 70, low = phone.matches ? CARD : pad + 40, b = L.latLngBounds(pts);
     if (calm) {
-      const seen = pts.every((p) => { const q = map.latLngToContainerPoint(p); return q.x > 30 && q.y > 30 && q.x < size.x - 30 && q.y < size.y - 70; });
-      const want = Math.min(16, map.getBoundsZoom(b, false, L.point(pad * 2, pad * 2 + 40)));
+      const seen = pts.every((p) => { const q = map.latLngToContainerPoint(p); return q.x > 30 && q.y > 30 && q.x < size.x - 30 && q.y < size.y - (phone.matches ? CARD : 70); });
+      const want = Math.min(16, map.getBoundsZoom(b, false, L.point(pad * 2, pad + low)));
       if (seen && Math.abs(want - map.getZoom()) <= 1) return;
     }
-    map.fitBounds(b, { paddingTopLeft: [pad, pad], paddingBottomRight: [pad, pad + 40], maxZoom: 16, animate: !!calm && !still.matches, duration: .45 });
+    map.fitBounds(b, { paddingTopLeft: [pad, pad], paddingBottomRight: [pad, low], maxZoom: 16, animate: !!calm && !still.matches, duration: .45 });
   }
   function nearMarker(id, min, note) {
     return pin(place(id).at, "", "small", place(id).name, 500).on("click", () => openPopup(id, walkText(min, note))).addTo(nearPins);
@@ -163,6 +166,7 @@
     const notes = [...new Set(shots(id).slice(0, 3).map((f) => f.note).filter(Boolean))];
     return shots(id).length ? `<figure>${collage(id)}${notes.length ? `<figcaption>${esc(notes.join(". "))}</figcaption>` : ""}</figure>` : "";
   }
+  const ONMAP = '<button type="button" class="onmap" data-show="map">See on map</button>';
   const badge = (id, i) => `<span class="num">${i + 1}</span>`;
   const link = (href, text, cls = "") => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
   function stopHtml(s, i, all) {
@@ -172,7 +176,7 @@
     const more = !on ? "" : `<div class="more">${figure(s.place)}
       ${s.undecided ? `<p class="warn">${esc(s.undecided)}</p>` : ""}${s.detail ? `<p class="key">${esc(s.detail)}</p>` : ""}
       <p>${s.title.includes(p.name) ? "" : `<b>${esc(p.name)}.</b> `}${esc(p.story || p.about)}</p>
-      <p class="small">${link(spot(s.place), "Open in Google Maps")}</p>${alts}</div>`;
+      <p class="small">${ONMAP}${link(spot(s.place), "Open in Google Maps")}</p>${alts}</div>`;
     const leg = !n ? "" : `<div class="leg ${n.mode}"><details><summary>${icon(n.mode)}<b>${MODES[n.mode]}, ${esc(n.min)}</b>${n.leave ? ` <span>leave ${esc(n.leave)}</span>` : ""}</summary><p>${n.to ? `To ${esc(n.to.name)}. ` : ""}${esc(n.how)}. ${esc(n.walk)}.</p></details>${link(route(s.place, n, all[i + 1]?.place), "Directions")}</div>`;
     return `<section class="stop ${on ? "on" : ""} ${n ? n.mode : "last"}" data-i="${i}" style="--accent:${owner[s.place].color}"><button class="row" type="button" aria-expanded="${on}">
       ${badge(s.place, i)}<span><span class="time">${esc(s.time)}</span><span class="name">${esc(s.title)}</span>${s.undecided ? '<span class="tag">Undecided</span>' : ""}</span>${img(s.place)}</button>${more}${leg}</section>`;
@@ -230,7 +234,7 @@
       : view.groups.map((g) => `<h3>${esc(g.title)}</h3><div class="list">` + g.items.map((it) => {
           const i = k++, p = place(it.place), on = i === selected;
           return `<section class="stop last ${on ? "on" : ""}" data-i="${i}" style="--accent:${owner[it.place].color}"><button class="row" type="button" aria-expanded="${on}">${badge(it.place, i)}<span><span class="name">${esc(it.title || p.name)}</span><span class="time">${it.min ? `${it.min} min walk from Shijo` : esc(p.about)}</span></span>${img(it.place)}</button>
-            ${on ? `<div class="more">${figure(it.place)}<p>${esc(p.story || p.about)}${it.text ? " " + esc(it.text) : ""}</p><p class="small">${link(spot(it.place), "Open in Google Maps")}</p></div>` : ""}</section>`;
+            ${on ? `<div class="more">${figure(it.place)}<p>${esc(p.story || p.about)}${it.text ? " " + esc(it.text) : ""}</p><p class="small">${ONMAP}${link(spot(it.place), "Open in Google Maps")}</p></div>` : ""}</section>`;
         }).join("") + "</div>").join("") + (view.foot ? `<p class="plain">${esc(view.foot)}</p>` : ""));
   }
   // The red marker glides from the old number to the new one.
@@ -264,9 +268,15 @@
     $("before").disabled = at === 0; $("after").disabled = at === dayPages.length - 1;
     const end = selected === list.length - 1 && isDay(), nextDay = dayPages[at + 1];
     $("where").textContent = now ? `${selected + 1} of ${list.length}: ${now.title || place(now.place).name}` : !view ? "Start the trip" : isDay() ? "Start the day" : "Go through the list";
+    // The phone's stop card on the map.
+    const face = now ? now.place : view ? view.hero : "chureito", leg = now?.next;
+    $("cmain").innerHTML = `${img(face)}<span><span class="time">${now ? `${selected + 1} of ${list.length}${now.time ? `, ${esc(now.time)}` : ""}` : esc(view ? view.title : trip.dates)}</span><span class="name">${esc(now ? now.title || place(now.place).name : view ? view.theme : trip.title)}</span></span>`;
+    $("cleg").innerHTML = leg ? `${icon(leg.mode)}<b>${MODES[leg.mode]}, ${esc(leg.min)}</b>${link(route(now.place, leg, list[selected + 1]?.place), "Directions")}` : now ? `<span></span>${link(spot(now.place), "Open in Google Maps")}` : `<span>${esc($("where").textContent)} with the right arrow</span>`;
     $("prev").disabled = !selected;
     $("next").disabled = view ? (selected === list.length - 1 && !(end && nextDay)) : false;
     $("next").setAttribute("aria-label", end ? "Next day" : "Next stop");
+    $("cprev").disabled = $("prev").disabled; $("cnext").disabled = $("next").disabled;
+    $("cnext").setAttribute("aria-label", $("next").getAttribute("aria-label"));
   }
 
   function select(i, fromMap) {
@@ -329,6 +339,7 @@
     const near = e.target.closest("[data-near]");
     if (near) {
       const { near: id, min, note } = near.dataset;
+      if (phone.matches) show("map");
       frame([place(items()[selected].place).at, place(id).at], true);
       openPopup(id, walkText(min, note));
       return;
@@ -344,6 +355,36 @@
     drawMap(false);
   }, true);
 
+  // ---------- phone: switch between the plan and the map ----------
+  function show(which) {
+    app.dataset.show = which;
+    document.querySelectorAll("#dock button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.show === which));
+    $("panel").inert = phone.matches && which !== "plan";
+    $("mapwrap").inert = phone.matches && which !== "map";
+    if (phone.matches && which === "plan" && selected !== null) $("content").querySelector(`[data-i="${selected}"]`)?.scrollIntoView({ block: "start" });
+  }
+  // On a phone the day bar sits above both views, so days can be changed from the map too.
+  function arrange() {
+    (phone.matches ? app : $("panel")).prepend($("bar"));
+    show(app.dataset.show || "plan");
+  }
+  // Folding, unfolding or turning the phone: lay out first, then place the map once, without an animation.
+  const relayout = () => { arrange(); loadShare(); drawMap(true, true); };
+  phone.addEventListener("change", relayout);
+  document.addEventListener("click", (e) => { const b = e.target.closest("button[data-show]"); if (b) show(b.dataset.show); });
+  $("cprev").addEventListener("click", () => $("prev").click());
+  $("cnext").addEventListener("click", () => $("next").click());
+  $("cmain").addEventListener("click", () => show("plan"));
+  let swipe = null;
+  $("card").addEventListener("touchstart", (e) => { swipe = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  $("card").addEventListener("touchend", (e) => {
+    if (!swipe) return;
+    const dx = e.changedTouches[0].clientX - swipe.x, dy = e.changedTouches[0].clientY - swipe.y;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    e.preventDefault(); // Otherwise the swipe also counts as a tap.
+    $(dx < 0 ? "next" : "prev").click();
+  });
+
   // ---------- drag the bar between the list and the map ----------
   const saveShare = () => { store.set(key(), share); drawMap(); };
   bar.addEventListener("pointerdown", (e) => { bar.setPointerCapture(e.pointerId); app.classList.add("dragging"); e.preventDefault(); });
@@ -358,7 +399,7 @@
     const step = { ArrowLeft: -3, ArrowUp: -3, ArrowRight: 3, ArrowDown: 3 }[e.key];
     if (step) { e.preventDefault(); setShare(share + step); saveShare(); }
   });
-  stacked.addEventListener("change", () => { loadShare(); drawMap(); });
+  stacked.addEventListener("change", relayout);
   addEventListener("resize", () => map.invalidateSize(false));
   // Left and right arrow keys step through the stops.
   addEventListener("keydown", (e) => {
@@ -370,5 +411,6 @@
     const b = e.target.closest("[data-photo]");
     if (b) openPhotos(shots(b.dataset.photo).slice(0, 3), +b.dataset.n, place(b.dataset.photo).name, b);
   });
+  arrange();
   go(location.hash.slice(1) || "trip", false);
 })();

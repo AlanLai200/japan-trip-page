@@ -1,6 +1,6 @@
 # Japan trip page
 
-A normal web page: agenda on the left, map on the right. On a phone the map stays on top.
+A normal web page: agenda on the left, map on the right. On a phone (under 560 px wide, such as a folded iPhone Duo) the plan and the map are separate full screens with a switch at the bottom.
 The source of truth is the note "Japan Trip 2027.md" in the Pokedex vault.
 Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branch. A push changes the live page.
 
