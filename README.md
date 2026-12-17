@@ -33,6 +33,6 @@ Flight numbers and times were allowed by Alan on 2026-12-17. They show when the 
 
 - Positions: OpenStreetMap (Nominatim and Overpass). Pins for the tea ceremony and Friday lunch are area guesses.
 - Walking minutes: the routing.openstreetmap.de walking router, rounded. Yotsutsuji is raised to 30 to 40 minutes because the router ignores the climb.
-- Train times: the note and kyoto.travel pages for Kyoto. Most Tokyo and Osaka train times and place descriptions are from general knowledge, not checked. The taxi time and the door-to-door totals are estimates. The page does not label them.
+- Train times: the note and kyoto.travel pages for Kyoto. The main Tokyo and Osaka hours and longer rides were checked by web search on 2026-12-17. Shorter rides and place descriptions are from general knowledge. The taxi time and the door-to-door totals are estimates. The page does not label them.
 - Pictures: Wikimedia Commons, open licenses, credited on `credits.html`. They load from Wikimedia, so the page needs internet.
 - Map: OpenFreeMap (English labels) and OpenStreetMap (local labels), no key needed.

@@ -122,7 +122,7 @@
           { time: "7:15 AM", place: "shinjuku", title: "Bus from Shinjuku", detail: "Busta Shinjuku, 4th floor, by the station's south exit.",
             next: { mode: "bus", min: "1 h 45 min", how: "Highway bus to Kawaguchiko. Longer in weekend traffic. Reserve seats", walk: "Not walkable" } },
           { time: "9:15 AM", place: "kawaguchiko", title: "Arrive at Kawaguchiko",
-            next: { mode: "train", min: "30 min", how: "Fujikyu train to Shimoyoshida, then the steps", walk: "Not walkable" } },
+            next: { mode: "train", min: "45 min", how: "Fujikyu train to Shimoyoshida, 10 min, then 20 to 30 min on foot with the steps", walk: "Not walkable" } },
           { time: "10:15 AM", place: "chureito", title: "Chureito Pagoda",
             next: { mode: "train", min: "40 min", leave: "11:30 AM", how: "Fujikyu train back to Kawaguchiko. Lunch there: hoto, thick noodles in miso stew", walk: "Not walkable" }, nearby: [["oshino", 0, "20 min by taxi"]] },
           { time: "12:15 PM", place: "kawaguchiko", title: "Lunch by the station",

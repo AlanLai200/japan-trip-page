@@ -81,7 +81,7 @@
       ] },
     { id: "sun25", tab: "Sun 25", title: "Sunday, April 25", theme: "Slow day around Namba", hero: "namba-yasaka",
       stops: [
-        { time: "10:30 AM", place: "kuromon", title: "Late breakfast at Kuromon Market",
+        { time: "10:30 AM", place: "kuromon", title: "Late breakfast at Kuromon Market", detail: "Some stalls close on Sundays. Friday, April 30 is the better morning if you want a certain shop.",
           next: { mode: "walk", min: "8 min", how: "South along Sakaisuji", walk: "Walkable" }, nearby: [["doguyasuji", 6]] },
         { time: "12:00 PM", place: "denden", title: "Den Den Town",
           next: { mode: "walk", min: "15 min", how: "West, under the train tracks", walk: "Walkable" }, nearby: [["doguyasuji", 8]] },
@@ -125,7 +125,7 @@
           next: { mode: "bus", min: "1 h 15 min", how: "Midosuji line to Minoh-Kayano, no change, then bus 30 to Katsuo-ji. Weekday buses run about once an hour", walk: "Not walkable" } },
         { time: "10:15 AM", place: "katsuoji", title: "Katsuo-ji",
           next: { mode: "taxi", min: "15 min", leave: "12:15 PM", how: "No direct bus to the falls. Ask the temple to call a taxi", walk: "Only as a long hike" } },
-        { time: "12:30 PM", place: "minoh-falls", title: "Minoh Falls",
+        { time: "12:30 PM", place: "minoh-falls", title: "Minoh Falls", detail: "Heavy rain can close the path to the falls.",
           next: { mode: "walk", min: "35 min", how: "Easy paved path down through the forest, with snack stalls", walk: "Walkable" } },
         { time: "2:15 PM", place: "minoh-station", title: "Late lunch by Minoh Station",
           next: { mode: "train", min: "50 min", how: "Hankyu to Osaka-Umeda, one change, then the Midosuji line to Namba", walk: "Not walkable" } },
@@ -146,7 +146,7 @@
       alert: "Left open on purpose. Swap in anything from Osaka ideas, or rest.",
       stops: [
         { time: "9:30 AM", place: "namba", title: "Slow start",
-          next: { mode: "train", min: "1 h 45 min", how: "Keihan line to Kisaichi, then about an hour on foot, partly uphill", walk: "Not walkable" } },
+          next: { mode: "train", min: "1 h 45 min", how: "Keihan line to Kisaichi, then about 40 min on foot, partly uphill. The bridge closes at 4:30 PM", walk: "Not walkable" } },
         { time: "12:00 PM", place: "hoshi-buranko", title: "Hoshi no Buranko footbridge", undecided: "Only one option for this day. Wear real shoes and bring lunch.",
           next: { mode: "train", min: "1 h 45 min", leave: "2:00 PM", how: "Same way back", walk: "Not walkable" } },
         { time: "7:00 PM", place: "dotonbori", title: "Last dinner in Dotonbori", detail: "Pack tonight. The train to Tokyo leaves at about 10:30 AM.", undecided: "Restaurant not chosen yet.", nearby: [["hozenji", 3], ["shinsaibashi", 6]] }
