@@ -155,7 +155,7 @@ figure { margin: 0 0 12px; } figcaption { font-size: 12px; color: var(--soft); m
   button.hero { height: 220px; } h1 { font-size: 28px; } .collage { height: 240px; } .stop { scroll-margin-top: 8px; }
   .row { padding: 16px 14px 14px; } .more p { font-size: 16px; } .leg { font-size: 15px; padding-bottom: 14px; }
   .onmap { display: inline-block; margin-right: 18px; padding: 8px 0; color: var(--link); font-size: 15px; } .more .small a { display: inline-block; padding: 8px 0; font-size: 15px; }
-  #dock { display: grid; grid-template-columns: 1fr 1fr; position: absolute; z-index: 15; left: 50%; bottom: var(--foot); width: 220px; margin-left: -110px; padding: 4px; border-radius: 27px; background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 0 0 .5px var(--line), 0 8px 28px rgb(0 0 0 / .22); }
+  #dock { display: grid; grid-template-columns: 1fr 1fr; position: absolute; z-index: 15; left: 50%; bottom: var(--foot); width: 220px; margin-left: -110px; padding: 4px; border-radius: 27px; background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 0 0 .5px var(--line), 0 3px 14px rgb(0 0 0 / .16); }
   #dock::before { content: ""; position: absolute; left: 4px; top: 4px; bottom: 4px; width: 106px; border-radius: 23px; background: var(--accent); transition: transform .45s var(--spring); } #app[data-show=map] #dock::before { transform: translateX(100%); }
   #dock button { position: relative; height: 46px; text-align: center; font-size: 16px; font-weight: 600; transition: color .2s; } #dock [aria-pressed=true] { color: #fff; }
   #card { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; position: absolute; z-index: 900; left: 10px; right: 10px; bottom: calc(var(--foot) + 64px); background: #fff; border-radius: 22px; box-shadow: 0 0 0 .5px var(--line), 0 8px 28px rgb(0 0 0 / .2); touch-action: pan-y; }
@@ -163,8 +163,29 @@ figure { margin: 0 0 12px; } figcaption { font-size: 12px; color: var(--soft); m
   #cmain { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; height: 76px; } #cmain img { width: 64px; height: 56px; object-fit: cover; border-radius: 12px; display: block; } #cmain .name { font-size: 16px; line-height: 1.22; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   #cleg { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; border-top: .5px solid var(--line); font-size: 15px; color: var(--soft); } #cleg svg { width: 18px; height: 18px; fill: var(--accent); } #cleg b { font-weight: 600; color: var(--ink); } #cleg a { margin-left: auto; padding: 11px 0; font-weight: 600; }
   #legend { left: 12px; top: 12px; }
-  #info { right: 12px; bottom: auto; top: 12px; width: 32px; height: 32px; line-height: 32px; } .leaflet-container .leaflet-control-attribution { margin: 0 12px calc(var(--foot) + 194px) 0; }
-  .leaflet-popup-content .long { display: inline; } .leaflet-popup-content .collage { height: 110px; }
+  #info { right: 12px; bottom: auto; top: 12px; width: 32px; height: 32px; line-height: 32px; background: #fff; box-shadow: 0 0 0 .5px var(--line), 0 4px 14px rgb(0 0 0 / .12); } .leaflet-container .leaflet-control-attribution { margin: 0 12px calc(var(--foot) + 194px) 0; }
+  #viewer::backdrop { background: #000; }
+  /* The plan fades out behind the switch. */
+  #app::after { content: ""; position: absolute; z-index: 14; left: 0; right: 0; bottom: 0; height: calc(var(--foot) + 76px); background: linear-gradient(to top, var(--ground) 35%, rgb(242 242 247 / 0)); pointer-events: none; transition: opacity .35s; } #app[data-show=map]::after { opacity: 0; }
+  #card { overflow: hidden; } #cleg { white-space: nowrap; } #cleg b { overflow: hidden; text-overflow: ellipsis; } .alts { scroll-margin-top: 8px; }
+  /* Smaller pins, so a full day stays readable. The invisible ring keeps them easy to tap. */
+  .pin { min-width: 27px; height: 27px; padding: 0 6px; border-width: 2px; font-size: 13px; } .pin.on { min-width: 36px; height: 36px; font-size: 16px; } .pin::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+  .pin.small { min-width: 18px; width: 18px; height: 18px; } .pin.small::after { inset: -13px; } .pin.small.on { min-width: 28px; width: 28px; height: 28px; background: #1d1d1f; } .pin.up { transform: translate(-50%, -112%); }
+}
+/* A folded iPhone Duo is short: tighter controls leave more room for the map and the plan. */
+@media (max-width: 559px) and (max-height: 640px) {
+  #app { --foot: calc(8px + env(safe-area-inset-bottom)); }
+  #dock button { height: 42px; } #card { bottom: calc(var(--foot) + 57px); }
+  #cmain, #cprev, #cnext { height: 68px; } #cmain img { height: 48px; } #cleg { height: 42px; }
+  button.hero { height: 180px; } .collage { height: 200px; }
+}
+/* A phone held sideways: keep clear of the camera cutout. An opened iPhone Duo is taller than this. */
+@media (min-width: 560px) and (max-height: 500px) { body { padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); } }
+/* After a tap, a touch screen keeps the hover look until the next tap. Turn it off on phones. */
+@media (max-width: 559px) and (hover: none) {
+  #jump button:hover { background: none; } .day:hover { background: #fff; } .day:nth-of-type(even):hover { background: #f9f9fc; } .ends button:hover { background: none; }
+  .grid button:hover, .row:hover .num, .collage button:hover img { transform: none; } .grid button:active { transform: scale(.94); } .pin:hover { scale: 1; } a:hover { text-decoration: none; }
+  #viewer > button:focus-visible { outline: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after, *::backdrop { animation: none !important; transition: none !important; } }
 @media (prefers-reduced-transparency: reduce) { :root { --glass: #fafafc; } }
