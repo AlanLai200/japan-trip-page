@@ -99,7 +99,14 @@
     return `${collage(id)}<b>${esc(place(id).name)}</b><span class="long"><br>${esc(place(id).about)}</span><br>${extra ? `${esc(extra)}. ` : ""}<a href="${esc(spot(id))}" target="_blank" rel="noopener">Open in Google Maps</a>`;
   }
   const CARD = 215; // Phone: space at the bottom of the map taken by the stop card and the Plan/Map switch.
-  const openPopup = (id, extra) => L.popup({ offset: [0, -8], minWidth: 230, maxWidth: 230, autoPanPaddingTopLeft: [12, phone.matches ? 54 : 12], autoPanPaddingBottomRight: [12, phone.matches ? CARD : 72] }).setLatLng(place(id).at).setContent(popup(id, extra)).openOn(map);
+  function openPopup(id, extra, instant) {
+    const box = L.popup({ offset: [0, -8], minWidth: 230, maxWidth: 230, autoPan: !phone.matches, autoPanPaddingTopLeft: [12, 12], autoPanPaddingBottomRight: [12, 72] }).setLatLng(place(id).at).setContent(popup(id, extra)).openOn(map);
+    if (!phone.matches) return;
+    // Phone: move the popup clear of the legend and the stop card.
+    const p = box.getElement().getBoundingClientRect(), m = $("map").getBoundingClientRect();
+    const fit = (a, b, lo, hi) => (a < lo ? a - lo : b > hi ? Math.min(b - hi, a - lo) : 0);
+    map.panBy([fit(p.left, p.right, m.left + 12, m.right - 12), fit(p.top, p.bottom, m.top + 54, m.bottom - CARD)], { animate: !instant && !still.matches });
+  }
   function pin(at, html, cls, title, z) {
     return L.marker(at, { icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="pin ${cls}">${html}</div>` }), title, alt: title, zIndexOffset: z });
   }
@@ -340,8 +347,8 @@
     if (near) {
       const { near: id, min, note } = near.dataset;
       if (phone.matches) show("map");
-      frame([place(items()[selected].place).at, place(id).at], true);
-      openPopup(id, walkText(min, note));
+      frame([place(items()[selected].place).at, place(id).at], !phone.matches); // On a phone the map is still covered, so no animation.
+      openPopup(id, walkText(min, note), true);
       return;
     }
     const b = e.target.closest(".row");
