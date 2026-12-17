@@ -1,5 +1,5 @@
 // Pictures for data-kyoto.js, all from Wikimedia Commons under open licenses. The first one is the big one.
-// Keep the name and license of each one: credits.html lists them.
+// Keep the name and license of each one: the photo viewer shows them.
 window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
   "kyoto-station": [
     {
@@ -49,25 +49,25 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
   ],
   "monkey-park": [
     {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Macaca_fuscata_Iwatayama.jpg/500px-Macaca_fuscata_Iwatayama.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Macaca_fuscata_Iwatayama.jpg",
-      "by": "Leyo",
-      "license": "CC BY-SA 2.5 ch",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ch/deed.en"
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Macaca_fuscata_baby%2C_Iwatayama%2C_20081011.jpg/500px-Macaca_fuscata_baby%2C_Iwatayama%2C_20081011.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Macaca_fuscata_baby,_Iwatayama,_20081011.jpg",
+      "by": "Noneotuho (talk)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     },
     {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/View_from_the_top_of_Arashiyama_Monkey_Park_Iwatayama%2C_Japan.jpg/500px-View_from_the_top_of_Arashiyama_Monkey_Park_Iwatayama%2C_Japan.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:View_from_the_top_of_Arashiyama_Monkey_Park_Iwatayama,_Japan.jpg",
-      "by": "Joli Rumi",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Iwatayama_Monkey_Park_%283810532079%29.jpg/500px-Iwatayama_Monkey_Park_%283810532079%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Iwatayama_Monkey_Park_(3810532079).jpg",
+      "by": "Andrea Schaffer from Sydney, Australia",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     },
     {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Iwatayama_%28Arashiyama_%2C_Kyoto%29_Monkey_Park_hdsr_S5_45.jpg/500px-Iwatayama_%28Arashiyama_%2C_Kyoto%29_Monkey_Park_hdsr_S5_45.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Iwatayama_(Arashiyama_,_Kyoto)_Monkey_Park_hdsr_S5_45.jpg",
-      "by": "Hyppolyte de Saint-Rambert",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Japanese_macaque_monkey_at_Mount_Arashiyama%3B_February_2009.jpg/500px-Japanese_macaque_monkey_at_Mount_Arashiyama%3B_February_2009.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Japanese_macaque_monkey_at_Mount_Arashiyama;_February_2009.jpg",
+      "by": "Richard Fisher from London, UK",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
   ],
   "bamboo": [

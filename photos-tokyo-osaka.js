@@ -1,5 +1,5 @@
 // Pictures for data-tokyo.js and data-osaka.js, all from Wikimedia Commons under open licenses. The first one is the big one.
-// Keep the name and license of each one: credits.html lists them.
+// Keep the name and license of each one: the photo viewer shows them.
 window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
   "haneda": [
     {
@@ -1864,6 +1864,39 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Mti",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "shinagawa": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Shinkansen_N700S_series_photographed_at_Higashi-Tagonoura_with_Mount_Fuji_in_the_background%2C_10_April_2023.jpg/500px-Shinkansen_N700S_series_photographed_at_Higashi-Tagonoura_with_Mount_Fuji_in_the_background%2C_10_April_2023.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shinkansen_N700S_series_photographed_at_Higashi-Tagonoura_with_Mount_Fuji_in_the_background,_10_April_2023.jpg",
+      "by": "Takeshi Aida",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "note": "The bullet train passing Mt Fuji"
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Shinkansen_passing_in_front_of_Mount_Fuji.jpg/500px-Shinkansen_passing_in_front_of_Mount_Fuji.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shinkansen_passing_in_front_of_Mount_Fuji.jpg",
+      "by": "Manish Prabhune",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "shin-osaka": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Shinkansen_N700_leaving_Shin-Osaka_Station_2020-01-21.jpg/500px-Shinkansen_N700_leaving_Shin-Osaka_Station_2020-01-21.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shinkansen_N700_leaving_Shin-Osaka_Station_2020-01-21.jpg",
+      "by": "brian25_tw",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/201801_Nozomi_10_at_Shin-Osaka_Station.jpg/500px-201801_Nozomi_10_at_Shin-Osaka_Station.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:201801_Nozomi_10_at_Shin-Osaka_Station.jpg",
+      "by": "MNXANL",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   ]
 });

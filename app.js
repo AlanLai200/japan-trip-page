@@ -7,15 +7,42 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   // Every page in order: the trip overview, then each day and idea list of each stay.
   const HOME = { key: "trip" };
+  // Places are shared, so a travel day can use stops from two cities.
+  const places = Object.assign({}, ...cities.map((c) => c.places));
+  const owner = {};
+  cities.forEach((c) => Object.keys(c.places).forEach((id) => { owner[id] ??= c; }));
   const pages = [HOME, ...cities.flatMap((c) => [...c.days, ...c.lists].map((v) => ({ key: `${c.id}-${v.id}`, city: c, view: v })))];
   const dayPages = pages.filter((p) => !p.view || p.view.stops);
   let page = HOME, city = null, view = null, selected = null, altOpen = false;
 
+  const ICONS = {
+    walk: "M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7",
+    train: "M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2.23l2-2H14l2 2h2v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-3.58-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm2 0V6h5v4h-5zm3.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z",
+    bus: "M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z",
+    taxi: "M18.92 6.01C18.72 5.42 18.16 5 17.5 5H15V3H9v2H6.5c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"
+  };
+  const SPRING = CSS.supports("transition-timing-function", "linear(0, 1)") ? "linear(0, .06 4%, .24 9%, .62 19%, .88 29%, 1 39%, 1.03 47%, 1.02 60%, 1)" : "cubic-bezier(.2, .9, .3, 1)";
+  const icon = (mode) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[mode]}"/></svg>`;
+
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+
+  const app = $("app"), bar = $("split"), stacked = matchMedia("(max-width: 559px), (max-width: 820px) and (orientation: portrait)");
+  let share; // Percent of the screen: list width side by side, map height when stacked.
+  const key = () => (stacked.matches ? "trip-map-height" : "trip-list-width");
+  function setShare(v) {
+    share = Math.min(stacked.matches ? 75 : 70, Math.max(stacked.matches ? 18 : 25, v));
+    app.style.setProperty("--share", share + "%");
+    bar.setAttribute("aria-valuenow", Math.round(share));
+  }
+  function loadShare() {
+    bar.setAttribute("aria-orientation", stacked.matches ? "horizontal" : "vertical");
+    setShare(+store.get(key()) || (stacked.matches ? 38 : Math.min(42, 50000 / innerWidth)));
+  }
+  loadShare();
 
   // ---------- map ----------
   const firstPlace = cities[0].at;
-  const map = L.map("map", { zoomControl: false }).setView(firstPlace, 7); // The vector layer needs a view before it is added.
+  const map = L.map("map", { zoomControl: false, minZoom: 5, keyboard: false }).setView(firstPlace, 7); // The vector layer needs a view before it is added.
   L.control.zoom({ position: "topright" }).addTo(map);
   const credit = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const detailed = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: credit });
@@ -24,23 +51,26 @@
   let english = null;
   try {
     english = L.maplibreGL({ style: "https://tiles.openfreemap.org/styles/liberty" });
-    // The vector map needs a few seconds. Show a faded image map until it is fully drawn;
-    // if it never loads, the image map simply stays.
-    const starter = L.tileLayer(detailed._url, { maxZoom: 19, opacity: .55, attribution: credit }).addTo(map);
     english.addTo(map);
-    english.getContainer().style.opacity = 0;
+    Object.assign(english.getContainer().style, { opacity: 0, transition: "opacity .5s" });
+    // If the English map is not ready after 8 seconds, show the plain image map until it is.
+    const late = setTimeout(() => detailed.addTo(map), 8000);
     const gl = english.getMaplibreMap();
+    // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
+    map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       // Soft colors: pale water, light roads, so the pins stand out.
       gl.getStyle().layers.filter((l) => l.type === "line" && /motorway|trunk|primary|secondary/.test(l.id))
         .forEach((l) => gl.setPaintProperty(l.id, "line-color", /casing/.test(l.id) ? "#ddd5c8" : /motorway/.test(l.id) ? "#f3dfc0" : "#faf3e2"));
       if (gl.getLayer("water")) gl.setPaintProperty("water", "fill-color", "#c5dbe8");
-      // English names only, without the Japanese line under each one.
+      // English names only. Some "English" fields hold Japanese text; "<" compares the first letter and leaves those out.
+      const latin = (f) => ["case", ["<", ["to-string", ["get", f]], "\u2e80"], ["to-string", ["get", f]], ""];
+      const name = ["case", ["!=", latin("name_en"), ""], latin("name_en"), latin("name:latin")];
       gl.getStyle().layers.filter((l) => l.type === "symbol" && /name/.test(JSON.stringify(l.layout?.["text-field"])))
-        .forEach((l) => gl.setLayoutProperty(l.id, "text-field", ["coalesce", ["get", "name_en"], ["get", "name:latin"], ["get", "name"]]));
+        .forEach((l) => gl.setLayoutProperty(l.id, "text-field", name));
     });
-    gl.once("idle", () => { english.getContainer().style.opacity = 1; map.removeLayer(starter); });
+    gl.once("idle", () => { clearTimeout(late); english.getContainer().style.opacity = 1; map.removeLayer(detailed); });
   } catch (e) { // No WebGL: the plain image map still works.
     console.warn("Vector map unavailable", e);
     if (english) map.removeLayer(english);
@@ -53,11 +83,7 @@
   info.addEventListener("click", () => showCredits(credits.hidden));
   document.addEventListener("pointerdown", (e) => { if (!e.target.closest("#info, .leaflet-control-attribution")) showCredits(false); });
   const lines = L.layerGroup().addTo(map), nearPins = L.layerGroup().addTo(map), pins = L.layerGroup().addTo(map);
-  // Far out, the small pins would only pile up on the stop.
-  const thinOut = () => $("map").classList.toggle("far", map.getZoom() < 14);
-  map.on("zoomend", thinOut);
-
-  const place = (id) => city.places[id];
+  const place = (id) => places[id];
   const shots = (id) => photos[place(id).photo || id] || [];
   const isDay = () => !!view?.stops;
   const items = () => (!view ? [] : isDay() ? view.stops : view.groups.flatMap((g) => g.items));
@@ -66,10 +92,9 @@
     origin: place(a).at.join(","), destination: leg.to ? leg.to.query : place(b).at.join(","),
     travelmode: { walk: "walking", train: "transit", bus: "transit", taxi: "driving" }[leg.mode] });
 
-  const ja = (id) => place(id).ja ? ` <span class="ja" lang="ja">${esc(place(id).ja)}</span>` : "";
-  const collage = (id) => shots(id).length ? `<div class="collage n${Math.min(shots(id).length, 3)}">${shots(id).slice(0, 3).map((f) => `<img src="${esc(f.src)}" alt="">`).join("")}</div>` : "";
+  const collage = (id) => shots(id).length ? `<div class="collage n${Math.min(shots(id).length, 3)}">${shots(id).slice(0, 3).map((f, i) => `<button type="button" data-photo="${id}" data-n="${i}" aria-label="Enlarge photo ${i + 1} of ${esc(place(id).name)}"><img src="${esc(f.src)}" alt=""></button>`).join("")}</div>` : "";
   function popup(id, extra) {
-    return `${collage(id)}<b>${esc(place(id).name)}</b><span class="long">${ja(id)}<br>${esc(place(id).about)}</span><br>${extra ? `${esc(extra)}. ` : ""}<a href="${esc(spot(id))}" target="_blank" rel="noopener">Open in Google Maps</a>`;
+    return `${collage(id)}<b>${esc(place(id).name)}</b><span class="long"><br>${esc(place(id).about)}</span><br>${extra ? `${esc(extra)}. ` : ""}<a href="${esc(spot(id))}" target="_blank" rel="noopener">Open in Google Maps</a>`;
   }
   const openPopup = (id, extra) => L.popup({ offset: [0, -8], minWidth: 230, maxWidth: 230, autoPanPaddingTopLeft: [12, 12], autoPanPaddingBottomRight: [12, 72] }).setLatLng(place(id).at).setContent(popup(id, extra)).openOn(map);
   function pin(at, html, cls, title, z) {
@@ -83,41 +108,49 @@
     // Stops at the same spot share one pin, such as "2, 7".
     list.forEach((s, i) => here.set(s.place, [...(here.get(s.place) || []), i]));
     here.forEach((idx, id) => {
-      const on = idx.includes(selected), open = idx.every((i) => list[i].undecided);
-      pin(place(id).at, idx.map((i) => i + 1).join(", "), `${on ? "on" : ""} ${open ? "open" : ""}`, place(id).name, on ? 1000 : 0)
+      const on = idx.includes(selected);
+      const m = pin(place(id).at, idx.map((i) => i + 1).join(", "), on ? "on" : "", place(id).name, on ? 1000 : 0)
         .on("click", () => { select(idx[(idx.indexOf(selected) + 1) % idx.length], true); openPopup(id); }).addTo(pins);
+      m.getElement().style.setProperty("--accent", owner[id].color);
     });
     if (isDay()) list.slice(1).forEach((s, i) => {
-      const mode = list[i].next?.mode, active = selected === i;
-      L.polyline([place(list[i].place).at, place(s.place).at], { color: active ? "#c93d22" : city.color, weight: active ? 5 : 3, opacity: active ? 1 : .7, dashArray: { walk: "1 8", taxi: "10 8", bus: "10 8" }[mode], interactive: false }).addTo(lines);
+      const mode = list[i].next?.mode, active = selected === i, pair = [place(list[i].place).at, place(s.place).at], weight = active ? 6 : 4;
+      L.polyline(pair, { color: "#fff", weight: weight + 4, opacity: .85, interactive: false }).addTo(lines);
+      L.polyline(pair, { color: active ? "#e0352b" : owner[s.place].color, weight, opacity: active ? 1 : .8, dashArray: { walk: "1 9", taxi: "12 9", bus: "12 9" }[mode], interactive: false }).addTo(lines);
     });
     const sel = list[selected];
     let pts = [...here.keys()].map((id) => place(id).at);
     if (sel) {
       pts = [place(sel.place).at];
       if (isDay() && list[selected + 1]) pts.push(place(list[selected + 1].place).at); // Show where the day goes next.
-      if (altOpen) (sel.nearby || []).forEach(([id, min, note]) => {
+      // Leave room for the alternatives now, so opening them never moves the map.
+      (sel.nearby || []).forEach(([id, min, note]) => {
         pts.push(place(id).at);
-        if (!here.has(id)) nearMarker(id, min, note);
+        if (altOpen && !here.has(id)) nearMarker(id, min, note);
       });
     }
-    if (move) frame(pts);
+    if (move) frame(pts, !!sel);
   }
   // The overview map: one pin per stay.
   function drawTripMap(move) {
     const at = new Map();
-    cities.forEach((c) => at.set(c.name.split(" ")[0], [...(at.get(c.name.split(" ")[0]) || []), c]));
+    cities.forEach((c) => at.set(c.name, [...(at.get(c.name) || []), c]));
     at.forEach((list, name) => pin(list[0].at, `${list.map((c) => c.order).join(", ")} &nbsp;${esc(name)}`, "", name, 0)
       .on("click", () => go(`${list[0].id}-${list[0].days[0].id}`)).addTo(pins));
-    cities.slice(1).forEach((c, i) => L.polyline([cities[i].at, c.at], { color: "#2f5691", weight: 3, opacity: .6, interactive: false }).addTo(lines));
+    cities.slice(1).forEach((c, i) => L.polyline([cities[i].at, c.at], { color: "#1b2733", weight: 4, opacity: .55, interactive: false }).addTo(lines));
     pins.eachLayer((m) => m.getElement()?.style.setProperty("--accent", cities.find((c) => c.at[0] === m.getLatLng().lat).color));
     if (move) frame(cities.map((c) => c.at));
   }
-  function frame(pts) {
+  // With "calm" on, the map stays still if everything is already in view at a useful zoom.
+  function frame(pts, calm) {
     map.invalidateSize(false);
-    const pad = map.getSize().y < 400 ? 34 : 70;
-    map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [pad, pad], paddingBottomRight: [pad, pad + 40], maxZoom: 16, animate: false });
-    thinOut();
+    const size = map.getSize(), pad = size.y < 400 ? 34 : 70, b = L.latLngBounds(pts);
+    if (calm) {
+      const seen = pts.every((p) => { const q = map.latLngToContainerPoint(p); return q.x > 30 && q.y > 30 && q.x < size.x - 30 && q.y < size.y - 70; });
+      const want = Math.min(16, map.getBoundsZoom(b, false, L.point(pad * 2, pad * 2 + 40)));
+      if (seen && Math.abs(want - map.getZoom()) <= 1) return;
+    }
+    map.fitBounds(b, { paddingTopLeft: [pad, pad], paddingBottomRight: [pad, pad + 40], maxZoom: 16, animate: !!calm && !still.matches, duration: .45 });
   }
   function nearMarker(id, min, note) {
     return pin(place(id).at, "", "small", place(id).name, 500).on("click", () => openPopup(id, walkText(min, note))).addTo(nearPins);
@@ -130,6 +163,7 @@
     const notes = [...new Set(shots(id).slice(0, 3).map((f) => f.note).filter(Boolean))];
     return shots(id).length ? `<figure>${collage(id)}${notes.length ? `<figcaption>${esc(notes.join(". "))}</figcaption>` : ""}</figure>` : "";
   }
+  const badge = (id, i) => `<span class="num">${i + 1}</span>`;
   const link = (href, text, cls = "") => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
   function stopHtml(s, i, all) {
     const on = i === selected, n = s.next, p = place(s.place);
@@ -138,50 +172,94 @@
     const more = !on ? "" : `<div class="more">${figure(s.place)}
       ${s.undecided ? `<p class="warn">${esc(s.undecided)}</p>` : ""}${s.detail ? `<p class="key">${esc(s.detail)}</p>` : ""}
       <p>${s.title.includes(p.name) ? "" : `<b>${esc(p.name)}.</b> `}${esc(p.story || p.about)}</p>
-      <p class="small">${p.ja ? `<span lang="ja">${esc(p.ja)}</span> &nbsp;` : ""}${link(spot(s.place), "Open in Google Maps")}</p>${alts}</div>`;
-    const leg = !n ? "" : `<div class="leg ${n.mode}"><details><summary><b>${MODES[n.mode]}, ${esc(n.min)}</b>${n.leave ? ` <span>leave ${esc(n.leave)}</span>` : ""}</summary><p>${n.to ? `To ${esc(n.to.name)}. ` : ""}${esc(n.how)}. ${esc(n.walk)}.</p></details>${link(route(s.place, n, all[i + 1]?.place), "Directions")}</div>`;
-    return `<section class="stop ${on ? "on" : ""}" data-i="${i}"><button class="row" type="button" aria-expanded="${on}">
-      <span class="num ${s.undecided ? "open" : ""}">${i + 1}</span><span><span class="time">${esc(s.time)}</span><span class="name">${esc(s.title)}</span>${s.undecided ? '<span class="tag">Undecided</span>' : ""}</span>${img(s.place)}</button>${more}</section>${leg}`;
+      <p class="small">${link(spot(s.place), "Open in Google Maps")}</p>${alts}</div>`;
+    const leg = !n ? "" : `<div class="leg ${n.mode}"><details><summary>${icon(n.mode)}<b>${MODES[n.mode]}, ${esc(n.min)}</b>${n.leave ? ` <span>leave ${esc(n.leave)}</span>` : ""}</summary><p>${n.to ? `To ${esc(n.to.name)}. ` : ""}${esc(n.how)}. ${esc(n.walk)}.</p></details>${link(route(s.place, n, all[i + 1]?.place), "Directions")}</div>`;
+    return `<section class="stop ${on ? "on" : ""} ${n ? n.mode : "last"}" data-i="${i}" style="--accent:${owner[s.place].color}"><button class="row" type="button" aria-expanded="${on}">
+      ${badge(s.place, i)}<span><span class="time">${esc(s.time)}</span><span class="name">${esc(s.title)}</span>${s.undecided ? '<span class="tag">Undecided</span>' : ""}</span>${img(s.place)}</button>${more}${leg}</section>`;
   }
-  const plain = (a, title) => a ? `${title ? `<h3>${esc(title)}</h3>` : ""}<ul class="plain">${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
 
-  const hero = (id) => photo(id) ? `<img class="hero" src="${esc(photo(id).src.replace("/500px-", "/960px-"))}" onerror="this.onerror=null;this.src='${esc(photo(id).src)}'" alt="">` : "";
   const photo = (id) => shots(id)[0];
+  const hero = (id) => photo(id) ? `<button type="button" class="hero" data-photo="${id}" data-n="0" aria-label="Enlarge photo of ${esc(place(id).name)}"><img src="${esc(photo(id).src.replace("/500px-", "/960px-"))}" onerror="this.onerror=null;this.src='${esc(photo(id).src)}'" alt=""></button>` : "";
+
+  // ---------- cities and the calendar ----------
+  const cityOf = (id) => cities.find((c) => c.id === id);
+  const ends = (p) => (p.view?.travel ? p.view.travel.map(cityOf) : [p.city, p.city]);
+  const cityText = (p) => { const [a, b] = ends(p); return a === b ? a.name : `${a.name} to ${b.name}`; };
+  const colors = (p) => { const [a, b] = ends(p); return `--from:${a.color};--to:${b.color}`; };
+  function calendar() {
+    const cells = [];
+    for (let d = new Date(2027, 3, 11); d <= new Date(2027, 4, 8); d.setDate(d.getDate() + 1)) {
+      const label = d.toLocaleDateString("en-US", { month: "long", day: "numeric" }), n = d.getDate();
+      const p = dayPages.find((q) => q.view?.title.endsWith(label));
+      if (label === "April 15") cells.push(`<button type="button" class="fly" data-go-page="trip" aria-label="April 15, fly out"><b>15</b><span>Fly out</span></button>`);
+      else if (!p) cells.push(`<span class="off">${n}</span>`);
+      else {
+        const [a, b] = ends(p);
+        cells.push(`<button type="button" class="${a === b ? "" : "split"}" style="${colors(p)}" data-go-page="${p.key}" aria-pressed="${p === page}" aria-label="${esc(p.view.title)}, ${esc(cityText(p))}"><b>${n}</b><span>${esc(a.name)}</span>${a === b ? "" : `<span>${esc(b.name)}</span>`}</button>`);
+      }
+    }
+    const lists = pages.filter((p) => p.view && !p.view.stops);
+    return `<div class="cal"><div class="week">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((x) => `<span>${x}</span>`).join("")}</div><div class="grid">${cells.join("")}</div></div>
+      <div class="chips">${lists.map((p) => `<button type="button" style="--accent:${p.city.color}" data-go-page="${p.key}" aria-pressed="${p === page}">${esc(p.city.name)} ${esc(p.view.tab.toLowerCase())}</button>`).join("")}</div>`;
+  }
+  const flight = (f) => `<span class="time">${esc(f.label)}, ${esc(f.code)}</span><span class="legs"><span class="fl"><b>${esc(f.from)}</b><span>${esc(f.leave)}</span></span><span class="path"></span><span class="fl"><b>${esc(f.to)}</b><span>${esc(f.land)}</span></span></span>`;
 
   // ---------- pages ----------
   const ticks = { all: () => JSON.parse(store.get("trip-booked") || "{}"), set: (id, on) => store.set("trip-booked", JSON.stringify({ ...ticks.all(), [id]: on })) };
   function homeHtml() {
     const done = ticks.all();
-    const thumb = (c, v) => { const f = (photos[c.places[v.hero]?.photo || v.hero] || [])[0]; return f ? `<img src="${esc(f.src)}" alt="" loading="lazy">` : "<span></span>"; };
-    return `<div class="head"><h1>${esc(trip.title)}</h1><p>${esc(trip.dates)}. All times are local.</p></div>
-      <p class="note">${esc(trip.trying)}</p>
-      <div class="flights">${trip.flights.map((f) => `<button type="button" data-go-page="${f.go}"><span class="time">${esc(f.label)}, ${esc(f.code)}</span>
-        <span class="fl"><b>${esc(f.from)}</b><span>${esc(f.leave)}</span></span><span class="fl"><b>${esc(f.to)}</b><span>${esc(f.land)}</span></span></button>`).join("")}</div>
-      <details class="box"><summary>To book <span id="left"></span></summary>${trip.book.map((b) => `<label class="tick"><input type="checkbox" data-tick="${b.id}" ${done[b.id] ? "checked" : ""}><span><span class="time">${esc(b.when)}</span><b>${esc(b.what)}</b><span>${esc(b.note)}</span></span></label>`).join("")}<p class="small">Ticks are saved only in this browser.</p></details>
+    const thumb = (c, v) => { const f = photo(v.hero); return f ? `<img src="${esc(f.src)}" alt="" loading="lazy">` : "<span></span>"; };
+    return `${hero("chureito")}<div class="sign"><h1>${esc(trip.title)}</h1><p>${esc(trip.dates)}. All times are local.</p><div class="band" style="${cities.map((c, i) => `--c${i}:${c.color}`).join(";")}"></div></div>
+      ${calendar()}<p class="note">${esc(trip.trying)}</p>
+      <div class="flights">${trip.flights.map((f) => `<button type="button" data-go-page="${f.go}">${flight(f)}</button>`).join("")}</div>
+      <details class="box"><summary>To book <span id="left"></span></summary>${trip.book.map((b) => `<label class="tick"><input type="checkbox" data-tick="${b.id}" ${done[b.id] ? "checked" : ""}><span><span class="time">${esc(b.when)}</span><b>${esc(b.what)}</b><span>${esc(b.note)}</span></span></label>`).join("")}<p class="small">Ticks stay after a refresh, but only in this browser on this device.</p></details>
       <details class="box"><summary>Still open (${trip.open.length})</summary><ul>${trip.open.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
       <details class="box"><summary>Good to know</summary>${trip.know.map(([t, x]) => `<p><b>${esc(t)}.</b> ${esc(x)}</p>`).join("")}</details>
       ${cities.map((c) => `<section class="stay" style="--accent:${c.color}"><h2>${esc(c.name)} <span>${esc(c.dates)}, ${c.nights} nights</span></h2>
-        ${c.days.map((v) => `<button type="button" class="day" data-go-page="${c.id}-${v.id}">${thumb(c, v)}<span><span class="time">${esc(v.tab)}</span><span class="name">${esc(v.theme)}</span></span></button>`).join("")}</section>`).join("")}`;
+        ${c.days.map((v) => `<button type="button" class="day" data-go-page="${c.id}-${v.id}">${thumb(c, v)}<span><span class="time">${esc(v.tab)}${v.travel ? `, ${esc(v.travel.map((id) => cityOf(id).name).join(" to "))}` : ""}</span><span class="name">${esc(v.theme)}</span></span></button>`).join("")}</section>`).join("")}`;
   }
   const countLeft = () => { const d = ticks.all(), el = $("left"); if (el) el.textContent = `(${trip.book.filter((b) => !d[b.id]).length} left)`; };
   function viewHtml() {
     let k = 0;
-    return `${hero(view.hero)}<div class="head"><h1>${esc(view.title)}</h1><p>${esc(view.theme)}</p></div>${view.alert ? `<p class="note">${esc(view.alert)}</p>` : ""}` + (isDay()
-      ? plain(view.before, view.beforeTitle) + view.stops.map(stopHtml).join("") + (view.link ? `<button type="button" class="onward" data-go-page="${view.link[0]}">${esc(view.link[1])}</button>` : "")
-      : view.groups.map((g) => `<h3>${esc(g.title)}</h3>` + g.items.map((it) => {
+    const at = dayPages.indexOf(page), near = [dayPages[at - 1], dayPages[at + 1]].map((p, i) => {
+      if (at < 0 || !p) return "<span></span>";
+      return `<button type="button" data-go-page="${p.key}" aria-label="${i ? "Next" : "Previous"} day"><b>${esc(p.view ? p.view.tab : "Trip")}</b><span>${esc(p.view ? cityText(p) : "Overview")}</span></button>`;
+    });
+    return `${hero(view.hero)}<div class="sign" style="${colors(page)}"><p class="city">${esc(cityText(page))}</p><h1>${esc(view.title)}</h1><p>${esc(view.theme)}</p><div class="band"></div><div class="ends">${near.join("")}</div></div>${view.flight === undefined ? "" : `<div class="flight">${flight(trip.flights[view.flight])}</div>`}${view.alert ? `<p class="note">${esc(view.alert)}</p>` : ""}` + (isDay()
+      ? `<div class="list">${view.stops.map(stopHtml).join("")}</div>`
+      : view.groups.map((g) => `<h3>${esc(g.title)}</h3><div class="list">` + g.items.map((it) => {
           const i = k++, p = place(it.place), on = i === selected;
-          return `<section class="stop ${on ? "on" : ""}" data-i="${i}"><button class="row" type="button" aria-expanded="${on}"><span class="num">${i + 1}</span><span><span class="name">${esc(it.title || p.name)}</span><span class="time">${it.min ? `${it.min} min walk from Shijo` : esc(p.about)}</span></span>${img(it.place)}</button>
-            ${on ? `<div class="more">${figure(it.place)}<p>${esc(p.story || p.about)}${it.text ? " " + esc(it.text) : ""}</p><p class="small">${p.ja ? `<span lang="ja">${esc(p.ja)}</span> &nbsp;` : ""}${link(spot(it.place), "Open in Google Maps")}</p></div>` : ""}</section>`;
-        }).join("")).join("") + (view.foot ? `<p class="plain">${esc(view.foot)}</p>` : ""));
+          return `<section class="stop last ${on ? "on" : ""}" data-i="${i}" style="--accent:${owner[it.place].color}"><button class="row" type="button" aria-expanded="${on}">${badge(it.place, i)}<span><span class="name">${esc(it.title || p.name)}</span><span class="time">${it.min ? `${it.min} min walk from Shijo` : esc(p.about)}</span></span>${img(it.place)}</button>
+            ${on ? `<div class="more">${figure(it.place)}<p>${esc(p.story || p.about)}${it.text ? " " + esc(it.text) : ""}</p><p class="small">${link(spot(it.place), "Open in Google Maps")}</p></div>` : ""}</section>`;
+        }).join("") + "</div>").join("") + (view.foot ? `<p class="plain">${esc(view.foot)}</p>` : ""));
   }
+  // The red marker glides from the old number to the new one.
+  let thumbAt = null;
+  function slideThumb() {
+    const on = $("jump").children[selected];
+    if (!on) { thumbAt = null; return; }
+    const thumb = document.createElement("span"), to = on.offsetLeft;
+    thumb.className = "thumb"; thumb.style.cssText = `left:${to}px;width:${on.offsetWidth}px`;
+    $("jump").append(thumb);
+    if (thumbAt !== null && !still.matches) thumb.animate([{ transform: `translateX(${thumbAt - to}px)` }, { transform: "none" }], { duration: 420, easing: SPRING });
+    thumbAt = to;
+  }
+  new ResizeObserver(() => {
+    const on = $("jump").children[selected], thumb = $("jump").querySelector(".thumb");
+    if (selected !== null && on && thumb) { thumbAt = on.offsetLeft; thumb.style.left = `${thumbAt}px`; thumb.style.width = `${on.offsetWidth}px`; }
+  }).observe($("jump"));
   function drawPanel() {
     $("content").innerHTML = view ? viewHtml() : homeHtml();
     countLeft();
     const list = items(), now = list[selected], at = dayPages.indexOf(page);
     $("jump").hidden = !view;
-    $("jump").innerHTML = list.map((s, i) => `<button type="button" data-go="${i}" class="${s.undecided ? "open" : ""}" aria-pressed="${i === selected}" aria-label="Go to ${i + 1}, ${esc(s.title || place(s.place).name)}">${i + 1}</button>`).join("");
+    $("jump").innerHTML = list.map((s, i) => `<button type="button" data-go="${i}" style="--accent:${owner[s.place].color}" aria-pressed="${i === selected}" aria-label="Go to ${i + 1}, ${esc(s.title || place(s.place).name)}">${i + 1}</button>`).join("");
+    slideThumb();
     if (now) $("jump").scrollLeft = $("jump").children[selected].offsetLeft - $("jump").clientWidth / 2; // Not scrollIntoView: it stops the panel's own scroll.
-    $("pick").firstElementChild.textContent = view ? `${view.tab.split(",")[0]}, ${city.name}` : "All days";
+    $("pick").textContent = view ? `${view.tab}, ${cityText(page)}` : "All days";
+    const used = isDay() ? ["train", "walk", "bus", "taxi"].filter((m) => view.stops.some((s) => s.next?.mode === m)) : [];
+    $("legend").hidden = !used.length;
+    $("legend").innerHTML = used.map((m) => `<span class="${m}">${icon(m)}${MODES[m]}</span>`).join("");
     $("home").setAttribute("aria-pressed", !view);
     $("before").disabled = at === 0; $("after").disabled = at === dayPages.length - 1;
     const end = selected === list.length - 1 && isDay(), nextDay = dayPages[at + 1];
@@ -192,24 +270,33 @@
   }
 
   function select(i, fromMap) {
+    const find = () => $("content").querySelector(`[data-i="${i}"]`), top = find()?.getBoundingClientRect().top;
     selected = i === selected && !fromMap ? null : i;
     altOpen = false;
     drawPanel(); drawMap();
-    const el = $("content").querySelector(`[data-i="${i}"]`);
+    const el = find();
+    // Closing the stop above must not make the list jump, so hold this one in place and then glide.
+    if (el && top !== undefined) $("panel").scrollTop += el.getBoundingClientRect().top - top;
     if (!fromMap) el?.querySelector(".row")?.focus({ preventScroll: true });
-    if (selected !== null) el?.scrollIntoView({ block: "start", behavior: still.matches ? "auto" : "smooth" });
+    if (selected === null || !el) return;
+    if (!still.matches) el.querySelector(".more")?.animate([{ opacity: 0, transform: "translateY(-10px) scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: SPRING });
+    el.scrollIntoView({ block: "start", behavior: still.matches ? "auto" : "smooth" });
   }
   const jump = (i) => select(i, true);
+  const MOVED = { "osaka-sat24": "kyoto-sat24" }; // Old links to the Osaka half of that day.
   function go(key, push = true) {
-    page = pages.find((p) => p.key === key) || HOME;
+    const was = pages.indexOf(page);
+    page = pages.find((p) => p.key === (MOVED[key] || key)) || HOME;
     city = page.city || null; view = page.view || null;
-    selected = null; altOpen = false;
-    document.documentElement.style.setProperty("--accent", city?.color || "#2f5691");
-    document.title = view ? `${view.tab}, ${city.name}` : trip.title;
+    const way = Math.sign(pages.indexOf(page) - was);
+    selected = null; altOpen = false; thumbAt = null;
+    document.documentElement.style.setProperty("--accent", city?.color || "#0a62c4");
+    document.title = view ? `${view.tab}, ${cityText(page)}` : trip.title;
     if (push && location.hash.slice(1) !== page.key) history.pushState(null, "", `#${page.key}`);
     closePicker();
     $("panel").scrollTop = 0;
     drawPanel(); drawMap();
+    if (way && !still.matches) $("content").animate([{ opacity: 0, transform: `translateX(${way * 40}px)` }, { opacity: 1, transform: "none" }], { duration: 460, easing: SPRING });
   }
   addEventListener("popstate", () => go(location.hash.slice(1), false));
 
@@ -217,7 +304,7 @@
   function closePicker() { $("picker").hidden = true; $("pick").setAttribute("aria-expanded", false); }
   $("pick").addEventListener("click", () => {
     const open = $("picker").hidden;
-    $("picker").innerHTML = cities.map((c) => `<section style="--accent:${c.color}"><h2>${esc(c.name)} <span>${esc(c.dates)}</span></h2><div>${[...c.days, ...c.lists].map((v) => `<button type="button" data-go-page="${c.id}-${v.id}" aria-pressed="${v === view}" class="${v.stops ? "" : "list"}">${esc(v.tab.split(",")[0])}</button>`).join("")}</div></section>`).join("");
+    $("picker").innerHTML = calendar();
     $("picker").hidden = !open; $("pick").setAttribute("aria-expanded", open);
   });
   document.addEventListener("click", (e) => { if (!e.target.closest("#picker, #pick")) closePicker(); });
@@ -242,7 +329,7 @@
     const near = e.target.closest("[data-near]");
     if (near) {
       const { near: id, min, note } = near.dataset;
-      frame([place(items()[selected].place).at, place(id).at]);
+      frame([place(items()[selected].place).at, place(id).at], true);
       openPopup(id, walkText(min, note));
       return;
     }
@@ -254,29 +341,17 @@
   $("content").addEventListener("toggle", (e) => {
     if (!e.target.classList.contains("alts") || e.target.open === altOpen) return;
     altOpen = e.target.open;
-    drawMap();
+    drawMap(false);
   }, true);
 
   // ---------- drag the bar between the list and the map ----------
-  const app = $("app"), bar = $("split"), stacked = matchMedia("(max-width: 559px), (max-width: 820px) and (orientation: portrait)");
-  let share; // Percent of the screen: list width side by side, map height when stacked.
-  const key = () => (stacked.matches ? "trip-map-height" : "trip-list-width");
-  function setShare(v) {
-    share = Math.min(stacked.matches ? 75 : 70, Math.max(stacked.matches ? 18 : 25, v));
-    app.style.setProperty("--share", share + "%");
-    bar.setAttribute("aria-valuenow", Math.round(share));
-    map.invalidateSize(false);
-  }
-  function loadShare() {
-    bar.setAttribute("aria-orientation", stacked.matches ? "horizontal" : "vertical");
-    setShare(+store.get(key()) || (stacked.matches ? 38 : Math.min(42, 48000 / innerWidth)));
-  }
   const saveShare = () => { store.set(key(), share); drawMap(); };
   bar.addEventListener("pointerdown", (e) => { bar.setPointerCapture(e.pointerId); app.classList.add("dragging"); e.preventDefault(); });
   bar.addEventListener("pointermove", (e) => {
     if (!bar.hasPointerCapture(e.pointerId)) return;
     const r = app.getBoundingClientRect();
     setShare(stacked.matches ? (e.clientY - r.top) / r.height * 100 : (e.clientX - r.left) / r.width * 100);
+    map.invalidateSize(false);
   });
   bar.addEventListener("lostpointercapture", () => { app.classList.remove("dragging"); saveShare(); });
   bar.addEventListener("keydown", (e) => {
@@ -285,6 +360,15 @@
   });
   stacked.addEventListener("change", () => { loadShare(); drawMap(); });
   addEventListener("resize", () => map.invalidateSize(false));
-  loadShare();
+  // Left and right arrow keys step through the stops.
+  addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("#split, #viewer, input") || $("viewer").open) return;
+    const b = { ArrowLeft: $("prev"), ArrowRight: $("next") }[e.key];
+    if (b && !b.disabled) { e.preventDefault(); b.click(); }
+  });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-photo]");
+    if (b) openPhotos(shots(b.dataset.photo).slice(0, 3), +b.dataset.n, place(b.dataset.photo).name, b);
+  });
   go(location.hash.slice(1) || "trip", false);
 })();

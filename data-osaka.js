@@ -1,6 +1,6 @@
 // Osaka. data-kyoto.js explains every field.
 (window.TRIP_CITIES = window.TRIP_CITIES || []).push({
-  id: "osaka", name: "Osaka", dates: "Apr 24 to May 1", nights: 7, order: 3, color: "#8a3f6b", at: [34.6668, 135.5005],
+  id: "osaka", name: "Osaka", dates: "Apr 24 to May 1", nights: 7, order: 3, color: "#8944ab", at: [34.6668, 135.5005],
   places: {
     "namba": { name: "Namba", ja: "なんば", at: [34.6657, 135.5012], about: "Home base, between the station and Dotonbori.",
       story: "The lively south side of Osaka. Food, shopping and nightlife are on foot from here, and trains go to Nara, Kobe and the airport." },
@@ -57,8 +57,10 @@
       story: "The old tower in the middle of Shinsekai. It has a small deck and a slide that wraps around the outside. Looking up at it lit at night may be enough." },
     "harukas": { name: "Abeno Harukas", ja: "あべのハルカス", at: [34.64577, 135.51401], about: "300-meter skyscraper with a glass-walled deck.",
       story: "A 300-meter skyscraper with floor-to-ceiling glass on the 58th to 60th floors. Skip it if you already went up in Umeda." },
+    "shin-osaka": { name: "Shin-Osaka Station", at: [34.7334, 135.5002], about: "Where the bullet trains stop.",
+      story: "The bullet train station of Osaka, north of the center. Buy lunch boxes inside before you board." },
     "hoshi-buranko": { name: "Hoshi no Buranko", ja: "星のブランコ", at: [34.75284, 135.68531], about: "Long footbridge over a forest valley.",
-      story: "A 280-meter suspension footbridge, 50 meters above the trees. It is free, but it takes about an hour on foot from Kisaichi Station, partly uphill." },
+      story: "A 280-meter suspension footbridge, 50 meters above the trees. It is free, but it takes about 40 minutes on foot from Kisaichi Station, partly uphill." },
     "ikoma": { name: "Ikoma Sanjo Amusement Park", ja: "生駒山上遊園地", at: [34.67913, 135.6791], about: "Retro rides on a mountain. Usually closed Thursdays.",
       story: "A small retro amusement park on top of a mountain, reached by a cable car shaped like a cat or a dog. Entry is free, rides cost extra, and the view over Osaka is huge." },
     "sumiyoshi": { name: "Sumiyoshi Taisha", ja: "住吉大社", at: [34.613, 135.4931], about: "Old shrine with a steep red bridge.",
@@ -69,16 +71,6 @@
       story: "A harbor park with the red Port Tower, plus Chinatown and Kobe beef a short walk away. About 45 minutes from Namba on the Hanshin line." }
   },
   days: [
-    { id: "sat24", tab: "Sat 24, evening", title: "Saturday, April 24, evening", theme: "Arrive in Osaka, then go out", hero: "dotonbori",
-      stops: [
-        { time: "3:00 PM", place: "namba", title: "Check in, rest", undecided: "Hotel not booked yet. The pin is between Namba Station and Dotonbori.",
-          next: { mode: "walk", min: "4 min", how: "North to the canal", walk: "Walkable" }, nearby: [["doguyasuji", 5], ["kuromon", 8]] },
-        { time: "6:30 PM", place: "dotonbori", title: "Dinner in Dotonbori", undecided: "Restaurant not chosen yet. Street food also works.",
-          next: { mode: "walk", min: "3 min", how: "One block south, behind the neon", walk: "Walkable" }, nearby: [["shinsaibashi", 6]] },
-        { time: "8:00 PM", place: "hozenji", title: "Hozenji Yokocho",
-          next: { mode: "walk", min: "11 min", how: "Over the canal and west", walk: "Walkable" }, nearby: [["round1", 3]] },
-        { time: "9:30 PM", place: "amerikamura", title: "Saturday night out", undecided: "Bar or club not chosen yet. Bring your passport as ID.", nearby: [["round1", 14]] }
-      ] },
     { id: "sun25", tab: "Sun 25", title: "Sunday, April 25", theme: "Slow day around Namba", hero: "namba-yasaka",
       stops: [
         { time: "10:30 AM", place: "kuromon", title: "Late breakfast at Kuromon Market", detail: "Some stalls close on Sundays. Friday, April 30 is the better morning if you want a certain shop.",
@@ -117,7 +109,7 @@
           next: { mode: "walk", min: "22 min", leave: "4:45 PM", how: "West, past Osaka Station", walk: "Walkable" }, nearby: [["grand-front", 17]] },
         { time: "5:30 PM", place: "umeda-sky", title: "Sunset from Umeda Sky Building", detail: "Sunset is about 6:40 PM. Open until 10:30 PM.",
           next: { mode: "train", min: "25 min", how: "Midosuji subway line from Umeda to Namba, no change", walk: "Not walkable" }, nearby: [["grand-front", 7]] },
-        { time: "8:00 PM", place: "namba", title: "Dinner in Namba", undecided: "Restaurant not chosen yet.", nearby: [["hozenji", 5], ["dotonbori", 4]] }
+        { time: "8:00 PM", place: "namba", title: "Dinner in Namba", nearby: [["hozenji", 5], ["dotonbori", 4]] }
       ] },
     { id: "wed28", tab: "Wed 28", title: "Wednesday, April 28", theme: "Daruma temple and a waterfall", hero: "katsuoji",
       stops: [
@@ -149,7 +141,7 @@
           next: { mode: "train", min: "1 h 45 min", how: "Keihan line to Kisaichi, then about 40 min on foot, partly uphill. The bridge closes at 4:30 PM", walk: "Not walkable" } },
         { time: "12:00 PM", place: "hoshi-buranko", title: "Hoshi no Buranko footbridge", undecided: "Only one option for this day. Wear real shoes and bring lunch.",
           next: { mode: "train", min: "1 h 45 min", leave: "2:00 PM", how: "Same way back", walk: "Not walkable" } },
-        { time: "7:00 PM", place: "dotonbori", title: "Last dinner in Dotonbori", detail: "Pack tonight. The train to Tokyo leaves at about 10:30 AM.", undecided: "Restaurant not chosen yet.", nearby: [["hozenji", 3], ["shinsaibashi", 6]] }
+        { time: "7:00 PM", place: "dotonbori", title: "Last dinner in Dotonbori", detail: "Pack tonight. The train to Tokyo leaves at about 10:30 AM.", nearby: [["hozenji", 3], ["shinsaibashi", 6]] }
       ] }
   ],
   lists: [

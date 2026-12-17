@@ -2,7 +2,7 @@
 // Keep out of every file: booking codes, ticket and seat numbers, hotel names, prices, points, and other people's names.
 //
 // order: position in the trip. color: the color of this stay. hero: the place whose photo tops the day.
-// alert: one line shown at the top of a day. link: [city-day id, text] shown after the last stop.
+// alert: one line shown at the top of a day. travel: [from, to] city ids on a day with two cities. A day can use places from any city.
 // places: every spot once, with its real position [latitude, longitude]. "ja" is the name in Japanese.
 //   about: one short line. story: the longer description shown when a stop is open.
 // days > stops: what happens, in order. "place" points to a key in places.
@@ -15,7 +15,7 @@
   dates: "Apr 22 to 24",
   nights: 2,
   order: 2,
-  color: "#1f6b4c",
+  color: "#1b7f45",
   at: [35.0037, 135.7605],
 
   places: {
@@ -106,10 +106,12 @@
 
   days: [
     {
-      id: "thu22", tab: "Thu 22", title: "Thursday, April 22", theme: "Tokyo to Kyoto, then Arashiyama", hero: "bamboo",
-      beforeTitle: "Morning in Tokyo",
-      before: ["7:00 AM  Wake up", "7:45 AM  Leave Shinjuku for Shinagawa, 20 min on the Yamanote line", "8:30 AM  Bullet train to Kyoto, 2 h 15 min. Train not picked yet"],
+      id: "thu22", tab: "Thu 22", title: "Thursday, April 22", theme: "Bullet train, then Arashiyama", hero: "bamboo", travel: ["tokyo", "kyoto"],
       stops: [
+        { time: "7:45 AM", place: "shinjuku", title: "Leave Shinjuku", detail: "Wake up at about 7:00 AM.",
+          next: { mode: "train", min: "20 min", how: "Yamanote line to Shinagawa, no change", walk: "Not walkable" } },
+        { time: "8:30 AM", place: "shinagawa", title: "Bullet train to Kyoto", detail: "Train not picked yet. Sit on the right side for Mt Fuji, seat E.",
+          next: { mode: "train", min: "2 h 15 min", how: "Nozomi to Kyoto, no change", walk: "Not walkable" } },
         { time: "10:45 AM", place: "kyoto-station", title: "Arrive in Kyoto",
           next: { mode: "train", min: "15 min", how: "Subway Karasuma line to Shijo", walk: "Walkable, but 30 min with bags" },
           nearby: [["kyoto-tower", 2], ["higashi-honganji", 11], ["shoseien", 13]] },
@@ -131,7 +133,7 @@
         { time: "5:30 PM", place: "shijo", title: "Back at Shijo",
           next: { mode: "walk", min: "16 min", how: "East along Shijo street", walk: "Walkable" },
           nearby: [["pokemon", 3], ["daimaru", 4], ["nintendo", 9], ["teramachi", 12]] },
-        { time: "6:30 PM", place: "pontocho", title: "Dinner in Pontocho", undecided: "Restaurant not chosen yet.",
+        { time: "6:30 PM", place: "pontocho", title: "Dinner in Pontocho",
           nearby: [["kiyamachi", 1], ["kamo-river", 5], ["shirakawa", 9], ["yasaka", 13]] }
       ]
     },
@@ -162,12 +164,12 @@
         { time: "After that", place: "shirakawa", title: "Gion Shirakawa",
           next: { mode: "walk", min: "11 min", how: "Over the river to Kiyamachi. No walk needed if you eat in Gion", walk: "Walkable" },
           nearby: [["kamo-river", 6], ["yasaka", 7], ["pontocho", 9]] },
-        { time: "7:00 PM", place: "kiyamachi", title: "Dinner in Gion or Kiyamachi", undecided: "Area and restaurant not chosen yet. The pin shows Kiyamachi.",
+        { time: "7:00 PM", place: "kiyamachi", title: "Dinner in Gion or Kiyamachi", detail: "The pin shows Kiyamachi.",
           nearby: [["pontocho", 1], ["kamo-river", 5], ["shinkyogoku", 6]] }
       ]
     },
     {
-      id: "sat24", tab: "Sat 24", title: "Saturday, April 24", theme: "Tea, lunch, then Osaka", hero: "shirakawa",
+      id: "sat24", tab: "Sat 24", title: "Saturday, April 24", theme: "Tea and lunch, then a night out", hero: "shirakawa", travel: ["kyoto", "osaka"],
       stops: [
         { time: "9:30 AM", place: "shijo", title: "Check out, leave bags", undecided: "Hotel not chosen yet. The pin is the Shijo Karasuma crossing.",
           next: { mode: "walk", min: "20 min", how: "Only if the tea ceremony is in Gion. Depends on the place you pick", walk: "Walkable" },
@@ -175,14 +177,20 @@
         { time: "10:30 AM", place: "gion-area", title: "Tea ceremony", detail: "45 to 90 minutes.", undecided: "Place not chosen yet. The pin is only a guess at the area.",
           next: { mode: "walk", min: "13 min", how: "West over the river. Depends on the places you pick", walk: "Walkable" },
           nearby: [["yasaka", 5], ["shirakawa", 3], ["kenninji", 6]] },
-        { time: "12:30 PM", place: "lunch-area", title: "Lunch", undecided: "Restaurant not chosen yet. The pin is only a guess at the area.",
+        { time: "12:30 PM", place: "lunch-area", title: "Lunch", detail: "The pin is only a guess at the area.",
           next: { mode: "walk", min: "10 min", how: "West along Shijo street", walk: "Walkable" },
           nearby: [["nishiki-tenmangu", 1], ["teramachi", 2], ["nintendo", 4], ["takashimaya", 4]] },
         { time: "1:30 PM", place: "shijo", title: "Pick up bags and leave for Osaka", detail: "Any time after lunch works. Leaving early means a rest before Saturday night in Osaka. If you want more Kyoto first, see the ideas tab for Nanzen-ji and the Philosopher's Path.",
-          next: { mode: "train", min: "40 to 45 min", how: "Hankyu from Karasuma to Osaka-Umeda, then subway to Namba", walk: "Not walkable", to: { name: "Osaka-Umeda Station", query: "Hankyu Osaka-umeda Station" } },
-          nearby: [["pokemon", 3], ["daimaru", 4], ["nishiki", 8], ["teramachi", 12]] }
-      ],
-      link: ["osaka-sat24", "Continue: Saturday evening in Osaka"]
+          next: { mode: "train", min: "1 h 10 min", how: "Hankyu from Karasuma to Osaka-Umeda, 40 to 45 min, then the Midosuji subway to Namba", walk: "Not walkable" },
+          nearby: [["pokemon", 3], ["daimaru", 4], ["nishiki", 8], ["teramachi", 12]] },
+        { time: "3:00 PM", place: "namba", title: "Check in, rest", undecided: "Hotel not booked yet. The pin is between Namba Station and Dotonbori.",
+          next: { mode: "walk", min: "4 min", how: "North to the canal", walk: "Walkable" }, nearby: [["doguyasuji", 5], ["kuromon", 8]] },
+        { time: "6:30 PM", place: "dotonbori", title: "Dinner in Dotonbori", detail: "Street food also works.",
+          next: { mode: "walk", min: "3 min", how: "One block south, behind the neon", walk: "Walkable" }, nearby: [["shinsaibashi", 6]] },
+        { time: "8:00 PM", place: "hozenji", title: "Hozenji Yokocho",
+          next: { mode: "walk", min: "11 min", how: "Over the canal and west", walk: "Walkable" }, nearby: [["round1", 3]] },
+        { time: "9:30 PM", place: "amerikamura", title: "Saturday night out", detail: "Bring your passport as ID.", nearby: [["round1", 14]] }
+      ]
     }
   ],
 
