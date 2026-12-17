@@ -3,7 +3,7 @@
 window.TRIP = {
   title: "Japan 2027",
   dates: "Apr 15 to May 3",
-  trying: "Trying out: 6 nights in Tokyo first, then 2 in Kyoto, 7 in Osaka and 2 back in Tokyo.",
+  trying: "Plan for now: 6 nights in Tokyo first, then 2 in Kyoto, 7 in Osaka and 2 back in Tokyo.",
   flights: [
     { label: "Going", code: "UA803", from: "Washington Dulles", leave: "Thu Apr 15, 12:30 PM", to: "Tokyo Haneda", land: "Fri Apr 16, 3:55 PM", go: "tokyo-fri16" },
     { label: "Home", code: "UA804", from: "Tokyo Haneda", leave: "Mon May 3, 3:45 PM", to: "Washington Dulles", land: "Mon May 3, 3:40 PM", go: "tokyo2-mon3" }
@@ -22,7 +22,6 @@ window.TRIP = {
     { id: "tea", when: "Any time in March", what: "Tea ceremony in Kyoto, Apr 24", note: "About 10:30 AM, in or near Gion." }
   ],
   open: [
-    "The date split itself. Before, the plan had 5 nights in Tokyo and 8 in Osaka.",
     "Kimono in Kyoto: the group still has to choose.",
     "Ghibli Museum: yes or no, and only you or everyone.",
     "Must-dos for the others in the group.",
