@@ -9,22 +9,35 @@ h1, h2, h3, p { margin: 0; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
 a { color: var(--link); text-underline-offset: 2px; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 4px; }
-#app { height: 100vh; height: 100dvh; display: grid; grid-template-columns: minmax(400px, 480px) minmax(0, 1fr); }
+#app { height: 100vh; height: 100dvh; display: grid; grid-template-columns: var(--share, 42%) 12px minmax(0, 1fr); }
 #panel { overflow-y: auto; padding: 22px 22px 40px; position: relative; }
 #mapwrap { position: relative; z-index: 0; }
 #map { position: absolute; inset: 0; background: #eef0e6; font: inherit; }
-#grow { display: none; }
+#split { display: grid; place-items: center; background: var(--wash); border: solid var(--line); border-width: 0 1px; cursor: col-resize; touch-action: none; }
+#split::before { content: ""; width: 4px; height: 44px; border-radius: 2px; background: #93a39a; } #split:hover::before, .dragging #split::before { background: var(--green); }
+.dragging { user-select: none; -webkit-user-select: none; } .dragging #panel, .dragging #mapwrap { pointer-events: none; }
+#step { position: absolute; z-index: 900; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; width: max-content; max-width: calc(100% - 88px); background: #fff; border-radius: 24px; box-shadow: 0 1px 6px rgb(0 0 0 / .35); }
+#step button { flex: none; width: 46px; height: 46px; border-radius: 50%; font-size: 28px; line-height: 1; text-align: center; color: var(--green); } #step button:disabled { color: #b3beb8; cursor: default; }
+#where { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#info { position: absolute; z-index: 900; right: 8px; bottom: 8px; width: 26px; height: 26px; border-radius: 50%; background: rgb(255 255 255 / .85); color: var(--soft); text-align: center; font: italic 700 14px/26px Georgia, serif; }
+.leaflet-container .leaflet-control-attribution { margin: 0 40px 66px 0; padding: 3px 8px; border-radius: 6px; } .leaflet-control-attribution[hidden] { display: none; }
+.far .pin.small { display: none; }
+.doc { max-width: 720px; margin: 0 auto; padding: 24px 18px 60px; } .doc p { margin: 10px 0; } .doc li { margin: 6px 0; font-size: 14px; overflow-wrap: anywhere; }
 
 h1 { font-size: 30px; line-height: 1.15; letter-spacing: -.02em; }
 #note { color: var(--soft); font-size: 14px; margin-top: 4px; }
 #cities button { margin: 0 14px 8px 0; color: var(--link); } #cities [aria-pressed=true] { color: var(--ink); font-weight: 600; }
-#tabs { position: sticky; top: -22px; z-index: 5; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; background: var(--paper); margin: 12px -22px 0; padding: 10px 22px; border-bottom: 1px solid var(--line); }
-#tabs button { flex: none; min-height: 40px; padding: 0 13px; border-radius: 8px; background: var(--wash); font-size: 15px; font-weight: 600; }
+#bar { position: sticky; top: -22px; z-index: 5; background: var(--paper); margin: 12px -22px 0; padding: 10px 22px 8px; border-bottom: 1px solid var(--line); }
+#tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+#jump { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-top: 8px; padding: 2px; }
+#jump button { flex: 1 0 30px; max-width: 46px; height: 36px; border-radius: 8px; border: 1.5px solid var(--green); color: var(--green); font-size: 14px; font-weight: 700; text-align: center; }
+#jump .open { border-style: dashed; } #jump [aria-pressed=true] { background: var(--red); border: 1.5px solid var(--red); color: #fff; }
+#tabs button { flex: none; min-height: 40px; padding: 0 10px; border-radius: 8px; background: var(--wash); font-size: 14px; font-weight: 600; }
 #tabs [aria-pressed=true] { background: var(--green); color: #fff; }
 .head { padding: 18px 0 10px; } .head h2 { font-size: 21px; line-height: 1.25; } .head p { color: var(--soft); }
 .plain { list-style: none; margin: 4px 0 12px; padding: 10px 14px; background: var(--wash); border-radius: 8px; font-size: 14px; } .plain li + li { margin-top: 4px; }
 
-.stop { border-radius: 12px; scroll-margin-top: 66px; }
+.stop { border-radius: 12px; scroll-margin-top: 112px; }
 .stop.on { background: var(--green-wash); }
 .row { width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr) 92px; gap: 12px; align-items: start; padding: 10px; }
 .num { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; font-size: 14px; font-weight: 700; }
@@ -34,13 +47,17 @@ h1 { font-size: 30px; line-height: 1.15; letter-spacing: -.02em; }
 .name { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; }
 .tag { display: inline-block; margin-top: 5px; padding: 1px 8px; border-radius: 5px; background: var(--amber-wash); color: var(--amber); font-size: 13px; font-weight: 600; }
 .row img { width: 92px; height: 68px; object-fit: cover; border-radius: 8px; background: var(--line); display: block; }
+.on .row { grid-template-columns: 30px minmax(0, 1fr); } .on .row img { display: none; }
 .more { padding: 0 10px 14px; } .more p { margin-bottom: 8px; font-size: 15px; }
-figure { margin: 0 0 10px; } figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; display: block; background: var(--line); }
+figure { margin: 0 0 10px; }
+.collage { display: grid; grid-template: 1fr 1fr / 2fr 1fr; gap: 4px; height: 210px; border-radius: 10px; overflow: hidden; background: var(--line); }
+.collage img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; } .collage img:first-child, .collage.n2 img { grid-row: span 2; } .collage.n1 img { grid-column: span 2; }
+.ja { color: var(--soft); font-weight: 400; }
 figcaption { font-size: 12px; color: var(--soft); margin-top: 4px; }
 .warn { background: var(--amber-wash); color: var(--amber); border-radius: 8px; padding: 8px 12px; }
 h3 { font-size: 15px; margin: 14px 0 8px; }
-.near { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.near button { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; }
+.near { scrollbar-width: thin; display: flex; gap: 10px; overflow-x: auto; margin: 0 -10px; padding: 0 10px 6px; }
+.near button { flex: 0 0 156px; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; }
 .near img { width: 100%; height: 86px; object-fit: cover; display: block; background: var(--line); }
 .near span { padding: 0 10px; font-size: 13px; color: var(--soft); } .near .n { padding-top: 7px; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.3; } .near .m { color: var(--green); font-weight: 600; padding-bottom: 9px; }
 
@@ -49,22 +66,28 @@ h3 { font-size: 15px; margin: 14px 0 8px; }
 .leg b { color: var(--ink); } .leg a { display: inline-block; padding: 5px 0; font-weight: 600; }
 
 .card { border-top: 1px solid var(--line); padding: 14px 0; } .card.on { background: var(--green-wash); margin: 0 -12px; padding: 14px 12px; border-radius: 12px; }
-.card { scroll-margin-top: 66px; } .card button { width: 100%; } .card p { font-size: 15px; margin-top: 3px; }
+.card { scroll-margin-top: 112px; } .card button { width: 100%; } .card p { font-size: 15px; margin-top: 3px; }
 #foot { margin-top: 26px; font-size: 13px; color: var(--soft); } #foot ul { padding-left: 18px; } summary { cursor: pointer; padding: 8px 0; }
 
 .pin { display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 7px; width: max-content; transform: translate(-50%, -50%); border-radius: 15px; background: var(--green); color: #fff; border: 2.5px solid #fff; box-shadow: 0 1px 5px rgb(0 0 0 / .45); font: 700 14px/1 -apple-system, "Helvetica Neue", sans-serif; white-space: nowrap; }
 .pin.open { background: #fff; color: var(--green); border: 2.5px dashed var(--green); }
 .pin.on { background: var(--red); color: #fff; border: 2.5px solid #fff; height: 38px; min-width: 38px; border-radius: 19px; font-size: 16px; }
 .pin.small { min-width: 16px; width: 16px; height: 16px; padding: 0; background: #7b4fa3; }
+.leaflet-popup-content .collage { height: 118px; margin-bottom: 7px; border-radius: 8px; }
 .leaflet-popup-content { font: 14px/1.4 -apple-system, "Helvetica Neue", sans-serif; margin: 12px 14px; } .leaflet-popup-content b { font-size: 15px; } .leaflet-popup-content a { display: inline-block; padding: 4px 0; }
 .leaflet-container a.leaflet-popup-close-button { width: 32px; height: 32px; line-height: 32px; }
 
-@media (max-width: 820px) {
+@media (max-width: 559px), (max-width: 820px) and (orientation: portrait) {
   #app { display: flex; flex-direction: column; }
-  #mapwrap { order: -1; flex: none; height: 36vh; height: 36dvh; } #mapwrap.big { height: 72vh; height: 72dvh; }
+  #mapwrap { order: -2; flex: none; height: var(--share, 38%); }
+  #split { order: -1; flex: none; height: 22px; border-width: 1px 0; cursor: row-resize; } #split::before { width: 44px; height: 4px; }
+  #step { bottom: 8px; } #step button { width: 44px; height: 44px; }
   #panel { flex: 1; min-height: 0; padding: 14px 14px 40px; }
-  #tabs { top: -14px; margin: 10px -14px 0; padding: 8px 14px; } #tabs { gap: 5px; } #tabs button { min-height: 44px; padding: 0 9px; font-size: 14px; }
+  #bar { top: -14px; margin: 10px -14px 0; padding: 8px 14px 6px; } #tabs { gap: 5px; } #jump button { height: 40px; }
+  .collage { height: 180px; } .leaflet-popup-content .collage { height: 92px; } #tabs button { min-height: 44px; padding: 0 9px; font-size: 14px; }
   .leaflet-control-zoom { display: none; } /* Pinch works on phones. */
-  #grow { display: block; position: absolute; left: 10px; top: 10px; z-index: 900; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; padding: 9px 13px; border-radius: 8px; }
-  h1 { font-size: 24px; } .leaflet-container .leaflet-control-attribution { font-size: 10px; }
+  h1 { font-size: 24px; } .leaflet-container .leaflet-control-attribution { font-size: 10px; margin-bottom: 58px; }
+}
+@media (max-width: 559px), (max-height: 560px), (max-width: 820px) and (orientation: portrait) {
+  .leaflet-popup-content .long { display: none; } .leaflet-popup-content .collage { height: 84px; }
 }

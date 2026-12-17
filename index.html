@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h14v2H1zM2 7h12v2H2zM3 5h2v10H3zM11 5h2v10h-2z' fill='%23d6452a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div id="app">
@@ -19,21 +19,30 @@
       <h1 id="city"></h1>
       <p id="note"></p>
     </header>
-    <nav id="tabs" aria-label="Days and lists"></nav>
+    <div id="bar">
+      <nav id="tabs" aria-label="Days and lists"></nav>
+      <nav id="jump" aria-label="Go to a stop"></nav>
+    </div>
     <div id="content"></div>
-    <footer id="foot"></footer>
+    <footer id="foot"><p>Lines on the map join the stops. They are not the real route. Check opening hours before you go. <a href="credits.html">Credits</a></p></footer>
   </main>
+  <div id="split" role="separator" tabindex="0" aria-label="Resize the list and the map" aria-valuemin="18" aria-valuemax="75"></div>
   <section id="mapwrap" aria-label="Map">
     <div id="map"></div>
-    <button id="grow" type="button" aria-expanded="false">Bigger map</button>
+    <div id="step">
+      <button id="prev" type="button" aria-label="Previous stop">&#8249;</button>
+      <span id="where" aria-live="polite"></span>
+      <button id="next" type="button" aria-label="Next stop">&#8250;</button>
+    </div>
+    <button id="info" type="button" aria-label="Map credits" aria-expanded="true">i</button>
   </section>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
 <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
 <!-- One plan file and one photo file per city. Add Tokyo and Osaka here. -->
-<script src="data-kyoto.js"></script>
-<script src="photos-kyoto.js"></script>
-<script src="app.js"></script>
+<script src="data-kyoto.js?v=2"></script>
+<script src="photos-kyoto.js?v=2"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
