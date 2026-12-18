@@ -23,6 +23,7 @@
     taxi: "M18.92 6.01C18.72 5.42 18.16 5 17.5 5H15V3H9v2H6.5c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"
   };
   const SPRING = CSS.supports("transition-timing-function", "linear(0, 1)") ? "linear(0, .06 4%, .24 9%, .62 19%, .88 29%, 1 39%, 1.03 47%, 1.02 60%, 1)" : "cubic-bezier(.2, .9, .3, 1)";
+  const KEY = getComputedStyle(document.documentElement).getPropertyValue("--key").trim() || "#c23b22";
   const icon = (mode) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[mode]}"/></svg>`;
 
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
@@ -124,7 +125,8 @@
     if (isDay()) list.slice(1).forEach((s, i) => {
       const mode = list[i].next?.mode, active = selected === i, pair = [place(list[i].place).at, place(s.place).at], weight = active ? 6 : 4;
       L.polyline(pair, { color: "#fff", weight: weight + 4, opacity: .85, interactive: false }).addTo(lines);
-      L.polyline(pair, { color: active ? "#e0352b" : owner[s.place].color, weight, opacity: active ? 1 : .8, dashArray: { walk: "1 9", taxi: "12 9", bus: "12 9" }[mode], interactive: false }).addTo(lines);
+      // Like the plan, a line takes the city it leaves from. The selected one takes the fixed key color.
+      L.polyline(pair, { color: active ? KEY : owner[list[i].place].color, weight, opacity: active ? 1 : .8, dashArray: { walk: "1 9", taxi: "12 9", bus: "12 9" }[mode], interactive: false }).addTo(lines);
     });
     const sel = list[selected];
     let pts = [...here.keys()].map((id) => place(id).at);
@@ -292,6 +294,7 @@
   function drawCard() {
     const list = items(), now = list[selected], near = now?.nearby || [], alt = near[peek], leg = now?.next;
     const face = now ? now.place : view ? view.hero : "chureito";
+    $("card").style.setProperty("--accent", owner[now ? now.place : face]?.color || ""); // The travel icon takes the stop's city.
     const text = (time, name) => `<span><span class="time">${esc(time)}</span><span class="name">${esc(name)}</span></span>`;
     if (alt) {
       const [id, min, note] = alt;

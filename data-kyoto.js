@@ -15,7 +15,7 @@
   dates: "Apr 22 to 24",
   nights: 2,
   order: 2,
-  color: "#1b7f45",
+  color: "#17703d",
   at: [35.0037, 135.7605],
 
   places: {
