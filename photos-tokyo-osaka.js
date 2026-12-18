@@ -1,5 +1,5 @@
 // Pictures for data-tokyo.js and data-osaka.js, all from Wikimedia Commons under open licenses. The first one is the big one.
-// Keep the name and license of each one: the photo viewer shows them.
+// Keep the name and license of each one: credits.html lists them, as the licenses require.
 window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
   "haneda": [
     {

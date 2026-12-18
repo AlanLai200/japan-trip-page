@@ -24,6 +24,7 @@
   };
   const SPRING = CSS.supports("transition-timing-function", "linear(0, 1)") ? "linear(0, .06 4%, .24 9%, .62 19%, .88 29%, 1 39%, 1.03 47%, 1.02 60%, 1)" : "cubic-bezier(.2, .9, .3, 1)";
   const KEY = getComputedStyle(document.documentElement).getPropertyValue("--key").trim() || "#c23b22";
+  const MOVE = 450; // ms, the same as --move in style.css.
   const icon = (mode) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[mode]}"/></svg>`;
 
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
@@ -259,7 +260,7 @@
     const thumb = document.createElement("span"), to = on.offsetLeft;
     thumb.className = "thumb"; thumb.style.cssText = `left:${to}px;width:${on.offsetWidth}px`;
     $("jump").append(thumb);
-    if (thumbAt !== null && !still.matches) thumb.animate([{ transform: `translateX(${thumbAt - to}px)` }, { transform: "none" }], { duration: 420, easing: SPRING });
+    if (thumbAt !== null && !still.matches) thumb.animate([{ transform: `translateX(${thumbAt - to}px)` }, { transform: "none" }], { duration: MOVE, easing: SPRING });
     thumbAt = to;
   }
   new ResizeObserver(() => {
@@ -309,7 +310,7 @@
     $("cnext").setAttribute("aria-label", alt ? "Next alternative" : $("next").getAttribute("aria-label"));
     const was = cardAt; cardAt = pages.indexOf(page) * 100 + (selected ?? -1) + (alt ? (peek + 1) / 100 : 0);
     if (was !== null && was !== cardAt && phone.matches && !still.matches) ["cmain", "cleg"].forEach((id) =>
-      $(id).animate([{ opacity: 0, transform: `translateX(${Math.sign(cardAt - was) * 36}px)` }, { opacity: 1, transform: "none" }], { duration: 420, easing: SPRING }));
+      $(id).animate([{ opacity: 0, transform: `translateX(${Math.sign(cardAt - was) * 36}px)` }, { opacity: 1, transform: "none" }], { duration: MOVE, easing: SPRING }));
   }
   function peekAt(i, instant) {
     peek = i < 0 ? null : i;
@@ -326,7 +327,7 @@
     if (el && top !== undefined) $("panel").scrollTop += el.getBoundingClientRect().top - top;
     if (!fromMap) el?.querySelector(".row")?.focus({ preventScroll: true });
     if (selected === null || !el) return;
-    if (!still.matches) el.querySelector(".more")?.animate([{ opacity: 0, transform: "translateY(-10px) scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: SPRING });
+    if (!still.matches) el.querySelector(".more")?.animate([{ opacity: 0, transform: "translateY(-10px) scale(.98)" }, { opacity: 1, transform: "none" }], { duration: MOVE, easing: SPRING });
     el.scrollIntoView({ block: "start", behavior: still.matches ? "auto" : "smooth" });
   }
   const jump = (i) => select(i, true);
@@ -343,7 +344,7 @@
     closePicker();
     $("panel").scrollTop = 0;
     drawPanel(); drawMap();
-    if (way && !still.matches) $("content").animate([{ opacity: 0, transform: `translateX(${way * 40}px)` }, { opacity: 1, transform: "none" }], { duration: 460, easing: SPRING });
+    if (way && !still.matches) $("content").animate([{ opacity: 0, transform: `translateX(${way * 40}px)` }, { opacity: 1, transform: "none" }], { duration: MOVE, easing: SPRING });
   }
   addEventListener("popstate", () => go(location.hash.slice(1), false));
 
@@ -425,7 +426,7 @@
   }, { passive: true });
   const back = () => ["cmain", "cleg"].forEach((id) => {
     const { transform, opacity } = $(id).style;
-    if (transform) $(id).animate([{ transform, opacity }, { transform: "none", opacity: 1 }], { duration: 420, easing: SPRING });
+    if (transform) $(id).animate([{ transform, opacity }, { transform: "none", opacity: 1 }], { duration: MOVE, easing: SPRING });
   });
   $("card").addEventListener("touchcancel", () => { back(); drag(0); swipe = null; });
   $("card").addEventListener("touchend", (e) => {
