@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Photo credits, Japan 2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h14v2H1zM2 7h12v2H2zM3 5h2v10H3zM11 5h2v10h-2z' fill='%23d6452a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=19">
+</head>
+<body class="credits">
+<header id="cbar"><a id="back" href="./">&#8249; Trip</a></header>
+<main id="ccontent">
+  <h1>Photo credits</h1>
+  <p class="lead">Every photo on the trip page comes from Wikimedia Commons under an open license. The page crops them to fit. Tap a name to see the original.</p>
+  <div id="clist"></div>
+</main>
+<!-- The same plan and photo files as the trip page, so this list never falls out of step with it. -->
+<script src="data-tokyo.js?v=19"></script>
+<script src="data-kyoto.js?v=19"></script>
+<script src="data-osaka.js?v=19"></script>
+<script src="photos-kyoto.js?v=19"></script>
+<script src="photos-tokyo-osaka.js?v=19"></script>
+<script>
+(() => {
+  // Back returns to the same day and stop when the trip page opened this one.
+  document.getElementById("back").addEventListener("click", (e) => { if (document.referrer.startsWith(location.origin) && history.length > 1) { e.preventDefault(); history.back(); } });
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const photos = window.TRIP_PHOTOS || {}, seen = new Set(), groups = new Map();
+  // The trip page shows the first three photos of a place, so those are the ones to credit.
+  window.TRIP_CITIES.sort((a, b) => a.order - b.order).forEach((c) => Object.entries(c.places).forEach(([id, p]) => {
+    const key = p.photo || id, list = (photos[key] || []).slice(0, 3);
+    if (seen.has(key) || !list.length) return;
+    seen.add(key);
+    if (!groups.has(c.name)) groups.set(c.name, { color: c.color, rows: [] });
+    groups.get(c.name).rows.push({ name: p.name, list });
+  }));
+  const credit = (f) => `<a href="${esc(f.page)}" target="_blank" rel="noopener">${esc(f.by)}</a>, ${f.licenseUrl ? `<a href="${esc(f.licenseUrl)}" target="_blank" rel="noopener">${esc(f.license)}</a>` : esc(f.license)}`;
+  document.getElementById("clist").innerHTML = [...groups].map(([city, g]) => `<section class="ccity" style="--accent:${g.color}"><h2>${esc(city)}</h2><div class="list">${g.rows.map((r) =>
+    `<div class="cplace"><b>${esc(r.name)}</b>${r.list.map((f) => `<div class="cphoto"><img src="${esc(f.src)}" alt="" loading="lazy"><span>${credit(f)}${f.note ? `<br><span class="small">${esc(f.note)}</span>` : ""}</span></div>`).join("")}</div>`).join("")}</div></section>`).join("");
+})();
+</script>
+</body>
+</html>

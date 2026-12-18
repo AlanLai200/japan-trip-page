@@ -1,4 +1,4 @@
-// The photo viewer: click, scroll or pinch to zoom, drag to move. It also carries the photo credit that the licenses require.
+// The photo viewer: click, scroll or pinch to zoom, drag to move. Photo credits are on credits.html; the licenses require that page.
 window.openPhotos = (() => {
   const $ = (id) => document.getElementById(id);
   const box = $("viewer"), stage = $("stage"), big = $("big");
@@ -25,7 +25,8 @@ window.openPhotos = (() => {
     big.onerror = () => { big.onerror = null; big.src = f.src; }; // Small originals have no large copy.
     big.src = f.src.replace("/500px-", "/1280px-");
     big.alt = title;
-    $("caption").innerHTML = `<b>${esc(title)}</b>${list.length > 1 ? ` ${at + 1} of ${list.length}` : ""}${f.note ? `. ${esc(f.note)}` : ""}<small>Photo: <a href="${esc(f.page)}" target="_blank" rel="noopener">${esc(f.by)}</a>, ${f.licenseUrl ? `<a href="${esc(f.licenseUrl)}" target="_blank" rel="noopener">${esc(f.license)}</a>` : esc(f.license)}. Cropped on the page.</small>`;
+    // Credits live on credits.html, linked behind the map's "i" button.
+    $("caption").innerHTML = `<b>${esc(title)}</b>${list.length > 1 ? ` ${at + 1} of ${list.length}` : ""}${f.note ? `<small>${esc(f.note)}</small>` : ""}`;
     $("vprev").hidden = $("vnext").hidden = list.length < 2;
   }
   // Phone: the photo leaves the way the finger went, then the next one comes in once it has loaded.

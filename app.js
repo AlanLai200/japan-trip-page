@@ -80,7 +80,8 @@
     detailed.addTo(map);
   }
   // The map data license needs a credit. It shows at first, then folds into a small "i" button.
-  map.attributionControl.setPrefix(false);
+  // The photo licenses need a credit too: the link sits next to the map credit.
+  map.attributionControl.setPrefix('<a href="credits.html">Photo credits</a>');
   const credits = map.attributionControl.getContainer(), info = $("info");
   const showCredits = (on) => { credits.hidden = !on; info.setAttribute("aria-expanded", on); };
   info.addEventListener("click", () => showCredits(credits.hidden));
