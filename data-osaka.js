@@ -135,7 +135,7 @@
         { time: "4:30 PM", place: "harukas", title: "Abeno Harukas, if you want a view", detail: "Skip it if you went up in Umeda on Tuesday." }
       ] },
     { id: "fri30", tab: "Fri 30", title: "Friday, April 30", theme: "Free day", hero: "hoshi-buranko",
-      alert: "Pick anything from Osaka alternatives, or rest.",
+      alert: "Pick anything from Osaka Alternatives, or rest.",
       stops: [
         { time: "9:30 AM", place: "namba", title: "Slow start",
           next: { mode: "train", min: "1 h 45 min", how: "Keihan line to Kisaichi, then about 40 min on foot, partly uphill. The bridge closes at 4:30 PM", walk: "Not walkable" } },
@@ -145,7 +145,7 @@
       ] }
   ],
   lists: [
-    { id: "alts", tab: "Alternatives", title: "Osaka alternatives", theme: "Places close to the plan, by time of day", hero: "kobe-harbor",
+    { id: "alts", tab: "Alternatives", title: "Osaka Alternatives", theme: "Places close to the plan, by time of day", hero: "kobe-harbor",
       groups: [
         { when: "all", title: "All day", items: [
           { place: "kobe-harbor", title: "Kobe", near: ["Good for the free day, Fri 30. Half a day or more"] },

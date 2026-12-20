@@ -9,6 +9,10 @@
       story: "Two narrow alleys of tiny counters by the train tracks, smoky from grilled chicken skewers. Most seat fewer than ten people, so go in pairs." },
     "golden-gai": { name: "Golden Gai", ja: "新宿ゴールデン街", at: [35.69399, 139.7047], about: "About 200 tiny bars in six alleys.",
       story: "Six little alleys packed with about 200 bars, many with only five or six seats. Some charge a cover, so check the sign at the door." },
+    "shinjuku-night": { name: "Shinjuku after dark", at: [35.6943, 139.7025], photo: "kabukicho", about: "Food alleys, neon streets and tiny bars, all close together.",
+      story: "The busy streets around Shinjuku Station, west and east of the tracks. Grill counters, the nightlife district, a shrine and a maze of tiny bars, all within a few minutes of each other." },
+    "godzilla": { name: "Godzilla Head", ja: "ゴジラヘッド", at: [35.69536, 139.70203], about: "Life-size Godzilla on the Shinjuku Toho Building.",
+      story: "A life-size Godzilla head looks over Kabukicho from a terrace high on the Shinjuku Toho Building. It is lit at night and easy to see from the street below." },
     "kabukicho": { name: "Kabukicho", ja: "歌舞伎町", at: [35.69594, 139.70066], about: "Neon nightlife district. Ignore street touts.",
       story: "Tokyo's biggest nightlife district, with the red gate, the Godzilla head and a tower full of games and food. Walk past anyone who invites you into a bar." },
     "gyoen": { name: "Shinjuku Gyoen", ja: "新宿御苑", at: [35.6888, 139.7067], about: "Big calm garden. Closed Mondays.",
@@ -103,12 +107,15 @@
           { time: "3:55 PM", place: "haneda", title: "Land at Haneda", detail: "UA803 from Washington Dulles. Allow 60 to 90 minutes for immigration, bags and customs.",
             next: { mode: "train", min: "50 min", leave: "5:30 PM", how: "Keikyu line to Shinagawa, then the Yamanote line to Shinjuku. With big bags, the Airport Limousine bus goes direct in 55 min", walk: "Not walkable" } },
           { time: "6:30 PM", place: "shinjuku", title: "Check in, Shinjuku",
-            next: { mode: "walk", min: "3 min", how: "Through the underpass to the west side of the tracks", walk: "Walkable" } },
-          { time: "7:30 PM", place: "omoide", title: "Dinner around Omoide Yokocho", detail: "Plenty of food close to the hotel on the first night.",
-            next: { mode: "walk", min: "6 min", how: "Under the tracks and north-east", walk: "Walkable" } },
-          { time: "9:00 PM", place: "kabukicho", title: "Walk through Kabukicho", detail: "Look up for the Godzilla head on the Toho building.",
-            next: { mode: "walk", min: "8 min", how: "East to the little alleys beside Hanazono Shrine", walk: "Walkable" } },
-          { time: "Late night", place: "golden-gai", title: "Golden Gai", detail: "For a late drink." }
+            next: { mode: "walk", min: "3 min", how: "Omoide Yokocho is by the west exit. The rest is across the tracks to the east, all within 10 min on foot", walk: "Walkable" } },
+          { time: "7:30 PM", place: "shinjuku-night", title: "Shinjuku evening", detail: "All on foot from the hotel, at your own pace after the flight.",
+            todo: [
+              ["omoide", "Dinner at tiny grill counters by the tracks."],
+              ["godzilla", "The Godzilla head, looking down from the Toho building."],
+              ["kabukicho", "The main streets of Tokyo's biggest nightlife and red-light district. Ignore street touts."],
+              ["golden-gai", "A late drink in one of the tiny bars."],
+              ["hanazono", "A quiet red shrine right beside Golden Gai."]
+            ] }
         ] },
       { id: "sat17", tab: "Sat 17", title: "Saturday, April 17", theme: "Shrine, fashion and Shibuya day", hero: "meiji-jingu",
         stops: [
@@ -116,7 +123,7 @@
             next: { mode: "walk", min: "16 min", how: "Back out past Harajuku Station", walk: "Walkable" } },
           { time: "11:00 AM", place: "takeshita", title: "Takeshita Street",
             next: { mode: "walk", min: "9 min", how: "South across the main avenue", walk: "Walkable" } },
-          { time: "12:30 PM", place: "cat-street", title: "Lunch around Cat Street", detail: "Omotesando, Aoyama and the Nezu Museum are close by. They are in Tokyo alternatives.",
+          { time: "12:30 PM", place: "cat-street", title: "Lunch around Cat Street", detail: "Omotesando, Aoyama and the Nezu Museum are close by. They are in Tokyo Alternatives.",
             next: { mode: "walk", min: "8 min", leave: "2:00 PM", how: "South down Cat Street into Shibuya", walk: "Walkable" } },
           { time: "2:15 PM", place: "miyashita", title: "Miyashita Park",
             next: { mode: "walk", min: "5 min", leave: "5:15 PM", how: "South along the tracks to the station", walk: "Walkable" } },
@@ -193,10 +200,10 @@
         ] }
     ],
     lists: [
-      { id: "alts", tab: "Alternatives", title: "Tokyo alternatives", theme: "Places close to the plan, by time of day", hero: "ueno-park",
+      { id: "alts", tab: "Alternatives", title: "Tokyo Alternatives", theme: "Places close to the plan, by time of day", hero: "ueno-park",
         groups: [
           { when: "day", title: "Daytime", items: [
-            { place: "hanazono", near: ["Near the Shinjuku check-in, Fri 16, 8 min walk", "Near Golden Gai, Fri 16, 2 min walk"] },
+            { place: "hanazono", near: ["Part of the Shinjuku evening, Fri 16, 2 min walk from Golden Gai"] },
             { place: "yoyogi", near: ["Near Meiji Jingu, Sat 17, 24 min walk", "Near Takeshita Street, Sat 17, 18 min walk"] },
             { place: "nezu", near: ["Near Cat Street lunch, Sat 17, 20 min walk"] },
             { place: "gyoen", near: ["Near Miyashita Park, Sat 17, 20 min by train, in Shinjuku. Last entry 5:30 PM"] },
@@ -215,13 +222,13 @@
             { place: "miyashita", near: ["Near lunch in Shibuya, Sat 1, 7 min walk", "Near Shibuya PARCO, Sat 1, 6 min walk", "Near dinner by Nonbei Yokocho, Sat 1, 3 min walk"] },
             { place: "cat-street", near: ["Near Miyashita Park, Sun 2, 8 min walk"] } ] },
           { when: "dusk", title: "Evening", items: [
-            { place: "tocho", title: "Free city view", text: "About 12 min on foot from Shinjuku Station.", near: ["Near dinner around Omoide Yokocho, Fri 16, 13 min walk"] },
+            { place: "tocho", title: "Free city view", text: "About 12 min on foot from Shinjuku Station.", near: ["Near the Shinjuku evening, Fri 16, 13 min walk from Omoide Yokocho"] },
             { place: "omoide", near: ["Near dinner in Shinjuku, Sun 18 and Wed 21, 3 min walk"] },
             { place: "azabudai", near: ["Near dinner in Azabu-Juban, Mon 19, 12 min walk"] },
             { place: "ikspiari", near: ["Near DisneySea, Tue 20, 20 min walk"] },
             { place: "shibuya-crossing", near: ["Near Shibuya Sky, Sun 2, 4 min walk", "Near breakfast in Shibuya, Mon 3, 4 min walk"] } ] },
           { when: "night", title: "Night", items: [
-            { place: "kabukicho", near: ["Part of Fri 16, between dinner and Golden Gai", "From the Shibuya night out, Sat 17, 15 min by train, near the hotel", "Near dinner in Shinjuku, Sun 18 and Wed 21, 8 min walk"] },
+            { place: "kabukicho", near: ["Part of the Shinjuku evening, Fri 16", "From the Shibuya night out, Sat 17, 15 min by train, near the hotel", "Near dinner in Shinjuku, Sun 18 and Wed 21, 8 min walk"] },
             { place: "golden-gai", near: ["From the Shibuya night out, Sat 17, 15 min by train, near the hotel"] },
             { place: "nonbei", near: ["Near the last dinner in Shibuya, Sun 2, 4 min walk"] } ] }
         ] }

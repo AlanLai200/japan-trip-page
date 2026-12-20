@@ -129,10 +129,17 @@
       // Like the plan, a line takes the city it leaves from. The selected one takes the fixed key color.
       L.polyline(pair, { color: active ? KEY : owner[list[i].place].color, weight, opacity: active ? 1 : .8, dashArray: { walk: "1 9", taxi: "12 9", bus: "12 9" }[mode], interactive: false }).addTo(lines);
     });
-    const sel = list[selected];
+    // Things to do at an area stop get their own small numbered pins, white with the city color.
+    if (isDay()) list.forEach((s, i) => (s.todo || []).forEach(([id], j) => {
+      if (here.has(id)) return;
+      const m = pin(place(id).at, j + 1, "todo", place(id).name, 600)
+        .on("click", () => { if (selected !== i) select(i, true); if (!phone.matches) openPopup(id); }).addTo(pins);
+      m.getElement().style.setProperty("--accent", owner[s.place].color);
+    }));
+    const sel = list[selected], todoAt = (s) => (s?.todo || []).map(([id]) => place(id).at);
     let pts = [...here.keys()].map((id) => place(id).at);
     if (sel) {
-      pts = [place(sel.place).at];
+      pts = [place(sel.place).at, ...todoAt(sel)];
       if (isDay() && list[selected + 1]) pts.push(place(list[selected + 1].place).at); // Show where the day goes next.
     }
     if (move) frame(pts, !!sel && !refit);
@@ -175,6 +182,8 @@
   const link = (href, text, cls = "") => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
   function stopHtml(s, i, all) {
     const on = i === selected, n = s.next, p = place(s.place);
+    // An area stop lists its things to do in the open, numbered like their pins on the map.
+    const todo = !s.todo?.length ? "" : `<ol class="todo">${s.todo.map(([id, text], j) => `<li><button type="button" data-todo="${id}" data-stop="${i}"><span class="tn">${j + 1}</span><span><b>${esc(place(id).name)}</b><span>${esc(text)}</span></span></button></li>`).join("")}</ol>`;
     const shops = !s.shops?.length ? "" : `<details class="alts shops"><summary>Shops (${s.shops.length})</summary><ul>${s.shops.map(([name, text]) => `<li><b>${esc(name)}</b><span>${esc(text)}</span></li>`).join("")}</ul></details>`;
     const more = !on ? "" : `<div class="more">${figure(s.place)}
       ${s.undecided ? `<p class="warn">${esc(s.undecided)}</p>` : ""}${s.detail ? `<p class="key">${esc(s.detail)}</p>` : ""}
@@ -182,7 +191,7 @@
       <p class="small">${ONMAP}${link(spot(s.place), "Open in Google Maps")}${p.site ? link(p.site, "Website") : ""}</p>${shops}</div>`;
     const leg = !n ? "" : `<div class="leg ${n.mode}"><details><summary>${icon(n.mode)}<b>${MODES[n.mode]}, ${esc(n.min)}</b>${n.leave ? ` <span>leave ${esc(n.leave)}</span>` : ""}</summary><p>${n.to ? `To ${esc(n.to.name)}. ` : ""}${esc(n.how)}. ${esc(n.walk)}.</p></details>${link(route(s.place, n, all[i + 1]?.place), "Directions")}</div>`;
     return `<section class="stop ${on ? "on" : ""} ${n ? n.mode : "last"}" data-i="${i}" style="--accent:${owner[s.place].color}"><div class="row" role="button" tabindex="0" aria-expanded="${on}">
-      ${badge(s.place, i)}<span><span class="time">${esc(s.time)}</span><span class="name">${esc(s.title)}</span>${s.undecided ? '<span class="tag">Undecided</span>' : ""}</span>${img(s.place)}</div>${more}${leg}</section>`;
+      ${badge(s.place, i)}<span><span class="time">${esc(s.time)}</span><span class="name">${esc(s.title)}</span>${s.undecided ? '<span class="tag">Undecided</span>' : ""}</span>${img(s.place)}</div>${todo}${more}${leg}</section>`;
   }
 
   const photo = (id) => shots(id)[0];
@@ -207,7 +216,7 @@
     }
     const lists = pages.filter((p) => p.view && !p.view.stops);
     return `<div class="cal"><div class="week">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((x) => `<span>${x}</span>`).join("")}</div><div class="grid">${cells.join("")}</div></div>
-      <div class="chips">${lists.map((p) => `<button type="button" style="--accent:${p.city.color}" data-go-page="${p.key}" aria-pressed="${p === page}">${esc(p.city.name)} ${esc(p.view.tab.toLowerCase())}</button>`).join("")}</div>`;
+      <div class="chips">${lists.map((p) => `<button type="button" style="--accent:${p.city.color}" data-go-page="${p.key}" aria-pressed="${p === page}">${esc(p.city.name)} ${esc(p.view.tab)}</button>`).join("")}</div>`;
   }
   const flight = (f) => `<span class="time">${esc(f.label)}, ${esc(f.code)}</span><span class="legs"><span class="fl"><b>${esc(f.from)}</b><span>${esc(f.leave)}</span></span><span class="path"></span><span class="fl"><b>${esc(f.to)}</b><span>${esc(f.land)}</span></span></span>`;
 
@@ -347,6 +356,15 @@
   });
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-go-page]"); if (b) go(b.dataset.goPage); });
   $("content").addEventListener("click", (e) => {
+    const t = e.target.closest("[data-todo]");
+    if (t) { // Show that place on the map, with its stop selected.
+      const id = t.dataset.todo, i = +t.dataset.stop;
+      if (selected !== i) select(i, true);
+      if (phone.matches) show("map");
+      frame([place(id).at], true);
+      if (!phone.matches) openPopup(id);
+      return;
+    }
     const b = e.target.closest(".row");
     // A drag or long press that selects title text must not also open or close the stop.
     if (b && !(getSelection().toString().trim() && b.contains(getSelection().anchorNode))) select(+b.closest("[data-i]").dataset.i);

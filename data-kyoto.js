@@ -7,10 +7,11 @@
 //   about: one short line. story: the longer description shown when a stop is open.
 // days > stops: what happens, in order. "place" points to a key in places.
 //   next: how to get to the following stop. mode is "walk", "train", "bus" or "taxi".
+//   undecided: true marks the stop and gives it a dashed pin.
+//   todo: [[place, one line], ...] things to do at an area stop. Shown open and numbered, each with its own map pin.
 // lists: one "Alternatives" list per city. groups go All day, Daytime, Afternoon, Evening, Night;
 //   "when" is all, day, noon, dusk or night and colors the heading. An item has place, optional title and text,
 //   and near: lines saying which day and stop it fits, with the walk or ride from there.
-//   undecided: true marks the stop and gives it a dashed pin.
 (window.TRIP_CITIES = window.TRIP_CITIES || []).push({
   id: "kyoto",
   name: "Kyoto",
@@ -163,7 +164,7 @@
           next: { mode: "walk", min: "13 min", how: "West over the river. Depends on the places you pick", walk: "Walkable" } },
         { time: "12:30 PM", place: "lunch-area", title: "Lunch", 
           next: { mode: "walk", min: "10 min", how: "West along Shijo street", walk: "Walkable" } },
-        { time: "1:30 PM", place: "shijo", title: "Pick up bags and leave for Osaka", detail: "Any time after lunch works. Leaving early means a rest before Saturday night in Osaka. For more Kyoto first, Nanzen-ji and the Philosopher's Path are in Kyoto alternatives.",
+        { time: "1:30 PM", place: "shijo", title: "Pick up bags and leave for Osaka", detail: "Any time after lunch works. Leaving early means a rest before Saturday night in Osaka. For more Kyoto first, Nanzen-ji and the Philosopher's Path are in Kyoto Alternatives.",
           next: { mode: "train", min: "1 h 10 min", how: "Hankyu from Karasuma to Osaka-Umeda, 40 to 45 min, then the Midosuji subway to Namba", walk: "Not walkable" } },
         { time: "3:00 PM", place: "namba", title: "Check in, rest",
           next: { mode: "walk", min: "4 min", how: "North to the canal", walk: "Walkable" } },
@@ -178,7 +179,7 @@
 
   lists: [
     {
-      id: "alts", tab: "Alternatives", title: "Kyoto alternatives", theme: "Places close to the plan, by time of day", hero: "nanzenji",
+      id: "alts", tab: "Alternatives", title: "Kyoto Alternatives", theme: "Places close to the plan, by time of day", hero: "nanzenji",
       groups: [
         { when: "day", title: "Daytime", items: [
           { place: "kyoto-tower", near: ["Near the arrival at Kyoto Station, Thu 22, 2 min walk"] },
