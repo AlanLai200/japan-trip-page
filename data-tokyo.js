@@ -216,13 +216,9 @@
             next: { mode: "walk", min: "3 min", how: "Under the tracks", walk: "Walkable" } },
           { time: "7:00 PM", place: "nonbei", title: "Dinner by Nonbei Yokocho", nearby: [["miyashita", 3]] }
         ] },
-      { id: "sun2", tab: "Sun 2", title: "Sunday, May 2", theme: "Museum, shopping and sunset day", hero: "shibuya-sky",
+      { id: "sun2", tab: "Sun 2", title: "Sunday, May 2", theme: "Shopping and sunset day", hero: "shibuya-sky",
         stops: [
-          { time: "10:00 AM", place: "ghibli", title: "Ghibli Museum", detail: "Timed ticket. The others shop meanwhile. From Shibuya: Inokashira line to Kichijoji, 17 min, then a walk through the park.",
-            next: { mode: "walk", min: "18 min", leave: "12:15 PM", how: "Through Inokashira Park", walk: "Walkable" }, nearby: [["inokashira", 14]] },
-          { time: "12:45 PM", place: "kichijoji", title: "Lunch in Kichijoji",
-            next: { mode: "train", min: "25 min", leave: "2:00 PM", how: "Inokashira line to Shibuya, no change", walk: "Not walkable" }, nearby: [["inokashira", 11]] },
-          { time: "2:30 PM", place: "miyashita", title: "Meet the others, last shopping",
+          { time: "11:00 AM", place: "miyashita", title: "Last shopping in Shibuya",
             next: { mode: "walk", min: "7 min", leave: "5:00 PM", how: "South along the tracks", walk: "Walkable" }, nearby: [["parco", 6], ["cat-street", 8]] },
           { time: "5:20 PM", place: "shibuya-sky", title: "Shibuya Sky at sunset", detail: "Timed ticket. Sunset is about 6:30 PM.",
             next: { mode: "walk", min: "2 min", how: "Everything is close by", walk: "Walkable" }, nearby: [["shibuya-crossing", 4]] },
