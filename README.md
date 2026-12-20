@@ -29,6 +29,7 @@ The photo and map licenses require a credit on a public page. Photo credits are 
 ## Before publishing
 
 GitHub Pages is public. Keep booking codes, ticket and seat numbers, hotel names, prices, points and other people's names out of every file.
+Exception: public ticket prices such as Tokyo Tower's, allowed by Alan on 2026-12-19. Never what anyone paid.
 Flight numbers and times were allowed by Alan on 2026-12-17. They show when the house is empty, so ask before publishing them.
 
 ## Where the data came from (looked up 2026-12-16)

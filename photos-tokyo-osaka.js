@@ -340,6 +340,52 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     }
   ],
+  "hongwanji": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Tsukiji_Hongwanji_%28809141613%29.jpg/500px-Tsukiji_Hongwanji_%28809141613%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Tsukiji_Hongwanji_(809141613).jpg",
+      "by": "Hideyuki KAMON from Takarazuka, Hyogo, Japan",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Tsukiji_Hongwanji_%28827853349%29.jpg/500px-Tsukiji_Hongwanji_%28827853349%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Tsukiji_Hongwanji_(827853349).jpg",
+      "by": "Hideyuki KAMON from Takarazuka, Hyogo, Japan",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Tsukiji_Hongwanji_%28827861079%29.jpg/500px-Tsukiji_Hongwanji_%28827861079%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Tsukiji_Hongwanji_(827861079).jpg",
+      "by": "Hideyuki KAMON from Takarazuka, Hyogo, Japan",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  ],
+  "azabudai": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Azabudai_Hills_Garden_Plaza_A_and_B_20241021_%28III%29.jpg/500px-Azabudai_Hills_Garden_Plaza_A_and_B_20241021_%28III%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Azabudai_Hills_Garden_Plaza_A_and_B_20241021_(III).jpg",
+      "by": "Supanut Arunoprayote",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Azabudai_Hills%2C_opening_day_41.jpg/500px-Azabudai_Hills%2C_opening_day_41.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Azabudai_Hills,_opening_day_41.jpg",
+      "by": "Syced",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Azabudai_Hills%2C_opening_day_61.jpg/500px-Azabudai_Hills%2C_opening_day_61.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Azabudai_Hills,_opening_day_61.jpg",
+      "by": "Syced",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  ],
   "zojoji": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Setsubun_2024_in_Zojoji_12.jpg/500px-Setsubun_2024_in_Zojoji_12.jpg",

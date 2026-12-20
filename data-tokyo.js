@@ -129,10 +129,10 @@
             next: { mode: "walk", min: "7 min", how: "Up behind the temple", walk: "Walkable" } },
           { time: "7:30 PM", place: "tokyo-tower", title: "Tokyo Tower at night", detail: "Main Deck, 150 m: ¥1,500, about $10 each, $40 for 4. Top Deck Tour, 250 m: ¥3,300 online, about $22 each, $88 for 4 (¥3,500 at the window). Main Deck is likely enough, since you also have Shibuya Sky. Prices from guides, not the official site.",
             next: { mode: "walk", min: "13 min", leave: "8:15 PM", how: "West to Azabu-Juban", walk: "Walkable" } },
-          { time: "8:30 PM", place: "azabujuban", title: "Dinner in Azabu-Juban", undecided: "One option, not fixed. Also a spot for a night out. Book ahead for 4.", nearby: [["azabudai", 12, "Backup: restaurants in Azabudai Hills"]] }
+          { time: "8:30 PM", place: "azabujuban", title: "Dinner in Azabu-Juban", undecided: "One option, not fixed. Also a spot for a night out. Book ahead for 4. Backup: restaurants in Azabudai Hills.", nearby: [["azabudai", 12]] }
         ] },
       { id: "sun18", tab: "Sun 18", title: "Sunday, April 18", theme: "Day trip to Mt Fuji", hero: "chureito",
-        alert: "Fuji or DisneySea: one today, the other on Tue 20. Which is which is not decided. Fuji today is a suggestion.",
+        alert: "Fuji or DisneySea: one today, the other on Tue 20. Which is which is not decided. Fuji today is a suggestion. No detailed Fuji plan yet: the group will decide there. The stops below are only ideas.",
         stops: [
           { time: "7:15 AM", place: "shinjuku", title: "Bus from Shinjuku", undecided: "Placeholder. On a Sunday, the train is suggested instead of the bus, because of weekend highway traffic.", detail: "Busta Shinjuku, 4th floor, by the station's south exit.",
             next: { mode: "bus", min: "1 h 45 min", how: "Highway bus to Kawaguchiko. Longer in weekend traffic. Reserve seats", walk: "Not walkable" } },
@@ -170,17 +170,17 @@
             next: { mode: "train", min: "55 min", leave: "9:00 PM", how: "Same way back", walk: "Not walkable" }, nearby: [["ikspiari", 20]] },
           { time: "10:00 PM", place: "shinjuku", title: "Back in Shinjuku" }
         ] },
-      { id: "wed21", tab: "Wed 21", title: "Wednesday, April 21", theme: "Old Tokyo, then Akihabara", hero: "sensoji",
-        alert: "Suggested, not confirmed. This is the extra Tokyo day, and also a backup day for Mt Fuji.",
+      { id: "wed21", tab: "Wed 21", title: "Wednesday, April 21", theme: "Old Tokyo, Skytree, then Akihabara", hero: "sensoji",
+        alert: "Draft, times are estimates. The date is suggested, not confirmed. Also a backup day for Mt Fuji.",
         stops: [
-          { time: "9:00 AM", place: "nakamise", title: "Kaminarimon and Nakamise", detail: "From Shinjuku, about 35 min by train to Asakusa.",
-            next: { mode: "walk", min: "5 min", how: "Straight up the stall street", walk: "Walkable" } },
-          { time: "9:45 AM", place: "sensoji", title: "Senso-ji",
-            next: { mode: "walk", min: "22 min", how: "Over the river on the Sumida River Walk, beside the train tracks", walk: "Walkable" }, nearby: [["kappabashi", 12], ["sumida-park", 10]] },
-          { time: "12:00 PM", place: "skytree", title: "Lunch and Tokyo Skytree", detail: "Go up only if the sky is clear.",
+          { time: "8:30 AM", place: "sensoji", title: "Senso-ji, before the crowds", detail: "From Shinjuku, about 35 min by train to Asakusa. Optional: Kappabashi kitchen street, 12 min on foot.",
+            next: { mode: "walk", min: "5 min", how: "Back down to the giant lantern", walk: "Walkable" }, nearby: [["kappabashi", 12], ["sumida-park", 10]] },
+          { time: "10:00 AM", place: "nakamise", title: "Kaminarimon and Nakamise", detail: "The stalls are open by about 10 AM.",
+            next: { mode: "walk", min: "22 min", leave: "11:30 AM", how: "Over the river on the Sumida River Walk, beside the train tracks", walk: "Walkable" }, nearby: [["kappabashi", 10]] },
+          { time: "12:00 PM", place: "skytree", title: "Lunch at Solamachi, then Skytree", detail: "Solamachi is the mall at the foot of the tower. Go up only if the sky is clear.",
             next: { mode: "train", min: "25 min", leave: "3:00 PM", how: "Subway from Oshiage, one change, to Akihabara", walk: "Not walkable" }, nearby: [["sumida-park", 16]] },
-          { time: "3:30 PM", place: "akihabara", title: "Akihabara",
-            next: { mode: "train", min: "20 min", leave: "6:30 PM", how: "Yellow Sobu line to Shinjuku, no change", walk: "Not walkable" }, nearby: [["kanda-myojin", 9], ["ameyoko", 17]] },
+          { time: "3:30 PM", place: "akihabara", title: "Akihabara", detail: "Optional: Kanda Myojin shrine, 9 min on foot, and Ueno Park, one stop north.",
+            next: { mode: "train", min: "20 min", leave: "6:30 PM", how: "Yellow Sobu line to Shinjuku, no change", walk: "Not walkable" }, nearby: [["kanda-myojin", 9], ["ueno-park", 0, "5 min by train"], ["ameyoko", 17]] },
           { time: "7:00 PM", place: "shinjuku", title: "Dinner, then pack for Kyoto", detail: "The train to Kyoto leaves at about 8:30 AM tomorrow.", nearby: [["omoide", 3], ["kabukicho", 8]] }
         ] }
     ],
