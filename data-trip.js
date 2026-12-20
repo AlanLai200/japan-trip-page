@@ -12,9 +12,10 @@ window.TRIP = {
   book: [
     { id: "hotels", when: "Now", what: "Four hotels", note: "Shinjuku, Shijo (Kyoto), Namba (Osaka) and Shibuya. None are booked. Shibuya and the last Osaka nights fall in Golden Week." },
     { id: "odori", when: "Tue Jan 5, 8:00 PM Eastern", what: "Miyako Odori, if you want it", note: "The Gion geiko dance. No refunds." },
-    { id: "disney", when: "Fri Feb 19, 12:00 AM Eastern", what: "DisneySea for Apr 19", note: "Goes on sale 2 months ahead, 2:00 PM Japan time." },
-    { id: "teamlab", when: "From February", what: "teamLab Borderless for Apr 17", note: "April sale date not announced yet. Weekends sell out." },
-    { id: "fuji", when: "About Mar 18", what: "Bus to Mt Fuji for Apr 18", note: "Weekend buses fill up. Pick a ticket you can change, since the day depends on the weather." },
+    { id: "driver", when: "Before Apr 15", what: "Driver to Washington Dulles", note: "Still needed. Arrive about 9:30 AM, three hours before the 12:30 PM flight (general advice, not checked with United)." },
+    { id: "disney", when: "Sat Feb 20, 12:00 AM Eastern", what: "DisneySea for Apr 20", note: "Day not decided: Tue Apr 20 is suggested. Goes on sale 2 months ahead, 2:00 PM Japan time. If it ends up Sun Apr 18, the sale opens Thu Feb 18, 12:00 AM Eastern." },
+    { id: "teamlab", when: "From February", what: "teamLab Borderless for Apr 17, 4:30 PM", note: "Book the 4:30 PM slot. April sale date not announced yet. Weekends sell out." },
+    { id: "fuji", when: "About Mar 18", what: "Mt Fuji for Apr 18", note: "Day not decided: Sun Apr 18 is suggested. On a Sunday, the train is suggested over the bus because of weekend traffic. Pick a ticket you can change, since the day depends on the weather." },
     { id: "nozomi1", when: "Sun Mar 21, 9:00 PM Eastern", what: "Bullet train to Kyoto, Apr 22", note: "Station sales open 1 month ahead, 10:00 AM Japan time. Very big bags need a seat with luggage space." },
     { id: "nozomi2", when: "Wed Mar 31, 9:00 PM Eastern", what: "Bullet train to Tokyo, May 1", note: "Golden Week, so book as soon as it opens." },
     { id: "ghibli", when: "Fri Apr 9, 9:00 PM Eastern", what: "Ghibli Museum for May 2", note: "Only if you decide to go. May 2 can sell out fast." },
