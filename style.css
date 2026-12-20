@@ -80,7 +80,7 @@ h3 { font-size: 20px; letter-spacing: -.015em; margin: 22px 4px 10px; }
 /* Stops: every other one is shaded. The line between numbers shows how you travel. */
 .list { border-radius: 20px; background: #fff; overflow: clip; }
 .stop { position: relative; scroll-margin-top: 104px; transition: background var(--quick); } .stop:nth-child(even) { background: #f4f4f9; } .stop.on { background: var(--key-wash); }
-.row { position: relative; width: 100%; display: grid; grid-template-columns: 32px minmax(0, 1fr) 84px; gap: 12px; align-items: start; padding: 13px 14px 11px; } .row:focus-visible { outline-offset: -3px; border-radius: 16px; }
+.row { position: relative; width: 100%; cursor: pointer; -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; display: grid; grid-template-columns: 32px minmax(0, 1fr) 84px; gap: 12px; align-items: start; padding: 13px 14px 11px; } .row:focus-visible { outline-offset: -3px; border-radius: 16px; }
 .num { position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; transition: transform var(--move) var(--spring); } .row:hover .num { transform: scale(1.1); } .on .num { background: var(--key); box-shadow: 0 0 0 2px var(--key-wash), 0 0 0 4px var(--key); } /* The ring, not only the hue, marks the selected stop. */
 .tag { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 10px; background: var(--amber-wash); color: var(--amber); font-size: 12px; font-weight: 600; } .on .tag { display: none; }
 .row img { width: 84px; height: 64px; object-fit: cover; border-radius: 12px; background: #d8d8dd; display: block; }

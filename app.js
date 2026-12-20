@@ -81,11 +81,12 @@
     if (english) map.removeLayer(english);
     detailed.addTo(map);
   }
-  // The map data license needs a credit. It shows at first, then folds into a small "i" button.
+  // The map data license needs a credit. It sits behind the small "i" button.
   // The photo licenses need a credit too: the link sits next to the map credit.
   map.attributionControl.setPrefix('<a href="credits.html">Photo credits</a>');
   const credits = map.attributionControl.getContainer(), info = $("info");
   const showCredits = (on) => { credits.hidden = !on; info.setAttribute("aria-expanded", on); };
+  showCredits(false); // Folded at first: Alan does not want a visible photo credit.
   info.addEventListener("click", () => showCredits(credits.hidden));
   document.addEventListener("pointerdown", (e) => { if (!e.target.closest("#info, .leaflet-control-attribution")) showCredits(false); });
   const lines = L.layerGroup().addTo(map), nearPins = L.layerGroup().addTo(map), pins = L.layerGroup().addTo(map);
@@ -194,8 +195,8 @@
       <p>${s.title.includes(p.name) ? "" : `<b>${esc(p.name)}.</b> `}${esc(p.story || p.about)}</p>
       <p class="small">${ONMAP}${link(spot(s.place), "Open in Google Maps")}${p.site ? link(p.site, "Website") : ""}</p>${shops}${alts}</div>`;
     const leg = !n ? "" : `<div class="leg ${n.mode}"><details><summary>${icon(n.mode)}<b>${MODES[n.mode]}, ${esc(n.min)}</b>${n.leave ? ` <span>leave ${esc(n.leave)}</span>` : ""}</summary><p>${n.to ? `To ${esc(n.to.name)}. ` : ""}${esc(n.how)}. ${esc(n.walk)}.</p></details>${link(route(s.place, n, all[i + 1]?.place), "Directions")}</div>`;
-    return `<section class="stop ${on ? "on" : ""} ${n ? n.mode : "last"}" data-i="${i}" style="--accent:${owner[s.place].color}"><button class="row" type="button" aria-expanded="${on}">
-      ${badge(s.place, i)}<span><span class="time">${esc(s.time)}</span><span class="name">${esc(s.title)}</span>${s.undecided ? '<span class="tag">Undecided</span>' : ""}</span>${img(s.place)}</button>${more}${leg}</section>`;
+    return `<section class="stop ${on ? "on" : ""} ${n ? n.mode : "last"}" data-i="${i}" style="--accent:${owner[s.place].color}"><div class="row" role="button" tabindex="0" aria-expanded="${on}">
+      ${badge(s.place, i)}<span><span class="time">${esc(s.time)}</span><span class="name">${esc(s.title)}</span>${s.undecided ? '<span class="tag">Undecided</span>' : ""}</span>${img(s.place)}</div>${more}${leg}</section>`;
   }
 
   const photo = (id) => shots(id)[0];
@@ -244,7 +245,7 @@
       ? `<div class="list">${view.stops.map(stopHtml).join("")}</div>`
       : view.groups.map((g) => `<h3>${esc(g.title)}</h3><div class="list">` + g.items.map((it) => {
           const i = k++, p = place(it.place), on = i === selected;
-          return `<section class="stop last ${on ? "on" : ""}" data-i="${i}" style="--accent:${owner[it.place].color}"><button class="row" type="button" aria-expanded="${on}">${badge(it.place, i)}<span><span class="name">${esc(it.title || p.name)}</span><span class="time">${it.min ? `${it.min} min walk from Shijo` : esc(p.about)}</span></span>${img(it.place)}</button>
+          return `<section class="stop last ${on ? "on" : ""}" data-i="${i}" style="--accent:${owner[it.place].color}"><div class="row" role="button" tabindex="0" aria-expanded="${on}">${badge(it.place, i)}<span><span class="name">${esc(it.title || p.name)}</span><span class="time">${it.min ? `${it.min} min walk from Shijo` : esc(p.about)}</span></span>${img(it.place)}</div>
             ${on ? `<div class="more">${figure(it.place)}<p>${esc(p.story || p.about)}${it.text ? " " + esc(it.text) : ""}</p><p class="small">${ONMAP}${link(spot(it.place), "Open in Google Maps")}</p></div>` : ""}</section>`;
         }).join("") + "</div>").join("") + (view.foot ? `<p class="plain">${esc(view.foot)}</p>` : ""));
   }
@@ -380,7 +381,12 @@
       return;
     }
     const b = e.target.closest(".row");
-    if (b) select(+b.closest("[data-i]").dataset.i);
+    // A drag or long press that selects title text must not also open or close the stop.
+    if (b && !(getSelection().toString().trim() && b.contains(getSelection().anchorNode))) select(+b.closest("[data-i]").dataset.i);
+  });
+  // The row is a div so its text can be selected; Enter and Space still work like a button.
+  $("content").addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("row")) { e.preventDefault(); select(+e.target.closest("[data-i]").dataset.i); }
   });
   $("content").addEventListener("change", (e) => { if (e.target.dataset.tick) { ticks.set(e.target.dataset.tick, e.target.checked); countLeft(); } });
   // Alternatives appear on the map only while their list is open. "toggle" does not bubble, so listen on the way down.
