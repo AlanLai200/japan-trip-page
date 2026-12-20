@@ -232,7 +232,6 @@
       ${calendar()}<p class="note">${esc(trip.trying)}</p>
       <div class="flights">${trip.flights.map((f) => `<button type="button" data-go-page="${f.go}">${flight(f)}</button>`).join("")}</div>
       <details class="box"><summary>To book <span id="left"></span></summary>${trip.book.map((b) => `<label class="tick"><input type="checkbox" data-tick="${b.id}" ${done[b.id] ? "checked" : ""}><span><span class="time">${esc(b.when)}</span><b>${esc(b.what)}</b><span>${esc(b.note)}</span></span></label>`).join("")}<p class="small">Ticks stay after a refresh, but only in this browser on this device.</p></details>
-      <details class="box"><summary>Still open (${trip.open.length})</summary><ul>${trip.open.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
       <details class="box"><summary>Good to know</summary>${trip.know.map(([t, x]) => `<p><b>${esc(t)}.</b> ${esc(x)}</p>`).join("")}</details>
       ${cities.map((c) => `<section class="stay" style="--accent:${c.color}"><h2>${esc(c.name)} <span>${esc(c.dates)}, ${c.nights} nights</span></h2>
         ${c.days.map((v) => `<button type="button" class="day" data-go-page="${c.id}-${v.id}">${thumb(c, v)}<span><span class="time">${esc(v.tab)}${v.travel ? `, ${esc(v.travel.map((id) => cityOf(id).name).join(" to "))}` : ""}</span><span class="name">${esc(v.theme)}</span></span></button>`).join("")}</section>`).join("")}`;
@@ -240,11 +239,7 @@
   const countLeft = () => { const d = ticks.all(), el = $("left"); if (el) el.textContent = `(${trip.book.filter((b) => !d[b.id]).length} left)`; };
   function viewHtml() {
     let k = 0;
-    const at = dayPages.indexOf(page), near = [dayPages[at - 1], dayPages[at + 1]].map((p, i) => {
-      if (at < 0 || !p) return "<span></span>";
-      return `<button type="button" data-go-page="${p.key}" aria-label="${i ? "Next" : "Previous"} day"><b>${esc(p.view ? p.view.tab : "Trip")}</b><span>${esc(p.view ? cityText(p) : "Overview")}</span></button>`;
-    });
-    return `${hero(view.hero)}<div class="sign" style="${colors(page)}"><p class="city">${esc(cityText(page))}</p><h1>${esc(view.title)}</h1><p>${esc(view.theme)}</p><div class="band"></div><div class="ends">${near.join("")}</div></div>${view.flight === undefined ? "" : `<div class="flight">${flight(trip.flights[view.flight])}</div>`}${view.alert ? `<p class="note">${esc(view.alert)}</p>` : ""}` + (isDay()
+    return `${hero(view.hero)}<div class="sign" style="${colors(page)}"><p class="city">${esc(cityText(page))}</p><h1>${esc(view.title)}</h1><p class="kind">${esc(view.theme)}</p></div>${view.flight === undefined ? "" : `<div class="flight">${flight(trip.flights[view.flight])}</div>`}${view.alert ? `<p class="note">${esc(view.alert)}</p>` : ""}` + (isDay()
       ? `<div class="list">${view.stops.map(stopHtml).join("")}</div>`
       : view.groups.map((g) => `<h3>${esc(g.title)}</h3><div class="list">` + g.items.map((it) => {
           const i = k++, p = place(it.place), on = i === selected;

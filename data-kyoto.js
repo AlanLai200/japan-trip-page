@@ -50,9 +50,9 @@
       story: "A quiet canal in the north of Gion with willow trees, stone paving and old teahouses right on the water. Many people find it the prettiest corner of Gion, above all after dark." },
     "kiyamachi": { name: "Kiyamachi", ja: "木屋町", at: [35.00636, 135.77052], about: "Bars and izakaya along a small canal.",
       story: "A street along the narrow Takase canal, one block from Pontocho. It is livelier and more casual, with izakaya, bars and late-night food." },
-    "gion-area": { name: "Gion area", at: [35.0036, 135.7752], photo: "tea", about: "Area guess only.",
+    "gion-area": { name: "Gion area", at: [35.0036, 135.7752], photo: "tea", about: "Tea ceremony near Gion.",
       story: "A host prepares matcha in front of you, explains each step and serves it with a small sweet. At most places you then whisk your own bowl." },
-    "lunch-area": { name: "Teramachi area", at: [35.0052, 135.7669], photo: "lunch", about: "Area guess only." },
+    "lunch-area": { name: "Teramachi area", at: [35.0052, 135.7669], photo: "lunch", about: "Lunch in the covered arcades." },
     "yotsutsuji": { name: "Yotsutsuji viewpoint", ja: "四ツ辻", at: [34.96909, 135.78142], about: "City view partway up the Inari mountain." },
     "tofukuji": { name: "Tofuku-ji", ja: "東福寺", at: [34.97717, 135.77458], about: "Large Zen temple with a wooden bridge over a valley." },
     "sekihoji": { name: "Sekiho-ji", ja: "石峰寺", at: [34.96472, 135.77486], about: "Small quiet temple with a red gate." },
@@ -106,16 +106,16 @@
 
   days: [
     {
-      id: "thu22", tab: "Thu 22", title: "Thursday, April 22", theme: "Bullet train, then Arashiyama", hero: "bamboo", travel: ["tokyo", "kyoto"],
+      id: "thu22", tab: "Thu 22", title: "Thursday, April 22", theme: "Travel day, then Arashiyama", hero: "bamboo", travel: ["tokyo", "kyoto"],
       stops: [
         { time: "7:45 AM", place: "shinjuku", title: "Leave Shinjuku", detail: "Wake up at about 7:00 AM.",
           next: { mode: "train", min: "20 min", how: "Yamanote line to Shinagawa, no change", walk: "Not walkable" } },
-        { time: "8:30 AM", place: "shinagawa", title: "Bullet train to Kyoto", detail: "Train not picked yet. Sit on the right side for Mt Fuji, seat E.",
+        { time: "8:30 AM", place: "shinagawa", title: "Bullet train to Kyoto", detail: "Sit on the right side for Mt Fuji, seat E.",
           next: { mode: "train", min: "2 h 15 min", how: "Nozomi to Kyoto, no change", walk: "Not walkable" } },
         { time: "10:45 AM", place: "kyoto-station", title: "Arrive in Kyoto",
           next: { mode: "train", min: "15 min", how: "Subway Karasuma line to Shijo", walk: "Walkable, but 30 min with bags" },
           nearby: [["kyoto-tower", 2], ["higashi-honganji", 11], ["shoseien", 13]] },
-        { time: "11:15 AM", place: "shijo", title: "Drop bags, then lunch around Shijo", undecided: "Hotel not chosen yet. The pin is the Shijo Karasuma crossing.",
+        { time: "11:15 AM", place: "shijo", title: "Drop bags, then lunch around Shijo",
           next: { mode: "train", min: "45 min", leave: "12:30 PM", how: "Hankyu from Karasuma, change at Katsura, then walk from Arashiyama Station", walk: "Not walkable, over 2 hours" },
           nearby: [["pokemon", 3], ["daimaru", 4], ["rokkakudo", 7], ["nishiki", 8]] },
         { time: "1:15 PM", place: "monkey-park", title: "Arashiyama Monkey Park Iwatayama", detail: "Includes the climb up. Last entry is about 4:00 PM.",
@@ -138,14 +138,14 @@
       ]
     },
     {
-      id: "fri23", tab: "Fri 23", title: "Friday, April 23", theme: "Red gates, market, old streets", hero: "inari",
+      id: "fri23", tab: "Fri 23", title: "Friday, April 23", theme: "Shrines and old streets day", hero: "inari",
       stops: [
-        { time: "6:20 AM", place: "shijo", title: "Leave the hotel", undecided: "Hotel not chosen yet. The pin is the Shijo Karasuma crossing.",
+        { time: "6:20 AM", place: "shijo", title: "Leave the hotel",
           next: { mode: "train", min: "40 min", how: "Walk or ride to Gion-Shijo, then Keihan local train to Fushimi-Inari, 10 min on the train", walk: "Not walkable, 1 h 10 min" } },
         { time: "7:00 AM", place: "inari", title: "Fushimi Inari Taisha", detail: "In normal clothes. Quietest before 8:00 AM.",
           next: { mode: "walk", min: "6 min", how: "Back toward the train stations", walk: "Walkable" },
           nearby: [["sekihoji", 6], ["tofukuji", 18], ["yotsutsuji", 35, "uphill, 30 to 40 min"]] },
-        { time: "9:00 AM", place: "kimono", title: "Kimono, or a slow breakfast", undecided: "Kimono not decided. The group still has to choose.",
+        { time: "9:00 AM", place: "kimono", title: "Kimono, or a slow breakfast",
           detail: "Kimono here: fitting at 9:00 AM, walk the lower gates, return it by 11:15 AM. Shops: MOCOMOCO (pinned), First and Ookini. Other choice: rent in Higashiyama at 10:00 AM and wear it around Kiyomizu-dera.",
           next: { mode: "train", min: "30 min", how: "Keihan from Fushimi-Inari to Gion-Shijo, then walk west", walk: "Not walkable, 1 hour" },
           nearby: [["sekihoji", 12], ["tofukuji", 19]] },
@@ -169,21 +169,21 @@
       ]
     },
     {
-      id: "sat24", tab: "Sat 24", title: "Saturday, April 24", theme: "Tea and lunch, then a night out", hero: "shirakawa", travel: ["kyoto", "osaka"],
+      id: "sat24", tab: "Sat 24", title: "Saturday, April 24", theme: "Tea ceremony, then on to Osaka", hero: "shirakawa", travel: ["kyoto", "osaka"],
       stops: [
-        { time: "9:30 AM", place: "shijo", title: "Check out, leave bags", undecided: "Hotel not chosen yet. The pin is the Shijo Karasuma crossing.",
+        { time: "9:30 AM", place: "shijo", title: "Check out, leave bags",
           next: { mode: "walk", min: "20 min", how: "Only if the tea ceremony is in Gion. Depends on the place you pick", walk: "Walkable" },
           nearby: [["daimaru", 4], ["rokkakudo", 7], ["bukkoji", 8], ["nishiki", 8]] },
-        { time: "10:30 AM", place: "gion-area", title: "Tea ceremony", detail: "45 to 90 minutes.", undecided: "Place not chosen yet. The pin is only a guess at the area.",
+        { time: "10:30 AM", place: "gion-area", title: "Tea ceremony", detail: "45 to 90 minutes.",
           next: { mode: "walk", min: "13 min", how: "West over the river. Depends on the places you pick", walk: "Walkable" },
           nearby: [["yasaka", 5], ["shirakawa", 3], ["kenninji", 6]] },
-        { time: "12:30 PM", place: "lunch-area", title: "Lunch", detail: "The pin is only a guess at the area.",
+        { time: "12:30 PM", place: "lunch-area", title: "Lunch", 
           next: { mode: "walk", min: "10 min", how: "West along Shijo street", walk: "Walkable" },
           nearby: [["nishiki-tenmangu", 1], ["teramachi", 2], ["nintendo", 4], ["takashimaya", 4]] },
         { time: "1:30 PM", place: "shijo", title: "Pick up bags and leave for Osaka", detail: "Any time after lunch works. Leaving early means a rest before Saturday night in Osaka. If you want more Kyoto first, see the ideas tab for Nanzen-ji and the Philosopher's Path.",
           next: { mode: "train", min: "1 h 10 min", how: "Hankyu from Karasuma to Osaka-Umeda, 40 to 45 min, then the Midosuji subway to Namba", walk: "Not walkable" },
           nearby: [["pokemon", 3], ["daimaru", 4], ["nishiki", 8], ["teramachi", 12]] },
-        { time: "3:00 PM", place: "namba", title: "Check in, rest", undecided: "Hotel not booked yet. The pin is between Namba Station and Dotonbori.",
+        { time: "3:00 PM", place: "namba", title: "Check in, rest",
           next: { mode: "walk", min: "4 min", how: "North to the canal", walk: "Walkable" }, nearby: [["doguyasuji", 5], ["kuromon", 8]] },
         { time: "6:30 PM", place: "dotonbori", title: "Dinner in Dotonbori", detail: "Street food also works.",
           next: { mode: "walk", min: "3 min", how: "One block south, behind the neon", walk: "Walkable" }, nearby: [["shinsaibashi", 6]] },
@@ -208,7 +208,7 @@
       foot: "Also possible: the hotel bath, if the hotel you choose has one."
     },
     {
-      id: "ideas", tab: "Ideas", title: "Ideas to look at", theme: "Not added to the plan. Pick what you like", hero: "nanzenji",
+      id: "ideas", tab: "Ideas", title: "Ideas to look at", theme: "More places worth a look", hero: "nanzenji",
       groups: [
         { title: "Still deciding", items: [
           { place: "hanamikoji", title: "Hanamikoji at dusk", text: "Already penciled in for Friday at 5:30 PM." },

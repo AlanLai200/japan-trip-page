@@ -71,7 +71,7 @@
       story: "A harbor park with the red Port Tower, plus Chinatown and Kobe beef a short walk away. About 45 minutes from Namba on the Hanshin line." }
   },
   days: [
-    { id: "sun25", tab: "Sun 25", title: "Sunday, April 25", theme: "Slow day around Namba", hero: "namba-yasaka",
+    { id: "sun25", tab: "Sun 25", title: "Sunday, April 25", theme: "Easy day in Namba", hero: "namba-yasaka",
       stops: [
         { time: "10:30 AM", place: "kuromon", title: "Late breakfast at Kuromon Market", detail: "Some stalls close on Sundays. Friday, April 30 is the better morning if you want a certain shop.",
           next: { mode: "walk", min: "8 min", how: "South along Sakaisuji", walk: "Walkable" }, nearby: [["doguyasuji", 6]] },
@@ -83,7 +83,7 @@
           next: { mode: "walk", min: "11 min", how: "Back south, past the canal", walk: "Walkable" }, nearby: [["amerikamura", 4], ["hozenji", 8]] },
         { time: "8:00 PM", place: "round1", title: "Round1 with everyone", detail: "Spo-Cha, arcade or bowling. Check the hours for that night.", nearby: [["hozenji", 3], ["dotonbori", 5]] }
       ] },
-    { id: "mon26", tab: "Mon 26", title: "Monday, April 26", theme: "Day trip to Nara", hero: "nara-park",
+    { id: "mon26", tab: "Mon 26", title: "Monday, April 26", theme: "Nara day trip", hero: "nara-park",
       stops: [
         { time: "9:00 AM", place: "namba", title: "Leave Namba",
           next: { mode: "train", min: "40 min", how: "Kintetsu line from Osaka-Namba to Kintetsu Nara, no change", walk: "Not walkable" } },
@@ -99,7 +99,7 @@
           next: { mode: "walk", min: "29 min", how: "Down through the park and past the pond", walk: "Walkable" } },
         { time: "3:30 PM", place: "naramachi", title: "Coffee in Naramachi", detail: "Back in Namba by about 6:00 PM: walk to Kintetsu Nara, then the same train.", nearby: [["kofukuji", 11]] }
       ] },
-    { id: "tue27", tab: "Tue 27", title: "Tuesday, April 27", theme: "Castle, arcades and a sunset", hero: "osaka-castle",
+    { id: "tue27", tab: "Tue 27", title: "Tuesday, April 27", theme: "Castle and city day", hero: "osaka-castle",
       stops: [
         { time: "10:00 AM", place: "osaka-castle", title: "Osaka Castle", detail: "From Namba, about 25 min by subway and on foot.",
           next: { mode: "train", min: "25 min", leave: "12:15 PM", how: "Subway from Tanimachi 4-chome to Minamimorimachi", walk: "Walkable, but 45 min" } },
@@ -111,7 +111,7 @@
           next: { mode: "train", min: "25 min", how: "Midosuji subway line from Umeda to Namba, no change", walk: "Not walkable" }, nearby: [["grand-front", 7]] },
         { time: "8:00 PM", place: "namba", title: "Dinner in Namba", nearby: [["hozenji", 5], ["dotonbori", 4]] }
       ] },
-    { id: "wed28", tab: "Wed 28", title: "Wednesday, April 28", theme: "Daruma temple and a waterfall", hero: "katsuoji",
+    { id: "wed28", tab: "Wed 28", title: "Wednesday, April 28", theme: "Temple and waterfall day", hero: "katsuoji",
       stops: [
         { time: "8:45 AM", place: "namba", title: "Leave Namba",
           next: { mode: "bus", min: "1 h 15 min", how: "Midosuji line to Minoh-Kayano, no change, then bus 30 to Katsuo-ji. Weekday buses run about once an hour", walk: "Not walkable" } },
@@ -123,7 +123,7 @@
           next: { mode: "train", min: "50 min", how: "Hankyu to Osaka-Umeda, one change, then the Midosuji line to Namba", walk: "Not walkable" } },
         { time: "Evening", place: "namba", title: "Free evening in Namba", nearby: [["round1", 3], ["hozenji", 5]] }
       ] },
-    { id: "thu29", tab: "Thu 29", title: "Thursday, April 29", theme: "Retro Osaka", hero: "shinsekai",
+    { id: "thu29", tab: "Thu 29", title: "Thursday, April 29", theme: "Retro Osaka day", hero: "shinsekai",
       alert: "Golden Week starts today, so expect crowds. This day stays easy.",
       stops: [
         { time: "11:00 AM", place: "shitennoji", title: "Shitenno-ji", detail: "From Namba, about 20 min by subway.",
@@ -134,18 +134,18 @@
           next: { mode: "walk", min: "19 min", how: "South-east past the zoo", walk: "Walkable" }, nearby: [["denden", 12]] },
         { time: "4:30 PM", place: "harukas", title: "Abeno Harukas, if you want a view", detail: "Skip it if you went up in Umeda on Tuesday." }
       ] },
-    { id: "fri30", tab: "Fri 30", title: "Friday, April 30", theme: "Open day, last night in Osaka", hero: "hoshi-buranko",
-      alert: "Left open on purpose. Swap in anything from Osaka ideas, or rest.",
+    { id: "fri30", tab: "Fri 30", title: "Friday, April 30", theme: "Free day", hero: "hoshi-buranko",
+      alert: "Pick anything from Osaka ideas, or rest.",
       stops: [
         { time: "9:30 AM", place: "namba", title: "Slow start",
           next: { mode: "train", min: "1 h 45 min", how: "Keihan line to Kisaichi, then about 40 min on foot, partly uphill. The bridge closes at 4:30 PM", walk: "Not walkable" } },
-        { time: "12:00 PM", place: "hoshi-buranko", title: "Hoshi no Buranko footbridge", undecided: "Only one option for this day. Wear real shoes and bring lunch.",
+        { time: "12:00 PM", place: "hoshi-buranko", title: "Hoshi no Buranko footbridge", detail: "Wear real shoes and bring lunch.",
           next: { mode: "train", min: "1 h 45 min", leave: "2:00 PM", how: "Same way back", walk: "Not walkable" } },
         { time: "7:00 PM", place: "dotonbori", title: "Last dinner in Dotonbori", detail: "Pack tonight. The train to Tokyo leaves at about 10:30 AM.", nearby: [["hozenji", 3], ["shinsaibashi", 6]] }
       ] }
   ],
   lists: [
-    { id: "ideas", tab: "Ideas", title: "Spare ideas for Osaka", theme: "Good for the open Friday", hero: "kobe-harbor",
+    { id: "ideas", tab: "Ideas", title: "Spare ideas for Osaka", theme: "Good for the free Friday", hero: "kobe-harbor",
       groups: [{ title: "Half a day or more", items: [{ place: "kobe-harbor", title: "Kobe" }, { place: "ikoma" }, { place: "kaiyukan" }, { place: "sumiyoshi" }] }] }
   ]
 });
