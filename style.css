@@ -4,6 +4,9 @@
   /* Color rule: city colors (--accent, set per stop, pin or day) mark only places. Every control, link and selection uses --key, which never changes. */
   --accent: #0a62c4; --key: #c23b22; --key-wash: #f8e7e4;
   --now: var(--key); --amber: #8a4b00; --amber-wash: #fff1d6; --link: var(--key);
+  /* Time of day on the alternatives lists: a label color and its pale wash. */
+  --all: #48484f; --all-wash: #e9e9ef; --day: var(--amber); --day-wash: var(--amber-wash);
+  --noon: #a3430f; --noon-wash: #fde4d2; --dusk: #7b3a86; --dusk-wash: #f3e3f6; --night: #2c3d73; --night-wash: #e2e7f6;
   /* Motion: --quick for color and fades, --move with --spring for anything that moves. */
   --quick: .25s; --move: .45s;
   --spring: cubic-bezier(.2, .9, .3, 1);
@@ -51,6 +54,12 @@ h1 { font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.022
 .sign .kind { font-size: 17px; font-weight: 600; color: var(--ink); margin-top: 4px; }
 .note { background: #fff; border-radius: 16px; padding: 12px 16px; font-size: 15px; margin-bottom: 14px; }
 h3 { font-size: 20px; letter-spacing: -.015em; margin: 22px 4px 10px; }
+.when { --tag: var(--all); --tag-wash: var(--all-wash); display: flex; align-items: center; gap: 10px; }
+.when.t-day { --tag: var(--day); --tag-wash: var(--day-wash); } .when.t-noon { --tag: var(--noon); --tag-wash: var(--noon-wash); } .when.t-dusk { --tag: var(--dusk); --tag-wash: var(--dusk-wash); } .when.t-night { --tag: var(--night); --tag-wash: var(--night-wash); }
+.when span { display: inline-flex; align-items: center; gap: 7px; padding: 4px 13px 4px 10px; border-radius: 15px; background: var(--tag-wash); color: var(--tag); font-size: 16px; font-weight: 700; letter-spacing: 0; }
+.when span::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--tag); }
+.when small { font-size: 13px; font-weight: 500; color: var(--soft); letter-spacing: 0; }
+.fit { display: block; font-size: 13px; color: var(--soft); line-height: 1.38; margin-top: 3px; } .fit + .fit { margin-top: 2px; }
 .plain { margin: 14px 4px; font-size: 15px; color: var(--soft); }
 .small { font-size: 15px; color: var(--soft); }
 .time { display: block; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
@@ -92,11 +101,6 @@ figure { margin: 0 0 12px; } figcaption { font-size: 12px; color: var(--soft); m
 .collage button { min-height: 0; min-width: 0; overflow: hidden; background: #d8d8dd; cursor: zoom-in; } .collage button:first-child, .collage.n2 button { grid-row: span 2; } .collage.n1 button { grid-column: span 2; }
 .collage img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--move) var(--spring); } .collage button:hover img { transform: scale(1.05); } .collage button:focus-visible { outline-offset: -4px; }
 .alts summary { display: flex; gap: 10px; font-weight: 600; font-size: 15px; padding: 11px 0; margin: -3px 0; color: var(--key); }
-.near { scrollbar-width: none; display: flex; gap: 10px; overflow-x: auto; margin: 0 -14px; padding: 4px 14px 8px; scroll-snap-type: x proximity; scroll-padding: 14px; } .alts[open] .near button { animation: rise var(--move) var(--spring) backwards; } .near button:nth-child(2) { animation-delay: .04s !important; } .near button:nth-child(3) { animation-delay: .08s !important; } .near button:nth-child(4) { animation-delay: .12s !important; }
-@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
-.near button { flex: 0 0 160px; scroll-snap-align: start; background: #fff; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgb(0 0 0 / .08); }
-.near img { width: 100%; height: 92px; object-fit: cover; display: block; background: #d8d8dd; }
-.near span { padding: 0 12px; font-size: 13px; color: var(--soft); line-height: 1.38; } .near .n { padding-top: 8px; font-size: 15px; font-weight: 600; color: var(--ink); } .near .m { color: var(--accent); font-weight: 600; padding-bottom: 11px; margin-top: auto; }
 .more .small a + a { margin-left: 18px; }
 .shops ul { list-style: none; margin: 0 0 6px; padding: 0; } .shops li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.38; } .shops li:first-child { border-top: 0; } .shops li b { display: block; font-weight: 600; } .shops li span { color: var(--soft); }
 
@@ -180,7 +184,7 @@ figure { margin: 0 0 12px; } figcaption { font-size: 12px; color: var(--soft); m
   #viewer::backdrop { background: #000; } #viewer[open] { background: #000; animation: fade var(--quick); }
   /* The plan fades out behind the switch. */
   #app::after { content: ""; position: absolute; z-index: 14; left: 0; right: 0; bottom: 0; height: calc(var(--foot) + 76px); background: linear-gradient(to top, var(--ground) 35%, rgb(242 242 247 / 0)); pointer-events: none; transition: opacity var(--quick); } #app[data-show=map]::after { opacity: 0; }
-  #card { overflow: hidden; } #cleg { white-space: nowrap; } #cleg b { overflow: hidden; text-overflow: ellipsis; } .alts { scroll-margin-top: 8px; }
+  #card { overflow: hidden; } #cleg { white-space: nowrap; } #cleg b { overflow: hidden; text-overflow: ellipsis; }
   /* Smaller pins, so a full day stays readable. The invisible ring keeps them easy to tap. */
   .pin { min-width: 27px; height: 27px; padding: 0 6px; border-width: 2px; font-size: 13px; } .pin.on { min-width: 36px; height: 36px; font-size: 16px; } .pin::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
   .pin.small { min-width: 18px; width: 18px; height: 18px; } .pin.small::after { inset: -13px; } .pin.small.on { min-width: 28px; width: 28px; height: 28px; background: #1d1d1f; }

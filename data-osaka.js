@@ -74,30 +74,30 @@
     { id: "sun25", tab: "Sun 25", title: "Sunday, April 25", theme: "Easy day in Namba", hero: "namba-yasaka",
       stops: [
         { time: "10:30 AM", place: "kuromon", title: "Late breakfast at Kuromon Market", detail: "Some stalls close on Sundays. Friday, April 30 is the better morning if you want a certain shop.",
-          next: { mode: "walk", min: "8 min", how: "South along Sakaisuji", walk: "Walkable" }, nearby: [["doguyasuji", 6]] },
+          next: { mode: "walk", min: "8 min", how: "South along Sakaisuji", walk: "Walkable" } },
         { time: "12:00 PM", place: "denden", title: "Den Den Town",
-          next: { mode: "walk", min: "15 min", how: "West, under the train tracks", walk: "Walkable" }, nearby: [["doguyasuji", 8]] },
+          next: { mode: "walk", min: "15 min", how: "West, under the train tracks", walk: "Walkable" } },
         { time: "2:00 PM", place: "namba-yasaka", title: "Namba Yasaka Shrine", detail: "Closes at about 5:00 PM.",
           next: { mode: "walk", min: "20 min", how: "North through Namba", walk: "Walkable" } },
         { time: "3:00 PM", place: "shinsaibashi", title: "Shopping in Shinsaibashi", detail: "Rest at the hotel after this.",
-          next: { mode: "walk", min: "11 min", how: "Back south, past the canal", walk: "Walkable" }, nearby: [["amerikamura", 4], ["hozenji", 8]] },
-        { time: "8:00 PM", place: "round1", title: "Round1 with everyone", detail: "Spo-Cha, arcade or bowling. Check the hours for that night.", nearby: [["hozenji", 3], ["dotonbori", 5]] }
+          next: { mode: "walk", min: "11 min", how: "Back south, past the canal", walk: "Walkable" } },
+        { time: "8:00 PM", place: "round1", title: "Round1 with everyone", detail: "Spo-Cha, arcade or bowling. Check the hours for that night." }
       ] },
     { id: "mon26", tab: "Mon 26", title: "Monday, April 26", theme: "Nara day trip", hero: "nara-park",
       stops: [
         { time: "9:00 AM", place: "namba", title: "Leave Namba",
           next: { mode: "train", min: "40 min", how: "Kintetsu line from Osaka-Namba to Kintetsu Nara, no change", walk: "Not walkable" } },
         { time: "9:45 AM", place: "nara-station", title: "Arrive in Nara",
-          next: { mode: "walk", min: "16 min", how: "East, uphill into the park", walk: "Walkable" }, nearby: [["kofukuji", 7]] },
+          next: { mode: "walk", min: "16 min", how: "East, uphill into the park", walk: "Walkable" } },
         { time: "10:15 AM", place: "nara-park", title: "Deer in Nara Park",
-          next: { mode: "walk", min: "8 min", how: "North through the great gate", walk: "Walkable" }, nearby: [["kofukuji", 14]] },
+          next: { mode: "walk", min: "8 min", how: "North through the great gate", walk: "Walkable" } },
         { time: "11:15 AM", place: "todaiji", title: "Todai-ji and the Great Buddha", detail: "Hall open 7:30 AM to 5:30 PM in April.",
           next: { mode: "walk", min: "8 min", how: "Up the stone lane behind the hall", walk: "Walkable" } },
         { time: "12:30 PM", place: "nigatsudo", title: "View from Nigatsu-do", detail: "Lunch at one of the small places on the way down.",
           next: { mode: "walk", min: "15 min", how: "South along the edge of the forest", walk: "Walkable" } },
         { time: "2:00 PM", place: "kasuga", title: "Kasuga Taisha",
           next: { mode: "walk", min: "29 min", how: "Down through the park and past the pond", walk: "Walkable" } },
-        { time: "3:30 PM", place: "naramachi", title: "Coffee in Naramachi", detail: "Back in Namba by about 6:00 PM: walk to Kintetsu Nara, then the same train.", nearby: [["kofukuji", 11]] }
+        { time: "3:30 PM", place: "naramachi", title: "Coffee in Naramachi", detail: "Back in Namba by about 6:00 PM: walk to Kintetsu Nara, then the same train." }
       ] },
     { id: "tue27", tab: "Tue 27", title: "Tuesday, April 27", theme: "Castle and city day", hero: "osaka-castle",
       stops: [
@@ -106,10 +106,10 @@
         { time: "12:45 PM", place: "tenjinbashi", title: "Lunch along Tenjinbashi-suji",
           next: { mode: "walk", min: "17 min", how: "North through the arcade, then west", walk: "Walkable" } },
         { time: "3:00 PM", place: "nakazakicho", title: "Coffee in Nakazakicho",
-          next: { mode: "walk", min: "22 min", leave: "4:45 PM", how: "West, past Osaka Station", walk: "Walkable" }, nearby: [["grand-front", 17]] },
+          next: { mode: "walk", min: "22 min", leave: "4:45 PM", how: "West, past Osaka Station", walk: "Walkable" } },
         { time: "5:30 PM", place: "umeda-sky", title: "Sunset from Umeda Sky Building", detail: "Sunset is about 6:40 PM. Open until 10:30 PM.",
-          next: { mode: "train", min: "25 min", how: "Midosuji subway line from Umeda to Namba, no change", walk: "Not walkable" }, nearby: [["grand-front", 7]] },
-        { time: "8:00 PM", place: "namba", title: "Dinner in Namba", nearby: [["hozenji", 5], ["dotonbori", 4]] }
+          next: { mode: "train", min: "25 min", how: "Midosuji subway line from Umeda to Namba, no change", walk: "Not walkable" } },
+        { time: "8:00 PM", place: "namba", title: "Dinner in Namba" }
       ] },
     { id: "wed28", tab: "Wed 28", title: "Wednesday, April 28", theme: "Temple and waterfall day", hero: "katsuoji",
       stops: [
@@ -121,7 +121,7 @@
           next: { mode: "walk", min: "35 min", how: "Easy paved path down through the forest, with snack stalls", walk: "Walkable" } },
         { time: "2:15 PM", place: "minoh-station", title: "Late lunch by Minoh Station",
           next: { mode: "train", min: "50 min", how: "Hankyu to Osaka-Umeda, one change, then the Midosuji line to Namba", walk: "Not walkable" } },
-        { time: "Evening", place: "namba", title: "Free evening in Namba", nearby: [["round1", 3], ["hozenji", 5]] }
+        { time: "Evening", place: "namba", title: "Free evening in Namba" }
       ] },
     { id: "thu29", tab: "Thu 29", title: "Thursday, April 29", theme: "Retro Osaka day", hero: "shinsekai",
       alert: "Golden Week starts today, so expect crowds. This day stays easy.",
@@ -131,21 +131,41 @@
         { time: "12:30 PM", place: "shinsekai", title: "Fried skewers in Shinsekai",
           next: { mode: "walk", min: "3 min", how: "It is right there", walk: "Walkable" } },
         { time: "2:00 PM", place: "tsutenkaku", title: "Tsutenkaku",
-          next: { mode: "walk", min: "19 min", how: "South-east past the zoo", walk: "Walkable" }, nearby: [["denden", 12]] },
+          next: { mode: "walk", min: "19 min", how: "South-east past the zoo", walk: "Walkable" } },
         { time: "4:30 PM", place: "harukas", title: "Abeno Harukas, if you want a view", detail: "Skip it if you went up in Umeda on Tuesday." }
       ] },
     { id: "fri30", tab: "Fri 30", title: "Friday, April 30", theme: "Free day", hero: "hoshi-buranko",
-      alert: "Pick anything from Osaka ideas, or rest.",
+      alert: "Pick anything from Osaka alternatives, or rest.",
       stops: [
         { time: "9:30 AM", place: "namba", title: "Slow start",
           next: { mode: "train", min: "1 h 45 min", how: "Keihan line to Kisaichi, then about 40 min on foot, partly uphill. The bridge closes at 4:30 PM", walk: "Not walkable" } },
         { time: "12:00 PM", place: "hoshi-buranko", title: "Hoshi no Buranko footbridge", detail: "Wear real shoes and bring lunch.",
           next: { mode: "train", min: "1 h 45 min", leave: "2:00 PM", how: "Same way back", walk: "Not walkable" } },
-        { time: "7:00 PM", place: "dotonbori", title: "Last dinner in Dotonbori", detail: "Pack tonight. The train to Tokyo leaves at about 10:30 AM.", nearby: [["hozenji", 3], ["shinsaibashi", 6]] }
+        { time: "7:00 PM", place: "dotonbori", title: "Last dinner in Dotonbori", detail: "Pack tonight. The train to Tokyo leaves at about 10:30 AM." }
       ] }
   ],
   lists: [
-    { id: "ideas", tab: "Ideas", title: "Spare ideas for Osaka", theme: "Good for the free Friday", hero: "kobe-harbor",
-      groups: [{ title: "Half a day or more", items: [{ place: "kobe-harbor", title: "Kobe" }, { place: "ikoma" }, { place: "kaiyukan" }, { place: "sumiyoshi" }] }] }
+    { id: "alts", tab: "Alternatives", title: "Osaka alternatives", theme: "Places close to the plan, by time of day", hero: "kobe-harbor",
+      groups: [
+        { when: "all", title: "All day", items: [
+          { place: "kobe-harbor", title: "Kobe", near: ["Good for the free day, Fri 30. Half a day or more"] },
+          { place: "ikoma", near: ["Good for the free day, Fri 30. Half a day or more"] } ] },
+        { when: "day", title: "Daytime", items: [
+          { place: "kaiyukan", near: ["Good for the free day, Fri 30. Half a day or more"] },
+          { place: "sumiyoshi", near: ["Good for the free day, Fri 30. Half a day or more"] },
+          { place: "kuromon", near: ["Near the Namba check-in, Sat 24, 8 min walk"] },
+          { place: "doguyasuji", near: ["Near the Namba check-in, Sat 24, 5 min walk", "Near Kuromon Market, Sun 25, 6 min walk", "Near Den Den Town, Sun 25, 8 min walk"] },
+          { place: "kofukuji", near: ["Near Kintetsu Nara Station, Mon 26, 7 min walk", "Near the deer in Nara Park, Mon 26, 14 min walk", "Near coffee in Naramachi, Mon 26, 11 min walk"] } ] },
+        { when: "noon", title: "Afternoon", items: [
+          { place: "shinsaibashi", near: ["Near dinner in Dotonbori, Sat 24 and Fri 30, 6 min walk"] },
+          { place: "amerikamura", near: ["Near Shinsaibashi shopping, Sun 25, 4 min walk"] },
+          { place: "denden", near: ["Near Tsutenkaku, Thu 29, 12 min walk"] },
+          { place: "grand-front", near: ["Near coffee in Nakazakicho, Tue 27, 17 min walk", "Near Umeda Sky Building, Tue 27, 7 min walk"] } ] },
+        { when: "dusk", title: "Evening", items: [
+          { place: "dotonbori", near: ["Near Round1, Sun 25, 5 min walk", "Near dinner in Namba, Tue 27, 4 min walk"] },
+          { place: "hozenji", near: ["Near Shinsaibashi shopping, Sun 25, 8 min walk", "Near Round1, Sun 25, 3 min walk", "Near dinner in Namba, Tue 27, 5 min walk", "Near the free evening in Namba, Wed 28, 5 min walk", "Near the last dinner in Dotonbori, Fri 30, 3 min walk"] } ] },
+        { when: "night", title: "Night", items: [
+          { place: "round1", near: ["Near Hozenji Yokocho, Sat 24, 3 min walk", "Near the Saturday night out, Sat 24, 14 min walk", "Near the free evening in Namba, Wed 28, 3 min walk"] } ] }
+      ] }
   ]
 });

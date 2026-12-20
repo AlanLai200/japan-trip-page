@@ -13,8 +13,7 @@
   cities.forEach((c) => Object.keys(c.places).forEach((id) => { owner[id] ??= c; }));
   const pages = [HOME, ...cities.flatMap((c) => [...c.days, ...c.lists].map((v) => ({ key: `${c.id}-${v.id}`, city: c, view: v })))];
   const dayPages = pages.filter((p) => !p.view || p.view.stops);
-  let page = HOME, city = null, view = null, selected = null, altOpen = false;
-  let peek = null; // Phone: the alternative shown on the stop card, as a place in the stop's "nearby" list.
+  let page = HOME, city = null, view = null, selected = null;
 
   const ICONS = {
     walk: "M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7",
@@ -89,7 +88,7 @@
   showCredits(false); // Folded at first: Alan does not want a visible photo credit.
   info.addEventListener("click", () => showCredits(credits.hidden));
   document.addEventListener("pointerdown", (e) => { if (!e.target.closest("#info, .leaflet-control-attribution")) showCredits(false); });
-  const lines = L.layerGroup().addTo(map), nearPins = L.layerGroup().addTo(map), pins = L.layerGroup().addTo(map);
+  const lines = L.layerGroup().addTo(map), pins = L.layerGroup().addTo(map);
   const place = (id) => places[id];
   const shots = (id) => photos[place(id).photo || id] || [];
   const isDay = () => !!view?.stops;
@@ -113,7 +112,7 @@
   }
 
   function drawMap(move = true, refit = false) {
-    map.closePopup(); pins.clearLayers(); nearPins.clearLayers(); lines.clearLayers();
+    map.closePopup(); pins.clearLayers(); lines.clearLayers();
     if (!view) return drawTripMap(move);
     const list = items(), here = new Map();
     // Stops at the same spot share one pin, such as "2, 7".
@@ -135,12 +134,6 @@
     if (sel) {
       pts = [place(sel.place).at];
       if (isDay() && list[selected + 1]) pts.push(place(list[selected + 1].place).at); // Show where the day goes next.
-      // Leave room for the alternatives now, so opening them never moves the map.
-      (sel.nearby || []).forEach(([id, min, note], i) => {
-        pts.push(place(id).at);
-        if (altOpen && !here.has(id)) nearMarker(id, min, note, i);
-      });
-      if (peek !== null) pts = [place(sel.place).at, place(sel.nearby[peek][0]).at];
     }
     if (move) frame(pts, !!sel && !refit);
   }
@@ -170,11 +163,6 @@
     }
     map.fitBounds(b, { paddingTopLeft: [side, top], paddingBottomRight: [side, low], maxZoom: 16, animate: !!calm && !still.matches, duration: .45 });
   }
-  function nearMarker(id, min, note, i) {
-    return pin(place(id).at, "", i === peek ? "small on" : "small", place(id).name, i === peek ? 900 : 500)
-      .on("click", () => (phone.matches ? peekAt(i) : openPopup(id, walkText(min, note)))).addTo(nearPins);
-  }
-  const walkText = (min, note) => note ? `Walk: ${note}` : `${min} min walk`;
 
   // ---------- agenda ----------
   const img = (id) => shots(id).length ? `<img src="${esc(shots(id)[0].src)}" alt="" loading="lazy">` : "<span></span>";
@@ -187,13 +175,11 @@
   const link = (href, text, cls = "") => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
   function stopHtml(s, i, all) {
     const on = i === selected, n = s.next, p = place(s.place);
-    const alts = !s.nearby?.length ? "" : `<details class="alts"${altOpen ? " open" : ""}><summary>Alternatives (${s.nearby.length})</summary><div class="near">${s.nearby.map(([id, min, note]) =>
-      `<button type="button" data-near="${id}" data-min="${min}" data-note="${esc(note)}">${img(id)}<span class="n">${esc(place(id).name)}</span><span>${esc(place(id).about)}</span><span class="m">${esc(walkText(min, note))}</span></button>`).join("")}</div></details>`;
     const shops = !s.shops?.length ? "" : `<details class="alts shops"><summary>Shops (${s.shops.length})</summary><ul>${s.shops.map(([name, text]) => `<li><b>${esc(name)}</b><span>${esc(text)}</span></li>`).join("")}</ul></details>`;
     const more = !on ? "" : `<div class="more">${figure(s.place)}
       ${s.undecided ? `<p class="warn">${esc(s.undecided)}</p>` : ""}${s.detail ? `<p class="key">${esc(s.detail)}</p>` : ""}
       <p>${s.title.includes(p.name) ? "" : `<b>${esc(p.name)}.</b> `}${esc(p.story || p.about)}</p>
-      <p class="small">${ONMAP}${link(spot(s.place), "Open in Google Maps")}${p.site ? link(p.site, "Website") : ""}</p>${shops}${alts}</div>`;
+      <p class="small">${ONMAP}${link(spot(s.place), "Open in Google Maps")}${p.site ? link(p.site, "Website") : ""}</p>${shops}</div>`;
     const leg = !n ? "" : `<div class="leg ${n.mode}"><details><summary>${icon(n.mode)}<b>${MODES[n.mode]}, ${esc(n.min)}</b>${n.leave ? ` <span>leave ${esc(n.leave)}</span>` : ""}</summary><p>${n.to ? `To ${esc(n.to.name)}. ` : ""}${esc(n.how)}. ${esc(n.walk)}.</p></details>${link(route(s.place, n, all[i + 1]?.place), "Directions")}</div>`;
     return `<section class="stop ${on ? "on" : ""} ${n ? n.mode : "last"}" data-i="${i}" style="--accent:${owner[s.place].color}"><div class="row" role="button" tabindex="0" aria-expanded="${on}">
       ${badge(s.place, i)}<span><span class="time">${esc(s.time)}</span><span class="name">${esc(s.title)}</span>${s.undecided ? '<span class="tag">Undecided</span>' : ""}</span>${img(s.place)}</div>${more}${leg}</section>`;
@@ -243,9 +229,9 @@
     let k = 0;
     return `${hero(view.hero)}<div class="sign" style="${colors(page)}"><p class="city">${esc(cityText(page))}</p><h1>${esc(view.title)}</h1><p class="kind">${esc(view.theme)}</p></div>${view.flight === undefined ? "" : `<div class="flight">${flight(trip.flights[view.flight])}</div>`}${view.alert ? `<p class="note">${esc(view.alert)}</p>` : ""}` + (isDay()
       ? `<div class="list">${view.stops.map(stopHtml).join("")}</div>`
-      : view.groups.map((g) => `<h3>${esc(g.title)}</h3><div class="list">` + g.items.map((it) => {
-          const i = k++, p = place(it.place), on = i === selected;
-          return `<section class="stop last ${on ? "on" : ""}" data-i="${i}" style="--accent:${owner[it.place].color}"><div class="row" role="button" tabindex="0" aria-expanded="${on}">${badge(it.place, i)}<span><span class="name">${esc(it.title || p.name)}</span><span class="time">${it.min ? `${it.min} min walk from Shijo` : esc(p.about)}</span></span>${img(it.place)}</div>
+      : view.groups.map((g) => `<h3 class="when t-${esc(g.when || "all")}"><span>${esc(g.title)}</span><small>${g.items.length} ${g.items.length === 1 ? "place" : "places"}</small></h3><div class="list">` + g.items.map((it) => {
+          const i = k++, p = place(it.place), on = i === selected, near = it.near || [];
+          return `<section class="stop last ${on ? "on" : ""}" data-i="${i}" style="--accent:${owner[it.place].color}"><div class="row" role="button" tabindex="0" aria-expanded="${on}">${badge(it.place, i)}<span><span class="name">${esc(it.title || p.name)}</span>${near.length ? near.map((x) => `<span class="fit">${esc(x)}</span>`).join("") : `<span class="time">${esc(p.about)}</span>`}</span>${img(it.place)}</div>
             ${on ? `<div class="more">${figure(it.place)}<p>${esc(p.story || p.about)}${it.text ? " " + esc(it.text) : ""}</p><p class="small">${ONMAP}${link(spot(it.place), "Open in Google Maps")}</p></div>` : ""}</section>`;
         }).join("") + "</div>").join("") + (view.foot ? `<p class="plain">${esc(view.foot)}</p>` : ""));
   }
@@ -287,37 +273,26 @@
   }
 
   // ---------- phone: the stop card on the map ----------
-  // Shows the trip, the day, a stop, or one of the stop's alternatives. New content slides in from the side it lies on.
+  // Shows the trip, the day or a stop. New content slides in from the side it lies on.
   let cardAt = null;
   function drawCard() {
-    const list = items(), now = list[selected], near = now?.nearby || [], alt = near[peek], leg = now?.next;
+    const list = items(), now = list[selected], leg = now?.next;
     const face = now ? now.place : view ? view.hero : "chureito";
     $("card").style.setProperty("--accent", owner[now ? now.place : face]?.color || ""); // The travel icon takes the stop's city.
     const text = (time, name) => `<span><span class="time">${esc(time)}</span><span class="name">${esc(name)}</span></span>`;
-    if (alt) {
-      const [id, min, note] = alt;
-      $("cmain").innerHTML = img(id).replace("<img ", `<img data-photo="${id}" data-n="0" `) + text(near.length > 1 ? `Alternative ${peek + 1} of ${near.length}` : "Alternative", place(id).name);
-      $("cleg").innerHTML = `${icon("walk")}<b>${esc(walkText(min, note))}</b>${place(id).site ? link(place(id).site, "Website") : link(spot(id), "Google Maps")}`;
-    } else {
-      $("cmain").innerHTML = img(face) + (now ? text(`${selected + 1} of ${list.length}${now.time ? `, ${now.time}` : ""}`, now.title || place(now.place).name) : view ? text(view.title, view.theme) : text(trip.dates, trip.title));
-      $("cleg").innerHTML = leg ? `${icon(leg.mode)}<b>${MODES[leg.mode]}, ${esc(leg.min)}</b>${link(route(now.place, leg, list[selected + 1]?.place), "Directions")}` : now ? `<span></span>${link(spot(now.place), "Open in Google Maps")}` : `<span>${esc($("where").textContent)} with the right arrow</span>`;
-    }
-    $("cprev").disabled = !alt && $("prev").disabled; $("cnext").disabled = alt ? peek === near.length - 1 : $("next").disabled;
-    $("cprev").setAttribute("aria-label", !alt ? "Previous stop" : peek ? "Previous alternative" : "Back to the stop");
-    $("cnext").setAttribute("aria-label", alt ? "Next alternative" : $("next").getAttribute("aria-label"));
-    const was = cardAt; cardAt = pages.indexOf(page) * 100 + (selected ?? -1) + (alt ? (peek + 1) / 100 : 0);
+    $("cmain").innerHTML = img(face) + (now ? text(`${selected + 1} of ${list.length}${now.time ? `, ${now.time}` : ""}`, now.title || place(now.place).name) : view ? text(view.title, view.theme) : text(trip.dates, trip.title));
+    $("cleg").innerHTML = leg ? `${icon(leg.mode)}<b>${MODES[leg.mode]}, ${esc(leg.min)}</b>${link(route(now.place, leg, list[selected + 1]?.place), "Directions")}` : now ? `<span></span>${link(spot(now.place), "Open in Google Maps")}` : `<span>${esc($("where").textContent)} with the right arrow</span>`;
+    $("cprev").disabled = $("prev").disabled; $("cnext").disabled = $("next").disabled;
+    $("cprev").setAttribute("aria-label", "Previous stop");
+    $("cnext").setAttribute("aria-label", $("next").getAttribute("aria-label"));
+    const was = cardAt; cardAt = pages.indexOf(page) * 100 + (selected ?? -1);
     if (was !== null && was !== cardAt && phone.matches && !still.matches) ["cmain", "cleg"].forEach((id) =>
       $(id).animate([{ opacity: 0, transform: `translateX(${Math.sign(cardAt - was) * 36}px)` }, { opacity: 1, transform: "none" }], { duration: MOVE, easing: SPRING }));
-  }
-  function peekAt(i, instant) {
-    peek = i < 0 ? null : i;
-    drawCard(); drawMap(true, instant);
   }
 
   function select(i, fromMap) {
     const find = () => $("content").querySelector(`[data-i="${i}"]`), top = find()?.getBoundingClientRect().top;
     selected = i === selected && !fromMap ? null : i;
-    altOpen = false; peek = null;
     drawPanel(); drawMap();
     const el = find();
     // Closing the stop above must not make the list jump, so hold this one in place and then glide.
@@ -328,13 +303,14 @@
     el.scrollIntoView({ block: "start", behavior: still.matches ? "auto" : "smooth" });
   }
   const jump = (i) => select(i, true);
-  const MOVED = { "osaka-sat24": "kyoto-sat24" }; // Old links to the Osaka half of that day.
+  // Old links: the Osaka half of Sat 24, and the idea and evening lists that became one alternatives list per city.
+  const MOVED = { "osaka-sat24": "kyoto-sat24", "tokyo-ideas": "tokyo-alts", "kyoto-ideas": "kyoto-alts", "kyoto-evenings": "kyoto-alts", "osaka-ideas": "osaka-alts" };
   function go(key, push = true) {
     const was = pages.indexOf(page);
     page = pages.find((p) => p.key === (MOVED[key] || key)) || HOME;
     city = page.city || null; view = page.view || null;
     const way = Math.sign(pages.indexOf(page) - was);
-    selected = null; altOpen = false; peek = null; thumbAt = null;
+    selected = null; thumbAt = null;
     document.documentElement.style.setProperty("--accent", city?.color || "#0a62c4");
     document.title = view ? `${view.tab}, ${cityText(page)}` : trip.title;
     if (push && location.hash.slice(1) !== page.key) history.pushState(null, "", `#${page.key}`);
@@ -371,15 +347,6 @@
   });
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-go-page]"); if (b) go(b.dataset.goPage); });
   $("content").addEventListener("click", (e) => {
-    const near = e.target.closest("[data-near]");
-    if (near) {
-      const { near: id, min, note } = near.dataset;
-      // On a phone the stop card shows it. The map is still covered, so it moves without an animation.
-      if (phone.matches) { peekAt([...near.parentNode.children].indexOf(near), true); show("map"); return; }
-      frame([place(items()[selected].place).at, place(id).at], true);
-      openPopup(id, walkText(min, note));
-      return;
-    }
     const b = e.target.closest(".row");
     // A drag or long press that selects title text must not also open or close the stop.
     if (b && !(getSelection().toString().trim() && b.contains(getSelection().anchorNode))) select(+b.closest("[data-i]").dataset.i);
@@ -389,13 +356,6 @@
     if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("row")) { e.preventDefault(); select(+e.target.closest("[data-i]").dataset.i); }
   });
   $("content").addEventListener("change", (e) => { if (e.target.dataset.tick) { ticks.set(e.target.dataset.tick, e.target.checked); countLeft(); } });
-  // Alternatives appear on the map only while their list is open. "toggle" does not bubble, so listen on the way down.
-  $("content").addEventListener("toggle", (e) => {
-    if (!e.target.classList.contains("alts") || e.target.open === altOpen) return;
-    altOpen = e.target.open;
-    if (!altOpen && peek !== null) { peek = null; drawCard(); }
-    drawMap(false);
-  }, true);
 
   // ---------- phone: switch between the plan and the map ----------
   function show(which) {
@@ -403,7 +363,7 @@
     document.querySelectorAll("#dock button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.show === which));
     $("panel").inert = phone.matches && which !== "plan";
     $("mapwrap").inert = phone.matches && which !== "map";
-    if (phone.matches && which === "plan" && selected !== null) $("content").querySelector(`[data-i="${selected}"]${peek === null ? "" : " .alts"}`)?.scrollIntoView({ block: "start" });
+    if (phone.matches && which === "plan" && selected !== null) $("content").querySelector(`[data-i="${selected}"]`)?.scrollIntoView({ block: "start" });
   }
   // On a phone the day bar sits above both views, so days can be changed from the map too.
   function arrange() {
@@ -411,12 +371,12 @@
     show(app.dataset.show || "plan");
   }
   // Folding, unfolding or turning the phone: lay out first, then place the map once, without an animation.
-  const relayout = () => { peek = null; drawCard(); arrange(); loadShare(); drawMap(true, true); };
+  const relayout = () => { drawCard(); arrange(); loadShare(); drawMap(true, true); };
   phone.addEventListener("change", relayout);
   document.addEventListener("click", (e) => { const b = e.target.closest("button[data-show]"); if (b) show(b.dataset.show); });
-  $("cprev").addEventListener("click", () => (peek === null ? $("prev").click() : peekAt(peek - 1)));
-  $("cnext").addEventListener("click", () => (peek === null ? $("next").click() : peekAt(peek + 1)));
-  $("cmain").addEventListener("click", (e) => { if (!e.target.closest("[data-photo]")) show("plan"); }); // The photo of an alternative opens large instead.
+  $("cprev").addEventListener("click", () => $("prev").click());
+  $("cnext").addEventListener("click", () => $("next").click());
+  $("cmain").addEventListener("click", (e) => { if (!e.target.closest("[data-photo]")) show("plan"); }); // A photo opens large instead.
   // The card follows the finger, then the next one slides in.
   let swipe = null;
   const drag = (x) => ["cmain", "cleg"].forEach((id) => { $(id).style.transform = x ? `translateX(${x}px)` : ""; $(id).style.opacity = x ? 1 - Math.abs(x) / 160 : ""; });

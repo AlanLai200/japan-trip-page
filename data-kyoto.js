@@ -7,7 +7,9 @@
 //   about: one short line. story: the longer description shown when a stop is open.
 // days > stops: what happens, in order. "place" points to a key in places.
 //   next: how to get to the following stop. mode is "walk", "train", "bus" or "taxi".
-//   nearby, shown as "Alternatives": [place, walking minutes, optional note]
+// lists: one "Alternatives" list per city. groups go All day, Daytime, Afternoon, Evening, Night;
+//   "when" is all, day, noon, dusk or night and colors the heading. An item has place, optional title and text,
+//   and near: lines saying which day and stop it fits, with the walk or ride from there.
 //   undecided: true marks the stop and gives it a dashed pin.
 (window.TRIP_CITIES = window.TRIP_CITIES || []).push({
   id: "kyoto",
@@ -113,28 +115,20 @@
         { time: "8:30 AM", place: "shinagawa", title: "Bullet train to Kyoto", detail: "Sit on the right side for Mt Fuji, seat E.",
           next: { mode: "train", min: "2 h 15 min", how: "Nozomi to Kyoto, no change", walk: "Not walkable" } },
         { time: "10:45 AM", place: "kyoto-station", title: "Arrive in Kyoto",
-          next: { mode: "train", min: "15 min", how: "Subway Karasuma line to Shijo", walk: "Walkable, but 30 min with bags" },
-          nearby: [["kyoto-tower", 2], ["higashi-honganji", 11], ["shoseien", 13]] },
+          next: { mode: "train", min: "15 min", how: "Subway Karasuma line to Shijo", walk: "Walkable, but 30 min with bags" } },
         { time: "11:15 AM", place: "shijo", title: "Drop bags, then lunch around Shijo",
-          next: { mode: "train", min: "45 min", leave: "12:30 PM", how: "Hankyu from Karasuma, change at Katsura, then walk from Arashiyama Station", walk: "Not walkable, over 2 hours" },
-          nearby: [["pokemon", 3], ["daimaru", 4], ["rokkakudo", 7], ["nishiki", 8]] },
+          next: { mode: "train", min: "45 min", leave: "12:30 PM", how: "Hankyu from Karasuma, change at Katsura, then walk from Arashiyama Station", walk: "Not walkable, over 2 hours" } },
         { time: "1:15 PM", place: "monkey-park", title: "Arashiyama Monkey Park Iwatayama", detail: "Includes the climb up. Last entry is about 4:00 PM.",
-          next: { mode: "walk", min: "15 to 20 min", leave: "2:45 PM", how: "From the park gate at the bottom of the hill, over the bridge. From the top, 27 min", walk: "Walkable" },
-          nearby: [["horinji", 17], ["kimono-forest", 19]] },
+          next: { mode: "walk", min: "15 to 20 min", leave: "2:45 PM", how: "From the park gate at the bottom of the hill, over the bridge. From the top, 27 min", walk: "Walkable" } },
         { time: "3:05 PM", place: "bamboo", title: "Chikurin no Komichi", detail: "30 to 40 minutes.",
-          next: { mode: "walk", min: "5 min", how: "Tenryu-ji is right beside the bamboo", walk: "Walkable" },
-          nearby: [["nonomiya", 3], ["okochi", 5], ["kameyama", 6], ["jojakkoji", 10]] },
+          next: { mode: "walk", min: "5 min", how: "Tenryu-ji is right beside the bamboo", walk: "Walkable" } },
         { time: "3:45 PM", place: "tenryuji", title: "Tenryu-ji or other temples", detail: "Last entry at Tenryu-ji is 4:50 PM.",
-          next: { mode: "walk", min: "11 min", how: "Down the main street to the river", walk: "Walkable" },
-          nearby: [["nonomiya", 5], ["okochi", 6], ["kameyama", 8], ["kimono-forest", 9]] },
+          next: { mode: "walk", min: "11 min", how: "Down the main street to the river", walk: "Walkable" } },
         { time: "After that", place: "togetsukyo", title: "Togetsukyo Bridge",
-          next: { mode: "train", min: "30 min", leave: "5:00 PM", how: "Hankyu from Arashiyama, change at Katsura, to Karasuma", walk: "Not walkable, almost 2 hours" },
-          nearby: [["kimono-forest", 5], ["horinji", 7], ["kameyama", 11]] },
+          next: { mode: "train", min: "30 min", leave: "5:00 PM", how: "Hankyu from Arashiyama, change at Katsura, to Karasuma", walk: "Not walkable, almost 2 hours" } },
         { time: "5:30 PM", place: "shijo", title: "Back at Shijo",
-          next: { mode: "walk", min: "16 min", how: "East along Shijo street", walk: "Walkable" },
-          nearby: [["pokemon", 3], ["daimaru", 4], ["nintendo", 9], ["teramachi", 12]] },
-        { time: "6:30 PM", place: "pontocho", title: "Dinner in Pontocho",
-          nearby: [["kiyamachi", 1], ["kamo-river", 5], ["shirakawa", 9], ["yasaka", 13]] }
+          next: { mode: "walk", min: "16 min", how: "East along Shijo street", walk: "Walkable" } },
+        { time: "6:30 PM", place: "pontocho", title: "Dinner in Pontocho" }
       ]
     },
     {
@@ -143,82 +137,95 @@
         { time: "6:20 AM", place: "shijo", title: "Leave the hotel",
           next: { mode: "train", min: "40 min", how: "Walk or ride to Gion-Shijo, then Keihan local train to Fushimi-Inari, 10 min on the train", walk: "Not walkable, 1 h 10 min" } },
         { time: "7:00 AM", place: "inari", title: "Fushimi Inari Taisha", detail: "In normal clothes. Quietest before 8:00 AM.",
-          next: { mode: "walk", min: "6 min", how: "Back toward the train stations", walk: "Walkable" },
-          nearby: [["sekihoji", 6], ["tofukuji", 18], ["yotsutsuji", 35, "uphill, 30 to 40 min"]] },
+          next: { mode: "walk", min: "6 min", how: "Back toward the train stations", walk: "Walkable" } },
         { time: "9:00 AM", place: "kimono", title: "Kimono, or a slow breakfast",
           detail: "Kimono here: fitting at 9:00 AM, walk the lower gates, return it by 11:15 AM. Shops: MOCOMOCO (pinned), First and Ookini. Other choice: rent in Higashiyama at 10:00 AM and wear it around Kiyomizu-dera.",
-          next: { mode: "train", min: "30 min", how: "Keihan from Fushimi-Inari to Gion-Shijo, then walk west", walk: "Not walkable, 1 hour" },
-          nearby: [["sekihoji", 12], ["tofukuji", 19]] },
+          next: { mode: "train", min: "30 min", how: "Keihan from Fushimi-Inari to Gion-Shijo, then walk west", walk: "Not walkable, 1 hour" } },
         { time: "12:00 PM", place: "nishiki", title: "Nishiki Market for lunch", detail: "Many stalls close at 5:00 to 6:00 PM.",
-          next: { mode: "taxi", min: "10 to 15 min", how: "Taxi, then a short uphill walk. More in traffic", walk: "Walkable, but 37 min and uphill" },
-          nearby: [["nishiki-tenmangu", 2], ["teramachi", 3], ["nintendo", 5], ["rokkakudo", 10]] },
+          next: { mode: "taxi", min: "10 to 15 min", how: "Taxi, then a short uphill walk. More in traffic", walk: "Walkable, but 37 min and uphill" } },
         { time: "2:00 PM", place: "kiyomizu", title: "Kiyomizu-dera", detail: "Open 6:00 AM to about 6:00 PM.",
-          next: { mode: "walk", min: "9 min", how: "Downhill on stone lanes and steps", walk: "Walkable" },
-          nearby: [["yasaka-pagoda", 14], ["koshindo", 15], ["kodaiji", 17]] },
+          next: { mode: "walk", min: "9 min", how: "Downhill on stone lanes and steps", walk: "Walkable" } },
         { time: "After that", place: "sannenzaka", title: "Sannenzaka and Ninenzaka",
-          next: { mode: "walk", min: "15 min", how: "Through Ninenzaka, then west into Gion", walk: "Walkable" },
-          nearby: [["ninenzaka", 3], ["yasaka-pagoda", 5], ["koshindo", 6], ["kodaiji", 8]] },
+          next: { mode: "walk", min: "15 min", how: "Through Ninenzaka, then west into Gion", walk: "Walkable" } },
         { time: "5:30 PM", place: "hanamikoji", title: "Hanamikoji, Gion",
-          next: { mode: "walk", min: "7 min", how: "North across Shijo street", walk: "Walkable" },
-          nearby: [["kenninji", 4], ["yasaka", 8], ["kamo-river", 8], ["maruyama", 12]] },
+          next: { mode: "walk", min: "7 min", how: "North across Shijo street", walk: "Walkable" } },
         { time: "After that", place: "shirakawa", title: "Gion Shirakawa",
-          next: { mode: "walk", min: "11 min", how: "Over the river to Kiyamachi. No walk needed if you eat in Gion", walk: "Walkable" },
-          nearby: [["kamo-river", 6], ["yasaka", 7], ["pontocho", 9]] },
-        { time: "7:00 PM", place: "kiyamachi", title: "Dinner in Gion or Kiyamachi", detail: "The pin shows Kiyamachi.",
-          nearby: [["pontocho", 1], ["kamo-river", 5], ["shinkyogoku", 6]] }
+          next: { mode: "walk", min: "11 min", how: "Over the river to Kiyamachi. No walk needed if you eat in Gion", walk: "Walkable" } },
+        { time: "7:00 PM", place: "kiyamachi", title: "Dinner in Gion or Kiyamachi", detail: "The pin shows Kiyamachi." }
       ]
     },
     {
       id: "sat24", tab: "Sat 24", title: "Saturday, April 24", theme: "Tea ceremony, then on to Osaka", hero: "shirakawa", travel: ["kyoto", "osaka"],
       stops: [
         { time: "9:30 AM", place: "shijo", title: "Check out, leave bags",
-          next: { mode: "walk", min: "20 min", how: "Only if the tea ceremony is in Gion. Depends on the place you pick", walk: "Walkable" },
-          nearby: [["daimaru", 4], ["rokkakudo", 7], ["bukkoji", 8], ["nishiki", 8]] },
+          next: { mode: "walk", min: "20 min", how: "Only if the tea ceremony is in Gion. Depends on the place you pick", walk: "Walkable" } },
         { time: "10:30 AM", place: "gion-area", title: "Tea ceremony", detail: "45 to 90 minutes.",
-          next: { mode: "walk", min: "13 min", how: "West over the river. Depends on the places you pick", walk: "Walkable" },
-          nearby: [["yasaka", 5], ["shirakawa", 3], ["kenninji", 6]] },
+          next: { mode: "walk", min: "13 min", how: "West over the river. Depends on the places you pick", walk: "Walkable" } },
         { time: "12:30 PM", place: "lunch-area", title: "Lunch", 
-          next: { mode: "walk", min: "10 min", how: "West along Shijo street", walk: "Walkable" },
-          nearby: [["nishiki-tenmangu", 1], ["teramachi", 2], ["nintendo", 4], ["takashimaya", 4]] },
-        { time: "1:30 PM", place: "shijo", title: "Pick up bags and leave for Osaka", detail: "Any time after lunch works. Leaving early means a rest before Saturday night in Osaka. If you want more Kyoto first, see the ideas tab for Nanzen-ji and the Philosopher's Path.",
-          next: { mode: "train", min: "1 h 10 min", how: "Hankyu from Karasuma to Osaka-Umeda, 40 to 45 min, then the Midosuji subway to Namba", walk: "Not walkable" },
-          nearby: [["pokemon", 3], ["daimaru", 4], ["nishiki", 8], ["teramachi", 12]] },
+          next: { mode: "walk", min: "10 min", how: "West along Shijo street", walk: "Walkable" } },
+        { time: "1:30 PM", place: "shijo", title: "Pick up bags and leave for Osaka", detail: "Any time after lunch works. Leaving early means a rest before Saturday night in Osaka. For more Kyoto first, Nanzen-ji and the Philosopher's Path are in Kyoto alternatives.",
+          next: { mode: "train", min: "1 h 10 min", how: "Hankyu from Karasuma to Osaka-Umeda, 40 to 45 min, then the Midosuji subway to Namba", walk: "Not walkable" } },
         { time: "3:00 PM", place: "namba", title: "Check in, rest",
-          next: { mode: "walk", min: "4 min", how: "North to the canal", walk: "Walkable" }, nearby: [["doguyasuji", 5], ["kuromon", 8]] },
+          next: { mode: "walk", min: "4 min", how: "North to the canal", walk: "Walkable" } },
         { time: "6:30 PM", place: "dotonbori", title: "Dinner in Dotonbori", detail: "Street food also works.",
-          next: { mode: "walk", min: "3 min", how: "One block south, behind the neon", walk: "Walkable" }, nearby: [["shinsaibashi", 6]] },
+          next: { mode: "walk", min: "3 min", how: "One block south, behind the neon", walk: "Walkable" } },
         { time: "8:00 PM", place: "hozenji", title: "Hozenji Yokocho",
-          next: { mode: "walk", min: "11 min", how: "Over the canal and west", walk: "Walkable" }, nearby: [["round1", 3]] },
-        { time: "9:30 PM", place: "amerikamura", title: "Saturday night out", detail: "Bring your passport as ID.", nearby: [["round1", 14]] }
+          next: { mode: "walk", min: "11 min", how: "Over the canal and west", walk: "Walkable" } },
+        { time: "9:30 PM", place: "amerikamura", title: "Saturday night out", detail: "Bring your passport as ID." }
       ]
     }
   ],
 
   lists: [
     {
-      id: "evenings", tab: "Evenings", title: "Evenings around Shijo", theme: "Walking times start from Shijo Karasuma", hero: "pontocho",
+      id: "alts", tab: "Alternatives", title: "Kyoto alternatives", theme: "Places close to the plan, by time of day", hero: "nanzenji",
       groups: [
-        { title: "Before 8:00 PM", items: [
-          { place: "teramachi", min: 12 }, { place: "shinkyogoku", min: 12 }, { place: "daimaru", min: 4 },
-          { place: "takashimaya", min: 10 }, { place: "nintendo", min: 9 }, { place: "pokemon", min: 3 } ] },
-        { title: "After 8:00 PM", items: [
-          { place: "yasaka", min: 23 }, { place: "kamo-river", min: 14 }, { place: "kiyamachi", min: 16 },
-          { place: "pontocho", min: 16 }, { place: "arcade", min: 14 } ] }
-      ],
-      foot: "Also possible: the hotel bath, if the hotel you choose has one."
-    },
-    {
-      id: "ideas", tab: "Ideas", title: "Ideas to look at", theme: "More places worth a look", hero: "nanzenji",
-      groups: [
-        { title: "Still deciding", items: [
-          { place: "hanamikoji", title: "Hanamikoji at dusk", text: "Already penciled in for Friday at 5:30 PM." },
-          { place: "miyako-odori", title: "Miyako Odori, the Gion geiko dance", text: "April 1 to 30, at 12:30, 2:30 and 4:30 PM. 1 hour. Tickets go on sale January 6, 2027 at 10:00 AM Japan time (January 5, 8:00 PM Eastern). No refunds." },
-          { place: "philosophers-path", title: "Philosopher's Path", text: "Fits Saturday after lunch. 17 min on foot from Nanzen-ji." },
-          { place: "ginkakuji", title: "Ginkaku-ji", text: "At the north end of the Philosopher's Path, 11 min from the middle of it." },
-          { place: "nanzenji", title: "Nanzen-ji", text: "Fits Saturday after lunch. 50 min on foot from Shijo, so take a train or taxi." },
+        { when: "day", title: "Daytime", items: [
+          { place: "kyoto-tower", near: ["Near the arrival at Kyoto Station, Thu 22, 2 min walk"] },
+          { place: "higashi-honganji", near: ["Near the arrival at Kyoto Station, Thu 22, 11 min walk"] },
+          { place: "shoseien", near: ["Near the arrival at Kyoto Station, Thu 22, 13 min walk"] },
+          { place: "nishiki", near: ["Near lunch around Shijo, Thu 22, 8 min walk", "Near check-out and bag pick-up at Shijo, Sat 24, 8 min walk"] },
+          { place: "nishiki-tenmangu", near: ["Near Nishiki Market lunch, Fri 23, 2 min walk", "Near lunch in the Teramachi area, Sat 24, 1 min walk"] },
+          { place: "rokkakudo", near: ["Near lunch around Shijo, Thu 22, 7 min walk", "Near Nishiki Market lunch, Fri 23, 10 min walk", "Near check-out at Shijo, Sat 24, 7 min walk"] },
+          { place: "bukkoji", near: ["Near check-out at Shijo, Sat 24, 8 min walk"] },
+          { place: "horinji", near: ["Near the Monkey Park, Thu 22, 17 min walk", "Near Togetsukyo Bridge, Thu 22, 7 min walk"] },
+          { place: "nonomiya", near: ["Near Chikurin no Komichi, Thu 22, 3 min walk", "Near Tenryu-ji, Thu 22, 5 min walk"] },
+          { place: "okochi", title: "Okochi Sanso villa", text: "5 min from Chikurin no Komichi.", near: ["Near Chikurin no Komichi, Thu 22, 5 min walk", "Near Tenryu-ji, Thu 22, 6 min walk"] },
+          { place: "kameyama", near: ["Near Chikurin no Komichi, Thu 22, 6 min walk", "Near Tenryu-ji, Thu 22, 8 min walk", "Near Togetsukyo Bridge, Thu 22, 11 min walk"] },
+          { place: "jojakkoji", near: ["Near Chikurin no Komichi, Thu 22, 10 min walk"] },
+          { place: "sekihoji", near: ["Near Fushimi Inari, Fri 23, 6 min walk", "Near the kimono shops, Fri 23, 12 min walk"] },
+          { place: "tofukuji", near: ["Near Fushimi Inari, Fri 23, 18 min walk", "Near the kimono shops, Fri 23, 19 min walk"] },
+          { place: "yotsutsuji", near: ["Near Fushimi Inari, Fri 23, 30 to 40 min walk uphill"] },
+          { place: "yasaka-pagoda", near: ["Near Kiyomizu-dera, Fri 23, 14 min walk", "Near Sannenzaka and Ninenzaka, Fri 23, 5 min walk"] },
+          { place: "koshindo", near: ["Near Kiyomizu-dera, Fri 23, 15 min walk", "Near Sannenzaka and Ninenzaka, Fri 23, 6 min walk"] },
+          { place: "kodaiji", near: ["Near Kiyomizu-dera, Fri 23, 17 min walk", "Near Sannenzaka and Ninenzaka, Fri 23, 8 min walk"] },
+          { place: "ninenzaka", near: ["Near Sannenzaka, Fri 23, 3 min walk"] },
+          { place: "kenninji", near: ["Near Hanamikoji, Fri 23, 4 min walk", "Near the tea ceremony, Sat 24, 6 min walk"] },
+          { place: "maruyama", near: ["Near Hanamikoji, Fri 23, 12 min walk"] },
+          { place: "nanzenji", title: "Nanzen-ji", text: "50 min on foot from Shijo, so take a train or taxi.", near: ["Fits Sat 24 after lunch"] },
           { place: "suirokaku", title: "Suirokaku, the brick aqueduct", text: "Inside Nanzen-ji, 3 min from the main gate." },
-          { place: "okochi", title: "Okochi Sanso villa", text: "Fits Thursday. 5 min from Chikurin no Komichi." } ] }
-      ]
+          { place: "philosophers-path", title: "Philosopher's Path", text: "17 min on foot from Nanzen-ji.", near: ["Fits Sat 24 after lunch"] },
+          { place: "ginkakuji", title: "Ginkaku-ji", text: "At the north end of the Philosopher's Path, 11 min from the middle of it." } ] },
+        { when: "noon", title: "Afternoon", items: [
+          { place: "miyako-odori", title: "Miyako Odori, the Gion geiko dance", text: "April 1 to 30, at 12:30, 2:30 and 4:30 PM. 1 hour. Tickets go on sale January 6, 2027 at 10:00 AM Japan time (January 5, 8:00 PM Eastern). No refunds." },
+          { place: "pokemon", near: ["Near lunch and the 5:30 PM stop at Shijo, Thu 22, 3 min walk", "Near bag pick-up at Shijo, Sat 24, 3 min walk", "Any evening before 8:00 PM, 3 min walk from Shijo Karasuma"] },
+          { place: "daimaru", near: ["Near lunch and the 5:30 PM stop at Shijo, Thu 22, 4 min walk", "Near check-out and bag pick-up at Shijo, Sat 24, 4 min walk", "Any evening before 8:00 PM, 4 min walk from Shijo Karasuma"] },
+          { place: "nintendo", near: ["Near the 5:30 PM stop at Shijo, Thu 22, 9 min walk", "Near Nishiki Market lunch, Fri 23, 5 min walk", "Near lunch in the Teramachi area, Sat 24, 4 min walk", "Any evening before 8:00 PM, 9 min walk from Shijo Karasuma"] },
+          { place: "takashimaya", near: ["Near lunch in the Teramachi area, Sat 24, 4 min walk", "Any evening before 8:00 PM, 10 min walk from Shijo Karasuma"] },
+          { place: "teramachi", near: ["Near the 5:30 PM stop at Shijo, Thu 22, 12 min walk", "Near Nishiki Market lunch, Fri 23, 3 min walk", "Near lunch in the Teramachi area, Sat 24, 2 min walk", "Near bag pick-up at Shijo, Sat 24, 12 min walk", "Any evening before 8:00 PM, 12 min walk from Shijo Karasuma"] },
+          { place: "shinkyogoku", near: ["Near dinner in Kiyamachi, Fri 23, 6 min walk", "Any evening before 8:00 PM, 12 min walk from Shijo Karasuma"] } ] },
+        { when: "dusk", title: "Evening", items: [
+          { place: "hanamikoji", title: "Hanamikoji at dusk", text: "Part of Fri 23 at 5:30 PM." },
+          { place: "shirakawa", near: ["Near dinner in Pontocho, Thu 22, 9 min walk", "Near the tea ceremony, Sat 24, 3 min walk"] },
+          { place: "kimono-forest", near: ["Near the Monkey Park, Thu 22, 19 min walk", "Near Tenryu-ji, Thu 22, 9 min walk", "Near Togetsukyo Bridge, Thu 22, 5 min walk"] },
+          { place: "kamo-river", near: ["Near dinner in Pontocho, Thu 22, 5 min walk", "Near Hanamikoji, Fri 23, 8 min walk", "Near Gion Shirakawa, Fri 23, 6 min walk", "Near dinner in Kiyamachi, Fri 23, 5 min walk", "Any evening after 8:00 PM, 14 min walk from Shijo Karasuma"] },
+          { place: "yasaka", near: ["Near dinner in Pontocho, Thu 22, 13 min walk", "Near Hanamikoji, Fri 23, 8 min walk", "Near Gion Shirakawa, Fri 23, 7 min walk", "Near the tea ceremony, Sat 24, 5 min walk", "Any evening after 8:00 PM, 23 min walk from Shijo Karasuma"] },
+          { place: "pontocho", near: ["Near Gion Shirakawa, Fri 23, 9 min walk", "Near dinner in Kiyamachi, Fri 23, 1 min walk", "Any evening after 8:00 PM, 16 min walk from Shijo Karasuma"] } ] },
+        { when: "night", title: "Night", items: [
+          { place: "kiyamachi", near: ["Near dinner in Pontocho, Thu 22, 1 min walk", "Any evening after 8:00 PM, 16 min walk from Shijo Karasuma"] },
+          { place: "arcade", near: ["Any evening after 8:00 PM, 14 min walk from Shijo Karasuma"] } ] }
+      ],
+      foot: "Also possible on any evening: the hotel bath, where the hotel has one."
     }
   ]
 });
