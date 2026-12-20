@@ -100,7 +100,7 @@
 
   const collage = (id) => shots(id).length ? `<div class="collage n${Math.min(shots(id).length, 3)}">${shots(id).slice(0, 3).map((f, i) => `<button type="button" data-photo="${id}" data-n="${i}" aria-label="Enlarge photo ${i + 1} of ${esc(place(id).name)}"><img src="${esc(f.src)}" alt=""></button>`).join("")}</div>` : "";
   function popup(id, extra) {
-    return `${collage(id)}<b>${esc(place(id).name)}</b><span class="long"><br>${esc(place(id).about)}</span><br>${extra ? `${esc(extra)}. ` : ""}<a href="${esc(spot(id))}" target="_blank" rel="noopener">Open in Google Maps</a>`;
+    return `${collage(id)}<b>${esc(place(id).name)}</b><span class="long"><br>${esc(place(id).about)}</span><br>${extra ? `${esc(extra)}. ` : ""}<a href="${esc(spot(id))}" target="_blank" rel="noopener">Open in Google Maps</a>${place(id).site ? ` · <a href="${esc(place(id).site)}" target="_blank" rel="noopener">Website</a>` : ""}`;
   }
   // Phone: space at the bottom of the map taken by the stop card and the Plan/Map switch.
   const covered = () => $("mapwrap").clientHeight - $("card").offsetTop;
@@ -188,10 +188,11 @@
     const on = i === selected, n = s.next, p = place(s.place);
     const alts = !s.nearby?.length ? "" : `<details class="alts"${altOpen ? " open" : ""}><summary>Alternatives (${s.nearby.length})</summary><div class="near">${s.nearby.map(([id, min, note]) =>
       `<button type="button" data-near="${id}" data-min="${min}" data-note="${esc(note)}">${img(id)}<span class="n">${esc(place(id).name)}</span><span>${esc(place(id).about)}</span><span class="m">${esc(walkText(min, note))}</span></button>`).join("")}</div></details>`;
+    const shops = !s.shops?.length ? "" : `<details class="alts shops"><summary>Shops (${s.shops.length})</summary><ul>${s.shops.map(([name, text]) => `<li><b>${esc(name)}</b><span>${esc(text)}</span></li>`).join("")}</ul></details>`;
     const more = !on ? "" : `<div class="more">${figure(s.place)}
       ${s.undecided ? `<p class="warn">${esc(s.undecided)}</p>` : ""}${s.detail ? `<p class="key">${esc(s.detail)}</p>` : ""}
       <p>${s.title.includes(p.name) ? "" : `<b>${esc(p.name)}.</b> `}${esc(p.story || p.about)}</p>
-      <p class="small">${ONMAP}${link(spot(s.place), "Open in Google Maps")}</p>${alts}</div>`;
+      <p class="small">${ONMAP}${link(spot(s.place), "Open in Google Maps")}${p.site ? link(p.site, "Website") : ""}</p>${shops}${alts}</div>`;
     const leg = !n ? "" : `<div class="leg ${n.mode}"><details><summary>${icon(n.mode)}<b>${MODES[n.mode]}, ${esc(n.min)}</b>${n.leave ? ` <span>leave ${esc(n.leave)}</span>` : ""}</summary><p>${n.to ? `To ${esc(n.to.name)}. ` : ""}${esc(n.how)}. ${esc(n.walk)}.</p></details>${link(route(s.place, n, all[i + 1]?.place), "Directions")}</div>`;
     return `<section class="stop ${on ? "on" : ""} ${n ? n.mode : "last"}" data-i="${i}" style="--accent:${owner[s.place].color}"><button class="row" type="button" aria-expanded="${on}">
       ${badge(s.place, i)}<span><span class="time">${esc(s.time)}</span><span class="name">${esc(s.title)}</span>${s.undecided ? '<span class="tag">Undecided</span>' : ""}</span>${img(s.place)}</button>${more}${leg}</section>`;
@@ -295,7 +296,7 @@
     if (alt) {
       const [id, min, note] = alt;
       $("cmain").innerHTML = img(id).replace("<img ", `<img data-photo="${id}" data-n="0" `) + text(near.length > 1 ? `Alternative ${peek + 1} of ${near.length}` : "Alternative", place(id).name);
-      $("cleg").innerHTML = `${icon("walk")}<b>${esc(walkText(min, note))}</b>${link(spot(id), "Google Maps")}`;
+      $("cleg").innerHTML = `${icon("walk")}<b>${esc(walkText(min, note))}</b>${place(id).site ? link(place(id).site, "Website") : link(spot(id), "Google Maps")}`;
     } else {
       $("cmain").innerHTML = img(face) + (now ? text(`${selected + 1} of ${list.length}${now.time ? `, ${now.time}` : ""}`, now.title || place(now.place).name) : view ? text(view.title, view.theme) : text(trip.dates, trip.title));
       $("cleg").innerHTML = leg ? `${icon(leg.mode)}<b>${MODES[leg.mode]}, ${esc(leg.min)}</b>${link(route(now.place, leg, list[selected + 1]?.place), "Directions")}` : now ? `<span></span>${link(spot(now.place), "Open in Google Maps")}` : `<span>${esc($("where").textContent)} with the right arrow</span>`;
