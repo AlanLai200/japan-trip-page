@@ -108,17 +108,19 @@
             next: { mode: "walk", min: "9 min", how: "Back under the tracks and east", walk: "Walkable" }, nearby: [["kabukicho", 6], ["tocho", 13]] },
           { time: "Late night", place: "golden-gai", title: "Golden Gai", detail: "For a late drink.", nearby: [["hanazono", 2], ["kabukicho", 8]] }
         ] },
-      { id: "sat17", tab: "Sat 17", title: "Saturday, April 17", theme: "Shrine and fashion day", hero: "meiji-jingu",
+      { id: "sat17", tab: "Sat 17", title: "Saturday, April 17", theme: "Shrine, fashion and Shibuya day", hero: "meiji-jingu",
         stops: [
           { time: "9:30 AM", place: "meiji-jingu", title: "Meiji Jingu", detail: "From Shinjuku, take the Yamanote line two stops to Harajuku.",
             next: { mode: "walk", min: "16 min", how: "Back out past Harajuku Station", walk: "Walkable" }, nearby: [["yoyogi", 24]] },
           { time: "11:00 AM", place: "takeshita", title: "Takeshita Street",
             next: { mode: "walk", min: "9 min", how: "South across the main avenue", walk: "Walkable" }, nearby: [["yoyogi", 18]] },
           { time: "12:30 PM", place: "cat-street", title: "Lunch around Cat Street", detail: "Omotesando, Aoyama and the Nezu Museum are close by. Open Alternatives to see them.",
-            next: { mode: "train", min: "15 min", leave: "2:15 PM", how: "Fukutoshin line from Meiji-jingumae to Shinjuku-sanchome, then a short walk", walk: "Walkable, but 35 min" }, nearby: [["omotesando", 6], ["aoyama", 16], ["nezu", 20], ["miyashita", 8]] },
-          { time: "2:30 PM", place: "gyoen", title: "Shinjuku Gyoen", detail: "Last entry 5:30 PM in April.",
-            next: { mode: "walk", min: "16 min", leave: "6:00 PM", how: "North to Kabukicho", walk: "Walkable" }, nearby: [["hanazono", 8]] },
-          { time: "7:00 PM", place: "kabukicho", title: "Dinner around Kabukicho", nearby: [["golden-gai", 8], ["omoide", 6]] }
+            next: { mode: "walk", min: "8 min", leave: "2:00 PM", how: "South down Cat Street into Shibuya", walk: "Walkable" }, nearby: [["omotesando", 6], ["aoyama", 16], ["nezu", 20]] },
+          { time: "2:15 PM", place: "miyashita", title: "Miyashita Park",
+            next: { mode: "walk", min: "5 min", leave: "5:15 PM", how: "South along the tracks to the station", walk: "Walkable" }, nearby: [["parco", 6], ["gyoen", 0, "20 min by train, in Shinjuku. Last entry 5:30 PM"]] },
+          { time: "5:30 PM", place: "shibuya-crossing", title: "Shibuya Scramble Crossing",
+            next: { mode: "walk", min: "3 min", how: "Under the tracks", walk: "Walkable" } },
+          { time: "7:00 PM", place: "nonbei", title: "Dinner and a night out in Shibuya", nearby: [["kabukicho", 0, "15 min by train, near the hotel"], ["golden-gai", 0, "15 min by train, near the hotel"]] }
         ] },
       { id: "sun18", tab: "Sun 18", title: "Sunday, April 18", theme: "Mt Fuji day trip", hero: "chureito",
         stops: [
