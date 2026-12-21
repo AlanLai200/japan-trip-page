@@ -1240,6 +1240,16 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
   ],
+  "cat-display": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Big_calico_cat_at_Cross_Shinjuku_Vision_20211203-1.jpg/500px-Big_calico_cat_at_Cross_Shinjuku_Vision_20211203-1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Big_calico_cat_at_Cross_Shinjuku_Vision_20211203-1.jpg",
+      "focus": "50% 40%",
+      "by": "Suicasmo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
   "godzilla": [
     {
       "src": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Shinjuku-Toho-Geb%C3%A4ude_in_Tokio_03_%28cropped%29.jpg",

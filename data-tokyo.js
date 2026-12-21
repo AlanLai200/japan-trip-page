@@ -16,6 +16,8 @@
       site: "https://baseshop.onepiece-base.com/en" },
     "godzilla": { name: "Godzilla Head", ja: "ゴジラヘッド", area: "Shinjuku", at: [35.69536, 139.70203], about: "Life-size Godzilla on the Shinjuku Toho Building.",
       story: "A life-size Godzilla head looks over Kabukicho from a terrace high on the Shinjuku Toho Building. It is lit at night and easy to see from the street below." },
+    "cat-display": { name: "3D Cat Display", ja: "新宿東口の猫", area: "Shinjuku", at: [35.69268, 139.70082], about: "On the Cross Shinjuku building, across from the east exit. Runs until 1:00 AM.",
+      story: "A huge calico cat naps, stretches and meows on a curved screen above the plaza at the station's east exit. It plays at :00, :15, :30 and :45, with ads in between." },
     "kabukicho": { name: "Kabukicho", ja: "歌舞伎町", area: "Shinjuku", at: [35.69594, 139.70066], about: "Neon nightlife district. Ignore street touts.",
       story: "Tokyo's biggest nightlife district, with the red gate, the Godzilla head and a tower full of games and food. Walk past anyone who invites you into a bar." },
     "gyoen": { name: "Shinjuku Gyoen", ja: "新宿御苑", area: "Shinjuku", at: [35.6888, 139.7067], about: "Big calm garden. Closed Mondays.",
@@ -105,27 +107,31 @@
   cities.push({
     id: "tokyo", name: "Tokyo", dates: "Apr 16 to 22", nights: 6, order: 1, color: "#0a62c4", at: [35.6895, 139.7], places,
     days: [
-      { id: "thu15", tab: "Thu 15", title: "Thursday, April 15", theme: "Fly to Tokyo", hero: "dulles", route: "IAD → Tokyo", cell: "Fly out", flight: 0, focus: false,
+      { id: "thu15", tab: "Thu 15", title: "Thursday, April 15", theme: "Fly to Tokyo", hero: "dulles", route: "IAD → HND", cal: ["DC", "DC"], flight: 0, focus: false,
         sun: [{ name: "Washington", at: [38.953, -77.457], zone: "America/New_York" }],
         stops: [
-          { time: "About 9:30 AM", place: "dulles", photos: [], title: "Be at Washington Dulles", short: "Dulles", story: "",
-            steps: [["About 9:30 AM", "Check in and drop bags"], ["12:30 PM", "UA803 leaves"]],
-            next: { mode: "plane", min: "about 14 h 25 min", leave: "12:30 PM", how: "UA803, no change" } },
-          { time: "Fri 3:55 PM", zone: "Japan time", place: "haneda", photos: [], title: "Land at Tokyo Haneda", short: "Haneda", story: "" }
+          { time: "9:30 AM", place: "dulles", photos: [], title: "Arrive at IAD", where: "DC", emoji: "🛫", short: "IAD", story: "",
+            // steps: [from, to, emoji, what, note]. to: null is one moment.
+            steps: [["9:30 AM", "12:30 PM", "🧳", "Check in & Bag Drop"], ["12:30 PM", null, "🛫", "Depart IAD"]],
+            next: { mode: "plane", min: "14 h 25 min", leave: "12:30 PM", how: "UA803, no change" } },
+          { time: "Fri 3:55 PM", place: "haneda", photos: [], title: "Arrive at HND", where: "Tokyo", emoji: "🛬", short: "HND", story: "" }
         ] },
-      { id: "fri16", tab: "Fri 16", title: "Friday, April 16", theme: "Arrive in Japan | Explore Shinjuku", hero: "shinjuku", flight: 0,
+      { id: "fri16", tab: "Fri 16", title: "Friday, April 16", theme: "Arrive & Explore Shinjuku", hero: "shinjuku", flight: 0,
         // hub: where walking times start. walk: [meters, minutes] on foot, routed on OpenStreetMap.
-        hub: { name: "Shinjuku Station", at: [35.6901, 139.7006], walk: { omoide: [441, 6], godzilla: [735, 10], kabukicho: [818, 11], "golden-gai": [760, 10], hanazono: [855, 11], tocho: [1037, 14], "one-piece-base": [463, 6] } },
+        // The station stands in for the hotel: once it is booked, change at, name and walk here, and foot in the train below.
+        hub: { name: "Shinjuku Station", at: [35.6901, 139.7006], walk: { omoide: [441, 6], "cat-display": [348, 5], godzilla: [735, 10], kabukicho: [818, 11], "golden-gai": [760, 10], hanazono: [855, 11], tocho: [1037, 14], "one-piece-base": [463, 6] } },
         stops: [
-          { time: "3:55 PM", end: "5:45 PM", place: "haneda", photos: [], title: "Land at Haneda", short: "Land", story: "", guide: ["Terminal 3 map", "https://tokyo-haneda.com/en/flight/int/arr_step.html"],
-            steps: [["3:55 PM", "Land, then 10 to 20 min to get off the plane", 20], ["4:15 PM", "Immigration, about 60 min", 60], ["5:15 PM", "Bags and customs, about 30 min", 30], ["5:45 PM", "Keikyu gates", 0]],
-            next: { mode: "train", min: "40 min", leave: "5:50 PM", change: "7 min", arrive: "6:30 PM", how: "Keikyu line to Shinagawa, then the Yamanote line to Shinjuku",
-              ride: [["Keikyu Line", "#00A7DB", "Haneda Terminal 3", "Shinagawa", "13 min"], ["JR Yamanote Line", "#9ACD32", "Shinagawa", "Shibuya and Shinjuku", "20 min"]], off: "Shinjuku" } },
-          { time: "6:45 PM", place: "shinjuku", photos: [], title: "Check in - Shinjuku", short: "Check in", story: "",
-            next: { mode: "walk", min: "6 min", how: "Omoide Yokocho first, by the west exit. The rest is east of the tracks, 10 to 11 min from the station", walk: "Walkable" } },
-          { time: "7:30 PM", place: "shinjuku-night", title: "Explore Shinjuku", short: "Shinjuku",
+          { time: "3:55 PM", end: "5:45 PM", place: "haneda", photos: [], title: "Arrive at HND", where: "Tokyo", emoji: "🛬", short: "HND", story: "", guide: ["Terminal 3 Map", "https://tokyo-haneda.com/en/flight/int/arr_step.html"],
+            steps: [["3:55 PM", "4:15 PM", "🛬", "Exit Plane"], ["4:15 PM", "5:15 PM", "🛂", "Immigration"], ["5:15 PM", "5:45 PM", "🧳", "Bags & Customs"], ["5:45 PM", "5:50 PM", "🚉", "Keikyu Train Station", "Haneda Airport Terminal 3 Station"]],
+            // min is door to door: every ride, the change and foot, the walk to the hotel. The parts must add up.
+            next: { mode: "train", min: "55 min", leave: "5:50 PM", change: "7 min", foot: "15 min", arrive: "6:45 PM", how: "Keikyu line to Shinagawa, then the Yamanote line to Shinjuku",
+              ride: [["Keikyu Line", "#00A7DB", "Haneda Airport Terminal 3", "Shinagawa", "13 min"], ["JR Yamanote Line", "#9ACD32", "Shinagawa", "Shibuya and Shinjuku", "20 min"]], off: "Shinjuku" } },
+          { time: "6:45 PM", place: "shinjuku", photos: [], title: "Check in at Hotel", where: "Shinjuku", short: "Hotel", story: "",
+            next: { mode: "walk", min: "6 min", how: "To Omoide Yokocho first. The other places are 5 to 11 min away", walk: "Walkable" } },
+          { time: "7:30 PM", place: "shinjuku-night", title: "Dinner & Explore", where: "Shinjuku", emoji: "🏮", short: "Dinner",
             todo: [
               ["omoide", "Dinner at tiny grill counters by the tracks."],
+              ["cat-display", "Giant 3D cat on a curved screen, every 15 min."],
               ["godzilla", "Looks down from the Toho building."],
               ["kabukicho", "Neon nightlife streets. Ignore the touts."],
               ["golden-gai", "A late drink in one of the tiny bars."],
@@ -292,11 +298,11 @@
             next: { mode: "walk", min: "2 min", how: "Everything is close by", walk: "Walkable" } },
           { time: "7:30 PM", place: "shibuya", title: "Last dinner, then pack", short: "Dinner" }
         ] },
-      { id: "mon3", tab: "Mon 3", title: "Monday, May 3", theme: "Fly home day", hero: "haneda", flight: 1,
+      { id: "mon3", tab: "Mon 3", title: "Monday, May 3", theme: "Fly home day", hero: "haneda", route: "Tokyo → IAD", cal: ["tokyo2", "DC"], flight: 1,
         stops: [
           { time: "9:00 AM", place: "shibuya", title: "Breakfast and check out", short: "Check out",
             next: { mode: "train", min: "45 min", leave: "11:15 AM", how: "Yamanote line to Shinagawa, then the Keikyu line to Terminal 3", walk: "Not walkable" } },
-          { time: "12:00 PM", place: "haneda", title: "Haneda, Terminal 3", short: "Haneda", fixed: true, detail: "Tax refund first, then check in your bags. UA804 leaves at 3:45 PM and lands at Washington Dulles at 3:40 PM the same day." }
+          { time: "12:00 PM", place: "haneda", title: "Arrive at HND", where: "Terminal 3", emoji: "🛫", short: "HND", fixed: true, detail: "Tax refund first, then check in your bags. UA804 leaves at 3:45 PM and lands at IAD at 3:40 PM the same day." }
         ] }
     ],
     lists: []

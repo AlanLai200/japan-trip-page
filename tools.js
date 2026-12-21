@@ -15,12 +15,12 @@ window.TRIP_TOOLS = (() => {
     const n = Math.floor((to - way) / 5) * 5;
     return n > from ? n : null;
   }
-  // "3:55 to 5:45 PM", or "9:30 AM to 12:30 PM" across noon.
+  // "3:55 - 5:45 PM", or "9:30 AM - 12:30 PM" across noon.
   function range(s, next) {
     const a = minutes(s.time), b = end(s, next), z = s.zone ? ` | ${s.zone}` : "";
     if (b === null) return s.time + z;
     if (a === null) return `${s.time}, until ${clock(b)}${z}`;
-    return `${a < 720 === b < 720 ? s.time.replace(/ (AM|PM)$/, "") : s.time} to ${clock(b)}${z}`;
+    return `${a < 720 === b < 720 ? s.time.replace(/ (AM|PM)$/, "") : s.time} - ${clock(b)}${z}`;
   }
 
   // Sunrise and sunset, the NOAA solar equations. Two passes, so the sun's position is right for the moment itself.

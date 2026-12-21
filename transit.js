@@ -16,8 +16,8 @@ window.TRIP_TRANSIT = (map, gl, version) => {
     // Above every road and bridge, below the labels.
     const layers = gl.getStyle().layers.filter((l) => !l.id.startsWith("tr-")), under = layers[layers.findLastIndex((l) => l.type === "line") + 1]?.id, [casing, line, dot, name] = ids(city), round = { "line-cap": "round", "line-join": "round" };
     const width = (more) => ["interpolate", ["linear"], ["zoom"], 9, 1.2 + more, 12, 2.4 + more, 15, 4.5 + more];
-    gl.addLayer({ id: casing, type: "line", source: `tr-${city}`, layout: round, paint: { "line-color": "#fff", "line-width": width(2), "line-opacity": .8 } }, under);
-    gl.addLayer({ id: line, type: "line", source: `tr-${city}`, layout: round, paint: { "line-color": ["get", "color"], "line-width": width(0), "line-opacity": .85 } }, under);
+    gl.addLayer({ id: casing, type: "line", source: `tr-${city}`, layout: round, paint: { "line-color": "#fff", "line-width": width(2), "line-opacity": .4 } }, under);
+    gl.addLayer({ id: line, type: "line", source: `tr-${city}`, layout: round, paint: { "line-color": ["get", "color"], "line-width": width(0), "line-opacity": .45 } }, under);
     // Station marks come in when there is room for them, stations with more than one line first.
     gl.addLayer({ id: dot, type: "circle", source: `tr-${city}-st`, minzoom: 10.5, filter: ["any", [">=", ["zoom"], 11.5], ["==", ["get", "many"], 1]], paint: { "circle-color": "#fff", "circle-stroke-color": "#3a3a3c", "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 1.8, 13, 3.4, 16, 6], "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 11, 1, 14, 2] } }, under);
     gl.addLayer({ id: name, type: "symbol", source: `tr-${city}-st`, minzoom: 12.8, layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 11.5, "text-offset": [0, .75], "text-anchor": "top", "text-optional": true, "symbol-sort-key": ["-", 1, ["get", "many"]] }, paint: { "text-color": "#33333a", "text-halo-color": "#fff", "text-halo-width": 1.6 } });
