@@ -73,75 +73,75 @@
   days: [
     { id: "sun25", tab: "Sun 25", title: "Sunday, April 25", theme: "Easy day in Namba", hero: "namba-yasaka",
       stops: [
-        { time: "10:30 AM", place: "kuromon", title: "Late breakfast at Kuromon Market", detail: "Some stalls close on Sundays. Friday, April 30 is the better morning if you want a certain shop.",
+        { time: "10:30 AM", place: "kuromon", title: "Late breakfast at Kuromon Market", short: "Kuromon", detail: "Some stalls close on Sundays. Friday, April 30 is the better morning if you want a certain shop.",
           next: { mode: "walk", min: "8 min", how: "South along Sakaisuji", walk: "Walkable" } },
-        { time: "12:00 PM", place: "denden", title: "Den Den Town",
+        { time: "12:00 PM", place: "denden", title: "Den Den Town", short: "Den Den",
           next: { mode: "walk", min: "15 min", how: "West, under the train tracks", walk: "Walkable" } },
-        { time: "2:00 PM", place: "namba-yasaka", title: "Namba Yasaka Shrine", detail: "Closes at about 5:00 PM.",
+        { time: "2:00 PM", place: "namba-yasaka", title: "Namba Yasaka Shrine", short: "Yasaka", detail: "Closes at about 5:00 PM.",
           next: { mode: "walk", min: "20 min", how: "North through Namba", walk: "Walkable" } },
-        { time: "3:00 PM", place: "shinsaibashi", title: "Shopping in Shinsaibashi", detail: "Rest at the hotel after this.",
+        { time: "3:00 PM", place: "shinsaibashi", title: "Shopping in Shinsaibashi", short: "Shopping", detail: "Rest at the hotel after this.",
           next: { mode: "walk", min: "11 min", how: "Back south, past the canal", walk: "Walkable" } },
-        { time: "8:00 PM", place: "round1", title: "Round1 with everyone", detail: "Spo-Cha, arcade or bowling. Check the hours for that night." }
+        { time: "8:00 PM", place: "round1", title: "Round1 with everyone", short: "Round1", detail: "Spo-Cha, arcade or bowling. Check the hours for that night." }
       ] },
     { id: "mon26", tab: "Mon 26", title: "Monday, April 26", theme: "Nara day trip", hero: "nara-park",
       stops: [
-        { time: "9:00 AM", place: "namba", title: "Leave Namba",
+        { time: "9:00 AM", place: "namba", title: "Leave Namba", short: "Leave", photos: [], departs: true,
           next: { mode: "train", min: "40 min", how: "Kintetsu line from Osaka-Namba to Kintetsu Nara, no change", walk: "Not walkable" } },
-        { time: "9:45 AM", place: "nara-station", title: "Arrive in Nara",
+        { time: "9:45 AM", place: "nara-station", title: "Arrive in Nara", short: "Nara",
           next: { mode: "walk", min: "16 min", how: "East, uphill into the park", walk: "Walkable" } },
-        { time: "10:15 AM", place: "nara-park", title: "Deer in Nara Park",
+        { time: "10:15 AM", place: "nara-park", title: "Deer in Nara Park", short: "Deer",
           next: { mode: "walk", min: "8 min", how: "North through the great gate", walk: "Walkable" } },
-        { time: "11:15 AM", place: "todaiji", title: "Todai-ji and the Great Buddha", detail: "Hall open 7:30 AM to 5:30 PM in April.",
+        { time: "11:15 AM", place: "todaiji", title: "Todai-ji and the Great Buddha", short: "Todai-ji", detail: "Hall open 7:30 AM to 5:30 PM in April.",
           next: { mode: "walk", min: "8 min", how: "Up the stone lane behind the hall", walk: "Walkable" } },
-        { time: "12:30 PM", place: "nigatsudo", title: "View from Nigatsu-do", detail: "Lunch at one of the small places on the way down.",
+        { time: "12:30 PM", place: "nigatsudo", title: "View from Nigatsu-do", short: "Nigatsu-do", detail: "Lunch at one of the small places on the way down.",
           next: { mode: "walk", min: "15 min", how: "South along the edge of the forest", walk: "Walkable" } },
-        { time: "2:00 PM", place: "kasuga", title: "Kasuga Taisha",
+        { time: "2:00 PM", place: "kasuga", title: "Kasuga Taisha", short: "Kasuga",
           next: { mode: "walk", min: "29 min", how: "Down through the park and past the pond", walk: "Walkable" } },
-        { time: "3:30 PM", place: "naramachi", title: "Coffee in Naramachi", detail: "Back in Namba by about 6:00 PM: walk to Kintetsu Nara, then the same train." }
+        { time: "3:30 PM", place: "naramachi", title: "Coffee in Naramachi", short: "Naramachi", detail: "Back in Namba by about 6:00 PM: walk to Kintetsu Nara, then the same train." }
       ] },
     { id: "tue27", tab: "Tue 27", title: "Tuesday, April 27", theme: "Castle and city day", hero: "osaka-castle",
       stops: [
-        { time: "10:00 AM", place: "osaka-castle", title: "Osaka Castle", detail: "From Namba, about 25 min by subway and on foot.",
+        { time: "10:00 AM", place: "osaka-castle", title: "Osaka Castle", short: "Castle", detail: "From Namba, about 25 min by subway and on foot.",
           next: { mode: "train", min: "25 min", leave: "12:15 PM", how: "Subway from Tanimachi 4-chome to Minamimorimachi", walk: "Walkable, but 45 min" } },
-        { time: "12:45 PM", place: "tenjinbashi", title: "Lunch along Tenjinbashi-suji",
+        { time: "12:45 PM", place: "tenjinbashi", title: "Lunch along Tenjinbashi-suji", short: "Lunch",
           next: { mode: "walk", min: "17 min", how: "North through the arcade, then west", walk: "Walkable" } },
-        { time: "3:00 PM", place: "nakazakicho", title: "Coffee in Nakazakicho",
+        { time: "3:00 PM", place: "nakazakicho", title: "Coffee in Nakazakicho", short: "Coffee",
           next: { mode: "walk", min: "22 min", leave: "4:45 PM", how: "West, past Osaka Station", walk: "Walkable" } },
-        { time: "5:30 PM", place: "umeda-sky", title: "Sunset from Umeda Sky Building", detail: "Sunset is about 6:40 PM. Open until 10:30 PM.",
+        { time: "5:30 PM", place: "umeda-sky", title: "Sunset from Umeda Sky Building", short: "Umeda Sky", detail: "Sunset is about 6:40 PM. Open until 10:30 PM.",
           next: { mode: "train", min: "25 min", how: "Midosuji subway line from Umeda to Namba, no change", walk: "Not walkable" } },
-        { time: "8:00 PM", place: "namba", title: "Dinner in Namba" }
+        { time: "8:00 PM", place: "namba", title: "Dinner in Namba", short: "Dinner" }
       ] },
     { id: "wed28", tab: "Wed 28", title: "Wednesday, April 28", theme: "Temple and waterfall day", hero: "katsuoji",
       stops: [
-        { time: "8:45 AM", place: "namba", title: "Leave Namba",
+        { time: "8:45 AM", place: "namba", title: "Leave Namba", short: "Leave", photos: [], departs: true,
           next: { mode: "bus", min: "1 h 15 min", how: "Midosuji line to Minoh-Kayano, no change, then bus 30 to Katsuo-ji. Weekday buses run about once an hour", walk: "Not walkable" } },
-        { time: "10:15 AM", place: "katsuoji", title: "Katsuo-ji",
+        { time: "10:15 AM", place: "katsuoji", title: "Katsuo-ji", short: "Katsuo-ji",
           next: { mode: "taxi", min: "15 min", leave: "12:15 PM", how: "No direct bus to the falls. Ask the temple to call a taxi", walk: "Only as a long hike" } },
-        { time: "12:30 PM", place: "minoh-falls", title: "Minoh Falls", detail: "Heavy rain can close the path to the falls.",
+        { time: "12:30 PM", place: "minoh-falls", title: "Minoh Falls", short: "Falls", detail: "Heavy rain can close the path to the falls.",
           next: { mode: "walk", min: "35 min", how: "Easy paved path down through the forest, with snack stalls", walk: "Walkable" } },
-        { time: "2:15 PM", place: "minoh-station", title: "Late lunch by Minoh Station",
+        { time: "2:15 PM", place: "minoh-station", title: "Late lunch by Minoh Station", short: "Lunch",
           next: { mode: "train", min: "50 min", how: "Hankyu to Osaka-Umeda, one change, then the Midosuji line to Namba", walk: "Not walkable" } },
-        { time: "Evening", place: "namba", title: "Free evening in Namba" }
+        { time: "Evening", place: "namba", title: "Free evening in Namba", short: "Namba" }
       ] },
     { id: "thu29", tab: "Thu 29", title: "Thursday, April 29", theme: "Retro Osaka day", hero: "shinsekai",
       alert: "Golden Week starts today, so expect crowds. This day stays easy.",
       stops: [
-        { time: "11:00 AM", place: "shitennoji", title: "Shitenno-ji", detail: "From Namba, about 20 min by subway.",
+        { time: "11:00 AM", place: "shitennoji", title: "Shitenno-ji", short: "Shitenno-ji", detail: "From Namba, about 20 min by subway.",
           next: { mode: "walk", min: "16 min", how: "West through Tennoji Park", walk: "Walkable" } },
-        { time: "12:30 PM", place: "shinsekai", title: "Fried skewers in Shinsekai",
+        { time: "12:30 PM", place: "shinsekai", title: "Fried skewers in Shinsekai", short: "Shinsekai",
           next: { mode: "walk", min: "3 min", how: "It is right there", walk: "Walkable" } },
-        { time: "2:00 PM", place: "tsutenkaku", title: "Tsutenkaku",
+        { time: "2:00 PM", place: "tsutenkaku", title: "Tsutenkaku", short: "Tower",
           next: { mode: "walk", min: "19 min", how: "South-east past the zoo", walk: "Walkable" } },
-        { time: "4:30 PM", place: "harukas", title: "Abeno Harukas, if you want a view", detail: "Skip it if you went up in Umeda on Tuesday." }
+        { time: "4:30 PM", place: "harukas", title: "Abeno Harukas, if you want a view", short: "Harukas", detail: "Skip it if you went up in Umeda on Tuesday." }
       ] },
     { id: "fri30", tab: "Fri 30", title: "Friday, April 30", theme: "Free day", hero: "hoshi-buranko",
       alert: "Pick anything from Osaka Alternatives, or rest.",
       stops: [
-        { time: "9:30 AM", place: "namba", title: "Slow start",
+        { time: "9:30 AM", place: "namba", title: "Slow start", short: "Start",
           next: { mode: "train", min: "1 h 45 min", how: "Keihan line to Kisaichi, then about 40 min on foot, partly uphill. The bridge closes at 4:30 PM", walk: "Not walkable" } },
-        { time: "12:00 PM", place: "hoshi-buranko", title: "Hoshi no Buranko footbridge", detail: "Wear real shoes and bring lunch.",
+        { time: "12:00 PM", place: "hoshi-buranko", title: "Hoshi no Buranko footbridge", short: "Footbridge", detail: "Wear real shoes and bring lunch.",
           next: { mode: "train", min: "1 h 45 min", leave: "2:00 PM", how: "Same way back", walk: "Not walkable" } },
-        { time: "7:00 PM", place: "dotonbori", title: "Last dinner in Dotonbori", detail: "Pack tonight. The train to Tokyo leaves at about 10:30 AM." }
+        { time: "7:00 PM", place: "dotonbori", title: "Last dinner in Dotonbori", short: "Dinner", detail: "Pack tonight. The train to Tokyo leaves at about 10:30 AM." }
       ] }
   ],
   lists: [

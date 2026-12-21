@@ -5,7 +5,7 @@ window.TRIP = {
   dates: "Apr 15 to May 3",
   trying: "6 nights in Tokyo, then 2 in Kyoto, 7 in Osaka and 2 back in Tokyo.",
   flights: [
-    { label: "Going", code: "UA803", from: "Washington Dulles", leave: "Thu Apr 15, 12:30 PM", to: "Tokyo Haneda", land: "Fri Apr 16, 3:55 PM", go: "tokyo-fri16" },
+    { label: "Going", code: "UA803", from: "Washington Dulles", leave: "Thu Apr 15, 12:30 PM", to: "Tokyo Haneda", land: "Fri Apr 16, 3:55 PM", go: "tokyo-thu15" },
     { label: "Home", code: "UA804", from: "Tokyo Haneda", leave: "Mon May 3, 3:45 PM", to: "Washington Dulles", land: "Mon May 3, 3:40 PM", go: "tokyo2-mon3" }
   ],
   // id: never change it, the tick marks are saved under it.
