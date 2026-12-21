@@ -1242,13 +1242,13 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
   ],
   "godzilla": [
     {
-      "src": "https://live.staticflickr.com/5810/30103697814_dd06dac355_b.jpg",
-      "page": "https://www.flickr.com/photos/26673904@N00/30103697814",
-      "title": "Hotel Gracery, the Godzilla themed hotel",
-      "by": "big-ashb",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "focus": "50% 27%"
+      "src": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Shinjuku-Toho-Geb%C3%A4ude_in_Tokio_03_%28cropped%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shinjuku-Toho-Geb%C3%A4ude_in_Tokio_03_(cropped).jpg",
+      "focus": "50% 12%",
+      "title": "Shinjuku-Toho-Gebäude in Tokio 03 (cropped)",
+      "by": "Olaf2",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   ]
 });

@@ -9,7 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h14v2H1zM2 7h12v2H2zM3 5h2v10H3zM11 5h2v10h-2z' fill='%23d6452a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="mock.css?v=40">
 </head>
 <body>
 <div id="app">
@@ -21,6 +22,7 @@
         <button id="pick" type="button" aria-expanded="false" aria-controls="picker"></button>
         <button id="after" type="button" aria-label="Next day">&#8250;</button>
         <button id="clockbtn" type="button" aria-expanded="false" aria-controls="clock" aria-label="Eastern and Japan time" title="Eastern and Japan time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></button>
+        <button id="theme" type="button"></button>
       </nav>
       <div id="clock" role="group" aria-label="Eastern and Japan time" hidden>
         <label>Eastern<input type="datetime-local" data-zone="east"></label>
@@ -29,7 +31,7 @@
         <div><button type="button" data-now>Now</button><button type="button" data-close>Close</button></div>
       </div>
       <div id="picker" hidden></div>
-      <div id="jump" role="slider" tabindex="0" aria-label="Stop" aria-valuemin="1" hidden></div>
+      <nav id="jump" aria-label="Stops" hidden></nav>
     </div>
     <div id="content"></div>
   </main>
@@ -38,7 +40,7 @@
     <div id="map"></div>
     <div id="legend"></div>
     <div id="zoomto" role="group" aria-label="Map view" hidden>
-      <button id="whole" type="button" aria-pressed="true">Whole day</button>
+      <button id="whole" type="button" aria-pressed="true">All stops</button>
       <button id="part" type="button" aria-pressed="false"></button>
     </div>
     <button id="rails" type="button" aria-pressed="true" aria-label="Train and subway lines" title="Train and subway lines"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M3 8h6l6 8h6"/><path class="b" d="M3 16h6l6-8h6"/><circle cx="12" cy="12" r="2.6"/></svg></button>
@@ -78,16 +80,16 @@
 <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
 <!-- One plan file per city, two photo files. -->
-<script src="data-trip.js?v=34"></script>
-<script src="data-tokyo.js?v=34"></script>
-<script src="data-kyoto.js?v=34"></script>
-<script src="data-osaka.js?v=34"></script>
-<script src="photos-kyoto.js?v=34"></script>
-<script src="photos-tokyo-osaka.js?v=34"></script>
-<script src="guides.js?v=34"></script>
-<script src="tools.js?v=34"></script>
-<script src="transit.js?v=34"></script>
-<script src="viewer.js?v=34"></script>
-<script src="app.js?v=34"></script>
+<script src="data-trip.js?v=40"></script>
+<script src="data-tokyo.js?v=40"></script>
+<script src="data-kyoto.js?v=40"></script>
+<script src="data-osaka.js?v=40"></script>
+<script src="photos-kyoto.js?v=40"></script>
+<script src="photos-tokyo-osaka.js?v=40"></script>
+<script src="guides.js?v=40"></script>
+<script src="tools.js?v=40"></script>
+<script src="transit.js?v=40"></script>
+<script src="viewer.js?v=40"></script>
+<script src="app.js?v=40"></script>
 </body>
 </html>

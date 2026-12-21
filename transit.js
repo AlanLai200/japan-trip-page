@@ -31,7 +31,7 @@ window.TRIP_TRANSIT = (map, gl, version) => {
   async function load() {
     if (!ready || !on) return paint();
     await Promise.all(wanted.map((c) => add(c).catch((e) => { delete data[c]; console.warn("Train lines unavailable", e); })));
-    paint();
+    paint(); window.TRIP_TINT?.();
   }
   // A tap on a station names it and its lines.
   map.on("click", (e) => {

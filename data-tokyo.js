@@ -113,18 +113,20 @@
             next: { mode: "plane", min: "about 14 h 25 min", leave: "12:30 PM", how: "UA803, no change" } },
           { time: "Fri 3:55 PM", zone: "Japan time", place: "haneda", photos: ["haneda:2"], title: "Land at Tokyo Haneda", short: "Haneda", story: "" }
         ] },
-      { id: "fri16", tab: "Fri 16", title: "Friday, April 16", theme: "Arrive in Japan, explore Shinjuku", hero: "shinjuku",
+      { id: "fri16", tab: "Fri 16", title: "Friday, April 16", theme: "Arrive in Japan, explore Shinjuku", hero: "shinjuku", flight: 0,
+        // hub: where walking times start. walk: [meters, minutes] on foot, routed on OpenStreetMap.
+        hub: { name: "Shinjuku Station", at: [35.6901, 139.7006], walk: { omoide: [441, 6], godzilla: [735, 10], kabukicho: [818, 11], "golden-gai": [760, 10], hanazono: [855, 11] } },
         stops: [
           { time: "3:55 PM", end: "5:45 PM", place: "haneda", photos: ["haneda:1"], title: "Land at Haneda", short: "Land", story: "", guide: "haneda",
-            steps: [["About 3:55 PM", "Land"], ["About 10 to 20 min", "Get off the plane"], ["About 60 min", "Immigration"], ["About 30 min", "Bags and customs"], ["About 5:45 PM", "Train"]],
+            steps: [["3:55 PM", "Land, then 10 to 20 min to get off the plane", 20], ["4:15 PM", "Immigration, about 60 min", 60], ["5:15 PM", "Bags and customs, about 30 min", 30], ["5:45 PM", "Keikyu gates", 0]],
             next: { mode: "train", min: "about 50 min", leave: "about 5:50 PM", how: "Keikyu line to Shinagawa, then the Yamanote line to Shinjuku" } },
-          { time: "6:45 PM", place: "shinjuku", title: "Check in, Shinjuku", short: "Check in", story: "",
-            next: { mode: "walk", min: "3 min", how: "Omoide Yokocho is by the west exit. The rest is across the tracks to the east, all within 10 min on foot", walk: "Walkable" } },
+          { time: "6:45 PM", place: "shinjuku", photos: [], title: "Check in, Shinjuku", short: "Check in", story: "",
+            next: { mode: "walk", min: "3 min", how: "Omoide Yokocho is by the west exit. The rest is across the tracks to the east, all about 10 min on foot", walk: "Walkable" } },
           { time: "7:30 PM", place: "shinjuku-night", title: "Explore Shinjuku", short: "Shinjuku",
             todo: [
               ["omoide", "Dinner at tiny grill counters by the tracks."],
-              ["godzilla", "The Godzilla head, looking down from the Toho building."],
-              ["kabukicho", "The main streets of Tokyo's biggest nightlife and red-light district. Ignore street touts."],
+              ["godzilla", "Looks down from the Toho building."],
+              ["kabukicho", "Neon nightlife streets. Ignore the touts."],
               ["golden-gai", "A late drink in one of the tiny bars."],
               ["hanazono", "A quiet red shrine right beside Golden Gai."]
             ] }
