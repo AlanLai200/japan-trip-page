@@ -131,12 +131,12 @@
     });
     // Things to do at an area stop get their own small numbered pins, white with the city color.
     if (isDay()) list.forEach((s, i) => (s.todo || []).forEach(([id], j) => {
-      if (here.has(id)) return;
+      if (!place(id) || here.has(id)) return; // A store inside the stop's own building has no pin of its own.
       const m = pin(place(id).at, j + 1, "todo", place(id).name, 600)
         .on("click", () => { if (selected !== i) select(i, true); if (!phone.matches) openPopup(id); }).addTo(pins);
       m.getElement().style.setProperty("--accent", owner[s.place].color);
     }));
-    const sel = list[selected], todoAt = (s) => (s?.todo || []).map(([id]) => place(id).at);
+    const sel = list[selected], todoAt = (s) => (s?.todo || []).filter(([id]) => place(id)).map(([id]) => place(id).at);
     let pts = [...here.keys()].map((id) => place(id).at);
     if (sel) {
       pts = [place(sel.place).at, ...todoAt(sel)];
@@ -183,7 +183,11 @@
   function stopHtml(s, i, all) {
     const on = i === selected, n = s.next, p = place(s.place);
     // An area stop lists its things to do in the open, numbered like their pins on the map.
-    const todo = !s.todo?.length ? "" : `<ol class="todo">${s.todo.map(([id, text], j) => `<li><button type="button" data-todo="${id}" data-stop="${i}"><span class="tn">${j + 1}</span><span><b>${esc(place(id).name)}</b><span>${esc(text)}</span></span></button></li>`).join("")}</ol>`;
+    const todo = !s.todo?.length ? "" : `<ol class="todo">${s.todo.map(([id, text, site], j) => {
+      const body = `<span class="tn">${j + 1}</span><span><b>${esc(place(id)?.name || id)}</b><span>${esc(text)}</span>${site ? link(site, "Website") : ""}</span>`;
+      // A place key gets a button that shows it on the map. A store name inside the stop's building has nothing to show, so it is plain text.
+      return `<li>${place(id) ? `<button type="button" data-todo="${id}" data-stop="${i}">${body}</button>` : `<div class="ti">${body}</div>`}</li>`;
+    }).join("")}</ol>`;
     const shops = !s.shops?.length ? "" : `<details class="alts shops"><summary>Shops (${s.shops.length})</summary><ul>${s.shops.map(([name, text]) => `<li><b>${esc(name)}</b><span>${esc(text)}</span></li>`).join("")}</ul></details>`;
     const more = !on ? "" : `<div class="more">${figure(s.place)}
       ${s.undecided ? `<p class="warn">${esc(s.undecided)}</p>` : ""}${s.detail ? `<p class="key">${esc(s.detail)}</p>` : ""}

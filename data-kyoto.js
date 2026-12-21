@@ -8,7 +8,8 @@
 // days > stops: what happens, in order. "place" points to a key in places.
 //   next: how to get to the following stop. mode is "walk", "train", "bus" or "taxi".
 //   undecided: true marks the stop and gives it a dashed pin.
-//   todo: [[place, one line], ...] things to do at an area stop. Shown open and numbered, each with its own map pin.
+//   todo: [[place or store name, one line, optional website], ...] things to do at an area stop, shown open and numbered.
+//     A place key gets its own map pin. A store name (inside the stop's own building) is listed without a pin.
 // lists: one "Alternatives" list per city. groups go All day, Daytime, Afternoon, Evening, Night;
 //   "when" is all, day, noon, dusk or night and colors the heading. An item has place, optional title and text,
 //   and near: lines saying which day and stop it fits, with the walk or ride from there.
