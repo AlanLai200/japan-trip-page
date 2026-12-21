@@ -199,7 +199,7 @@
             todo: [
               ["Pokemon Center Skytree Town", "Solamachi, East Yard 4th floor."],
               ["Kirby Café shop", "Kirby goods, walk in. Steps from the Pokemon Center."],
-              ["Kirby Café", "The table is booked. Kirby-shaped food and drinks.", "https://kirbycafe.jp/tokyo/"]
+              ["Kirby Café", "Book a table ahead at kirbycafe.jp/tokyo. Kirby-shaped food and drinks.", "https://kirbycafe.jp/tokyo/"]
             ],
             next: { mode: "train", min: "25 min", leave: "3:00 PM", how: "Subway from Oshiage, one change, to Akihabara", walk: "Not walkable" } },
           { time: "3:30 PM", place: "akihabara", title: "Akihabara", detail: "Optional: Kanda Myojin shrine, 9 min on foot, and Ueno Park, one stop north.",
