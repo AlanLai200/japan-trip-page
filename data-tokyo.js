@@ -4,7 +4,7 @@
     "dulles": { name: "Washington Dulles Airport", at: [38.95311, -77.45654], about: "Where the trip starts." },
     "haneda": { name: "Haneda Airport, Terminal 3", ja: "羽田空港 第3ターミナル", at: [35.54389, 139.76865], about: "International terminal, close to the city.",
       story: "The closer of Tokyo's two big airports. Trains and buses leave from right inside Terminal 3. Upstairs is a small Edo-style street with food and shops." },
-    "shinjuku": { name: "Shinjuku", ja: "新宿", area: "Shinjuku", at: [35.69232, 139.70108], about: "Home base for the first stay.",
+    "shinjuku": { name: "Shinjuku", ja: "新宿", area: "Shinjuku", at: [35.6901, 139.7006], about: "Home base for the first stay.",
       story: "The busiest station in the world, with neon streets, department stores and thousands of restaurants around it. The east side is the lively one." },
     "omoide": { name: "Omoide Yokocho", ja: "思い出横丁", area: "Shinjuku", at: [35.69288, 139.6994], about: "Lantern-lit alley of tiny grill counters.",
       story: "Two narrow alleys of tiny counters by the train tracks, smoky from grilled chicken skewers. Most seat fewer than ten people, so go in pairs." },
@@ -105,8 +105,7 @@
   cities.push({
     id: "tokyo", name: "Tokyo", dates: "Apr 16 to 22", nights: 6, order: 1, color: "#0a62c4", at: [35.6895, 139.7], places,
     days: [
-      { id: "thu15", tab: "Thu 15", title: "Thursday, April 15", theme: "Fly to Tokyo", hero: "dulles", route: "IAD → Tokyo", cell: "Fly out",
-        glance: [["Be at Dulles", "About 9:30 AM"], ["Flight", "12:30 PM | 14 h 25 min"], ["Clock change", "13 hours ahead"], ["Have ready", "Passport"], ["Sleep", "First half of the flight"]], flight: 0, focus: false,
+      { id: "thu15", tab: "Thu 15", title: "Thursday, April 15", theme: "Fly to Tokyo", hero: "dulles", route: "IAD → Tokyo", cell: "Fly out", flight: 0, focus: false,
         sun: [{ name: "Washington", at: [38.953, -77.457], zone: "America/New_York" }],
         stops: [
           { time: "About 9:30 AM", place: "dulles", photos: [], title: "Be at Washington Dulles", short: "Dulles", story: "",
@@ -115,16 +114,15 @@
           { time: "Fri 3:55 PM", zone: "Japan time", place: "haneda", photos: [], title: "Land at Tokyo Haneda", short: "Haneda", story: "" }
         ] },
       { id: "fri16", tab: "Fri 16", title: "Friday, April 16", theme: "Arrive in Japan | Explore Shinjuku", hero: "shinjuku", flight: 0,
-        glance: [["At the hotel", "About 6:45 PM"], ["Getting in", "Train | 1 change"], ["Have ready", "Visit Japan Web code"], ["Bring", "Cash for tiny bars"]],
         // hub: where walking times start. walk: [meters, minutes] on foot, routed on OpenStreetMap.
-        hub: { name: "Shinjuku Station", at: [35.6901, 139.7006], walk: { omoide: [441, 6], godzilla: [735, 10], kabukicho: [818, 11], "golden-gai": [760, 10], hanazono: [855, 11] } },
+        hub: { name: "Shinjuku Station", at: [35.6901, 139.7006], walk: { omoide: [441, 6], godzilla: [735, 10], kabukicho: [818, 11], "golden-gai": [760, 10], hanazono: [855, 11], tocho: [1037, 14], "one-piece-base": [463, 6] } },
         stops: [
           { time: "3:55 PM", end: "5:45 PM", place: "haneda", photos: [], title: "Land at Haneda", short: "Land", story: "", guide: ["Terminal 3 map", "https://tokyo-haneda.com/en/flight/int/arr_step.html"],
             steps: [["3:55 PM", "Land, then 10 to 20 min to get off the plane", 20], ["4:15 PM", "Immigration, about 60 min", 60], ["5:15 PM", "Bags and customs, about 30 min", 30], ["5:45 PM", "Keikyu gates", 0]],
-            next: { mode: "train", min: "about 50 min", leave: "about 5:50 PM", how: "Keikyu line to Shinagawa, then the Yamanote line to Shinjuku",
-              ride: [["Keikyu Line", "#00a0e0", "Haneda Terminal 3", "Shinagawa", "11 to 20 min"], ["JR Yamanote Line", "#80c241", "Shinagawa", "Shibuya and Shinjuku", "about 20 min"]], off: "Shinjuku" } },
-          { time: "6:45 PM", place: "shinjuku", photos: [], title: "Check in | Shinjuku", short: "Check in", story: "",
-            next: { mode: "walk", min: "3 min", how: "Omoide Yokocho is by the west exit. The rest is across the tracks to the east, all about 10 min on foot", walk: "Walkable" } },
+            next: { mode: "train", min: "40 min", leave: "5:50 PM", change: "7 min", arrive: "6:30 PM", how: "Keikyu line to Shinagawa, then the Yamanote line to Shinjuku",
+              ride: [["Keikyu Line", "#00A7DB", "Haneda Terminal 3", "Shinagawa", "13 min"], ["JR Yamanote Line", "#9ACD32", "Shinagawa", "Shibuya and Shinjuku", "20 min"]], off: "Shinjuku" } },
+          { time: "6:45 PM", place: "shinjuku", photos: [], title: "Check in - Shinjuku", short: "Check in", story: "",
+            next: { mode: "walk", min: "6 min", how: "Omoide Yokocho first, by the west exit. The rest is east of the tracks, 10 to 11 min from the station", walk: "Walkable" } },
           { time: "7:30 PM", place: "shinjuku-night", title: "Explore Shinjuku", short: "Shinjuku",
             todo: [
               ["omoide", "Dinner at tiny grill counters by the tracks."],
