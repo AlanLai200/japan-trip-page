@@ -1,0 +1,85 @@
+// Time tools: clock math for the stops, sunrise and sunset, and the Eastern and Japan time converter.
+window.TRIP_TOOLS = (() => {
+  // "3:55 PM" to minutes after midnight, and back. Words such as "Evening" give null.
+  const minutes = (t) => { const m = /(\d+):(\d+) (AM|PM)/.exec(t || ""); return m ? (+m[1] % 12 + (m[3] === "PM" ? 12 : 0)) * 60 + +m[2] : null; };
+  const clock = (n) => `${Math.floor(n / 60) % 12 || 12}:${String(Math.floor(n % 60)).padStart(2, "0")} ${n % 1440 < 720 ? "AM" : "PM"}`;
+  // "15 to 20 min" counts as 20, "1 h 45 min" as 105.
+  const travel = (t) => { const h = /(\d+) h/.exec(t || ""), m = /(\d+) min/.exec(t || ""); return h || m ? (h ? h[1] * 60 : 0) + (m ? +m[1] : 0) : null; };
+  // When a stop ends: its set end, else when to leave, else the next time minus the trip there, rounded down to 5 minutes.
+  function end(s, next) {
+    if (s.departs) return null;
+    const from = minutes(s.time), given = minutes(s.end || s.next?.leave);
+    if (given !== null) return from === null || given > from ? given : null;
+    const to = minutes(next?.time), way = travel(s.next?.min);
+    if (from === null || to === null || way === null) return null;
+    const n = Math.floor((to - way) / 5) * 5;
+    return n > from ? n : null;
+  }
+  // "3:55 to 5:45 PM", or "9:30 AM to 12:30 PM" across noon.
+  function range(s, next) {
+    const a = minutes(s.time), b = end(s, next), z = s.zone ? `, ${s.zone}` : "";
+    if (b === null) return s.time + z;
+    if (a === null) return `${s.time}, until ${clock(b)}${z}`;
+    return `${a < 720 === b < 720 ? s.time.replace(/ (AM|PM)$/, "") : s.time} to ${clock(b)}${z}`;
+  }
+
+  // Sunrise and sunset, the NOAA solar equations. Two passes, so the sun's position is right for the moment itself.
+  function sun(date, [lat, lon], zone) {
+    const [y, m, d] = date, rad = Math.PI / 180, sin = (x) => Math.sin(x * rad), cos = (x) => Math.cos(x * rad), tan = (x) => Math.tan(x * rad);
+    // Midnight of that day at the place itself, in UTC.
+    const midnight = instant(`${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}T00:00`, zone);
+    const at = (up) => {
+      let t = midnight + 12 * 36e5;
+      for (let i = 0; i < 3; i++) {
+        const c = (t / 864e5 + 2440587.5 - 2451545) / 36525, l = (280.46646 + c * (36000.76983 + c * .0003032)) % 360, a = 357.52911 + c * (35999.05029 - .0001537 * c), e = .016708634 - c * .000042037;
+        const lon0 = l + sin(a) * (1.914602 - c * .004817) + sin(2 * a) * .019993 - .00569 - .00478 * sin(125.04 - 1934.136 * c), tilt = 23.439291 - c * .0130042 + .00256 * cos(125.04 - 1934.136 * c);
+        const dec = Math.asin(sin(tilt) * sin(lon0)) / rad, v = tan(tilt / 2) ** 2;
+        const eq = 4 / rad * (v * sin(2 * l) - 2 * e * sin(a) + 4 * e * v * sin(a) * cos(2 * l) - .5 * v * v * sin(4 * l) - 1.25 * e * e * sin(2 * a));
+        const half = Math.acos(cos(90.833) / (cos(lat) * cos(dec)) - tan(lat) * tan(dec)) / rad;
+        const noon = Date.UTC(y, m - 1, d) + (720 - 4 * lon - eq) * 6e4;
+        t = noon + (up ? -1 : 1) * half * 4 * 6e4;
+      }
+      return new Intl.DateTimeFormat("en-US", { timeZone: zone, hour: "numeric", minute: "2-digit" }).format(Math.round(t / 6e4) * 6e4).replace(/\u202f/g, " ");
+    };
+    return { rise: at(true), set: at(false) };
+  }
+
+  // Real time zones: the browser's own zone data decides the offset for that date.
+  const wall = (ms, zone) => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(ms).map((x) => [x.type, x.value]));
+    return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+  };
+  function instant(local, zone) {
+    const want = Date.parse(`${local}Z`);
+    let t = want;
+    for (let i = 0; i < 3; i++) t += want - Date.parse(`${wall(t, zone)}Z`);
+    return t;
+  }
+
+  const EAST = "America/New_York", JAPAN = "Asia/Tokyo";
+  const box = document.getElementById("clock"), button = document.getElementById("clockbtn");
+  if (!box) return { minutes, clock, end, range, sun, wall, instant };
+  const east = box.querySelector("[data-zone=east]"), japan = box.querySelector("[data-zone=japan]"), line = box.querySelector("p");
+  function fill(ms, skip) {
+    if (skip !== east) east.value = wall(ms, EAST);
+    if (skip !== japan) japan.value = wall(ms, JAPAN);
+    const ahead = (Date.parse(`${wall(ms, JAPAN)}Z`) - Date.parse(`${wall(ms, EAST)}Z`)) / 36e5;
+    const say = (zone) => new Intl.DateTimeFormat("en-US", { timeZone: zone, weekday: "short", hour: "numeric", minute: "2-digit" }).format(ms).replace(/\u202f/g, " ");
+    line.textContent = `${say(EAST)} Eastern is ${say(JAPAN)} in Japan, ${ahead} hours ahead.`;
+  }
+  east.addEventListener("input", () => { if (east.value) fill(instant(east.value, EAST), east); });
+  japan.addEventListener("input", () => { if (japan.value) fill(instant(japan.value, JAPAN), japan); });
+  box.querySelector("[data-now]").addEventListener("click", () => fill(Date.now()));
+  let day = "2027-04-16";
+  const close = (back) => { if (box.hidden) return; box.hidden = true; button.setAttribute("aria-expanded", false); if (back) button.focus(); };
+  button.addEventListener("click", () => {
+    if (!box.hidden) return close();
+    fill(instant(`${day}T09:00`, JAPAN));
+    box.hidden = false; button.setAttribute("aria-expanded", true); japan.focus();
+  });
+  box.querySelector("[data-close]").addEventListener("click", () => close(true));
+  document.addEventListener("click", (e) => { if (!e.target.closest("#clock, #clockbtn")) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(true); });
+  // The converter opens on the date of the day being read.
+  return { minutes, clock, end, range, sun, wall, instant, setDay: ([y, m, d]) => { day = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`; close(); } };
+})();

@@ -11,12 +11,15 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 - `photos-kyoto.js`, `photos-tokyo-osaka.js`: pictures for each place, with their credits.
 - `app.js`, `style.css`, `index.html`: how the page works and looks.
 - `viewer.js`: the large photo view.
+- `tools.js`: end times of stops, sunrise and sunset, the Eastern and Japan time converter.
+- `guides.js`: our own drawings inside a stop, such as the walk through Haneda.
+- `transit.js` and `transit/`: train and subway lines on the map, one file per city.
 - `credits.html`: the photo credits page.
 
 ## Change the plan
 
 1. Open the city's data file and edit the text, times or stops. The top of `data-kyoto.js` explains each field.
-2. Raise the `?v=` number everywhere in `index.html` and `credits.html`, so phones do not keep the old copy.
+2. Raise the `?v=` number everywhere in `index.html` and `credits.html`, and the same number in the `TRIP_TRANSIT` line of `app.js`, so phones do not keep the old copy.
 3. Reload the page.
 
 A travel day has `travel: ["tokyo", "kyoto"]`, which colors it for both cities. `flight: 0` shows that flight on the day. A stop may use a place from any city.
@@ -37,5 +40,8 @@ Flight numbers and times were allowed by Alan on 2026-12-17. They show when the 
 - Positions: OpenStreetMap (Nominatim and Overpass). Pins for the tea ceremony and Friday lunch are area guesses.
 - Walking minutes: the routing.openstreetmap.de walking router, rounded. Yotsutsuji is raised to 30 to 40 minutes because the router ignores the climb.
 - Train times: the note and kyoto.travel pages for Kyoto. The main Tokyo and Osaka hours and longer rides were checked by web search on 2026-12-17. Shorter rides and place descriptions are from general knowledge. The taxi time and the door-to-door totals are estimates. The page does not label them.
-- Pictures: Wikimedia Commons, open licenses, credited on `credits.html`. They load from Wikimedia, so the page needs internet.
+- Pictures: Wikimedia Commons and one from Flickr, open licenses, credited on `credits.html`. They load from there, so the page needs internet.
+- Train lines: OpenStreetMap route relations, fetched 2026-12-21 through Overpass, one direction per line, simplified to about 4 meters. The page never calls Overpass.
+- Sunrise and sunset: calculated in `tools.js`, within 1 minute of the National Astronomical Observatory of Japan tables for April and May 2027.
+- Haneda walk: the official arrival map at https://tokyo-haneda.com/en/flight/int/arr_step.html
 - Map: OpenFreeMap with English labels, no key needed. The plain OpenStreetMap image map shows only if that one is slow or fails.

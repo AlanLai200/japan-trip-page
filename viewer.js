@@ -1,4 +1,4 @@
-// The photo viewer: click, scroll or pinch to zoom, drag to move. Photo credits are on credits.html; the licenses require that page.
+// The photo viewer: click the photo, scroll or pinch to zoom, drag to move, click around the photo to close. Photo credits are on credits.html; the licenses require that page.
 window.openPhotos = (() => {
   const $ = (id) => document.getElementById(id);
   const box = $("viewer"), stage = $("stage"), big = $("big");
@@ -51,6 +51,7 @@ window.openPhotos = (() => {
   stage.addEventListener("wheel", (e) => { e.preventDefault(); zoom(s * Math.exp(-e.deltaY / 300), e.clientX, e.clientY); }, { passive: false });
   const spread = () => { const [a, b] = [...fingers.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
   stage.addEventListener("pointerdown", (e) => {
+    leave = false;
     if (turning) return;
     stage.setPointerCapture(e.pointerId);
     fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -73,9 +74,18 @@ window.openPhotos = (() => {
     if (phone.matches && s === 1) paint(); // Back to the middle, unless the photo changes below.
     if (e.type === "pointercancel" || !start || start.many) return;
     const dx = e.clientX - start.x;
-    if (moved < 8) zoom(s > 1 ? 1 : 2.5, e.clientX, e.clientY);
+    if (moved < 8) { if (onPhoto(e)) zoom(s > 1 ? 1 : 2.5, e.clientX, e.clientY); else leave = true; }
     else if (s === 1 && Math.abs(dx) > 50 && list.length > 1) { const way = dx < 0 ? 1 : -1; phone.matches && !still.matches ? turn(way, dx) : show(at + way); }
   };
+  // The photo fills only part of the stage. A click or tap on it zooms; one anywhere around it closes the view.
+  let leave = false;
+  function onPhoto(e) {
+    if (!big.naturalWidth) return false;
+    const r = big.getBoundingClientRect(), k = Math.min(r.width / big.naturalWidth, r.height / big.naturalHeight); // r already has the zoom in it.
+    return Math.abs(e.clientX - r.left - r.width / 2) <= big.naturalWidth * k / 2 && Math.abs(e.clientY - r.top - r.height / 2) <= big.naturalHeight * k / 2;
+  }
+  // Closing waits for the click itself, so a tap does not also reach the page underneath.
+  box.addEventListener("click", (e) => { if (leave || e.target === box || e.target.closest("#caption")) box.close(); leave = false; });
   stage.addEventListener("pointerup", lift);
   stage.addEventListener("pointercancel", lift);
 
