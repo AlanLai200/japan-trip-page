@@ -1,5 +1,5 @@
 (() => {
-  const trip = window.TRIP, photos = window.TRIP_PHOTOS || {}, tools = window.TRIP_TOOLS, guides = window.TRIP_GUIDES || {};
+  const trip = window.TRIP, photos = window.TRIP_PHOTOS || {}, tools = window.TRIP_TOOLS;
   const cities = window.TRIP_CITIES.sort((a, b) => a.order - b.order);
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -207,7 +207,9 @@
   const areaStop = (s) => !!view.hub && !!s.todo?.length && s.todo.every(([id]) => place(id));
   function drawMap(move = true, refit = false) {
     clearTimeout(intro); map.closePopup(); pins.clearLayers(); lines.clearLayers();
-    map.setMinZoom(view?.focus === false ? 0 : 5);
+    const least = view?.focus === false ? 0 : 5;
+    if (map.getZoom() < least) map.setView(city?.at || firstPlace, least, { animate: false }); // Leaflet would glide there and undo the framing below.
+    map.setMinZoom(least);
     if (!view) { zoomButtons(); return drawTripMap(move); }
     const list = items(), here = new Map();
     // Stops at the same spot share one pin, such as "2, 7".
@@ -366,6 +368,8 @@
   let shown = new Set();
   const fresh = (list) => list.filter((f) => !shown.has(f.src) && shown.add(f.src));
   // One fixed order: time and title, one line, steps or things to do, photo, then the way to the next stop.
+  // Which line, where to get on, where to change.
+  const rideHtml = (n) => !n.ride ? "" : `<ol class="ride">${n.ride.map(([line, color, from, to, min], k) => `<li style="--line:${color}"><b>${k ? `Change at ${esc(from)}` : `Get on at ${esc(from)}`}</b><span><i>${esc(line)}</i>toward ${esc(to)}<em>${esc(min)}</em></span></li>`).join("")}<li class="off"><b>Get off at ${esc(n.off)}</b></li></ol>`;
   // The last tile opens the other places in the same area.
   function moreTile(s) {
     const a = place(s.place).area, p = a && listPages.find((q) => hasArea(q, a));
@@ -384,10 +388,10 @@
     }).join("")}</ul>`;
     const shops = !s.shops?.length ? "" : `<details class="fold shops"><summary>Shops (${s.shops.length})</summary><ul class="todo">${s.shops.map(([name, text]) => `<li><div class="ti"><span><b>${esc(name)}</b><span>${esc(text)}</span></span></div></li>`).join("")}</ul></details>`;
     const long = `${rest ? `<p>${esc(rest)}</p>` : ""}${story ? `<p>${s.title.includes(p.name) ? "" : `<b>${esc(p.name)}.</b> `}${esc(story)}</p>` : ""}${p.site ? `<p>${link(p.site, "Website")}</p>` : ""}`;
-    const leg = !n ? "" : `<div class="leg ${n.mode}">${icon(n.mode)}<div><b>${MODES[n.mode]}, ${esc(n.min)}</b>${n.leave ? ` <span class="go">leave ${esc(n.leave)}</span>` : ""}</div>${n.mode === "plane" ? "" : link(route(s.place, n, next?.place), "Directions", "gm")}<p>${n.to ? `To ${esc(n.to.name)}. ` : ""}${esc(n.how)}.${n.walk && !(n.mode === "walk" && n.walk === "Walkable") ? ` ${esc(n.walk)}.` : ""}</p></div>`;
+    const leg = !n ? "" : `<div class="leg ${n.mode}">${icon(n.mode)}<div><b>${MODES[n.mode]} | ${esc(n.min)}${n.ride ? ` | ${n.ride.length - 1 || "no"} change${n.ride.length === 2 ? "" : "s"}` : ""}</b>${n.leave ? ` <span class="go">leave ${esc(n.leave)}</span>` : ""}</div>${n.mode === "plane" ? "" : link(route(s.place, n, next?.place), "Directions", "gm")}${rideHtml(n)}${n.ride ? "" : `<p>${n.to ? `To ${esc(n.to.name)}. ` : ""}${esc(n.how)}.${n.walk && !(n.mode === "walk" && n.walk === "Walkable") ? ` ${esc(n.walk)}.` : ""}</p>`}</div>`;
     return `<section class="stop ${on ? "on" : ""} ${n ? n.mode : "last"}" data-i="${i}" style="--accent:${owner[s.place].color}"><div class="box2">
       <div class="head">${badge(i)}<div class="row" role="button" tabindex="0" aria-pressed="${on}"><span class="time">${esc(tools.range(s, next))}</span><span class="name">${esc(s.title)}</span></div>${onMap(i)}${maps(s.place)}</div>
-      <div class="body">${leaveBy(s, next)}${s.undecided ? '<span class="tag">Undecided</span>' : ""}${line ? `<p class="key">${esc(line)}</p>` : ""}${steps}${s.guide ? guides[s.guide] || "" : ""}${todo}${shops}${tiles ? "" : figure(fresh(s.photos ? pick(s.photos) : shots(s.place)), p.name)}${more(long)}</div></div>${leg}</section>`;
+      <div class="body">${leaveBy(s, next)}${s.undecided ? '<span class="tag">Undecided</span>' : ""}${line ? `<p class="key">${esc(line)}</p>` : ""}${steps}${s.guide ? `<p>${link(s.guide[1], s.guide[0], "gm")}</p>` : ""}${todo}${shops}${tiles ? "" : figure(fresh(s.photos ? pick(s.photos) : shots(s.place)), p.name)}${more(long)}</div></div>${leg}</section>`;
   }
 
   const photo = (id) => shots(id)[0];
@@ -396,7 +400,7 @@
   // ---------- cities and the calendar ----------
   const cityOf = (id) => cities.find((c) => c.id === id);
   const ends = (p) => (p.view?.travel ? p.view.travel.map(cityOf) : [p.city, p.city]);
-  const cityText = (p) => { if (p.view?.route) return p.view.route; const [a, b] = ends(p); return a === b ? a.name : `${a.name} to ${b.name}`; };
+  const cityText = (p) => { if (p.view?.route) return p.view.route; const [a, b] = ends(p); return a === b ? a.name : `${a.name} \u2192 ${b.name}`; };
   const colors = (p) => { const [a, b] = ends(p); return `--from:${a.color};--to:${b.color}`; };
   function calendar() {
     const cells = [];
@@ -413,7 +417,7 @@
     return `<div class="cal"><div class="week">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((x) => `<span>${x}</span>`).join("")}</div><div class="grid">${cells.join("")}</div></div>
       <div class="chips">${lists.map((p) => `<button type="button" style="--accent:${p.city.color}" data-go-page="${p.key}" aria-pressed="${p === page}">${esc(p.city.name)} ${esc(p.view.tab)}</button>`).join("")}</div>`;
   }
-  const flight = (f) => `<span class="time">${esc(f.label)}, ${esc(f.code)}</span><span class="legs"><span class="fl"><b>${esc(f.from)}</b><span>${esc(f.leave)}</span></span><span class="path"></span><span class="fl"><b>${esc(f.to)}</b><span>${esc(f.land)}</span></span></span>`;
+  const flight = (f) => `<span class="time">${esc(f.label)} | ${esc(f.code)}</span><span class="legs"><span class="fl"><b>${esc(f.from)}</b><span>${esc(f.leave.replace(", ", " | "))}</span></span><span class="path"></span><span class="fl"><b>${esc(f.to)}</b><span>${esc(f.land.replace(", ", " | "))}</span></span></span>`;
 
   // ---------- pages ----------
   const ticks = { all: () => JSON.parse(store.get("trip-booked") || "{}"), set: (id, on) => store.set("trip-booked", JSON.stringify({ ...ticks.all(), [id]: on })) };
@@ -473,16 +477,16 @@
 
   // Sunrise and sunset where the day is. A travel day has the sunrise of the first city and the sunset of the second.
   const dateOf = (v) => { const d = new Date(`${v.title.split(", ")[1]}, 2027`); return [d.getFullYear(), d.getMonth() + 1, d.getDate()]; };
-  // One bar for the day: light from sunrise to sunset, with each stop at its time.
-  function sunHtml() {
-    const [a, b] = view.sun ? [view.sun[0], view.sun[0]] : ends(page).map((c) => ({ name: c.name, at: c.at, zone: "Asia/Tokyo" })), date = dateOf(view), two = a.name !== b.name;
-    const up = tools.sun(date, a.at, a.zone).rise, down = tools.sun(date, b.at, b.zone).set, x = (m) => `${Math.max(0, Math.min(100, (m - 240) / 12)).toFixed(1)}%`;
-    const dots = view.stops.map((s, i) => { const m = /^Fri /.test(s.time) ? null : tools.minutes(s.time); return m === null ? "" : `<i style="left:${x(m)}" title="${esc(`${s.time}, ${s.title}`)}">${i + 1}</i>`; }).join("");
-    return `<div class="light" role="img" aria-label="Sunrise ${up}, sunset ${down}" style="--up:${x(tools.minutes(up))};--down:${x(tools.minutes(down))}"><div>${dots}</div><span class="up">Sunrise ${up}${two ? `, ${esc(a.name)}` : ""}</span><span class="down">Sunset ${down}${two ? `, ${esc(b.name)}` : ""}</span></div>`;
+  // The day at a glance: a few facts, two to five words each. Sunset is there for every day in Japan.
+  function glanceHtml() {
+    const place = ends(page)[1], down = view.sun ? null : tools.sun(dateOf(view), place.at, "Asia/Tokyo").set;
+    const fixed = view.stops.filter((s, i) => s.fixed && i).slice(0, 2).map((s) => ["Be on time", `${s.time} ${shortName(s)}`]);
+    const all = [...(view.glance || fixed), ...(view.alert ? [["Good to know", view.alert]] : [])];
+    return `<dl class="glance">${all.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}${down ? `<div class="dusk"><dt>Sunset</dt><dd>${down}</dd></div>` : ""}</dl>`;
   }
   function viewHtml() {
     let k = 0;
-    return isDay() ? `<div class="top" style="${colors(page)}"><div><p class="city">${esc(view.title)}, ${esc(cityText(page))}</p><h1>${esc(view.theme)}</h1></div>${sunHtml()}</div>${view.flight === undefined ? "" : `<div class="flight">${flight(trip.flights[view.flight])}</div>`}${view.alert ? `<p class="note">${esc(view.alert)}</p>` : ""}<div class="list plan">${view.stops.map(stopHtml).join("")}</div>${nearbyHtml()}` : `${hero(view.hero)}<div class="sign" style="${colors(page)}"><p class="city">${esc(cityText(page))}</p><h1>${esc(view.title)}</h1><p class="kind">${esc(view.theme)}</p>${isDay() ? sunHtml() : ""}</div>${view.flight === undefined ? "" : `<div class="flight">${flight(trip.flights[view.flight])}</div>`}${view.alert ? `<p class="note">${esc(view.alert)}</p>` : ""}` + (isDay()
+    return isDay() ? `<div class="top" style="${colors(page)}"><div><p class="city">${esc(view.title.replace(", ", " | "))} | ${esc(cityText(page))}</p><h1>${view.theme.split(" | ").map((x) => `<span>${esc(x)}</span>`).join("<i> | </i>")}</h1></div>${glanceHtml()}</div>${view.flight === undefined ? "" : `<div class="flight">${flight(trip.flights[view.flight])}</div>`}<div class="list plan">${view.stops.map(stopHtml).join("")}</div>${nearbyHtml()}` : `${hero(view.hero)}<div class="sign" style="${colors(page)}"><p class="city">${esc(cityText(page))}</p><h1>${esc(view.title)}</h1><p class="kind">${esc(view.theme)}</p></div>${view.flight === undefined ? "" : `<div class="flight">${flight(trip.flights[view.flight])}</div>`}${view.alert ? `<p class="note">${esc(view.alert)}</p>` : ""}` + (isDay()
       ? `<div class="list plan">${view.stops.map(stopHtml).join("")}</div>${nearbyHtml()}`
       : areaChips() + groups().map((g) => `${groupHead(g)}<div class="list">` + g.items.map((it) => {
           const i = k++, p = place(it.place), on = i === selected, near = it.near || [];
@@ -498,20 +502,26 @@
   function drawRail() {
     const list = items();
     rail.hidden = !isDay() || list.length < 2;
-    rail.innerHTML = rail.hidden ? "" : list.map((s, i) => `<button type="button" data-tab="${i}"><span>${esc(s.time.replace(/^About |^Fri /, ""))}</span><b>${esc(shortName(s))}</b></button>`).join("");
+    rail.innerHTML = rail.hidden ? "" : `<div class="line"><i></i>${list.map((s, i) => `<span class="dot" style="left:${i / (list.length - 1) * 100}%;--accent:${owner[s.place].color}"><b>${esc(shortName(s))}<small>${esc(s.time.replace(/^About /, ""))}</small></b></span>`).join("")}<span class="grip"></span></div>`;
+    rail.setAttribute("aria-valuemax", list.length);
     pinned = null; fitRail(); moveRail(selected ?? 0);
   }
-  const fitRail = () => {};
-  let tab = -1;
-  function moveRail(to) {
-    if (rail.hidden) return;
-    const now = Math.max(0, Math.min(items().length - 1, Math.floor(to + .02)));
-    [...rail.children].forEach((b, i) => { if (i === now) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
-    const el = rail.children[now];
-    if (tab !== now && el) rail.scrollTo({ left: el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2, behavior: "smooth" });
-    tab = now;
+  // All names show when they fit side by side. Otherwise only the current one does.
+  function fitRail() {
+    const n = items().length, w = rail.clientWidth;
+    if (rail.hidden || !w) return;
+    rail.classList.toggle("tight", false);
+    const names = [...rail.querySelectorAll(".dot b")].map((b) => b.getBoundingClientRect());
+    rail.classList.toggle("tight", names.some((r, i) => i < n - 1 && r.right + 5 > names[i + 1].left));
   }
-  rail.addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) jump(+b.dataset.tab); });
+  function moveRail(to) {
+    const n = items().length - 1, at = Math.max(0, Math.min(n, to)), near = Math.round(at);
+    if (rail.hidden) return;
+    rail.style.setProperty("--at", at / n);
+    [...rail.querySelectorAll(".dot")].forEach((d, i) => d.classList.toggle("now", i === near));
+    rail.setAttribute("aria-valuenow", near + 1);
+    rail.setAttribute("aria-valuetext", `${near + 1} of ${n + 1}, ${items()[near].title}, ${items()[near].time}`);
+  }
   const stopEls = () => [...$("content").querySelectorAll(".plan > .stop")];
   // Scroll position at which each stop is reached. The last ones share what is left, since the page ends before they reach the top.
   function marks() {
@@ -529,6 +539,30 @@
   panel.addEventListener("scroll", followScroll, { passive: true });
   ["wheel", "touchmove", "pointerdown", "keydown"].forEach((k) => $("content").addEventListener(k, () => { pinned = null; }, { passive: true }));
   new ResizeObserver(() => { fitRail(); followScroll(); }).observe(rail);
+  // Dragging scrolls the plan along, between stops too.
+  let pulled = null;
+  function scrollPlan(to) {
+    const t = marks(), at = Math.max(0, Math.min(t.length - 1, to)), i = Math.floor(at), from = i ? t[i] : 0;
+    panel.scrollTop = from + ((t[i + 1] ?? from) - from) * (at - i);
+  }
+  const railAt = (e) => { const r = rail.querySelector(".line").getBoundingClientRect(); return (e.clientX - r.left) / r.width * (items().length - 1); };
+  rail.addEventListener("pointerdown", (e) => { if (e.button) return; held = true; pulled = e.clientX; rail.setPointerCapture(e.pointerId); rail.classList.add("held"); });
+  rail.addEventListener("pointermove", (e) => { if (!held || (pulled !== null && Math.abs(e.clientX - pulled) < 4)) return; pulled = null; pinned = null; moveRail(railAt(e)); scrollPlan(railAt(e)); });
+  const letGo = (e) => {
+    if (!held) return;
+    held = false; rail.classList.remove("held");
+    if (e.type === "pointercancel") return followScroll();
+    // A tap goes to the nearest stop. After a drag the plan stays right where it was let go.
+    if (pulled !== null || $("panel").inert) jump(Math.max(0, Math.min(items().length - 1, Math.round(railAt(e)))));
+  };
+  rail.addEventListener("pointerup", letGo); rail.addEventListener("pointercancel", letGo);
+  rail.addEventListener("keydown", (e) => {
+    const n = items().length - 1, now = rail.getAttribute("aria-valuenow") - 1;
+    const to = { ArrowLeft: now - 1, ArrowDown: now - 1, ArrowRight: now + 1, ArrowUp: now + 1, Home: 0, End: n }[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); e.stopPropagation(); jump(Math.max(0, Math.min(n, to)));
+  });
+
   function drawPanel() {
     sets.length = 0; shown = new Set();
     $("content").innerHTML = view ? viewHtml() : homeHtml();
@@ -538,7 +572,7 @@
   // Everything that changes with the chosen stop. The plan itself stays as it is, so photos do not reload.
   function drawState() {
     const list = items(), now = list[selected], at = dayPages.indexOf(page);
-    $("pick").textContent = view ? `${areaName() ? `${areaName()} ` : ""}${view.tab}, ${cityText(page)}` : "All days";
+    $("pick").textContent = view ? `${areaName() ? `${areaName()} ` : ""}${view.tab} | ${cityText(page)}` : "All days";
     const used = isDay() ? ["plane", "train", "walk", "bus", "taxi"].filter((m) => view.stops.some((s) => s.next?.mode === m)) : [];
     $("legend").hidden = !used.length;
     $("legend").innerHTML = used.map((m) => `<span class="${m}">${icon(m)}${MODES[m]}</span>`).join("");
@@ -598,7 +632,7 @@
     const way = Math.sign(pages.indexOf(page) - was), hash = page.key + (area ? `/${area}` : "");
     selected = null; played = null;
     document.documentElement.style.setProperty("--accent", city?.color || "#0a62c4");
-    document.title = view ? `${areaName() ? `${areaName()} ` : ""}${view.tab}, ${cityText(page)}` : trip.title;
+    document.title = view ? `${areaName() ? `${areaName()} ` : ""}${view.tab} | ${cityText(page)}` : trip.title;
     if (push && location.hash.slice(1) !== hash) history.pushState(null, "", `#${hash}`);
     closePicker(); if ($("alts").open) { opener = null; $("alts").close(); }
     if (view?.stops) tools.setDay(dateOf(view));
@@ -719,7 +753,7 @@
   addEventListener("resize", () => map.invalidateSize(false));
   // Left and right arrow keys step through the stops.
   addEventListener("keydown", (e) => {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("#split, #jump, input, .strip") || $("viewer").open || $("alts").open) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("#split, #jump, #clock, input, .strip") || $("viewer").open || $("alts").open) return;
     const b = { ArrowLeft: $("prev"), ArrowRight: $("next") }[e.key];
     if (b && !b.disabled) { e.preventDefault(); b.click(); }
   });

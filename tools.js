@@ -17,7 +17,7 @@ window.TRIP_TOOLS = (() => {
   }
   // "3:55 to 5:45 PM", or "9:30 AM to 12:30 PM" across noon.
   function range(s, next) {
-    const a = minutes(s.time), b = end(s, next), z = s.zone ? `, ${s.zone}` : "";
+    const a = minutes(s.time), b = end(s, next), z = s.zone ? ` | ${s.zone}` : "";
     if (b === null) return s.time + z;
     if (a === null) return `${s.time}, until ${clock(b)}${z}`;
     return `${a < 720 === b < 720 ? s.time.replace(/ (AM|PM)$/, "") : s.time} to ${clock(b)}${z}`;
@@ -56,30 +56,30 @@ window.TRIP_TOOLS = (() => {
     return t;
   }
 
-  const EAST = "America/New_York", JAPAN = "Asia/Tokyo";
-  const box = document.getElementById("clock"), button = document.getElementById("clockbtn");
-  if (!box) return { minutes, clock, end, range, sun, wall, instant };
-  const east = box.querySelector("[data-zone=east]"), japan = box.querySelector("[data-zone=japan]"), line = box.querySelector("p");
-  function fill(ms, skip) {
-    if (skip !== east) east.value = wall(ms, EAST);
-    if (skip !== japan) japan.value = wall(ms, JAPAN);
-    const ahead = (Date.parse(`${wall(ms, JAPAN)}Z`) - Date.parse(`${wall(ms, EAST)}Z`)) / 36e5;
-    const say = (zone) => new Intl.DateTimeFormat("en-US", { timeZone: zone, weekday: "short", hour: "numeric", minute: "2-digit" }).format(ms).replace(/\u202f/g, " ");
-    line.textContent = `${say(EAST)} Eastern is ${say(JAPAN)} in Japan, ${ahead} hours ahead.`;
+  // Two rows of hours, lined up. During the whole trip Japan is 13 hours ahead of Eastern, so no dates are needed.
+  const AHEAD = 13, box = document.getElementById("clock"), button = document.getElementById("clockbtn");
+  const api = { minutes, clock, end, range, sun, wall, instant, setDay: () => {} };
+  if (!box) return api;
+  const hour = (h) => [h % 12 || 12, h < 12 ? "am" : "pm"], part = (h) => (h < 6 || h > 21 ? "n" : h < 8 || h > 17 ? "e" : "d");
+  let at = 20; // Eastern hour shown.
+  const cell = (h, k) => { const [n, m] = hour(h); return `<button type="button" class="${part(h)}" data-h="${k}" tabindex="-1"><b>${n}</b>${m}</button>`; };
+  const row = (name, add) => `<div class="zrow"><span>${name}</span>${Array.from({ length: 24 }, (_, k) => cell((k + add) % 24, k)).join("")}</div>`;
+  box.innerHTML = `<p aria-live="polite"></p><div class="zones" tabindex="0" role="slider" aria-label="Hour, Eastern" aria-valuemin="0" aria-valuemax="23">${row("Eastern", 0)}${row("Japan", AHEAD)}<div class="zmark"></div></div>`;
+  const zones = box.querySelector(".zones"), line = box.querySelector("p"), mark = box.querySelector(".zmark");
+  function set(k, center) {
+    at = Math.max(0, Math.min(23, k));
+    const say = (h) => hour(h % 24).join(" ").toUpperCase(), cells = zones.querySelectorAll(`[data-h="${at}"]`);
+    line.innerHTML = `<b>${say(at)}</b> Eastern <i>=</i> <b>${say(at + AHEAD)}</b> Japan${at + AHEAD > 23 ? " <small>next day</small>" : ""}`;
+    zones.setAttribute("aria-valuenow", at); zones.setAttribute("aria-valuetext", line.textContent);
+    mark.style.left = `${cells[0].offsetLeft}px`; mark.style.width = `${cells[0].offsetWidth}px`;
+    if (center) zones.scrollLeft = cells[0].offsetLeft - zones.clientWidth / 2;
   }
-  east.addEventListener("input", () => { if (east.value) fill(instant(east.value, EAST), east); });
-  japan.addEventListener("input", () => { if (japan.value) fill(instant(japan.value, JAPAN), japan); });
-  box.querySelector("[data-now]").addEventListener("click", () => fill(Date.now()));
-  let day = "2027-04-16";
+  const pickHour = (e) => { const c = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-h]"); if (c) set(+c.dataset.h); };
+  zones.addEventListener("click", pickHour); zones.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") pickHour(e); });
+  zones.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); set(at + d, true); } });
   const close = (back) => { if (box.hidden) return; box.hidden = true; button.setAttribute("aria-expanded", false); if (back) button.focus(); };
-  button.addEventListener("click", () => {
-    if (!box.hidden) return close();
-    fill(instant(`${day}T09:00`, JAPAN));
-    box.hidden = false; button.setAttribute("aria-expanded", true); japan.focus();
-  });
-  box.querySelector("[data-close]").addEventListener("click", () => close(true));
+  button.addEventListener("click", () => { if (!box.hidden) return close(); box.hidden = false; button.setAttribute("aria-expanded", true); set(at, true); });
   document.addEventListener("click", (e) => { if (!e.target.closest("#clock, #clockbtn")) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(true); });
-  // The converter opens on the date of the day being read.
-  return { minutes, clock, end, range, sun, wall, instant, setDay: ([y, m, d]) => { day = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`; close(); } };
+  return api;
 })();
