@@ -15,13 +15,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "掬茶",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Overview_of_the_grand_staircase_of_Kyoto_Station_at_night_20260921b.jpg/500px-Overview_of_the_grand_staircase_of_Kyoto_Station_at_night_20260921b.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Overview_of_the_grand_staircase_of_Kyoto_Station_at_night_20260921b.jpg",
-      "by": "掬茶",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   ],
   "shijo": [
@@ -38,13 +31,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Hide1228",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/JP_%E6%97%A5%E6%9C%AC_Japan_%E4%BA%AC%E9%83%BD_Kyoto_%E5%9B%9B%E6%9D%A1%E9%80%9A_Shijo_Dori_shop_Suina_%E5%AE%A4%E7%94%BA_%E5%A4%A7%E6%81%86%E6%9B%B8%E5%BA%97_bookstore_night_June_2026_N13P.jpg/500px-JP_%E6%97%A5%E6%9C%AC_Japan_%E4%BA%AC%E9%83%BD_Kyoto_%E5%9B%9B%E6%9D%A1%E9%80%9A_Shijo_Dori_shop_Suina_%E5%AE%A4%E7%94%BA_%E5%A4%A7%E6%81%86%E6%9B%B8%E5%BA%97_bookstore_night_June_2026_N13P.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:JP_%E6%97%A5%E6%9C%AC_Japan_%E4%BA%AC%E9%83%BD_Kyoto_%E5%9B%9B%E6%9D%A1%E9%80%9A_Shijo_Dori_shop_Suina_%E5%AE%A4%E7%94%BA_%E5%A4%A7%E6%81%86%E6%9B%B8%E5%BA%97_bookstore_night_June_2026_N13P.jpg",
-      "by": "TKdows 2026",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
     }
   ],
   "monkey-park": [
@@ -61,13 +47,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Andrea Schaffer from Sydney, Australia",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Japanese_macaque_monkey_at_Mount_Arashiyama%3B_February_2009.jpg/500px-Japanese_macaque_monkey_at_Mount_Arashiyama%3B_February_2009.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Japanese_macaque_monkey_at_Mount_Arashiyama;_February_2009.jpg",
-      "by": "Richard Fisher from London, UK",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
   ],
   "bamboo": [
@@ -75,20 +54,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/2021_Sagano_Bamboo_forest_in_Arashiyama%2C_Kyoto%2C_Japan.jpg/500px-2021_Sagano_Bamboo_forest_in_Arashiyama%2C_Kyoto%2C_Japan.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:2021_Sagano_Bamboo_forest_in_Arashiyama,_Kyoto,_Japan.jpg",
       "by": "Naokijp",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Sagano_Bamboo_forest%2C_Arashiyama%2C_Kyoto.jpg/500px-Sagano_Bamboo_forest%2C_Arashiyama%2C_Kyoto.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Sagano_Bamboo_forest,_Arashiyama,_Kyoto.jpg",
-      "by": "Casey Yee from Vancouver, BC, Canada",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Bamboo_Grove%2C_Arashiyama%2C_Kyoto%2C_Japan.jpg/500px-Bamboo_Grove%2C_Arashiyama%2C_Kyoto%2C_Japan.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Bamboo_Grove,_Arashiyama,_Kyoto,_Japan.jpg",
-      "by": "Basile Morin",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
@@ -107,13 +72,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "SElefant",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Sogenchi_Garden_Tenryu-ji_temple_Kyoto_Japan_Don_Ramey_Logan.jpg/500px-Sogenchi_Garden_Tenryu-ji_temple_Kyoto_Japan_Don_Ramey_Logan.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Sogenchi_Garden_Tenryu-ji_temple_Kyoto_Japan_Don_Ramey_Logan.jpg",
-      "by": "Don Ramey Logan",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     }
   ],
   "togetsukyo": [
@@ -130,13 +88,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Basile Morin",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Togetsukyo_in_Kyoto_Arashiyama.jpg/500px-Togetsukyo_in_Kyoto_Arashiyama.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Togetsukyo_in_Kyoto_Arashiyama.jpg",
-      "by": "Blue Lotus from Arashiyama, Kyoto",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
   ],
   "pontocho": [
@@ -153,13 +104,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Sergiy Galyonkin from Raleigh, USA",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Pontocho_Alley_at_night_%2852364440849%29.jpg/500px-Pontocho_Alley_at_night_%2852364440849%29.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Pontocho_Alley_at_night_(52364440849).jpg",
-      "by": "Sergiy Galyonkin from Raleigh, USA",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     }
   ],
   "inari": [
@@ -169,13 +113,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Basile Morin",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Torii_path_at_Fushimi_Inari-taisha_%2848885133263%29.jpg/500px-Torii_path_at_Fushimi_Inari-taisha_%2848885133263%29.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Torii_path_at_Fushimi_Inari-taisha_(48885133263).jpg",
-      "by": "Maarten Heerlien from Voorschoten, The Netherlands",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/20181110_Fushimi_Inari_shrine_3.jpg/500px-20181110_Fushimi_Inari_shrine_3.jpg",
@@ -199,13 +136,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "WAVRIK",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Women_Kimonos_Kyoto_Prefecture_%28Unsplash%29.jpg/500px-Women_Kimonos_Kyoto_Prefecture_%28Unsplash%29.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Women_Kimonos_Kyoto_Prefecture_(Unsplash).jpg",
-      "by": "Redd Angelo reddangelo16",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
     }
   ],
   "nishiki": [
@@ -246,13 +176,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Martin Falbisoner",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Kiyomizu-dera_2011-04_%285748727011%29.jpg/500px-Kiyomizu-dera_2011-04_%285748727011%29.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera_2011-04_(5748727011).jpg",
-      "by": "KimonBerlin",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     }
   ],
   "sannenzaka": [
@@ -269,13 +192,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Aporon999",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Desolation_of_Sannenzaka_by_Covid19_%281%29.jpg/500px-Desolation_of_Sannenzaka_by_Covid19_%281%29.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Desolation_of_Sannenzaka_by_Covid19_(1).jpg",
-      "by": "京都新観光提言懇談会メンバー",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   ],
   "ninenzaka": [
@@ -289,13 +205,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Gion_-_Nineizaka_%28Ninenzaka%29%2C_Kyoto%2C_Japan_%2848923272228%29.jpg/500px-Gion_-_Nineizaka_%28Ninenzaka%29%2C_Kyoto%2C_Japan_%2848923272228%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Gion_-_Nineizaka_(Ninenzaka),_Kyoto,_Japan_(48923272228).jpg",
-      "by": "Domenico Convertini from Zurich, Schweiz",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Gion_-_Nineizaka_%28Ninenzaka%29%2C_Kyoto%2C_Japan_%2848923807891%29.jpg/500px-Gion_-_Nineizaka_%28Ninenzaka%29%2C_Kyoto%2C_Japan_%2848923807891%29.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Gion_-_Nineizaka_(Ninenzaka),_Kyoto,_Japan_(48923807891).jpg",
       "by": "Domenico Convertini from Zurich, Schweiz",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
@@ -315,13 +224,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "dconvertini",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Night_in_Gion%2C_Kyoto_%28Hanamikoji_St.%29_20260922a.jpg/500px-Night_in_Gion%2C_Kyoto_%28Hanamikoji_St.%29_20260922a.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Night_in_Gion,_Kyoto_(Hanamikoji_St.)_20260922a.jpg",
-      "by": "掬茶",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   ],
   "shirakawa": [
@@ -338,36 +240,15 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Moja",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Shirakara_Canal%2C_Gion%2C_Kyoto.jpg/500px-Shirakara_Canal%2C_Gion%2C_Kyoto.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Shirakara_Canal,_Gion,_Kyoto.jpg",
-      "by": "MichaelMaggs",
-      "license": "CC BY-SA 2.5",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
     }
   ],
   "kiyamachi": [
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/%E9%AB%98%E7%80%AC%E5%B7%9D2583.JPG/500px-%E9%AB%98%E7%80%AC%E5%B7%9D2583.JPG",
-      "page": "https://commons.wikimedia.org/wiki/File:%E9%AB%98%E7%80%AC%E5%B7%9D2583.JPG",
-      "by": "Mariemon at jp Wikipedia",
-      "license": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-    },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Takase_River_%28Kyoto%29_-_DSC05906.JPG/500px-Takase_River_%28Kyoto%29_-_DSC05906.JPG",
       "page": "https://commons.wikimedia.org/wiki/File:Takase_River_(Kyoto)_-_DSC05906.JPG",
       "by": "Daderot",
       "license": "CC0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Kiyamachi_Caf%C3%A9.jpg/500px-Kiyamachi_Caf%C3%A9.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Kiyamachi_Caf%C3%A9.jpg",
-      "by": "Japanexperterna.se",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
   ],
   "tea": [
@@ -385,13 +266,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "MShades from Buddhist temple Daigo-ji in Fushimi, Kyoto",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/A_Japanese_Tea_Ceremony%27s_Host_Preparing_Tea_-_Kyoto%2C_2023.jpg/500px-A_Japanese_Tea_Ceremony%27s_Host_Preparing_Tea_-_Kyoto%2C_2023.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:A_Japanese_Tea_Ceremony%27s_Host_Preparing_Tea_-_Kyoto,_2023.jpg",
-      "by": "Atticus nguyen",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   ],
   "lunch": [
@@ -409,49 +283,21 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Kansai explorer at Japanese Wikipedia",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Lunches_-_Kyoto%2C_Japan_-_DSC07321.jpg/500px-Lunches_-_Kyoto%2C_Japan_-_DSC07321.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Lunches_-_Kyoto,_Japan_-_DSC07321.jpg",
-      "by": "Daderot",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
     }
   ],
   "yotsutsuji": [
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/View_on_Fushimi_on_Fushimi_Inari-taisha2.jpg/500px-View_on_Fushimi_on_Fushimi_Inari-taisha2.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:View_on_Fushimi_on_Fushimi_Inari-taisha2.jpg",
-      "by": "myself",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-    },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Fushimi_Inari_Shrine%2C_Kyoto%2C_Panorama%2C_Kyoto_Prefecture%2C_Japan_-_panoramio.jpg/500px-Fushimi_Inari_Shrine%2C_Kyoto%2C_Panorama%2C_Kyoto_Prefecture%2C_Japan_-_panoramio.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Fushimi_Inari_Shrine,_Kyoto,_Panorama,_Kyoto_Prefecture,_Japan_-_panoramio.jpg",
       "by": "josef knecht",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Inariyamakanyuchi%2C_Fushimi_Ward%2C_Kyoto%2C_Kyoto_Prefecture_612-0804%2C_Japan_-_panoramio_%2813%29.jpg/500px-Inariyamakanyuchi%2C_Fushimi_Ward%2C_Kyoto%2C_Kyoto_Prefecture_612-0804%2C_Japan_-_panoramio_%2813%29.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Inariyamakanyuchi,_Fushimi_Ward,_Kyoto,_Kyoto_Prefecture_612-0804,_Japan_-_panoramio_(13).jpg",
-      "by": "dres2222",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
   ],
   "tofukuji": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Honbo_Garden%2C_Tofukuji_30.jpg/500px-Honbo_Garden%2C_Tofukuji_30.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Honbo_Garden,_Tofukuji_30.jpg",
-      "by": "Immanuel Giel",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Honbo_Garden%2C_Tofukuji_35.jpg/500px-Honbo_Garden%2C_Tofukuji_35.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Honbo_Garden,_Tofukuji_35.jpg",
       "by": "Immanuel Giel",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -471,20 +317,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "宮内 利彰",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/170325_Sekihouji_Kyoto_Japan03n.jpg/500px-170325_Sekihouji_Kyoto_Japan03n.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:170325_Sekihouji_Kyoto_Japan03n.jpg",
-      "by": "663highland",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/170325_Sekihouji_Kyoto_Japan06n.jpg/500px-170325_Sekihouji_Kyoto_Japan06n.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:170325_Sekihouji_Kyoto_Japan06n.jpg",
-      "by": "663highland",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   ],
   "okochi": [
@@ -501,13 +333,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "663highland",
       "license": "CC BY 2.5",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/%C5%8Ck%C5%8Dchi_Sans%C5%8D_garden%2C_Kyoto%3B_September_2014_%2804%29.jpg/500px-%C5%8Ck%C5%8Dchi_Sans%C5%8D_garden%2C_Kyoto%3B_September_2014_%2804%29.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:%C5%8Ck%C5%8Dchi_Sans%C5%8D_garden,_Kyoto;_September_2014_(04).jpg",
-      "by": "wkc.1",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
   ],
   "nonomiya": [
@@ -517,13 +342,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "nnh",
       "license": "Public domain",
       "licenseUrl": ""
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Nonomiya-jinja_%28Uky%C5%8D-ku_Kyoto%29_Torii_hdsr_S5_05.jpg/500px-Nonomiya-jinja_%28Uky%C5%8D-ku_Kyoto%29_Torii_hdsr_S5_05.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Nonomiya-jinja_(Uky%C5%8D-ku_Kyoto)_Torii_hdsr_S5_05.jpg",
-      "by": "Hyppolyte de Saint-Rambert",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Nonomiya_Shrine%2C_Sagano%2C_Kyoto_-_Feb_10%2C_2013.jpg/500px-Nonomiya_Shrine%2C_Sagano%2C_Kyoto_-_Feb_10%2C_2013.jpg",
@@ -547,33 +365,12 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Daderot",
       "license": "CC0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Jojakkoji_-_Kyoto_-_DSC06138.JPG/500px-Jojakkoji_-_Kyoto_-_DSC06138.JPG",
-      "page": "https://commons.wikimedia.org/wiki/File:Jojakkoji_-_Kyoto_-_DSC06138.JPG",
-      "by": "Daderot",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
     }
   ],
   "horinji": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/%E5%B5%90%E5%B1%B1%E8%8A%B1%E7%81%AF%E8%B7%AF%EF%BC%A0%E6%B3%95%E8%BC%AA%E5%AF%BA_%282098742973%29.jpg/500px-%E5%B5%90%E5%B1%B1%E8%8A%B1%E7%81%AF%E8%B7%AF%EF%BC%A0%E6%B3%95%E8%BC%AA%E5%AF%BA_%282098742973%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:%E5%B5%90%E5%B1%B1%E8%8A%B1%E7%81%AF%E8%B7%AF%EF%BC%A0%E6%B3%95%E8%BC%AA%E5%AF%BA_(2098742973).jpg",
-      "by": "ketou-daisuki from Kyoto, japansko",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Horinji_%28Nishikyo-ku%2C_Kyoto%29_hdsr_S5_a6.jpg/500px-Horinji_%28Nishikyo-ku%2C_Kyoto%29_hdsr_S5_a6.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Horinji_(Nishikyo-ku,_Kyoto)_hdsr_S5_a6.jpg",
-      "by": "Hyppolyte de Saint-Rambert",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/%E5%B5%90%E5%B1%B1%E8%8A%B1%E7%81%AF%E8%B7%AF%EF%BC%A0%E6%B3%95%E8%BC%AA%E5%AF%BA_%282099520980%29.jpg/500px-%E5%B5%90%E5%B1%B1%E8%8A%B1%E7%81%AF%E8%B7%AF%EF%BC%A0%E6%B3%95%E8%BC%AA%E5%AF%BA_%282099520980%29.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:%E5%B5%90%E5%B1%B1%E8%8A%B1%E7%81%AF%E8%B7%AF%EF%BC%A0%E6%B3%95%E8%BC%AA%E5%AF%BA_(2099520980).jpg",
       "by": "ketou-daisuki from Kyoto, japansko",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
@@ -586,13 +383,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Yasumichi Morita (designer) Basile Morin (photographer)",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Arashiyama_Kimono_Forest_2023-01-03_1.jpg/500px-Arashiyama_Kimono_Forest_2023-01-03_1.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Arashiyama_Kimono_Forest_2023-01-03_1.jpg",
-      "by": "Scott Mattoon",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Randen_Arashiyama_Station_04.jpg/500px-Randen_Arashiyama_Station_04.jpg",
@@ -625,13 +415,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Basile Morin",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/202505_Kyoto_Tower_at_night_01.jpg/500px-202505_Kyoto_Tower_at_night_01.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:202505_Kyoto_Tower_at_night_01.jpg",
-      "by": "Jonashtand",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   ],
   "higashi-honganji": [
@@ -648,13 +431,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Akonnchiroll",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/170216_Higashi_Honganji_Kyoto_Japan04n.jpg/500px-170216_Higashi_Honganji_Kyoto_Japan04n.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:170216_Higashi_Honganji_Kyoto_Japan04n.jpg",
-      "by": "663highland",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   ],
   "shoseien": [
@@ -664,41 +440,20 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Hyppolyte de Saint-Rambert",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Sh%C5%8Dsei-en_%28Shimogyo_Kyoto%29_hdsrGarden_S5_293.jpg/500px-Sh%C5%8Dsei-en_%28Shimogyo_Kyoto%29_hdsrGarden_S5_293.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Sh%C5%8Dsei-en_(Shimogyo_Kyoto)_hdsrGarden_S5_293.jpg",
-      "by": "Hyppolyte de Saint-Rambert",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Sh%C5%8Dsei-en_%28Shimogyo_Kyoto%29_hdsrGarden_S5_402.jpg/500px-Sh%C5%8Dsei-en_%28Shimogyo_Kyoto%29_hdsrGarden_S5_402.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Sh%C5%8Dsei-en_(Shimogyo_Kyoto)_hdsrGarden_S5_402.jpg",
-      "by": "Hyppolyte de Saint-Rambert",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     }
   ],
   "rokkakudo": [
     {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Rokkaku-d%C5%8D_temple_in_Kyoto%2C_Japan_-_Stierch_-_C.jpg/500px-Rokkaku-d%C5%8D_temple_in_Kyoto%2C_Japan_-_Stierch_-_C.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Rokkaku-d%C5%8D_temple_in_Kyoto,_Japan_-_Stierch_-_C.jpg",
-      "by": "Sarah Stierch",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Rokkaku-d%C5%8D_Choho-ji_%28Nakagyo-ku%2C_Kyoto%29_Temple_hdsr_S5_08.jpg/500px-Rokkaku-d%C5%8D_Choho-ji_%28Nakagyo-ku%2C_Kyoto%29_Temple_hdsr_S5_08.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Rokkaku-d%C5%8D_Choho-ji_(Nakagyo-ku,_Kyoto)_Temple_hdsr_S5_08.jpg",
-      "by": "Hyppolyte de Saint-Rambert",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-    },
-    {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Rokkaku-d%C5%8D_Choho-ji_%28Nakagyo-ku%2C_Kyoto%29_Haid%C5%8D_hdsr_S5_05.jpg/500px-Rokkaku-d%C5%8D_Choho-ji_%28Nakagyo-ku%2C_Kyoto%29_Haid%C5%8D_hdsr_S5_05.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Rokkaku-d%C5%8D_Choho-ji_(Nakagyo-ku,_Kyoto)_Haid%C5%8D_hdsr_S5_05.jpg",
       "by": "Hyppolyte de Saint-Rambert",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Rokkaku-d%C5%8D_temple_in_Kyoto%2C_Japan_-_Stierch_-_C.jpg/500px-Rokkaku-d%C5%8D_temple_in_Kyoto%2C_Japan_-_Stierch_-_C.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rokkaku-d%C5%8D_temple_in_Kyoto,_Japan_-_Stierch_-_C.jpg",
+      "by": "Sarah Stierch",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     }
@@ -710,20 +465,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Braveheart",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Bukk%C5%8D-ji_%28Shimogyo_Kyoto%29_hdsr_Temple_S5_6.jpg/500px-Bukk%C5%8D-ji_%28Shimogyo_Kyoto%29_hdsr_Temple_S5_6.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Bukk%C5%8D-ji_(Shimogyo_Kyoto)_hdsr_Temple_S5_6.jpg",
-      "by": "Hyppolyte de Saint-Rambert",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Bukk%C5%8D-ji_%28Shimogyo_Kyoto%29_hdsr_Temple_S5_162.jpg/500px-Bukk%C5%8D-ji_%28Shimogyo_Kyoto%29_hdsr_Temple_S5_162.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Bukk%C5%8D-ji_(Shimogyo_Kyoto)_hdsr_Temple_S5_162.jpg",
-      "by": "Hyppolyte de Saint-Rambert",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     }
   ],
   "daimaru": [
@@ -736,13 +477,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "note": "Right bottom photo is an example food counter"
     },
     {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Daimaru-kyoto_201605.JPG/500px-Daimaru-kyoto_201605.JPG",
-      "page": "https://commons.wikimedia.org/wiki/File:Daimaru-kyoto_201605.JPG",
-      "by": "三菱善次郎",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Items_in_Yokohama_department_store_%285843418699%29.jpg/500px-Items_in_Yokohama_department_store_%285843418699%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Items_in_Yokohama_department_store_(5843418699).jpg",
       "by": "Dom Pates",
@@ -751,14 +485,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
     }
   ],
   "takashimaya": [
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Takashimaya_Kyoto_20200405120216.jpg/500px-Takashimaya_Kyoto_20200405120216.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Takashimaya_Kyoto_20200405120216.jpg",
-      "by": "inunami",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "note": "Food photos are examples"
-    },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Depachika.jpg/500px-Depachika.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Depachika.jpg",
@@ -792,13 +518,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     },
     {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Nintendo_Kyoto_%28PXL_20231226_063723987%29.jpg/500px-Nintendo_Kyoto_%28PXL_20231226_063723987%29.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Nintendo_Kyoto_(PXL_20231226_063723987).jpg",
-      "by": "IagoQnsi",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-    },
-    {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Nintendo_Kyoto_%28PXL_20231226_063719920%29.jpg/500px-Nintendo_Kyoto_%28PXL_20231226_063719920%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Nintendo_Kyoto_(PXL_20231226_063719920).jpg",
       "by": "IagoQnsi",
@@ -813,20 +532,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Bgabel",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Teramachi_shopping_street%2C_Kyoto%2C_May_2017.jpg/500px-Teramachi_shopping_street%2C_Kyoto%2C_May_2017.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Teramachi_shopping_street,_Kyoto,_May_2017.jpg",
-      "by": "Celuici",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Teramachi_Street_shopping_area_2.jpg/500px-Teramachi_Street_shopping_area_2.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Teramachi_Street_shopping_area_2.jpg",
-      "by": "Mx. Granger",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
     }
   ],
   "shinkyogoku": [
@@ -843,13 +548,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Kok Leng Yeo from Singapore, Singapore",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Shinkyogoku_by_MShades_in_Kyoto.jpg/500px-Shinkyogoku_by_MShades_in_Kyoto.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Shinkyogoku_by_MShades_in_Kyoto.jpg",
-      "by": "MShades from Nakagyo, Kyoto",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
   ],
   "nishiki-tenmangu": [
@@ -863,13 +561,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Nishiki_Tenmang%C5%AB_sanctuaire.jpg/500px-Nishiki_Tenmang%C5%AB_sanctuaire.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Nishiki_Tenmang%C5%AB_sanctuaire.jpg",
-      "by": "Hyppolyte de Saint-Rambert",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Nishiki_Tenmang%C5%AB_ext%C3%A9rieur.jpg/500px-Nishiki_Tenmang%C5%AB_ext%C3%A9rieur.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Nishiki_Tenmang%C5%AB_ext%C3%A9rieur.jpg",
       "by": "Hyppolyte de Saint-Rambert",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -889,33 +580,12 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "ccfarmer",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/%E7%B5%90%E5%A9%9A%E5%BC%8F%EF%BC%96.JPG/500px-%E7%B5%90%E5%A9%9A%E5%BC%8F%EF%BC%96.JPG",
-      "page": "https://commons.wikimedia.org/wiki/File:%E7%B5%90%E5%A9%9A%E5%BC%8F%EF%BC%96.JPG",
-      "by": "大阪",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
   ],
   "maruyama": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Maruyama_k%C5%8Den_2023-08-29_%283%29.jpg/500px-Maruyama_k%C5%8Den_2023-08-29_%283%29.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Maruyama_k%C5%8Den_2023-08-29_(3).jpg",
-      "by": "Mauricio V. Genta",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Maruyama_k%C5%8Den_2023-08-29_%284%29.jpg/500px-Maruyama_k%C5%8Den_2023-08-29_%284%29.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Maruyama_k%C5%8Den_2023-08-29_(4).jpg",
-      "by": "Mauricio V. Genta",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Maruyama_k%C5%8Den_2023-08-29_%282%29.jpg/500px-Maruyama_k%C5%8Den_2023-08-29_%282%29.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Maruyama_k%C5%8Den_2023-08-29_(2).jpg",
       "by": "Mauricio V. Genta",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -928,13 +598,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Sergiy Galyonkin from Raleigh, USA",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/150124_Kenninji_Kyoto_Japan02s3.jpg/500px-150124_Kenninji_Kyoto_Japan02s3.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:150124_Kenninji_Kyoto_Japan02s3.jpg",
-      "by": "663highland",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/150124_Kenninji_Kyoto_Japan05s3.jpg/500px-150124_Kenninji_Kyoto_Japan05s3.jpg",
@@ -958,36 +621,15 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "663highland",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/170923_Kodaiji_Kyoto_Japan40n.jpg/500px-170923_Kodaiji_Kyoto_Japan40n.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:170923_Kodaiji_Kyoto_Japan40n.jpg",
-      "by": "663highland",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   ],
   "yasaka-pagoda": [
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Yasaka-dori_early_morning_with_street_lanterns_and_the_Tower_of_Yasaka_%28Hokan-ji_Temple%29%2C_Kyoto%2C_Japan.jpg/500px-Yasaka-dori_early_morning_with_street_lanterns_and_the_Tower_of_Yasaka_%28Hokan-ji_Temple%29%2C_Kyoto%2C_Japan.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Yasaka-dori_early_morning_with_street_lanterns_and_the_Tower_of_Yasaka_(Hokan-ji_Temple),_Kyoto,_Japan.jpg",
-      "by": "Basile Morin",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Hokan-ji%2C_Goju-no-to_%28Five-storied_Pagoda%29_-1_%28March_2016%29_-_panoramio.jpg/500px-Hokan-ji%2C_Goju-no-to_%28Five-storied_Pagoda%29_-1_%28March_2016%29_-_panoramio.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Hokan-ji,_Goju-no-to_(Five-storied_Pagoda)_-1_(March_2016)_-_panoramio.jpg",
       "by": "ttshr1970",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Yasaka_Pagoda_%2824554839319%29.jpg/500px-Yasaka_Pagoda_%2824554839319%29.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Yasaka_Pagoda_(24554839319).jpg",
-      "by": "Laika ac from UK",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     }
   ],
   "koshindo": [
@@ -997,13 +639,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Celuici",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Kongoji_%28Yasaka_K%C5%8Dshind%C5%8D%29_Temple_%2851473806620%29.jpg/500px-Kongoji_%28Yasaka_K%C5%8Dshind%C5%8D%29_Temple_%2851473806620%29.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Kongoji_(Yasaka_K%C5%8Dshind%C5%8D)_Temple_(51473806620).jpg",
-      "by": "Raita Futo from Tokyo, Japan",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Kongoji_%28Yasaka_K%C5%8Dshind%C5%8D%29_Temple_%2851473114223%29.jpg/500px-Kongoji_%28Yasaka_K%C5%8Dshind%C5%8D%29_Temple_%2851473114223%29.jpg",
@@ -1025,13 +660,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Couples_sitting_by_the_Kamo_river_in_Kyoto.jpg/500px-Couples_sitting_by_the_Kamo_river_in_Kyoto.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Couples_sitting_by_the_Kamo_river_in_Kyoto.jpg",
       "by": "Sgroey",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Kamo_river_in_Kyoto_2024_3.jpg/500px-Kamo_river_in_Kyoto_2024_3.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Kamo_river_in_Kyoto_2024_3.jpg",
-      "by": "Smiley.toerist",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
@@ -1062,13 +690,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
     },
     {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Miyako_odori_lantern.jpg/500px-Miyako_odori_lantern.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Miyako_odori_lantern.jpg",
-      "by": "jit bag",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-    },
-    {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Miyako_Odori%3B_cherry_dance_in_Kyoto_Urashima.jpg/500px-Miyako_Odori%3B_cherry_dance_in_Kyoto_Urashima.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Miyako_Odori;_cherry_dance_in_Kyoto_Urashima.jpg",
       "by": "Conveyor belt sushi",
@@ -1090,13 +711,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Reggaeman",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/The_Philosophers_Walk_is_about_2km_long_and_runs_along_a_canal.jpg/500px-The_Philosophers_Walk_is_about_2km_long_and_runs_along_a_canal.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:The_Philosophers_Walk_is_about_2km_long_and_runs_along_a_canal.jpg",
-      "by": "shankar s.",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
   ],
   "ginkakuji": [
@@ -1106,13 +720,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Oilstreet",
       "license": "CC BY 2.5",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Ginkakuji%2C_Kyoto%2C_Kyoto_Prefecture%2C_Japan_-_panoramio_%284%29.jpg/500px-Ginkakuji%2C_Kyoto%2C_Kyoto_Prefecture%2C_Japan_-_panoramio_%284%29.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Ginkakuji,_Kyoto,_Kyoto_Prefecture,_Japan_-_panoramio_(4).jpg",
-      "by": "josef knecht",
-      "license": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Sunlight_through_clouds_and_view_of_Ginkaku-ji_Temple_from_above%2C_Kyoto%2C_Japan.jpg/500px-Sunlight_through_clouds_and_view_of_Ginkaku-ji_Temple_from_above%2C_Kyoto%2C_Japan.jpg",
@@ -1129,20 +736,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Jakub Hałun",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/View_of_Tenju-an_temple_from_the_Sanmon_gate%2C_Kyoto%2C_20240820_1208_5054.jpg/500px-View_of_Tenju-an_temple_from_the_Sanmon_gate%2C_Kyoto%2C_20240820_1208_5054.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:View_of_Tenju-an_temple_from_the_Sanmon_gate,_Kyoto,_20240820_1208_5054.jpg",
-      "by": "Jakub Hałun",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Tenjuan_Garden%2C_Nanzenji_Temple%2C_Kyoto%2C_20240820_1218_5080.jpg/500px-Tenjuan_Garden%2C_Nanzenji_Temple%2C_Kyoto%2C_20240820_1218_5080.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Tenjuan_Garden,_Nanzenji_Temple,_Kyoto,_20240820_1218_5080.jpg",
-      "by": "Jakub Hałun",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     }
   ],
   "suirokaku": [
@@ -1152,13 +745,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Flickr user: Hyougushi https://www.flickr.com/photos/hyougushi/",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Nanzenji_aqueduct_in_Kyoto%2C_20240820_1132_5019.jpg/500px-Nanzenji_aqueduct_in_Kyoto%2C_20240820_1132_5019.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Nanzenji_aqueduct_in_Kyoto,_20240820_1132_5019.jpg",
-      "by": "Jakub Hałun",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     },
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Nanzenji_aqueduct_in_Kyoto%2C_20240820_1133_5022.jpg/500px-Nanzenji_aqueduct_in_Kyoto%2C_20240820_1133_5022.jpg",
