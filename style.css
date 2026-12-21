@@ -74,6 +74,7 @@ h3 { font-size: 20px; letter-spacing: -.015em; margin: 22px 4px 10px; }
 .grid [aria-pressed=true] { background: linear-gradient(115deg, var(--from) 49.5%, var(--to) 50.5%) !important; } .grid [aria-pressed=true], .grid [aria-pressed=true] span { color: #fff !important; }
 .grid .fly { background: var(--ground); color: var(--ink); } .grid .off { color: #a5a5ab; font-size: 15px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; } #picker .chips { margin-bottom: 0; } .chips button { padding: 7px 13px; border-radius: 16px; font-size: 13px; font-weight: 600; background: #fff; color: var(--accent); } #picker .chips button { background: var(--ground); } .chips [aria-pressed=true] { background: var(--accent) !important; color: #fff; }
+.chips [aria-pressed=true], #picker .chips [aria-pressed=true] { background: var(--accent); color: #fff; } .chips.areas { margin: 4px 0 16px; } .chips.nearby { margin: 14px 0 6px; }
 
 /* Overview */
 .flights, .flight { display: grid; gap: 10px; margin-bottom: 14px; } .flights button, .flight { background: #fff; border-radius: 18px; padding: 13px 16px; } .flights button { transition: transform var(--move) var(--spring); } .flights button:active, .day:active { transform: scale(.98); } .flight { display: block; }

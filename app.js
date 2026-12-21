@@ -13,7 +13,8 @@
   cities.forEach((c) => Object.keys(c.places).forEach((id) => { owner[id] ??= c; }));
   const pages = [HOME, ...cities.flatMap((c) => [...c.days, ...c.lists].map((v) => ({ key: `${c.id}-${v.id}`, city: c, view: v })))];
   const dayPages = pages.filter((p) => !p.view || p.view.stops);
-  let page = HOME, city = null, view = null, selected = null;
+  const listPages = pages.filter((p) => p.view && !p.view.stops);
+  let page = HOME, city = null, view = null, selected = null, area = null; // area: the slug of the area filter on an alternatives list.
 
   const ICONS = {
     walk: "M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7",
@@ -92,7 +93,13 @@
   const place = (id) => places[id];
   const shots = (id) => photos[place(id).photo || id] || [];
   const isDay = () => !!view?.stops;
-  const items = () => (!view ? [] : isDay() ? view.stops : view.groups.flatMap((g) => g.items));
+  const slug = (a) => a.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const areaOf = (it) => place(it.place).area;
+  const areaName = () => view?.areas?.find((a) => slug(a) === area);
+  const hasArea = (p, a) => p.view.groups.some((g) => g.items.some((it) => areaOf(it) === a));
+  // The area filter keeps only that area's items, still grouped by time of day. Numbers, pins and the map all follow it.
+  const groups = () => view.groups.map((g) => ({ ...g, items: g.items.filter((it) => !area || slug(areaOf(it)) === area) })).filter((g) => g.items.length);
+  const items = () => (!view ? [] : isDay() ? view.stops : groups().flatMap((g) => g.items));
   const spot = (id) => `https://www.google.com/maps/search/?api=1&query=${place(id).at.join(",")}`;
   const route = (a, leg, b) => "https://www.google.com/maps/dir/?api=1&" + new URLSearchParams({
     origin: place(a).at.join(","), destination: leg.to ? leg.to.query : place(b).at.join(","),
@@ -238,11 +245,21 @@
         ${c.days.map((v) => `<button type="button" class="day" data-go-page="${c.id}-${v.id}">${thumb(c, v)}<span><span class="time">${esc(v.tab)}${v.travel ? `, ${esc(v.travel.map((id) => cityOf(id).name).join(" to "))}` : ""}</span><span class="name">${esc(v.theme)}</span></span></button>`).join("")}</section>`).join("")}`;
   }
   const countLeft = () => { const d = ticks.all(), el = $("left"); if (el) el.textContent = `(${trip.book.filter((b) => !d[b.id]).length} left)`; };
+  // Area chips on an alternatives list: All, then each area that has items. Each is a link, so a filtered list can be shared.
+  const areaChips = () => !view.areas ? "" : `<div class="chips areas">${[null, ...view.areas.filter((a) => hasArea(page, a))].map((a) =>
+    `<button type="button" data-go-page="${page.key}${a ? `/${slug(a)}` : ""}" aria-pressed="${(a ? slug(a) : null) === area}">${a ? esc(a) : "All"}</button>`).join("")}</div>`;
+  // A day links to the alternatives for each area its stops are in. A travel day skips its first stop, which is the place it leaves.
+  function nearbyHtml() {
+    const stops = view.travel ? view.stops.slice(1) : view.stops;
+    const found = [...new Set(stops.flatMap((s) => [s.place, ...(s.todo || []).map(([id]) => id)]).map((id) => place(id)?.area).filter(Boolean))]
+      .map((a) => [a, listPages.find((p) => hasArea(p, a))]).filter(([, p]) => p);
+    return !found.length ? "" : `<div class="chips nearby">${found.map(([a, p]) => `<button type="button" style="--accent:${p.city.color}" data-go-page="${p.key}/${slug(a)}">${esc(a)} Alternatives</button>`).join("")}</div>`;
+  }
   function viewHtml() {
     let k = 0;
     return `${hero(view.hero)}<div class="sign" style="${colors(page)}"><p class="city">${esc(cityText(page))}</p><h1>${esc(view.title)}</h1><p class="kind">${esc(view.theme)}</p></div>${view.flight === undefined ? "" : `<div class="flight">${flight(trip.flights[view.flight])}</div>`}${view.alert ? `<p class="note">${esc(view.alert)}</p>` : ""}` + (isDay()
-      ? `<div class="list">${view.stops.map(stopHtml).join("")}</div>`
-      : view.groups.map((g) => `<h3 class="when t-${esc(g.when || "all")}"><span>${esc(g.title)}</span><small>${g.items.length} ${g.items.length === 1 ? "place" : "places"}</small></h3><div class="list">` + g.items.map((it) => {
+      ? `<div class="list">${view.stops.map(stopHtml).join("")}</div>${nearbyHtml()}`
+      : areaChips() + groups().map((g) => `<h3 class="when t-${esc(g.when || "all")}"><span>${esc(g.title)}</span><small>${g.items.length} ${g.items.length === 1 ? "place" : "places"}</small></h3><div class="list">` + g.items.map((it) => {
           const i = k++, p = place(it.place), on = i === selected, near = it.near || [];
           return `<section class="stop last ${on ? "on" : ""}" data-i="${i}" style="--accent:${owner[it.place].color}"><div class="row" role="button" tabindex="0" aria-expanded="${on}">${badge(it.place, i)}<span><span class="name">${esc(it.title || p.name)}</span>${near.length ? near.map((x) => `<span class="fit">${esc(x)}</span>`).join("") : `<span class="time">${esc(p.about)}</span>`}</span>${img(it.place)}</div>
             ${on ? `<div class="more">${figure(it.place)}<p>${esc(p.story || p.about)}${it.text ? " " + esc(it.text) : ""}</p><p class="small">${ONMAP}${link(spot(it.place), "Open in Google Maps")}</p></div>` : ""}</section>`;
@@ -271,7 +288,7 @@
     $("jump").innerHTML = list.map((s, i) => `<button type="button" data-go="${i}" style="--accent:${owner[s.place].color}" aria-pressed="${i === selected}" aria-label="Go to ${i + 1}, ${esc(s.title || place(s.place).name)}">${i + 1}</button>`).join("");
     slideThumb();
     if (now) $("jump").scrollLeft = $("jump").children[selected].offsetLeft - $("jump").clientWidth / 2; // Not scrollIntoView: it stops the panel's own scroll.
-    $("pick").textContent = view ? `${view.tab}, ${cityText(page)}` : "All days";
+    $("pick").textContent = view ? `${areaName() ? `${areaName()} ` : ""}${view.tab}, ${cityText(page)}` : "All days";
     const used = isDay() ? ["train", "walk", "bus", "taxi"].filter((m) => view.stops.some((s) => s.next?.mode === m)) : [];
     $("legend").hidden = !used.length;
     $("legend").innerHTML = used.map((m) => `<span class="${m}">${icon(m)}${MODES[m]}</span>`).join("");
@@ -319,16 +336,17 @@
   // Old links: the Osaka half of Sat 24, and the idea and evening lists that became one alternatives list per city.
   const MOVED = { "osaka-sat24": "kyoto-sat24", "tokyo-ideas": "tokyo-alts", "kyoto-ideas": "kyoto-alts", "kyoto-evenings": "kyoto-alts", "osaka-ideas": "osaka-alts" };
   function go(key, push = true) {
-    const was = pages.indexOf(page);
-    page = pages.find((p) => p.key === (MOVED[key] || key)) || HOME;
+    const was = pages.indexOf(page), [base, want] = key.split("/"); // An area filter rides after a slash: #tokyo-alts/shinjuku.
+    page = pages.find((p) => p.key === (MOVED[base] || base)) || HOME;
     city = page.city || null; view = page.view || null;
-    const way = Math.sign(pages.indexOf(page) - was);
+    area = view?.areas?.some((a) => slug(a) === want) ? want : null;
+    const way = Math.sign(pages.indexOf(page) - was), hash = page.key + (area ? `/${area}` : "");
     selected = null; thumbAt = null;
     document.documentElement.style.setProperty("--accent", city?.color || "#0a62c4");
-    document.title = view ? `${view.tab}, ${cityText(page)}` : trip.title;
-    if (push && location.hash.slice(1) !== page.key) history.pushState(null, "", `#${page.key}`);
+    document.title = view ? `${areaName() ? `${areaName()} ` : ""}${view.tab}, ${cityText(page)}` : trip.title;
+    if (push && location.hash.slice(1) !== hash) history.pushState(null, "", `#${hash}`);
     closePicker();
-    $("panel").scrollTop = 0;
+    if (way) $("panel").scrollTop = 0; // A new area chip on the same list keeps the chips where they are.
     drawPanel(); drawMap();
     if (way && !still.matches) $("content").animate([{ opacity: 0, transform: `translateX(${way * 40}px)` }, { opacity: 1, transform: "none" }], { duration: MOVE, easing: SPRING });
   }
