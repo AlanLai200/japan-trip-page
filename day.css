@@ -156,7 +156,7 @@
 #map.moving .pin.todo { display: none; } .plan .way { cursor: pointer; }
 /* Must do: a red star at the top right. No star means it is optional. */
 .star { display: inline-grid; place-items: center; width: 20px; height: 20px; vertical-align: -3px; } .star svg { width: 100%; height: 100%; fill: #e0241b; stroke: #fff; stroke-width: 1.6; paint-order: stroke; }
-.row .star { margin-left: 6px; } .starkey { display: inline-flex !important; align-items: center; gap: 4px; white-space: nowrap; }
+.starkey { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin: 8px 14px 0; color: var(--soft); font-size: 13px; }
 .tiles li, .todo li, .plan .steps li { position: relative; } .tiles li > .star { position: absolute; z-index: 2; top: 8px; right: 8px; width: 28px; height: 28px; pointer-events: none; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .4)); }
 .todo li > .star { position: absolute; z-index: 2; top: 6px; right: 6px; pointer-events: none; } .plan .steps li > .star { position: absolute; top: 8px; right: 0; pointer-events: none; }
 .plan .steps li:has(> .star) { padding-right: 26px; } .plan .steps button img { float: right; width: 74px; height: 52px; margin: 0 6px 0 10px; border-radius: 9px; object-fit: cover; }
@@ -167,5 +167,3 @@
 #found li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 46px; padding: 8px 12px; border-radius: 12px; font-size: 15px; cursor: pointer; } #found li:is([aria-selected=true], :hover) { background: var(--fill); } #found b { font-weight: 600; }
 #found span { color: var(--soft); font-size: 13.5px; text-align: right; } #found i { display: block; font-style: normal; font-size: 12.5px; } #found .none { display: block; color: var(--soft); cursor: default; background: none; }
 @media (max-width: 559px) { #finder { left: 12px; right: 12px; width: auto; top: calc(56px + env(safe-area-inset-top)); } }
-.thead .act { display: flex; align-items: center; gap: 14px; } .thead .act i { font-style: normal; } .thead .star { display: inline-grid; }
-@container plan (max-width: 530px) { .thead > .act { display: flex; } .thead .act i { display: none; } }

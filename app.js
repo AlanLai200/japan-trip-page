@@ -106,7 +106,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 55); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 56); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       // Soft colors: pale water, light roads, so the pins stand out.
@@ -576,7 +576,7 @@
     if (on) { fitTiles(); if (!still.matches) box.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "ease-out" }); }
   }
   // One button for the whole day: it closes everything when anything is open, else it opens everything.
-  const theadHtml = () => `<div class="thead"><span>Time</span><span class="act"><i>Activity</i><span class="starkey">${STAR}Must do</span></span><span>Location</span><button id="allopen" type="button"></button></div>`;
+  const theadHtml = () => `<div class="thead"><span>Time</span><span>Activity</span><span>Location</span><button id="allopen" type="button"></button></div>`;
   const drawAll = () => { const b = $("allopen"); if (b) b.innerHTML = `${KINDS.svg(opened.size ? "unfold_less" : "unfold_more")}${opened.size ? "Collapse all" : "Expand all"}`; };
   function toggleAll() {
     const on = !opened.size;
@@ -633,7 +633,7 @@
     // Only longer text left: show it right away. A stop that is just leaving needs none.
     const inside = core ? core + more(long) : s.departs ? "" : long;
     return `<section class="stop ${on ? "on" : ""} ${n ? n.mode : "last"}" data-i="${i}" style="--accent:${owner[s.place].color}"><div class="box2">
-      <div class="head">${badge(i)}<div class="row" role="button" tabindex="0" ${expands(`b${i}`, inside)}><span class="time">${glue(whenOf(s, next))}</span><span class="name">${KINDS.stop(s)}<span>${coded(s.title)}${s.must ? STAR : ""}</span></span>${where ? `<span class="where">${esc(where)}</span>` : ""}${inside ? chevron : ""}</div>${onMap(i)}${maps(s.place)}</div>
+      <div class="head">${badge(i)}<div class="row" role="button" tabindex="0" ${expands(`b${i}`, inside)}><span class="time">${glue(whenOf(s, next))}</span><span class="name">${KINDS.stop(s)}<span>${coded(s.title)}</span></span>${where ? `<span class="where">${esc(where)}</span>` : ""}${inside ? chevron : ""}</div>${onMap(i)}${maps(s.place)}</div>
       ${inside ? `<div id="b${i}" class="body" ${opened.has(`b${i}`) ? "" : "hidden"}>${inside}</div>` : ""}</div>${leg}</section>`;
   }
   // The stops of a day. With the sun switched on, sunrise and sunset sit between them at their own time.
@@ -742,7 +742,7 @@
   }
   function viewHtml() {
     let k = 0;
-    return isDay() ? `${view.alert ? `<p class="note">${esc(view.alert)}</p>` : ""}<div class="list plan">${theadHtml()}${planHtml()}</div>${nearbyHtml()}` : `${hero(view.hero)}<div class="sign" style="${colors(page)}"><p class="city">${esc(cityText(page))}</p><h1>${esc(view.title)}</h1><p class="kind">${esc(view.theme)}</p></div>${view.alert ? `<p class="note">${esc(view.alert)}</p>` : ""}` + (areaChips() + groups().map((g) => `${groupHead(g)}<div class="list">` + g.items.map((it) => {
+    return isDay() ? `${view.alert ? `<p class="note">${esc(view.alert)}</p>` : ""}<div class="list plan">${theadHtml()}${planHtml()}</div>${view.stops.some((s) => s.steps?.some((x) => x[4]) || s.todo?.some((t) => !t[3])) ? `<p class="starkey">${STAR}Must do</p>` : ""}${nearbyHtml()}` : `${hero(view.hero)}<div class="sign" style="${colors(page)}"><p class="city">${esc(cityText(page))}</p><h1>${esc(view.title)}</h1><p class="kind">${esc(view.theme)}</p></div>${view.alert ? `<p class="note">${esc(view.alert)}</p>` : ""}` + (areaChips() + groups().map((g) => `${groupHead(g)}<div class="list">` + g.items.map((it) => {
           const i = k++, p = place(it.place), on = i === selected, near = it.near || [];
           return `<section class="stop last ${on ? "on" : ""}" data-i="${i}" style="--accent:${owner[it.place].color}"><div class="head">${badge(i)}<div class="row" role="button" tabindex="0" aria-expanded="${on}"><span class="name">${esc(it.title || p.name)}${it.top ? TOP : ""}</span>${near.length ? near.map((x) => `<span class="fit">${esc(x)}</span>`).join("") : `<span class="time">${esc(p.about)}</span>`}</div>${on ? onMap(i) : ""}${gmap(it.place)}${on ? "" : `<span class="side">${img(it.place)}</span>`}</div>
             ${on ? `<div class="body"><p>${esc(p.story || p.about)}${it.text ? " " + esc(it.text) : ""}</p>${p.site ? `<p>${link(p.site, "Website")}</p>` : ""}${figure(shots(it.place), p.name)}</div>` : ""}</section>`;

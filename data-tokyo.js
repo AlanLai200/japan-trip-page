@@ -168,7 +168,7 @@
           { time: "9:05 AM", place: "shinjuku", title: "Leave Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true, story: "",
             next: { mode: "train", min: "25 min", start: "15 min", foot: "5 min", goal: "the South Gate", arrive: "9:30 AM", how: "Yamanote line, two stops to Harajuku",
               ride: [["JR Yamanote Line", "#9ACD32", "Shinjuku", "Shibuya and Shinagawa", "5 min"]], off: "Harajuku" } },
-          { time: "9:30 AM", end: "10:45 AM", place: "meiji-jingu", title: "Explore Shrine", where: "Meiji Jingu", short: "Meiji Jingu", must: true, photos: [],
+          { time: "9:30 AM", end: "10:45 AM", place: "meiji-jingu", title: "Explore Shrine", where: "Meiji Jingu", short: "Meiji Jingu", photos: [],
             steps: [["9:30 AM", "9:40 AM", "Forest Walk", "Start under the South Gate", "meiji-gate"], ["9:40 AM", "9:50 AM", "Sake & Wine Barrels", "Both sides of the path", "meiji-barrels"], ["9:50 AM", "9:55 AM", "Great Torii", "The biggest gate, 12 meters tall", "meiji-otorii"], ["9:55 AM", "10:30 AM", "Main Shrine", "Wash hands, then bow twice, clap twice, bow once", "meiji-hall"], ["10:30 AM", "10:45 AM", "Walk Back", "Same path to the South Gate"]],
             extra: [["meiji-garden", "40 min", "Pond and Kiyomasa's Well"], ["meiji-museum", "45 min", "Opens at 10:00 AM"]],
             next: { mode: "walk", min: "6 min", how: "Past Harajuku Station", walk: "Walkable" } },
@@ -182,7 +182,7 @@
               ["mipig", "Sit with tiny pigs. Book ahead.", "", true]
             ],
             next: { mode: "walk", min: "2 min", walk: "Walkable" } },
-          { time: "12:00 PM", end: "12:30 PM", place: "moffu", title: "Capybara Café", where: "Takeshita Street", short: "Capybaras", fixed: true, must: true, detail: "Timed ticket for 30 minutes. Line up outside 5 minutes before.",
+          { time: "12:00 PM", end: "12:30 PM", place: "moffu", title: "Capybara Café", where: "Takeshita Street", short: "Capybaras", fixed: true, detail: "Timed ticket for 30 minutes. Line up outside 5 minutes before.",
             next: { mode: "walk", min: "10 min", how: "South across the main avenue", walk: "Walkable" } },
           { time: "12:45 PM", place: "cat-street", title: "Lunch Break", where: "Cat Street", short: "Lunch",
             todo: [
@@ -217,11 +217,11 @@
             next: { mode: "bus", min: "1 h 45 min", how: "Highway bus to Kawaguchiko. Longer in weekend traffic. Reserve seats" } },
           { time: "9:15 AM", place: "kawaguchiko", title: "Arrive at Lake", where: "Kawaguchiko", short: "Kawaguchiko",
             next: { mode: "train", min: "45 min", how: "Fujikyu train to Shimoyoshida, 10 min, then 20 to 30 min on foot with the steps" } },
-          { time: "10:15 AM", place: "chureito", title: "Pagoda View", where: "Chureito", must: true, short: "Chureito",
+          { time: "10:15 AM", place: "chureito", title: "Pagoda View", where: "Chureito", short: "Chureito",
             next: { mode: "train", min: "40 min", leave: "11:30 AM", how: "Fujikyu train back to Kawaguchiko. Lunch there: hoto, thick noodles in miso stew" } },
           { time: "12:15 PM", place: "kawaguchiko", title: "Lunch Break", where: "Kawaguchiko", short: "Kawaguchiko",
             next: { mode: "bus", min: "30 min", leave: "1:30 PM", how: "Red sightseeing bus around the lake" } },
-          { time: "2:00 PM", place: "oishi-park", title: "Lakeside Walk", where: "Oishi Park", must: true, short: "Oishi Park",
+          { time: "2:00 PM", place: "oishi-park", title: "Lakeside Walk", where: "Oishi Park", short: "Oishi Park",
             next: { mode: "bus", min: "2 h 30 min", leave: "3:45 PM", how: "Red bus to the station, then the highway bus to Shinjuku. Sunday traffic can add an hour" } },
           { time: "7:00 PM", place: "shinjuku", title: "Dinner", where: "Shinjuku", short: "Shinjuku" }
         ] },
@@ -229,13 +229,13 @@
         stops: [
           { time: "7:20 AM", place: "shinjuku", title: "Leave Hotel", where: "Shinjuku", short: "Shinjuku", photos: [], departs: true,
             next: { mode: "train", min: "40 min", start: "15 min", foot: "3 min", goal: "the market", arrive: "8:00 AM", how: "Oedo subway line to Tsukijishijo", ride: [["Oedo Line", "#B6007A", "Shinjuku", "Roppongi and Daimon", "22 min"]], off: "Tsukijishijo" } },
-          { time: "8:00 AM", place: "tsukiji", title: "Market Breakfast", where: "Tsukiji", must: true, short: "Tsukiji", end: "10:15 AM", detail: "Until about 10:15 AM. Bring cash. Monday is a good day: many shops close on Sundays and Wednesdays, and most by 2:00 PM.",
+          { time: "8:00 AM", place: "tsukiji", title: "Market Breakfast", where: "Tsukiji", short: "Tsukiji", end: "10:15 AM", detail: "Until about 10:15 AM. Bring cash. Monday is a good day: many shops close on Sundays and Wednesdays, and most by 2:00 PM.",
             next: { mode: "walk", min: "3 min" } },
           { time: "10:15 AM", place: "hongwanji", title: "Temple Visit", where: "Tsukiji Hongwanji", short: "Hongwanji", detail: "Free, next to the market.",
             next: { mode: "walk", min: "10 min", how: "West toward Ginza", walk: "Walkable" } },
           { time: "10:45 AM", place: "kabukiza", title: "Rooftop Garden", where: "Kabuki-za", short: "Kabuki-za", detail: "On the walk to Ginza.",
             next: { mode: "walk", min: "6 min", how: "Up to the main Ginza street", walk: "Walkable" } },
-          { time: "11:15 AM", place: "ginza", title: "Shopping & Lunch", where: "Ginza", must: true, short: "Ginza", detail: "Until 3:00 PM. The shop list below has the main stores.",
+          { time: "11:15 AM", place: "ginza", title: "Shopping & Lunch", where: "Ginza", short: "Ginza", detail: "Until 3:00 PM. The shop list below has the main stores.",
             shops: [
               ["Uniqlo Ginza", "The global flagship, twelve floors. 6-9-5 Ginza, 11 AM to 9 PM."],
               ["Gentle Monster", "Korean eyewear in a store built like an art gallery. 3-3-13 Ginza, 11 AM to 8 PM."],
@@ -250,7 +250,7 @@
             next: { mode: "train", min: "10 min", leave: "3:00 PM", how: "Hibiya subway line to Kamiyacho", walk: "Walkable, but 40 min" } },
           { time: "3:15 PM", place: "azabudai", title: "Photo Walk", where: "Azabudai Hills", short: "Azabudai",
             next: { mode: "walk", min: "5 min", leave: "4:15 PM" } },
-          { time: "4:30 PM", place: "teamlab", title: "Digital Art", where: "teamLab Borderless", must: true, short: "teamLab", fixed: true, detail: "Timed ticket for 4:30 PM. Until about 6:45 PM.",
+          { time: "4:30 PM", place: "teamlab", title: "teamLab Borderless", where: "Azabudai Hills", short: "teamLab", fixed: true, detail: "Timed ticket for 4:30 PM. Until about 6:45 PM.",
             next: { mode: "walk", min: "12 min", how: "Downhill, with the tower in view", walk: "Walkable" } },
           { time: "7:00 PM", place: "zojoji", title: "Temple Visit", where: "Zojo-ji", short: "Zojo-ji",
             next: { mode: "walk", min: "7 min", how: "Up behind the temple", walk: "Walkable" } },
@@ -262,7 +262,7 @@
         stops: [
           { time: "7:00 AM", place: "shinjuku", title: "Leave Hotel", where: "Shinjuku", short: "Shinjuku", photos: [], departs: true,
             next: { mode: "train", min: "55 min", how: "Chuo line to Tokyo Station, Keiyo line to Maihama, then the resort monorail" } },
-          { time: "8:00 AM", place: "disneysea", title: "Theme Park Day", where: "DisneySea", must: true, short: "DisneySea", detail: "Be at the gate about an hour before opening. Order: Fantasy Springs passes in the app, one big ride, slow lunch, harbor show after dark.",
+          { time: "8:00 AM", place: "disneysea", title: "DisneySea", where: "Disney Resort", short: "DisneySea", detail: "Be at the gate about an hour before opening. Order: Fantasy Springs passes in the app, one big ride, slow lunch, harbor show after dark.",
             todo: [
               ["Fantasy Springs", "Frozen, Tangled and Peter Pan rides. Get the pass in the app first."],
               ["Soaring: Fantastic Flight", "The longest line in the park. Go early."],
@@ -280,7 +280,7 @@
           { time: "7:40 AM", place: "shinjuku", title: "Leave Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true, story: "",
             next: { mode: "train", min: "50 min", start: "15 min", change: "7 min", foot: "6 min", goal: "Senso-ji", arrive: "8:30 AM", how: "Chuo line to Kanda, then the Ginza line to Asakusa",
               ride: [["JR Chuo Line Rapid", "#F15A22", "Shinjuku", "Tokyo", "11 min"], ["Ginza Line", "#FF9500", "Kanda", "Asakusa", "11 min"]], off: "Asakusa" } },
-          { time: "8:30 AM", end: "9:45 AM", place: "sensoji", title: "Temple Visit", where: "Senso-ji", short: "Senso-ji", must: true, detail: "Quiet before the crowds.",
+          { time: "8:30 AM", end: "9:45 AM", place: "sensoji", title: "Temple Visit", where: "Senso-ji", short: "Senso-ji", detail: "Quiet before the crowds.",
             next: { mode: "walk", min: "5 min", how: "Back down to the giant lantern", walk: "Walkable" } },
           { time: "9:50 AM", place: "nakamise", title: "Street Snacks", where: "Nakamise", short: "Nakamise", detail: "The stalls are open by about 10 AM.",
             next: { mode: "walk", min: "22 min", leave: "10:55 AM", how: "Over the river on the Sumida River Walk, beside the train tracks", walk: "Walkable" } },
@@ -292,12 +292,12 @@
               ["Jump Shop", "One Piece and other Shonen Jump goods.", "", true]
             ],
             next: { mode: "train", min: "25 min", leave: "1:05 PM", how: "Subway from Oshiage, one change, to Akihabara" } },
-          { time: "1:30 PM", place: "akihabara", title: "Anime & Games", where: "Akihabara", short: "Akihabara", must: true,
+          { time: "1:30 PM", place: "akihabara", title: "Anime & Games", where: "Akihabara", short: "Akihabara",
             next: { mode: "train", min: "35 min", leave: "3:10 PM", start: "4 min", leaves: "Akihabara", foot: "12 min", goal: "the show", arrive: "3:45 PM", how: "Yellow Sobu line to Shinjuku",
               ride: [["JR Chuo-Sobu Line", "#FFD400", "Akihabara", "Shinjuku and Nakano", "19 min"]], off: "Shinjuku" } },
-          { time: "4:00 PM", end: "6:10 PM", place: "samurai-show", title: "Samurai Show", where: "Kabukicho", icon: "attractions", short: "Samurai", fixed: true, must: true, detail: "Timed ticket at Samurai Restaurant Time. Ages 18 and up, so bring your passport.",
+          { time: "4:00 PM", end: "6:10 PM", place: "samurai-show", title: "Samurai Show", where: "Kabukicho", icon: "attractions", short: "Samurai", fixed: true, detail: "Timed ticket at Samurai Restaurant Time. Ages 18 and up, so bring your passport.",
             next: { mode: "walk", min: "8 min", how: "South past Golden Gai", walk: "Walkable" } },
-          { time: "6:20 PM", place: "one-piece-base", title: "One Piece Shop", where: "Shinjuku Marui", short: "One Piece", must: true, detail: "ONE PIECE BASE SHOP, 4th floor. Closes at 8:00 PM. Reserve entry in the ONE PIECE BASE app.",
+          { time: "6:20 PM", place: "one-piece-base", title: "One Piece Shop", where: "Shinjuku Marui", short: "One Piece", detail: "ONE PIECE BASE SHOP, 4th floor. Closes at 8:00 PM. Reserve entry in the ONE PIECE BASE app.",
             next: { mode: "walk", min: "6 min", walk: "Walkable" } },
           { time: "7:30 PM", place: "shinjuku", title: "Dinner & Pack", where: "Shinjuku", short: "Shinjuku", detail: "The train to Kyoto leaves at about 8:30 AM tomorrow." }
         ] }
@@ -351,7 +351,7 @@
             next: { mode: "train", min: "2 h 40 min", how: "Nozomi to Shinagawa, 2 h 20 min, then the Yamanote line to Shibuya, 13 min" } },
           { time: "1:15 PM", place: "shibuya", title: "Drop Bags & Lunch", where: "Shibuya", short: "Shibuya",
             next: { mode: "walk", min: "8 min", how: "Uphill past the crossing", walk: "Walkable" } },
-          { time: "3:00 PM", place: "parco", title: "Shopping", where: "PARCO", must: true, short: "PARCO", detail: "Nintendo, Pokemon and Jump on one floor, the 6th.",
+          { time: "3:00 PM", place: "parco", title: "Shopping", where: "PARCO", short: "PARCO", detail: "Nintendo, Pokemon and Jump on one floor, the 6th.",
             todo: [
               ["Nintendo Tokyo", "The official Nintendo store, with Mario, Zelda, Splatoon and Animal Crossing goods."],
               ["Pokemon Center Shibuya", "Across from Nintendo, with goods sold only in Shibuya."],
@@ -378,7 +378,7 @@
               ["tower", "Music, one of the last big record stores.", "", true]
             ],
             next: { mode: "walk", min: "7 min", leave: "5:00 PM", how: "South along the tracks", walk: "Walkable" } },
-          { time: "5:20 PM", place: "shibuya-sky", title: "Sunset View", where: "Shibuya Sky", must: true, short: "Shibuya Sky", fixed: true, detail: "Timed ticket. Sunset is about 6:30 PM.",
+          { time: "5:20 PM", place: "shibuya-sky", title: "Sunset View", where: "Shibuya Sky", short: "Shibuya Sky", fixed: true, detail: "Timed ticket. Sunset is about 6:30 PM.",
             next: { mode: "walk", min: "2 min" } },
           { time: "7:30 PM", place: "shibuya", title: "Last Dinner & Pack", where: "Shibuya", short: "Shibuya" }
         ] },

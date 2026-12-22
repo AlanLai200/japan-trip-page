@@ -90,7 +90,7 @@
             ["Pokemon Café", "Same floor. Bookings open one month ahead.", "https://www.pokemon-cafe.jp/en/", true]
           ],
           next: { mode: "walk", min: "11 min", how: "Back south, past the canal", walk: "Walkable" } },
-        { time: "8:00 PM", place: "round1", title: "Games Night", where: "Round1", must: true, short: "Round1", detail: "Spo-Cha, arcade or bowling. Check the hours for that night." }
+        { time: "8:00 PM", place: "round1", title: "Games Night", where: "Round1", short: "Round1", detail: "Spo-Cha, arcade or bowling. Check the hours for that night." }
       ] },
     { id: "mon26", tab: "Mon 26", title: "Monday, April 26", theme: "Nara Day Trip", hero: "nara-park",
       stops: [
@@ -98,9 +98,9 @@
           next: { mode: "train", min: "45 min", start: "5 min", foot: "1 min", goal: "the exit", arrive: "9:45 AM", how: "Kintetsu line from Osaka-Namba to Kintetsu Nara", ride: [["Kintetsu Nara Line", "#C8102E", "Osaka-Namba", "Kintetsu Nara", "39 min"]], off: "Kintetsu Nara" } },
         { time: "9:45 AM", place: "nara-station", title: "Arrive", where: "Nara", short: "Nara",
           next: { mode: "walk", min: "16 min", how: "East, uphill into the park", walk: "Walkable" } },
-        { time: "10:15 AM", place: "nara-park", title: "See Deer", where: "Nara Park", must: true, short: "Nara Park",
+        { time: "10:15 AM", place: "nara-park", title: "See Deer", where: "Nara Park", short: "Nara Park",
           next: { mode: "walk", min: "8 min", how: "North through the great gate", walk: "Walkable" } },
-        { time: "11:15 AM", place: "todaiji", title: "Great Buddha", where: "Todai-ji", must: true, short: "Todai-ji", detail: "Hall open 7:30 AM to 5:30 PM in April.",
+        { time: "11:15 AM", place: "todaiji", title: "Great Buddha", where: "Todai-ji", short: "Todai-ji", detail: "Hall open 7:30 AM to 5:30 PM in April.",
           next: { mode: "walk", min: "8 min", how: "Up the stone lane behind the hall", walk: "Walkable" } },
         { time: "12:30 PM", place: "nigatsudo", title: "Balcony View", where: "Nigatsu-do", short: "Nigatsu-do", detail: "Lunch at one of the small places on the way down.",
           next: { mode: "walk", min: "15 min", how: "South along the edge of the forest", walk: "Walkable" } },
@@ -114,7 +114,7 @@
       stops: [
         { time: "9:30 AM", place: "namba", title: "Leave Hotel", where: "Namba", short: "Hotel", photos: [], departs: true,
           next: { mode: "train", min: "30 min", how: "Midosuji line to Hommachi, then the Chuo line to Tanimachi 4-chome" } },
-        { time: "10:00 AM", place: "osaka-castle", title: "Castle Visit", where: "Osaka Castle", must: true, short: "Osaka Castle",
+        { time: "10:00 AM", place: "osaka-castle", title: "Castle Visit", where: "Osaka Castle", short: "Osaka Castle",
           next: { mode: "train", min: "25 min", leave: "12:15 PM", how: "Subway from Tanimachi 4-chome to Minamimorimachi", walk: "Walkable, but 45 min" } },
         { time: "12:45 PM", place: "tenjinbashi", title: "Lunch", where: "Tenjinbashi-suji", short: "Tenjinbashi",
           next: { mode: "walk", min: "17 min", how: "North through the arcade, then west", walk: "Walkable" } },
@@ -128,7 +128,7 @@
             ["Jump Shop", "Shonen Jump goods.", "", true]
           ],
           next: { mode: "walk", min: "16 min", leave: "5:10 PM", how: "West under the tracks", walk: "Walkable" } },
-        { time: "5:30 PM", place: "umeda-sky", title: "Sunset View", where: "Umeda Sky", must: true, short: "Umeda Sky", detail: "Sunset is about 6:40 PM. Open until 10:30 PM.",
+        { time: "5:30 PM", place: "umeda-sky", title: "Sunset View", where: "Umeda Sky", short: "Umeda Sky", detail: "Sunset is about 6:40 PM. Open until 10:30 PM.",
           next: { mode: "train", min: "25 min", how: "Midosuji subway line from Umeda to Namba" } },
         { time: "8:00 PM", place: "namba", title: "Dinner", where: "Namba", short: "Namba" }
       ] },
@@ -136,9 +136,9 @@
       stops: [
         { time: "8:45 AM", place: "namba", title: "Leave Hotel", where: "Namba", short: "Namba", photos: [], departs: true,
           next: { mode: "bus", min: "1 h 15 min", how: "Midosuji line to Minoh-Kayano, then bus 30 to Katsuo-ji. Weekday buses run about once an hour" } },
-        { time: "10:15 AM", place: "katsuoji", title: "Temple Visit", where: "Katsuo-ji", must: true, short: "Katsuo-ji",
+        { time: "10:15 AM", place: "katsuoji", title: "Temple Visit", where: "Katsuo-ji", short: "Katsuo-ji",
           next: { mode: "taxi", min: "15 min", leave: "12:15 PM", how: "No direct bus to the falls. Ask the temple to call a taxi", walk: "Only as a long hike" } },
-        { time: "12:30 PM", place: "minoh-falls", title: "Waterfall Walk", where: "Minoh Falls", must: true, short: "Minoh Falls", detail: "Heavy rain can close the path to the falls.",
+        { time: "12:30 PM", place: "minoh-falls", title: "Waterfall Walk", where: "Minoh Falls", short: "Minoh Falls", detail: "Heavy rain can close the path to the falls.",
           next: { mode: "walk", min: "35 min", how: "Easy paved path down through the forest, with snack stalls", walk: "Walkable" } },
         { time: "2:15 PM", place: "minoh-station", title: "Late Lunch", where: "Minoh", short: "Minoh Station",
           next: { mode: "train", min: "50 min", leave: "3:45 PM", how: "Hankyu to Osaka-Umeda, one change, then the Midosuji line to Namba" } },
@@ -150,7 +150,7 @@
       stops: [
         { time: "11:00 AM", place: "shitennoji", title: "Temple Visit", where: "Shitenno-ji", short: "Shitenno-ji", detail: "From Namba, about 20 min by subway.",
           next: { mode: "walk", min: "16 min", how: "West through Tennoji Park", walk: "Walkable" } },
-        { time: "12:30 PM", place: "shinsekai", title: "Fried Skewers", where: "Shinsekai", must: true, short: "Shinsekai",
+        { time: "12:30 PM", place: "shinsekai", title: "Fried Skewers", where: "Shinsekai", short: "Shinsekai",
           next: { mode: "walk", min: "3 min" } },
         { time: "2:00 PM", place: "tsutenkaku", title: "Tower Visit", where: "Tsutenkaku", short: "Tsutenkaku",
           next: { mode: "walk", min: "19 min", how: "South-east past the zoo", walk: "Walkable" } },
@@ -164,7 +164,7 @@
         { time: "9:30 AM", place: "namba", title: "Leave Hotel", where: "Namba", short: "Hotel", photos: [], departs: true,
           next: { mode: "train", min: "1 h", start: "5 min", change: "11 min", foot: "3 min", goal: "the park", arrive: "10:30 AM", how: "Kintetsu line to Ikoma, then the Ikoma Cable car up the mountain",
             ride: [["Kintetsu Nara Line", "#C8102E", "Osaka-Namba", "Kintetsu Nara", "22 min"], ["Ikoma Cable", "#2b8344", "Toriimae (next to Ikoma)", "Ikoma-Sanjo", "19 min"]], off: "Ikoma-Sanjo" } },
-        { time: "10:30 AM", place: "ikoma", title: "Amusement Park", where: "Ikoma Sanjo", photos: ["ikoma", "ikoma:1", "ikoma-cable"], short: "Ikoma Sanjo", must: true, detail: "Retro park on top of the mountain. Free to enter, pay per ride. Open about 10:00 AM to 5:00 PM.",
+        { time: "10:30 AM", place: "ikoma", title: "Ikoma Sanjo", where: "Mt Ikoma", icon: "attractions", photos: ["ikoma", "ikoma:1", "ikoma-cable"], short: "Ikoma Sanjo", detail: "Retro park on top of the mountain. Free to enter, pay per ride. Open about 10:00 AM to 5:00 PM.",
           todo: [
             ["Flying Tower", "The park's landmark since 1929: small planes circling a steel tower."],
             ["Osaka view", "The whole city from 640 meters up.", "", true],
