@@ -9,8 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h14v2H1zM2 7h12v2H2zM3 5h2v10H3zM11 5h2v10h-2z' fill='%23d6452a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=54">
-<link rel="stylesheet" href="day.css?v=54">
+<link rel="stylesheet" href="style.css?v=55">
+<link rel="stylesheet" href="day.css?v=55">
 </head>
 <body>
 <div id="app">
@@ -20,6 +20,7 @@
         <h1 id="daytitle"></h1>
         <button id="before" type="button" aria-label="Previous day" title="Previous day">&#8249;</button>
         <button id="after" type="button" aria-label="Next day" title="Next day">&#8250;</button>
+        <button id="find" class="round" type="button" aria-expanded="false" aria-controls="finder" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.470 6.470 0 0 0 16 9.500 6.500 6.500 0 1 0 9.500 16c1.610 0 3.090-.59 4.230-1.570l.27.28v.79l5 4.990L20.490 19zm-6 0a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9z"/></svg></button>
         <button id="pick" class="round" type="button" aria-expanded="false" aria-controls="picker" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V3a1 1 0 0 1 1-1zM5 10v10h14V10H5zm2 2h3v3H7v-3z"/></svg></button>
         <button id="tools" class="round" type="button" aria-expanded="false" aria-controls="toolbox" aria-label="Tools" title="Tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.700 19l-9.100-9.100c.9-2.300.4-5-1.500-6.900-2-2-5-2.400-7.400-1.300L9 6 6 9 1.600 4.700C.4 7.100.9 10.100 2.900 12.100c1.900 1.900 4.600 2.400 6.900 1.500l9.100 9.100c.4.4 1 .4 1.400 0l2.300-2.300c.5-.4.5-1.100.1-1.400z"/></svg></button>
       </nav>
@@ -30,6 +31,10 @@
         <button id="ridebtn" type="button" aria-pressed="true"><i data-icon="route"></i><b>Map Animation</b><span></span></button>
         <button id="theme" type="button" aria-pressed="false"><i data-icon="dark_mode"></i><b>Dark Mode</b><span></span></button>
         <div id="clock" role="group" aria-label="Eastern and Japan time" hidden></div>
+      </div>
+      <div id="finder" role="search" hidden>
+        <input id="findtext" type="search" placeholder="Search a place" aria-label="Search a place" role="combobox" aria-controls="found" aria-expanded="false" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+        <ul id="found" role="listbox" aria-label="Results"></ul>
       </div>
       <div id="picker" hidden></div>
       <div id="jump" role="slider" tabindex="0" aria-label="Stop" aria-valuemin="1" hidden></div>
@@ -81,18 +86,19 @@
 <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
 <!-- One plan file per city, two photo files. -->
-<script src="data-trip.js?v=54"></script>
-<script src="data-tokyo.js?v=54"></script>
-<script src="data-kyoto.js?v=54"></script>
-<script src="data-osaka.js?v=54"></script>
-<script src="photos-kyoto.js?v=54"></script>
-<script src="photos-tokyo-osaka.js?v=54"></script>
-<script src="icons.js?v=54"></script>
-<script src="kinds.js?v=54"></script>
-<script src="tools.js?v=54"></script>
-<script src="transit.js?v=54"></script>
-<script src="routes.js?v=54"></script>
-<script src="viewer.js?v=54"></script>
-<script src="app.js?v=54"></script>
+<script src="data-trip.js?v=55"></script>
+<script src="data-tokyo.js?v=55"></script>
+<script src="data-kyoto.js?v=55"></script>
+<script src="data-osaka.js?v=55"></script>
+<script src="photos-kyoto.js?v=55"></script>
+<script src="photos-tokyo-osaka.js?v=55"></script>
+<script src="icons.js?v=55"></script>
+<script src="kinds.js?v=55"></script>
+<script src="tools.js?v=55"></script>
+<script src="transit.js?v=55"></script>
+<script src="walks.js?v=55"></script>
+<script src="routes.js?v=55"></script>
+<script src="viewer.js?v=55"></script>
+<script src="app.js?v=55"></script>
 </body>
 </html>

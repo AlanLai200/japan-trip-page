@@ -122,23 +122,23 @@
 
   days: [
     {
-      id: "thu22", tab: "Thu 22", title: "Thursday, April 22", theme: "Travel day, then Arashiyama", hero: "bamboo", travel: ["tokyo", "kyoto"],
+      id: "thu22", tab: "Thu 22", title: "Thursday, April 22", theme: "Bullet Train & Arashiyama", hero: "bamboo", travel: ["tokyo", "kyoto"],
       stops: [
         { time: "7:45 AM", place: "shinjuku", title: "Leave Hotel", where: "Shinjuku", short: "Shinjuku", photos: [], departs: true, detail: "Wake up at about 7:00 AM.",
           next: { mode: "train", min: "20 min", how: "Yamanote line to Shinagawa" } },
         { time: "8:30 AM", place: "shinagawa", title: "Bullet Train to Kyoto", where: "Shinagawa", short: "Shinagawa", departs: true, fixed: true, detail: "Sit on the right side for Mt Fuji, seat E.",
           next: { mode: "train", min: "2 h 15 min", how: "Nozomi to Kyoto" } },
-        { time: "10:45 AM", place: "kyoto-station", title: "Arrive in Kyoto", where: "Kyoto Station", short: "Kyoto",
+        { time: "10:45 AM", place: "kyoto-station", title: "Arrive", where: "Kyoto Station", short: "Kyoto",
           next: { mode: "train", min: "15 min", how: "Subway Karasuma line to Shijo", walk: "Walkable, but 30 min with bags" } },
         { time: "11:15 AM", place: "shijo", title: "Drop Bags & Lunch", where: "Shijo", short: "Shijo",
           next: { mode: "train", min: "45 min", leave: "12:30 PM", how: "Hankyu from Karasuma, change at Katsura, then walk from Arashiyama Station", walk: "Not walkable, over 2 hours" } },
-        { time: "1:15 PM", place: "monkey-park", title: "Arashiyama Monkey Park", where: "Arashiyama", short: "Monkey Park", detail: "Includes the climb up. Last entry is about 4:00 PM.",
+        { time: "1:15 PM", place: "monkey-park", title: "Monkey Park", where: "Arashiyama", must: true, short: "Monkey Park", detail: "Includes the climb up. Last entry is about 4:00 PM.",
           next: { mode: "walk", min: "15 to 20 min", leave: "2:45 PM", how: "From the park gate at the bottom of the hill, over the bridge. From the top, 27 min", walk: "Walkable" } },
-        { time: "3:05 PM", place: "bamboo", title: "Chikurin no Komichi", where: "Arashiyama", short: "Bamboo", detail: "30 to 40 minutes.",
+        { time: "3:05 PM", place: "bamboo", title: "Bamboo Forest", where: "Arashiyama", must: true, short: "Bamboo", detail: "30 to 40 minutes.",
           next: { mode: "walk", min: "5 min" } },
-        { time: "3:45 PM", place: "tenryuji", title: "Tenryu-ji or Other Temples", where: "Arashiyama", short: "Tenryu-ji", detail: "Last entry at Tenryu-ji is 4:50 PM.",
+        { time: "3:45 PM", place: "tenryuji", title: "Temple Visit", where: "Tenryu-ji", short: "Tenryu-ji", detail: "Last entry at Tenryu-ji is 4:50 PM.",
           next: { mode: "walk", min: "11 min", how: "Down the main street to the river", walk: "Walkable" } },
-        { time: "After that", place: "togetsukyo", title: "Togetsukyo Bridge", where: "Arashiyama", short: "Togetsukyo",
+        { time: "4:35 PM", place: "togetsukyo", title: "River Walk", where: "Togetsukyo Bridge", short: "Togetsukyo",
           next: { mode: "train", min: "30 min", leave: "5:00 PM", how: "Hankyu from Arashiyama, change at Katsura, to Karasuma", walk: "Not walkable, almost 2 hours" } },
         { time: "5:30 PM", place: "shijo", title: "Back at Hotel", where: "Shijo", short: "Shijo",
           next: { mode: "walk", min: "16 min", how: "East along Shijo street", walk: "Walkable" } },
@@ -146,36 +146,41 @@
       ]
     },
     {
-      id: "fri23", tab: "Fri 23", title: "Friday, April 23", theme: "Shrines and old streets day", hero: "inari",
+      id: "fri23", tab: "Fri 23", title: "Friday, April 23", theme: "Fushimi Inari & Old Kyoto", hero: "inari",
       stops: [
         { time: "6:20 AM", place: "shijo", title: "Leave Hotel", where: "Shijo", short: "Shijo", photos: [], departs: true,
           next: { mode: "train", min: "40 min", how: "Walk or ride to Gion-Shijo, then Keihan local train to Fushimi-Inari, 10 min on the train", walk: "Not walkable, 1 h 10 min" } },
-        { time: "7:00 AM", place: "inari", title: "Fushimi Inari Taisha", where: "Fushimi", short: "Inari", detail: "In normal clothes. Quietest before 8:00 AM.",
+        { time: "7:00 AM", place: "inari", title: "Shrine Gates", where: "Fushimi Inari", must: true, short: "Inari", detail: "In normal clothes. Quietest before 8:00 AM.",
           next: { mode: "walk", min: "6 min", how: "Back toward the train stations", walk: "Walkable" } },
-        { time: "9:00 AM", place: "kimono", title: "Kimono or Slow Breakfast", where: "Fushimi", short: "Kimono",
+        { time: "9:00 AM", place: "kimono", title: "Kimono or Breakfast", where: "Fushimi", short: "Kimono",
           detail: "Kimono here: fitting at 9:00 AM, walk the lower gates, return it by 11:15 AM. Shops: MOCOMOCO (pinned), First and Ookini. Other choice: rent in Higashiyama at 10:00 AM and wear it around Kiyomizu-dera.",
           next: { mode: "train", min: "30 min", how: "Keihan from Fushimi-Inari to Gion-Shijo, then walk west", walk: "Not walkable, 1 hour" } },
-        { time: "12:00 PM", place: "nishiki", title: "Nishiki Market Lunch", where: "Downtown", short: "Nishiki", detail: "Many stalls close at 5:00 to 6:00 PM.",
+        { time: "12:00 PM", place: "nishiki", title: "Market Lunch", where: "Nishiki Market", must: true, short: "Nishiki", detail: "Many stalls close at 5:00 to 6:00 PM.",
           next: { mode: "taxi", min: "10 to 15 min", how: "Taxi, then a short uphill walk. More in traffic", walk: "Walkable, but 37 min and uphill" } },
-        { time: "2:00 PM", place: "kiyomizu", title: "Visit Kiyomizu-dera", where: "Higashiyama", short: "Kiyomizu", detail: "Open 6:00 AM to about 6:00 PM.",
+        { time: "2:00 PM", place: "kiyomizu", title: "Temple Visit", where: "Kiyomizu-dera", must: true, short: "Kiyomizu", detail: "Open 6:00 AM to about 6:00 PM.",
           next: { mode: "walk", min: "9 min", how: "Downhill on stone lanes and steps", walk: "Walkable" } },
-        { time: "After that", place: "sannenzaka", title: "Sannenzaka & Ninenzaka", where: "Higashiyama", short: "Sannenzaka",
+        { time: "3:45 PM", place: "sannenzaka", title: "Old Streets", where: "Sannenzaka", short: "Sannenzaka",
           next: { mode: "walk", min: "15 min", how: "Through Ninenzaka, then west into Gion", walk: "Walkable" } },
-        { time: "5:30 PM", place: "hanamikoji", title: "Walk Hanamikoji", where: "Gion", short: "Hanamikoji",
+        { time: "5:30 PM", place: "hanamikoji", title: "Gion Walk", where: "Hanamikoji", short: "Hanamikoji",
           next: { mode: "walk", min: "7 min", how: "North across Shijo street", walk: "Walkable" } },
-        { time: "After that", place: "shirakawa", title: "Walk Shirakawa", where: "Gion", short: "Shirakawa",
+        { time: "6:15 PM", place: "shirakawa", title: "Canal Walk", where: "Shirakawa", short: "Shirakawa",
           next: { mode: "walk", min: "11 min", how: "Over the river to Kiyamachi. No walk needed if you eat in Gion", walk: "Walkable" } },
-        { time: "7:00 PM", place: "kiyamachi", title: "Dinner", where: "Gion or Kiyamachi", short: "Kiyamachi", detail: "The pin shows Kiyamachi." }
+        { time: "7:00 PM", place: "kiyamachi", title: "Dinner", where: "Kiyamachi", short: "Kiyamachi", detail: "Gion works too." }
       ]
     },
     {
-      id: "sat24", tab: "Sat 24", title: "Saturday, April 24", theme: "Tea ceremony, then on to Osaka", hero: "shirakawa", travel: ["kyoto", "osaka"],
+      id: "sat24", tab: "Sat 24", title: "Saturday, April 24", theme: "Tea Ceremony & Osaka", hero: "shirakawa", travel: ["kyoto", "osaka"],
       stops: [
-        { time: "9:30 AM", place: "shijo", title: "Check Out & Leave Bags", where: "Shijo", short: "Shijo",
+        { time: "9:30 AM", place: "shijo", title: "Check Out", where: "Shijo", short: "Shijo",
           next: { mode: "walk", min: "20 min", how: "Only if the tea ceremony is in Gion. Depends on the place you pick", walk: "Walkable" } },
         { time: "10:30 AM", place: "gion-area", title: "Tea Ceremony", where: "Gion", short: "Gion", detail: "45 to 90 minutes.",
           next: { mode: "walk", min: "13 min", how: "West over the river. Depends on the places you pick", walk: "Walkable" } },
-        { time: "12:30 PM", place: "lunch-area", title: "Lunch", where: "Teramachi", short: "Teramachi", 
+        { time: "12:30 PM", place: "lunch-area", title: "Lunch & Shops", where: "Teramachi", short: "Teramachi",
+          todo: [
+            ["nintendo", "Mario, Zelda and Kirby goods in Takashimaya, 7th floor.", "", true],
+            ["pokemon", "Kyoto-only Pokemon goods, on the way back to the bags.", "", true],
+            ["teramachi", "Covered arcade with food and small shops.", "", true]
+          ],
           next: { mode: "walk", min: "10 min", how: "West along Shijo street", walk: "Walkable" } },
         { time: "1:30 PM", place: "shijo", title: "Pick Up Bags", where: "Shijo", short: "Shijo", detail: "Any time after lunch works. Leaving early means a rest before Saturday night in Osaka. For more Kyoto first, Nanzen-ji and the Philosopher's Path are in Kyoto Alternatives.",
           next: { mode: "train", min: "1 h 10 min", how: "Hankyu from Karasuma to Osaka-Umeda, 40 to 45 min, then the Midosuji subway to Namba" } },
@@ -183,9 +188,9 @@
           next: { mode: "walk", min: "4 min", how: "North to the canal", walk: "Walkable" } },
         { time: "6:30 PM", place: "dotonbori", title: "Dinner", where: "Dotonbori", short: "Dotonbori", detail: "Street food also works.",
           next: { mode: "walk", min: "3 min", how: "One block south, behind the neon", walk: "Walkable" } },
-        { time: "8:00 PM", place: "hozenji", title: "Walk Hozenji Yokocho", where: "Namba", short: "Hozenji",
+        { time: "8:00 PM", place: "hozenji", title: "Lantern Alley", where: "Hozenji Yokocho", short: "Hozenji",
           next: { mode: "walk", min: "11 min", how: "Over the canal and west", walk: "Walkable" } },
-        { time: "9:30 PM", place: "amerikamura", title: "Saturday Night Out", where: "Amerikamura", short: "Amerikamura", detail: "Bring your passport as ID." }
+        { time: "9:30 PM", place: "amerikamura", title: "Night Out", where: "Amerikamura", short: "Amerikamura", detail: "Bring your passport as ID." }
       ]
     }
   ],

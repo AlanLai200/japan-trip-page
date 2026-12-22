@@ -154,3 +154,18 @@
 .tiles .nopic { flex: none; display: grid; place-items: center; height: 104px; margin: 0 -12px 9px; background: color-mix(in srgb, var(--soft) 14%, var(--card)); } .tiles .nopic .glyph { width: 44px; height: 44px; margin: 0; } @media (max-width: 559px) { .tiles .nopic { height: 88px; margin: 0 -10px 8px; } }
 .top { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 10px; background: var(--solid); color: #fff; font-size: 12px; font-weight: 600; vertical-align: 2px; white-space: nowrap; }
 #map.moving .pin.todo { display: none; } .plan .way { cursor: pointer; }
+/* Must do: a red star at the top right. No star means it is optional. */
+.star { display: inline-grid; place-items: center; width: 20px; height: 20px; vertical-align: -3px; } .star svg { width: 100%; height: 100%; fill: #e0241b; stroke: #fff; stroke-width: 1.6; paint-order: stroke; }
+.row .star { margin-left: 6px; } .starkey { display: inline-flex !important; align-items: center; gap: 4px; white-space: nowrap; }
+.tiles li, .todo li, .plan .steps li { position: relative; } .tiles li > .star { position: absolute; z-index: 2; top: 8px; right: 8px; width: 28px; height: 28px; pointer-events: none; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .4)); }
+.todo li > .star { position: absolute; z-index: 2; top: 6px; right: 6px; pointer-events: none; } .plan .steps li > .star { position: absolute; top: 8px; right: 0; pointer-events: none; }
+.plan .steps li:has(> .star) { padding-right: 26px; } .plan .steps button img { float: right; width: 74px; height: 52px; margin: 0 6px 0 10px; border-radius: 9px; object-fit: cover; }
+/* Search */
+#finder { position: absolute; z-index: 9; right: var(--pad); top: 56px; width: min(460px, calc(100% - 2 * var(--pad))); padding: 10px; border-radius: 20px; background: var(--card); box-shadow: 0 0 0 .5px var(--line), 0 18px 50px rgb(0 0 0 / .26); }
+#finder[hidden] { display: none; } #findtext { width: 100%; height: 44px; padding: 0 14px; border: 0; border-radius: 13px; background: var(--fill); color: var(--ink); font: inherit; font-size: 17px; }
+#found { list-style: none; margin: 0; padding: 0; max-height: min(420px, 56dvh); overflow-y: auto; } #found:not(:empty) { margin-top: 8px; }
+#found li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 46px; padding: 8px 12px; border-radius: 12px; font-size: 15px; cursor: pointer; } #found li:is([aria-selected=true], :hover) { background: var(--fill); } #found b { font-weight: 600; }
+#found span { color: var(--soft); font-size: 13.5px; text-align: right; } #found i { display: block; font-style: normal; font-size: 12.5px; } #found .none { display: block; color: var(--soft); cursor: default; background: none; }
+@media (max-width: 559px) { #finder { left: 12px; right: 12px; width: auto; top: calc(56px + env(safe-area-inset-top)); } }
+.thead .act { display: flex; align-items: center; gap: 14px; } .thead .act i { font-style: normal; } .thead .star { display: inline-grid; }
+@container plan (max-width: 530px) { .thead > .act { display: flex; } .thead .act i { display: none; } }

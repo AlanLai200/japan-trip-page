@@ -1342,5 +1342,156 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     }
+  ],
+  "mag8": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/MAGNET_by_SHIBUYA109_%2849996929368%29.jpg/500px-MAGNET_by_SHIBUYA109_%2849996929368%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:MAGNET_by_SHIBUYA109_(49996929368).jpg",
+      "by": "Dick Thomas Johnson from Tokyo, Japan",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/MAGNET_by_SHIBUYA109_Shibuya_Crossing_%2849996927363%29.jpg/500px-MAGNET_by_SHIBUYA109_Shibuya_Crossing_%2849996927363%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:MAGNET_by_SHIBUYA109_Shibuya_Crossing_(49996927363).jpg",
+      "by": "Dick Thomas Johnson from Tokyo, Japan",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  ],
+  "gbl": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Miyashita_Park_2025_May_26_various_02.jpg/500px-Miyashita_Park_2025_May_26_various_02.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Miyashita_Park_2025_May_26_various_02.jpg",
+      "by": "Nesnad",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  ],
+  "daimaru-s": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Daimaru_shinsaibashi_20151229b.JPG/500px-Daimaru_shinsaibashi_20151229b.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Daimaru_shinsaibashi_20151229b.JPG",
+      "by": "Kyoww",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "moffu": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Capybara_Izu_Shaboten_001.jpg/500px-Capybara_Izu_Shaboten_001.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Capybara_Izu_Shaboten_001.jpg",
+      "by": "Flickr user yto (Tatsuo Yamashita)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  ],
+  "gyoza-lou": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Gyoza_%2852769973678%29.jpg/500px-Gyoza_%2852769973678%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Gyoza_(52769973678).jpg",
+      "by": "nakashi from Chofu, Tokyo, JAPAN",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  ],
+  "kirby": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Kirby_cafe.jpg/500px-Kirby_cafe.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Kirby_cafe.jpg",
+      "by": "lazy fri13th",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  ],
+  "lucua": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Lucua.JPG/500px-Lucua.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Lucua.JPG",
+      "by": "Kirakirameister",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "noa": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Purikura_Booth_2.JPG/500px-Purikura_Booth_2.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Purikura_Booth_2.JPG",
+      "by": "Brian Adler",
+      "license": "Public domain",
+      "licenseUrl": ""
+    }
+  ],
+  "meiji-otorii": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Meiji-Jingu-Shrine-03.jpg/500px-Meiji-Jingu-Shrine-03.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Meiji-Jingu-Shrine-03.jpg",
+      "by": "Rs1421",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "maisen": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Maisen_Restaurant_Harajuku.JPG/500px-Maisen_Restaurant_Harajuku.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Maisen_Restaurant_Harajuku.JPG",
+      "by": "Harani0403",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "sumo-osaka": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Night_of_Tsutenkaku_%26_Shinsekai_Osaka_2026-11.jpg/500px-Night_of_Tsutenkaku_%26_Shinsekai_Osaka_2026-11.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Night_of_Tsutenkaku_%26_Shinsekai_Osaka_2026-11.jpg",
+      "by": "Mr.ちゅらさん",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  ],
+  "donki": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Shibuyamegadonkihonten.jpg/500px-Shibuyamegadonkihonten.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shibuyamegadonkihonten.jpg",
+      "by": "WhisperToMe",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  ],
+  "ninja-house": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/EDION_Namba_head_store_on_29th_June_2023.jpg/500px-EDION_Namba_head_store_on_29th_June_2023.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:EDION_Namba_head_store_on_29th_June_2023.jpg",
+      "by": "Tokumeigakarinoaoshima",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "ikoma-cable": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Kintetsu_Ikoma_Cable_Hozanji_Line_201104-1.jpg/500px-Kintetsu_Ikoma_Cable_Hozanji_Line_201104-1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Kintetsu_Ikoma_Cable_Hozanji_Line_201104-1.jpg",
+      "by": "PekePON",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "meiji-hall": [
+    {
+      "src": "https://live.staticflickr.com/8027/7564612860_da50bbfbe3_b.jpg",
+      "page": "https://www.flickr.com/photos/63122283@N06/7564612860",
+      "by": "Nelo Hotsuma",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  ],
+  "totti": [
+    {
+      "src": "https://live.staticflickr.com/65535/54039988473_8d5fcf44ea_b.jpg",
+      "page": "https://www.flickr.com/photos/7940758@N07/54039988473",
+      "by": "MIKI Yoshihito. (#mikiyoshihito)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
   ]
 });
