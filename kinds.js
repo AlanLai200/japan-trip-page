@@ -16,8 +16,8 @@ window.TRIP_KINDS = (() => {
   ];
   // The wording of a stop says more than its place: dinner at a station is food.
   const WORDS = [
-    [/^(check|leave|drop|back|pick up|slow start)/i, "hotel"], [/bullet train/i, "train"], [/^bus/i, "directions_bus"], [/coffee/i, "local_cafe"], [/tea ceremony/i, "emoji_food_beverage"],
-    [/dinner|lunch|breakfast|skewers/i, "ramen_dining"], [/night out/i, "local_bar"], [/shopping/i, "shopping_bag"]
+    [/^(check|leave|drop|back|pick up|slow start)/i, "hotel"], [/bullet train/i, "train"], [/\bbus\b/i, "directions_bus"], [/coffee/i, "local_cafe"], [/tea ceremony/i, "emoji_food_beverage"],
+    [/shopping/i, "shopping_bag"], [/free evening/i, "explore"], [/dinner|lunch|breakfast|skewers/i, "ramen_dining"], [/night out/i, "local_bar"]
   ];
   const of = {}, color = { hotel: "#3560c4", flight_land: "#5b6577", flight_takeoff: "#5b6577", directions_bus: "#5b6577", local_cafe: "#85553a", emoji_food_beverage: "#2b8344", explore: "#6b4fc9" };
   KINDS.forEach(([name, word, tint, ids]) => { color[name] = tint; ids.split(" ").forEach((id) => { of[id] = [name, word]; }); });
