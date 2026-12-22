@@ -9,10 +9,12 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 - `data-trip.js`: flights, booking list, open questions, tips.
 - `data-tokyo.js`, `data-kyoto.js`, `data-osaka.js`: the days, stops and alternatives. Tokyo holds both Tokyo stays.
 - `photos-kyoto.js`, `photos-tokyo-osaka.js`: pictures for each place, with their credits.
-- `app.js`, `style.css`, `index.html`: how the page works and looks.
+- `app.js`, `index.html`, `style.css`: how the page works and looks. `day.css` styles the day page on top of `style.css`.
+- `icons.js`, `kinds.js`: the icon set (Material Icons Round, Apache License 2.0) and the type of each place. A new place needs a type.
+- `routes.js`: the real train and walking routes between stops, from OpenStreetMap. A new pair of stops without one gets a straight line.
 - `viewer.js`: the large photo view.
 - `tools.js`: end times of stops, sunrise and sunset, the Eastern and Japan time converter.
-- `guides.js`: our own drawings inside a stop, such as the walk through Haneda.
+- `guides.js`: our own drawings inside a stop. Not loaded at the moment.
 - `transit.js` and `transit/`: train and subway lines on the map, one file per city.
 - `credits.html`: the photo credits page.
 

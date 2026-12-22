@@ -1,4 +1,4 @@
-/* Mockup round 2: Apple's few sizes and calm surfaces, on the real page. */
+/* The day page: header, tools, stops, travel lines and map, on top of style.css. */
 :root { --alt: #f4f4f9; --solid: #c23b22; --sunset: #b4511c; --night-ink: #20294a; --r: 24px; --glass: rgb(250 250 252 / .9); }
 [data-theme=dark] {
   color-scheme: dark; --ink: #f5f5f7; --soft: #a6a9b4; --line: rgb(235 235 245 / .16); --card: #1c1f28; --ground: #0c0e14; --alt: #232733; --fill: rgb(118 118 128 / .28);
