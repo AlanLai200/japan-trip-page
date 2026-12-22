@@ -149,3 +149,8 @@
 .pin.todo.more i { --accent: #6b7280; } .pin.todo.more span { opacity: .92; } .pin.todo.more:not(.pick) b { color: #5b6170; }
 @container plan (max-width: 530px) { .plan .extrahead { margin-left: 14px; } }
 .plan .key + .steps { margin-top: 10px; }
+/* Things to do in two groups, the most important first. A place without a photo shows its icon. */
+.plan h4.rank { margin: 14px 0 8px; font-size: 15px; } .plan h4.rank + .tiles { margin-top: 0 !important; } .plan .body > h4.rank:first-child { margin-top: 4px; }
+.tiles .nopic { flex: none; display: grid; place-items: center; height: 104px; margin: 0 -12px 9px; background: color-mix(in srgb, var(--soft) 14%, var(--card)); } .tiles .nopic .glyph { width: 44px; height: 44px; margin: 0; } @media (max-width: 559px) { .tiles .nopic { height: 88px; margin: 0 -10px 8px; } }
+.top { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 10px; background: var(--solid); color: #fff; font-size: 12px; font-weight: 600; vertical-align: 2px; white-space: nowrap; }
+#map.moving .pin.todo { display: none; } .plan .way { cursor: pointer; }

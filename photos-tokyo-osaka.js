@@ -1260,5 +1260,87 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
+  ],
+  "yokocho": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Miyashita_Park_200805b.jpg/500px-Miyashita_Park_200805b.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Miyashita_Park_200805b.jpg",
+      "by": "江戸村のとくぞう",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Miyashita_Park_200805f.jpg/500px-Miyashita_Park_200805f.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Miyashita_Park_200805f.jpg",
+      "by": "江戸村のとくぞう",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "togo": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Togo-Shrine-Harajuku-02.jpg/500px-Togo-Shrine-Harajuku-02.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Togo-Shrine-Harajuku-02.jpg",
+      "by": "Rs1421",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "hachiko": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/The_Hachiko_statue_at_Shibuya%2C_Tokyo%2C_Japan.jpg/500px-The_Hachiko_statue_at_Shibuya%2C_Tokyo%2C_Japan.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:The_Hachiko_statue_at_Shibuya,_Tokyo,_Japan.jpg",
+      "focus": "100% 60%",
+      "by": "Joli Rumi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "center-gai": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Shibuya_Center_Gai_on_a_rainy_afternoon.jpg/500px-Shibuya_Center_Gai_on_a_rainy_afternoon.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shibuya_Center_Gai_on_a_rainy_afternoon.jpg",
+      "focus": "50% 40%",
+      "by": "Benlisquare",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "daiso": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Harajuku_Daiso_-_Takeshita_Street%2C_Harajuku%2C_Tokyo_%282009-12-14_13.30.28_by_Rudy_Herman%29.jpg/500px-Harajuku_Daiso_-_Takeshita_Street%2C_Harajuku%2C_Tokyo_%282009-12-14_13.30.28_by_Rudy_Herman%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Harajuku_Daiso_-_Takeshita_Street,_Harajuku,_Tokyo_(2009-12-14_13.30.28_by_Rudy_Herman).jpg",
+      "focus": "50% 60%",
+      "by": "Rudy Herman",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  ],
+  "tower": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/TOWER_RECORDS_Shibuya.jpg/500px-TOWER_RECORDS_Shibuya.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:TOWER_RECORDS_Shibuya.jpg",
+      "by": "DeepSkyBlue",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "meiji-barrels": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Sake_barrels_at_Meiji_Shrine.jpg/500px-Sake_barrels_at_Meiji_Shrine.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Sake_barrels_at_Meiji_Shrine.jpg",
+      "by": "Grendelkhan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "meiji-garden": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Kiyomasas_well_Meiji_shrine_-_2024616.jpg/500px-Kiyomasas_well_Meiji_shrine_-_2024616.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Kiyomasas_well_Meiji_shrine_-_2024616.jpg",
+      "by": "Nesnad",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
   ]
 });

@@ -2,16 +2,16 @@
 window.TRIP_KINDS = (() => {
   const ICONS = window.TRIP_ICONS;
   const KINDS = [
-    ["ramen_dining", "Food", "#d9620a", "omoide tsukiji nishiki kuromon dotonbori azabujuban kichijoji pontocho kiyamachi lunch-area tenjinbashi daimaru takashimaya ameyoko"],
+    ["ramen_dining", "Food", "#d9620a", "marion totti yokocho omoide tsukiji nishiki kuromon dotonbori azabujuban kichijoji pontocho kiyamachi lunch-area tenjinbashi daimaru takashimaya ameyoko"],
     ["local_bar", "Drinks", "#a13d86", "golden-gai nonbei amerikamura hozenji"],
-    ["photo_camera", "Sight", "#6b4fc9", "meiji-barrels godzilla cat-display shibuya-crossing kabukiza nakamise kabukicho shinjuku-night togetsukyo sannenzaka ninenzaka hanamikoji shirakawa yasaka-pagoda suirokaku kimono-forest gion-area naramachi nakazakicho shinsekai osaka-castle hoshi-buranko kobe-harbor aoyama azabudai omotesando"],
-    ["torii", "Shrine", "#cc2f27", "hanazono meiji-jingu meiji-gate meiji-otorii meiji-hall kanda-myojin inari nonomiya nishiki-tenmangu yasaka namba-yasaka kasuga sumiyoshi"],
+    ["photo_camera", "Sight", "#6b4fc9", "hachiko center-gai meiji-barrels godzilla cat-display shibuya-crossing kabukiza nakamise kabukicho shinjuku-night togetsukyo sannenzaka ninenzaka hanamikoji shirakawa yasaka-pagoda suirokaku kimono-forest gion-area naramachi nakazakicho shinsekai osaka-castle hoshi-buranko kobe-harbor aoyama azabudai omotesando"],
+    ["torii", "Shrine", "#cc2f27", "togo hanazono meiji-jingu meiji-gate meiji-otorii meiji-hall kanda-myojin inari nonomiya nishiki-tenmangu yasaka namba-yasaka kasuga sumiyoshi"],
     ["temple_buddhist", "Temple", "#95601a", "hongwanji zojoji sensoji tenryuji kiyomizu tofukuji sekihoji jojakkoji horinji higashi-honganji rokkakudo bukkoji kenninji kodaiji koshindo ginkakuji nanzenji todaiji nigatsudo kofukuji katsuoji shitennoji"],
-    ["shopping_bag", "Shopping", "#c2356b", "one-piece-base ginza ginza-six takeshita cat-street parco miyashita kappabashi ikspiari akihabara pokemon nintendo teramachi shinkyogoku shinsaibashi doguyasuji denden grand-front kimono"],
-    ["location_city", "View", "#19789f", "tocho tokyo-tower skytree shibuya-sky umeda-sky tsutenkaku harukas kyoto-tower chureito fuji-ropeway yotsutsuji"],
-    ["park", "Park", "#2b8344", "meiji-garden gyoen hamarikyu yoyogi sumida-park ueno-park oishi-park oshino inokashira bamboo okochi kameyama shoseien maruyama kamo-river philosophers-path nara-park minoh-falls"],
+    ["shopping_bag", "Shopping", "#c2356b", "daiso gbl kith tower donki one-piece-base ginza ginza-six takeshita cat-street parco miyashita kappabashi ikspiari akihabara pokemon nintendo teramachi shinkyogoku shinsaibashi doguyasuji denden grand-front kimono"],
+    ["location_city", "View", "#19789f", "mag8 tocho tokyo-tower skytree shibuya-sky umeda-sky tsutenkaku harukas kyoto-tower chureito fuji-ropeway yotsutsuji"],
+    ["park", "Park", "#2b8344", "miya-roof meiji-garden gyoen hamarikyu yoyogi sumida-park ueno-park oishi-park oshino inokashira bamboo okochi kameyama shoseien maruyama kamo-river philosophers-path nara-park minoh-falls"],
     ["palette", "Museum", "#0f8577", "meiji-museum teamlab nezu ghibli miyako-odori"],
-    ["attractions", "Fun", "#b8307f", "disneysea round1 arcade ikoma kaiyukan monkey-park"],
+    ["attractions", "Fun", "#b8307f", "noa mipig disneysea round1 arcade ikoma kaiyukan monkey-park"],
     ["train", "Station", "#5b6577", "kawaguchiko shinagawa kyoto-station nara-station minoh-station shin-osaka shinjuku shibuya shijo namba"]
   ];
   // The wording of a stop says more than its place: dinner at a station is food.

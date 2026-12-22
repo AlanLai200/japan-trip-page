@@ -64,6 +64,21 @@
     "meiji-museum": { name: "Meiji Jingu Museum", ja: "明治神宮ミュージアム", area: "Harajuku", at: [35.67227, 139.70217], about: "Imperial belongings in a Kengo Kuma building. Open 10:00 AM to 4:30 PM, closed Thursdays.", site: "https://www.meijijingu.or.jp/en/whattosee/museum/" },
     "takeshita": { name: "Takeshita Street", ja: "竹下通り", area: "Harajuku", at: [35.67116, 139.70496], about: "Crepes, candy colors and teen fashion.",
       story: "A short, loud street of crepes, giant cotton candy and teen fashion. The Kawaii Land animal cafe from your saved list is in this area. It gets packed by noon." },
+    "marion": { name: "Marion Crepes", ja: "マリオンクレープ 原宿竹下通り店", area: "Harajuku", at: [35.67126, 139.70491], photos: ["takeshita:1"], about: "The best-known crepe stand on the street." },
+    "totti": { name: "Totti Candy Factory", ja: "TOTTI CANDY FACTORY 原宿", area: "Harajuku", at: [35.67121, 139.70457], about: "Rainbow cotton candy, on the 2nd floor.", site: "https://www.totticandy.com/" },
+    "noa": { name: "Purikura Land Noa", ja: "プリクラショップNOA 原宿", area: "Harajuku", at: [35.67142, 139.70369], about: "A shop full of photo sticker booths." },
+    "mipig": { name: "Mipig Cafe", ja: "mipig cafe 原宿店", area: "Harajuku", at: [35.671, 139.70431], about: "Micro pig cafe. Reservation only.", site: "https://mipig.cafe/en/locations/harajuku" },
+    "togo": { name: "Togo Shrine", ja: "東郷神社", area: "Harajuku", at: [35.67153, 139.70624], about: "A calm shrine with a pond, one minute from the crowds. Closes at 5:00 PM." },
+    "daiso": { name: "Daiso", ja: "ダイソー 原宿竹下通り店", area: "Harajuku", at: [35.67153, 139.70377], about: "Low-price store on several floors." },
+    "miya-roof": { name: "Rooftop Park", ja: "渋谷区立宮下公園", area: "Shibuya", at: [35.66192, 139.70176], photos: ["miyashita:0"], about: "Lawn, skate park and climbing wall on the roof. Open 8:00 AM to 11:00 PM." },
+    "yokocho": { name: "Shibuya Yokocho", ja: "渋谷横丁", area: "Shibuya", at: [35.6609, 139.70181], about: "Long food alley under the park, with 19 stalls.", site: "https://shibuya-yokocho.com/" },
+    "gbl": { name: "GBL", ja: "GBL 宮下公園", area: "Shibuya", at: [35.66125, 139.70172], about: "Studio Ghibli clothing store, South building, 3rd floor." },
+    "kith": { name: "Kith Tokyo", ja: "KITH TOKYO", area: "Shibuya", at: [35.66303, 139.702], about: "The New York streetwear store, North building." },
+    "tower": { name: "Tower Records", ja: "タワーレコード渋谷店", area: "Shibuya", at: [35.66191, 139.7011], about: "A whole building of music. Open 11:00 AM to 10:00 PM." },
+    "mag8": { name: "Crossing View MAG8", ja: "MAGNET by SHIBUYA109 MAG8", area: "Shibuya", at: [35.65966, 139.70084], about: "Rooftop view of the crossing. Open 10:00 AM to 10:00 PM, last entry 9:30 PM.", site: "https://magnetbyshibuya109.jp/MAG8" },
+    "hachiko": { name: "Hachiko Statue", ja: "忠犬ハチ公像", area: "Shibuya", at: [35.65906, 139.70063], about: "The dog who waited here for his owner every day." },
+    "center-gai": { name: "Center Gai", ja: "渋谷センター街", area: "Shibuya", at: [35.66001, 139.69946], about: "Busy pedestrian street off the crossing." },
+    "donki": { name: "Mega Don Quijote", ja: "MEGAドン・キホーテ渋谷本店", area: "Shibuya", at: [35.66048, 139.69786], about: "Snacks, gifts and costumes, day and night." },
     "cat-street": { name: "Cat Street", ja: "キャットストリート", area: "Harajuku", at: [35.66586, 139.70515], about: "Quiet lane of sneakers, vintage and cafes.",
       story: "A calmer lane between Harajuku and Shibuya with sneaker shops, vintage clothes and good lunch spots." },
     "omotesando": { name: "Omotesando", ja: "表参道", area: "Harajuku", at: [35.6673, 139.7087], about: "Tree-lined avenue of famous buildings.",
@@ -139,9 +154,9 @@
               ["omoide", "Dinner at tiny grill counters by the tracks."],
               ["cat-display", "Giant 3D cat on a curved screen, every 15 min."],
               ["godzilla", "Looks down from the Toho building."],
-              ["kabukicho", "Neon nightlife streets. Ignore the touts."],
               ["golden-gai", "A late drink in one of the tiny bars."],
-              ["hanazono", "A quiet red shrine right beside Golden Gai."]
+              ["kabukicho", "Neon nightlife streets. Ignore the touts.", "", true],
+              ["hanazono", "A quiet red shrine right beside Golden Gai.", "", true]
             ] }
         ] },
       { id: "sat17", tab: "Sat 17", title: "Saturday, April 17", theme: "Shrine, fashion and Shibuya day", hero: "meiji-jingu",
@@ -151,14 +166,36 @@
             extra: [["meiji-garden", "40 min", "Pond and Kiyomasa's Well"], ["meiji-museum", "45 min", "Opens at 10:00 AM"]],
             next: { mode: "walk", min: "18 min", how: "Back out past Harajuku Station", walk: "Walkable" } },
           { time: "11:00 AM", place: "takeshita", title: "Walk Takeshita Street", where: "Harajuku", short: "Takeshita",
+            todo: [
+              ["marion", "The classic Harajuku crepe."],
+              ["totti", "Giant rainbow cotton candy, upstairs."],
+              ["noa", "Photo booth stickers with everyone."],
+              ["mipig", "Sit with tiny pigs. Book ahead."],
+              ["togo", "Quiet shrine and pond behind the street.", "", true],
+              ["daiso", "Cheap snacks and small gifts.", "", true]
+            ],
             next: { mode: "walk", min: "9 min", how: "South across the main avenue", walk: "Walkable" } },
           { time: "12:30 PM", place: "cat-street", title: "Lunch near Cat Street", where: "Harajuku", short: "Cat Street", detail: "Omotesando, Aoyama and the Nezu Museum are close by. They are in Tokyo Alternatives.",
             next: { mode: "walk", min: "8 min", leave: "2:00 PM", how: "South down Cat Street into Shibuya", walk: "Walkable" } },
           { time: "2:15 PM", place: "miyashita", title: "Shop at Miyashita Park", where: "Shibuya", short: "Miyashita",
-            next: { mode: "walk", min: "5 min", leave: "5:15 PM", how: "South along the tracks to the station", walk: "Walkable" } },
-          { time: "5:30 PM", place: "shibuya-crossing", title: "See Shibuya Crossing", where: "Shibuya", short: "Crossing",
-            next: { mode: "walk", min: "3 min", how: "Under the tracks", walk: "Walkable" } },
-          { time: "7:00 PM", place: "nonbei", title: "Dinner & Night Out", where: "Shibuya", short: "Nonbei" }
+            todo: [
+              ["miya-roof", "Rooftop lawn, skaters and a bronze Doraemon."],
+              ["yokocho", "19 food stalls from all over Japan."],
+              ["gbl", "Studio Ghibli clothes and gifts, 3rd floor."],
+              ["kith", "Sneakers, streetwear and an ice cream bar."],
+              ["tower", "The big yellow music store.", "", true],
+              ["parco", "Nintendo and Pokemon. Also planned for May 1.", "", true]
+            ],
+            next: { mode: "walk", min: "7 min", leave: "5:15 PM", how: "South along the tracks to the station", walk: "Walkable" } },
+          { time: "5:30 PM", place: "shibuya-crossing", title: "Explore & Dinner", where: "Shibuya", icon: "explore", short: "Shibuya", photos: [], story: "", detail: "The crossing at dusk first, then dinner around 7:00 PM.",
+            todo: [
+              ["shibuya-crossing", "Cross it once, then watch it from above."],
+              ["mag8", "Rooftop right over the crossing. Ticket with a drink."],
+              ["hachiko", "The loyal dog's statue, beside the crossing."],
+              ["nonbei", "Tiny old bars for dinner or a drink."],
+              ["center-gai", "Neon main street with arcades and snacks.", "", true],
+              ["donki", "Seven floors of everything, open 24 hours.", "", true]
+            ] }
         ] },
       { id: "sun18", tab: "Sun 18", title: "Sunday, April 18", theme: "Mt Fuji day trip", hero: "chureito",
         stops: [
@@ -241,7 +278,7 @@
             { place: "hanazono", near: ["Part of the Shinjuku evening, Fri 16, 2 min walk from Golden Gai"] },
             { place: "yoyogi", near: ["Near Meiji Jingu, Sat 17, 24 min walk", "Near Takeshita Street, Sat 17, 18 min walk"] },
             { place: "nezu", near: ["Near Cat Street lunch, Sat 17, 20 min walk"] },
-            { place: "gyoen", near: ["Near Miyashita Park, Sat 17, 20 min by train, in Shinjuku. Last entry 5:30 PM"] },
+            { place: "gyoen", top: true, near: ["Near Miyashita Park, Sat 17, 20 min by train, in Shinjuku. Last entry 5:30 PM"] },
             { place: "oshino", near: ["Near Chureito Pagoda, Sun 18, 20 min by taxi"] },
             { place: "fuji-ropeway", near: ["Near lunch by Kawaguchiko Station, Sun 18, 14 min walk", "Near Oishi Park, Sun 18, 20 min by bus"] },
             { place: "kappabashi", near: ["Near Senso-ji, Wed 21, 12 min walk", "Near Kaminarimon and Nakamise, Wed 21, 10 min walk"] },
@@ -250,22 +287,22 @@
             { place: "ueno-park", near: ["Near Akihabara, Wed 21, 5 min by train"] },
             { place: "ameyoko", near: ["Near Akihabara, Wed 21, 17 min walk"] } ] },
           { when: "noon", title: "Afternoon", items: [
-            { place: "omotesando", near: ["Near Cat Street lunch, Sat 17, 6 min walk"] },
+            { place: "omotesando", top: true, near: ["Near Cat Street lunch, Sat 17, 6 min walk"] },
             { place: "aoyama", near: ["Near Cat Street lunch, Sat 17, 16 min walk"] },
-            { place: "parco", near: ["Near Miyashita Park, Sat 17 and Sun 2, 6 min walk"] },
+            { place: "parco", top: true, near: ["Near Miyashita Park, Sat 17 and Sun 2, 6 min walk"] },
             { place: "ginza-six", near: ["Near Ginza shopping, Mon 19, 3 min walk"] },
             { place: "miyashita", near: ["Near lunch in Shibuya, Sat 1, 7 min walk", "Near Shibuya PARCO, Sat 1, 6 min walk", "Near dinner by Nonbei Yokocho, Sat 1, 3 min walk"] },
             { place: "cat-street", near: ["Near Miyashita Park, Sun 2, 8 min walk"] } ] },
           { when: "dusk", title: "Evening", items: [
             { place: "tocho", title: "Free city view", text: "About 12 min on foot from Shinjuku Station.", near: ["Near the Shinjuku evening, Fri 16, 13 min walk from Omoide Yokocho"] },
-            { place: "omoide", near: ["Near dinner in Shinjuku, Sun 18 and Wed 21, 3 min walk"] },
-            { place: "one-piece-base", near: ["Near dinner in Shinjuku, Sun 18 and Wed 21, 8 min walk"] },
+            { place: "omoide", top: true, near: ["Near dinner in Shinjuku, Sun 18 and Wed 21, 3 min walk"] },
+            { place: "one-piece-base", top: true, near: ["Near dinner in Shinjuku, Sun 18 and Wed 21, 8 min walk"] },
             { place: "azabudai", near: ["Near dinner in Azabu-Juban, Mon 19, 12 min walk"] },
             { place: "ikspiari", near: ["Near DisneySea, Tue 20, 20 min walk"] },
-            { place: "shibuya-crossing", near: ["Near Shibuya Sky, Sun 2, 4 min walk", "Near breakfast in Shibuya, Mon 3, 4 min walk"] } ] },
+            { place: "shibuya-crossing", top: true, near: ["Near Shibuya Sky, Sun 2, 4 min walk", "Near breakfast in Shibuya, Mon 3, 4 min walk"] } ] },
           { when: "night", title: "Night", items: [
             { place: "kabukicho", near: ["Part of the Shinjuku evening, Fri 16", "From the Shibuya night out, Sat 17, 15 min by train, near the hotel", "Near dinner in Shinjuku, Sun 18 and Wed 21, 8 min walk"] },
-            { place: "golden-gai", near: ["From the Shibuya night out, Sat 17, 15 min by train, near the hotel"] },
+            { place: "golden-gai", top: true, near: ["From the Shibuya night out, Sat 17, 15 min by train, near the hotel"] },
             { place: "nonbei", near: ["Near the last dinner in Shibuya, Sun 2, 4 min walk"] } ] }
         ] }
     ]
