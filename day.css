@@ -144,3 +144,8 @@
   .plan .steps, .plan .body .flight { margin-left: 0; } .plan .steps li { grid-template-columns: 118px minmax(0, 1fr); } .plan .body > p:has(> .out) { margin-left: 14px; }
 }
 @media (max-width: 559px) { .box2, .plan .leg, .thead { padding-left: 12px; padding-right: 12px; } #walks { right: 12px; top: 48px; } }
+/* A step with a place opens it on the map. The ones to add if there is time are grey and dashed there. */
+.plan .steps button { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .plan .steps button:hover b, .plan .steps li.pick b { color: var(--key); } .plan .extrahead { margin: 14px 0 6px 42px; font-size: 14.5px; }
+.pin.todo.more i { --accent: #6b7280; } .pin.todo.more span { opacity: .92; } .pin.todo.more:not(.pick) b { color: #5b6170; }
+@container plan (max-width: 530px) { .plan .extrahead { margin-left: 14px; } }
+.plan .key + .steps { margin-top: 10px; }
