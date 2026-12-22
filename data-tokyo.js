@@ -110,25 +110,25 @@
       { id: "thu15", tab: "Thu 15", title: "Thursday, April 15", theme: "Fly to Tokyo", hero: "dulles", route: "IAD → HND", cal: ["DC", "DC"], flight: 0, focus: false,
         sun: [{ name: "Washington", at: [38.953, -77.457], zone: "America/New_York" }],
         stops: [
-          { time: "9:30 AM", place: "dulles", photos: [], title: "Arrive at IAD", where: "DC", emoji: "🛫", short: "IAD", story: "",
-            // steps: [from, to, emoji, what, note]. to: null is one moment.
-            steps: [["9:30 AM", "12:30 PM", "🧳", "Check in & Bag Drop"], ["12:30 PM", null, "🛫", "Depart IAD"]],
+          { time: "9:30 AM", place: "dulles", photos: [], title: "Arrive at IAD", where: "DC", icon: "flight_takeoff", short: "IAD", story: "",
+            // steps: [from, to, what, note]. to: null is one moment.
+            steps: [["9:30 AM", "12:30 PM", "Check in & Bag Drop"], ["12:30 PM", null, "Depart IAD"]],
             next: { mode: "plane", min: "14 h 25 min", leave: "12:30 PM", how: "UA803, no change" } },
-          { time: "Fri 3:55 PM", place: "haneda", photos: [], title: "Arrive at HND", where: "Tokyo", emoji: "🛬", short: "HND", story: "" }
+          { time: "Fri 3:55 PM", once: true, place: "haneda", photos: [], title: "Arrive at HND", where: "Tokyo", icon: "flight_land", short: "HND", story: "" }
         ] },
       { id: "fri16", tab: "Fri 16", title: "Friday, April 16", theme: "Arrive & Explore Shinjuku", hero: "shinjuku", flight: 0,
         // hub: where walking times start. walk: [meters, minutes] on foot, routed on OpenStreetMap.
         // The station stands in for the hotel: once it is booked, change at, name and walk here, and foot in the train below.
         hub: { name: "Shinjuku Station", at: [35.6901, 139.7006], walk: { omoide: [441, 6], "cat-display": [348, 5], godzilla: [735, 10], kabukicho: [818, 11], "golden-gai": [760, 10], hanazono: [855, 11], tocho: [1037, 14], "one-piece-base": [463, 6] } },
         stops: [
-          { time: "3:55 PM", end: "5:45 PM", place: "haneda", photos: [], title: "Arrive at HND", where: "Tokyo", emoji: "🛬", short: "HND", story: "", guide: ["Terminal 3 Map", "https://tokyo-haneda.com/en/flight/int/arr_step.html"],
-            steps: [["3:55 PM", "4:15 PM", "🛬", "Exit Plane"], ["4:15 PM", "5:15 PM", "🛂", "Immigration"], ["5:15 PM", "5:45 PM", "🧳", "Bags & Customs"], ["5:45 PM", "5:50 PM", "🚉", "Keikyu Train Station", "Haneda Airport Terminal 3 Station"]],
+          { time: "3:55 PM", end: "5:45 PM", place: "haneda", photos: [], title: "Arrive at HND", where: "Tokyo", icon: "flight_land", short: "HND", story: "", guide: ["Terminal 3 Map", "https://tokyo-haneda.com/en/flight/int/arr_step.html"],
+            steps: [["3:55 PM", "4:15 PM", "Exit Plane"], ["4:15 PM", "5:15 PM", "Immigration"], ["5:15 PM", "5:45 PM", "Bags & Customs"], ["5:45 PM", "5:50 PM", "Keikyu Train Station", "Haneda Airport Terminal 3 Station"]],
             // min is door to door: every ride, the change and foot, the walk to the hotel. The parts must add up.
             next: { mode: "train", min: "55 min", leave: "5:50 PM", change: "7 min", foot: "15 min", arrive: "6:45 PM", how: "Keikyu line to Shinagawa, then the Yamanote line to Shinjuku",
               ride: [["Keikyu Line", "#00A7DB", "Haneda Airport Terminal 3", "Shinagawa", "13 min"], ["JR Yamanote Line", "#9ACD32", "Shinagawa", "Shibuya and Shinjuku", "20 min"]], off: "Shinjuku" } },
           { time: "6:45 PM", place: "shinjuku", photos: [], title: "Check in at Hotel", where: "Shinjuku", short: "Hotel", story: "",
             next: { mode: "walk", min: "6 min", how: "To Omoide Yokocho first. The other places are 5 to 11 min away", walk: "Walkable" } },
-          { time: "7:30 PM", place: "shinjuku-night", title: "Dinner & Explore", where: "Shinjuku", emoji: "🏮", short: "Dinner",
+          { time: "7:30 PM", place: "shinjuku-night", title: "Dinner & Explore", where: "Shinjuku", icon: "explore", short: "Shinjuku",
             todo: [
               ["omoide", "Dinner at tiny grill counters by the tracks."],
               ["cat-display", "Giant 3D cat on a curved screen, every 15 min."],
@@ -302,7 +302,7 @@
         stops: [
           { time: "9:00 AM", place: "shibuya", title: "Breakfast and check out", short: "Check out",
             next: { mode: "train", min: "45 min", leave: "11:15 AM", how: "Yamanote line to Shinagawa, then the Keikyu line to Terminal 3", walk: "Not walkable" } },
-          { time: "12:00 PM", place: "haneda", title: "Arrive at HND", where: "Terminal 3", emoji: "🛫", short: "HND", fixed: true, detail: "Tax refund first, then check in your bags. UA804 leaves at 3:45 PM and lands at IAD at 3:40 PM the same day." }
+          { time: "12:00 PM", place: "haneda", title: "Arrive at HND", where: "Terminal 3", icon: "flight_takeoff", short: "HND", fixed: true, end: "3:45 PM", detail: "Tax refund first, then check in your bags. UA804 leaves at 3:45 PM and lands at IAD at 3:40 PM the same day." }
         ] }
     ],
     lists: []

@@ -1,24 +1,30 @@
-// What a place or stop is, shown as one emoji and one word. A new place needs its id in one of these lists.
+// What a place or stop is: one icon from icons.js, one word and one color. A new place needs its id in one of these lists.
 window.TRIP_KINDS = (() => {
+  const ICONS = window.TRIP_ICONS;
   const KINDS = [
-    ["🍜", "Food", "omoide tsukiji nishiki kuromon dotonbori azabujuban kichijoji pontocho kiyamachi lunch-area tenjinbashi daimaru takashimaya ameyoko"],
-    ["🍻", "Drinks", "golden-gai nonbei amerikamura hozenji"],
-    ["📸", "Sight", "godzilla cat-display shibuya-crossing kabukiza nakamise kabukicho shinjuku-night togetsukyo sannenzaka ninenzaka hanamikoji shirakawa yasaka-pagoda suirokaku kimono-forest gion-area naramachi nakazakicho shinsekai osaka-castle hoshi-buranko kobe-harbor aoyama azabudai omotesando"],
-    ["⛩️", "Shrine", "hanazono meiji-jingu kanda-myojin inari nonomiya nishiki-tenmangu yasaka namba-yasaka kasuga sumiyoshi"],
-    ["🛕", "Temple", "hongwanji zojoji sensoji tenryuji kiyomizu tofukuji sekihoji jojakkoji horinji higashi-honganji rokkakudo bukkoji kenninji kodaiji koshindo ginkakuji nanzenji todaiji nigatsudo kofukuji katsuoji shitennoji"],
-    ["🛍️", "Shopping", "one-piece-base ginza ginza-six takeshita cat-street parco miyashita kappabashi ikspiari akihabara pokemon nintendo teramachi shinkyogoku shinsaibashi doguyasuji denden grand-front kimono"],
-    ["🌆", "View", "tocho tokyo-tower skytree shibuya-sky umeda-sky tsutenkaku harukas kyoto-tower chureito fuji-ropeway yotsutsuji"],
-    ["🌳", "Park", "gyoen hamarikyu yoyogi sumida-park ueno-park oishi-park oshino inokashira bamboo okochi kameyama shoseien maruyama kamo-river philosophers-path nara-park minoh-falls"],
-    ["🎨", "Museum", "teamlab nezu ghibli miyako-odori"],
-    ["🎢", "Fun", "disneysea round1 arcade ikoma kaiyukan monkey-park"],
-    ["🚉", "Station", "kawaguchiko shinagawa kyoto-station nara-station minoh-station shin-osaka shinjuku shibuya shijo namba"]
+    ["ramen_dining", "Food", "#d9620a", "omoide tsukiji nishiki kuromon dotonbori azabujuban kichijoji pontocho kiyamachi lunch-area tenjinbashi daimaru takashimaya ameyoko"],
+    ["local_bar", "Drinks", "#a13d86", "golden-gai nonbei amerikamura hozenji"],
+    ["photo_camera", "Sight", "#6b4fc9", "godzilla cat-display shibuya-crossing kabukiza nakamise kabukicho shinjuku-night togetsukyo sannenzaka ninenzaka hanamikoji shirakawa yasaka-pagoda suirokaku kimono-forest gion-area naramachi nakazakicho shinsekai osaka-castle hoshi-buranko kobe-harbor aoyama azabudai omotesando"],
+    ["torii", "Shrine", "#cc2f27", "hanazono meiji-jingu kanda-myojin inari nonomiya nishiki-tenmangu yasaka namba-yasaka kasuga sumiyoshi"],
+    ["temple_buddhist", "Temple", "#95601a", "hongwanji zojoji sensoji tenryuji kiyomizu tofukuji sekihoji jojakkoji horinji higashi-honganji rokkakudo bukkoji kenninji kodaiji koshindo ginkakuji nanzenji todaiji nigatsudo kofukuji katsuoji shitennoji"],
+    ["shopping_bag", "Shopping", "#c2356b", "one-piece-base ginza ginza-six takeshita cat-street parco miyashita kappabashi ikspiari akihabara pokemon nintendo teramachi shinkyogoku shinsaibashi doguyasuji denden grand-front kimono"],
+    ["location_city", "View", "#19789f", "tocho tokyo-tower skytree shibuya-sky umeda-sky tsutenkaku harukas kyoto-tower chureito fuji-ropeway yotsutsuji"],
+    ["park", "Park", "#2b8344", "gyoen hamarikyu yoyogi sumida-park ueno-park oishi-park oshino inokashira bamboo okochi kameyama shoseien maruyama kamo-river philosophers-path nara-park minoh-falls"],
+    ["palette", "Museum", "#0f8577", "teamlab nezu ghibli miyako-odori"],
+    ["attractions", "Fun", "#b8307f", "disneysea round1 arcade ikoma kaiyukan monkey-park"],
+    ["train", "Station", "#5b6577", "kawaguchiko shinagawa kyoto-station nara-station minoh-station shin-osaka shinjuku shibuya shijo namba"]
   ];
   // The wording of a stop says more than its place: dinner at a station is food.
   const WORDS = [
-    [/^(check|leave|drop|back|pick up|slow start)/i, "🏨"], [/bullet train/i, "🚄"], [/^bus/i, "🚌"], [/coffee/i, "☕"], [/tea ceremony/i, "🍵"],
-    [/dinner|lunch|breakfast|skewers/i, "🍜"], [/night out/i, "🍻"], [/shopping/i, "🛍️"]
+    [/^(check|leave|drop|back|pick up|slow start)/i, "hotel"], [/bullet train/i, "train"], [/^bus/i, "directions_bus"], [/coffee/i, "local_cafe"], [/tea ceremony/i, "emoji_food_beverage"],
+    [/dinner|lunch|breakfast|skewers/i, "ramen_dining"], [/night out/i, "local_bar"], [/shopping/i, "shopping_bag"]
   ];
-  const of = {};
-  KINDS.forEach(([emoji, word, ids]) => ids.split(" ").forEach((id) => { of[id] = [emoji, word]; }));
-  return { place: (id) => of[id] || ["📍", "Place"], stop: (s) => s.emoji || WORDS.find(([w]) => w.test(s.title))?.[1] || (of[s.place] || ["📍"])[0] };
+  const of = {}, color = { hotel: "#3560c4", flight_land: "#5b6577", flight_takeoff: "#5b6577", directions_bus: "#5b6577", local_cafe: "#85553a", emoji_food_beverage: "#2b8344", explore: "#6b4fc9" };
+  KINDS.forEach(([name, word, tint, ids]) => { color[name] = tint; ids.split(" ").forEach((id) => { of[id] = [name, word]; }); });
+  const svg = (name) => `<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" style="--tint:${color[name] || "currentColor"}"><path d="${ICONS[name]}"/></svg>`;
+  return {
+    svg,
+    place: (id) => { const [name, word] = of[id] || ["place", "Place"]; return { icon: svg(name), word }; },
+    stop: (s) => svg(s.icon || WORDS.find(([w]) => w.test(s.title))?.[1] || (of[s.place] || ["place"])[0])
+  };
 })();
