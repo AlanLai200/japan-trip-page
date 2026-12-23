@@ -551,20 +551,12 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
   ],
   "zojoji": [
     {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Setsubun_2024_in_Zojoji_12.jpg/500px-Setsubun_2024_in_Zojoji_12.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Setsubun_2024_in_Zojoji_12.jpg",
-      "by": "Syced",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "r": 1.33
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Zojoji_Temple_Annex_altar_room.jpg/500px-Zojoji_Temple_Annex_altar_room.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Zojoji_Temple_Annex_altar_room.jpg",
-      "by": "Ph0kin",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "r": 1.33
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Zojoji_Hondo_2010.jpg/500px-Zojoji_Hondo_2010.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Zojoji_Hondo_2010.jpg",
+      "by": "Wiiii",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "r": 1.32
     }
   ],
   "azabujuban": [

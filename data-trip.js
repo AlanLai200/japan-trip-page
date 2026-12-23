@@ -15,7 +15,7 @@ window.TRIP = {
     { id: "odori", when: "Tue Jan 5, 8:00 PM Eastern", what: "Miyako Odori, if you want it", note: "The Gion geiko dance. No refunds." },
     { id: "driver", when: "Before Apr 15", what: "Driver to Washington Dulles", at: ["tokyo-thu15/dulles"], note: "Arrive about 9:30 AM, three hours before the 12:30 PM flight." },
     { id: "disney", when: "Sat Feb 20, 12:00 AM Eastern", what: "DisneySea for Apr 20", at: ["tokyo-tue20/disneysea"], note: "Goes on sale 2 months ahead, 2:00 PM Japan time." },
-    { id: "teamlab", when: "From February", what: "teamLab Borderless for Apr 19, 4:30 PM", at: ["tokyo-mon19/teamlab"], note: "April sale date not announced yet." },
+    { id: "teamlab", when: "From February", what: "teamLab Borderless for Apr 19, 2:30 PM", at: ["tokyo-mon19/teamlab"], note: "April sale date not announced yet." },
     { id: "fuji", when: "About Mar 18", what: "Mt Fuji for Apr 18", at: ["tokyo-sun18/shinjuku"], note: "Train or highway bus. Pick a ticket you can change, since the day depends on the weather." },
     { id: "capybara", when: "Thu Mar 18", what: "Capybara Cafe Moffu for Apr 17, 12:00 PM", at: ["tokyo-sat17/moffu"], note: "On Takeshita Street, ¥4,000. Opens 30 days ahead on TableCheck." },
     { id: "samurai", when: "In March", what: "Samurai Restaurant Time for Apr 21, 10:50 AM", at: ["tokyo-wed21/samurai-show"], note: "In Kabukicho, first show, from ¥8,000. Doors open 10:30 AM. Ages 18 and up." },
