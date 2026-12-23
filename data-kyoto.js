@@ -34,6 +34,7 @@
 //     A place more than 25 meters from the stop gets a dot on the map: blue for must do, violet for the rest.
 //   groups: [["Go up the tower", 2, "One line"], ...] splits the things to do under headings: the heading, how many of them in order, and a line if it needs one. all: true shows six things to do without the "See all" tile.
 //   extra: [[place key, "40 min", one line], ...] shown under "If there is time".
+//   price: on a stop, what its row shows instead of the price of its place (prices.js). "" for none, false hides it in the panel too.
 //   vital: one line that must not be forgotten, such as the seat with the view. Shown in amber at the top.
 // lists: one Activities page and one Food page per city. They gather every place of the days by themselves; items adds the places that are in no day.
 //   A place with food: ["Katsu", ...] is on the Food page, every other one on the Activities page, never on both. The types are listed in app.js.
@@ -217,7 +218,7 @@
             ["uchida", "Kyoto pickles to taste.", "", true],
             ["nishiki-tenmangu", "Lantern-lit shrine at the east end.", "", true]
           ],
-          next: { mode: "taxi", min: "15 min", leave: "11:20 AM", how: "East over the river. Longer in traffic", walk: "Walkable, 21 min" } },
+          next: { mode: "taxi", min: "15 min", leave: "11:20 AM", how: "Book it in the Uber app. Longer in traffic", walk: "Walkable, 21 min" } },
         { time: "11:40 AM", end: "4:20 PM", place: "maikoya", out: "sannenzaka", title: "Old Kyoto in Kimono", kind: "dress", where: "Higashiyama", short: "Kimono", photos: [], story: "", fixed: true, detail: "Wear the kimono from the tea ceremony until 6:00 PM.",
           steps: [["11:40 AM", "1:10 PM", "Kimono & Tea Ceremony", "Get dressed, then whisk your own matcha at MAIKOYA", "maikoya", { min: "16 min", how: "East and uphill past the shops" }], ["1:25 PM", "2:40 PM", "Kiyomizu Temple", "Big wooden stage over the valley", "kiyomizu", { min: "9 min", how: "Downhill on stone lanes and steps" }], ["2:50 PM", "4:20 PM", "Sannenzaka Streets", "Old stone lanes with tea shops", "sannenzaka"]],
           groups: [["Near Sannenzaka", 6, "", "sannenzaka"]],
@@ -233,7 +234,7 @@
         { time: "4:35 PM", place: "yasaka", title: "Yasaka Shrine", where: "Gion", short: "Yasaka",
           todo: [["maruyama", "Park with ponds, right behind the shrine.", "", true]],
           next: { mode: "walk", min: "13 min", leave: "5:10 PM", how: "South along Higashioji street", walk: "Walkable" } },
-        { time: "5:25 PM", place: "maikoya", title: "Return the Kimono", kind: "dress", where: "Higashiyama", short: "Kimono back", photos: [], story: "", fixed: true, detail: "MAIKOYA takes it back until 6:00 PM.",
+        { time: "5:25 PM", place: "maikoya", title: "Return the Kimono", price: false, kind: "dress", where: "Higashiyama", short: "Kimono back", photos: [], story: "", fixed: true, detail: "MAIKOYA takes it back until 6:00 PM.",
           next: { mode: "walk", min: "8 min", leave: "5:40 PM", how: "North into Gion", walk: "Walkable" } },
         { time: "5:50 PM", place: "hanamikoji", title: "Hanamikoji Street", where: "Gion", short: "Hanamikoji",
           next: { mode: "walk", min: "7 min", leave: "6:10 PM", how: "North across Shijo street", walk: "Walkable" } },

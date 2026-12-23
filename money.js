@@ -31,7 +31,7 @@
     if (v && typeof v === "object") Object.keys(v).forEach((k) => { v[k] = priced(v[k]); });
     return v;
   };
-  priced(window.TRIP); priced(window.TRIP_CITIES);
+  priced(window.TRIP); priced(window.TRIP_CITIES); priced(window.TRIP_PRICES);
   draw();
   async function load() {
     const last = read();

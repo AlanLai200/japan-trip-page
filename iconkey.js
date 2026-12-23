@@ -33,11 +33,12 @@
       ["hotel", "#3560c4", "Stay", "The area of your hotel", "Shinjuku, Namba"]]]
   ];
   const RIDES = [["directions_walk", "Walk", "Go on foot"], ["train", "Train", "Train, subway or bullet train"], ["directions_bus", "Bus", "City bus or highway bus"], ["local_taxi", "Taxi", "Kyoto hotel to the kimono shop"], ["directions_boat", "Boat", "Lake Ashi Pirate Ship"], ["gondola_lift", "Ropeway", "Ropeway or cable car"], ["flight", "Plane", "Flights to and from Japan"]];
-  const SIGNS = [["star", "Star", "Must do"], ["confirmation_number", "Ticket", "Needs a booking"], ["event_available", "In the schedule", "This place is already on a day"], ["schedule", "Clock", "Opening hours"], ["language", "Website", "Opens the official site"], ["place", "Map pin", "Opens Google Maps"], ["directions", "Directions", "Opens the way there in Google Maps"], ["route", "Route", "Shows it on the map of this page"], ["landscape", "Mountain", "Best side to see Mt Fuji"], ["wb_twilight", "Sun", "Sunrise and sunset"]];
+  const SIGNS = [["star", "Star", "Must do"], ["confirmation_number", "Ticket", "Needs a booking"], ["event_available", "In the schedule", "This place is already on a day"], ["currency_yen", "Yen", "What it costs to enter"], ["schedule", "Clock", "Opening hours"], ["language", "Website", "Opens the official site"], ["place", "Map pin", "Opens Google Maps"], ["directions", "Directions", "Opens the way there in Google Maps"], ["route", "Route", "Shows it on the map of this page"], ["landscape", "Mountain", "Best side to see Mt Fuji"], ["wb_twilight", "Sun", "Sunrise and sunset"]];
   const style = document.createElement("style");
   style.textContent = `
     #iconbtn { position: fixed; z-index: 16; left: calc(66px + env(safe-area-inset-left)); bottom: max(18px, calc(env(safe-area-inset-bottom) + 6px)); height: 44px; padding: 0 15px; border-radius: 22px; background: var(--solid); color: #fff; font-size: 15px; font-weight: 600; box-shadow: 0 4px 16px rgb(0 0 0 / .22); }
     @media (max-width: 559px) { #iconbtn { left: auto; right: 10px; bottom: calc(var(--foot, 14px) + 4px); height: 46px; padding: 0 10px; font-size: 14px; } }
+    @media (max-width: 559px) and (max-height: 640px) { #iconbtn { bottom: calc(var(--foot) + 2px); } }
     #iconkey { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); overflow: clip; } #iconkey::backdrop { background: rgb(0 0 0 / .35); }
     #iconkey header button { width: 40px; height: 40px; border-radius: 50%; background: var(--fill); text-align: center; font-size: 24px; line-height: 36px; }
     #iconlist { flex: 1; overflow-y: auto; padding: 0 16px calc(24px + env(safe-area-inset-bottom)); overscroll-behavior: contain; outline: none; } #iconlist h3 { margin: 20px 4px 8px; font-size: 17px; } #iconlist h3:first-child { margin-top: 4px; }
@@ -49,7 +50,7 @@
   button.setAttribute("aria-haspopup", "dialog"); box.setAttribute("aria-label", "Icons");
   const one = (tint) => ([icon, word, does]) => `<li class="one">${K.svg(icon, tint)}<div><b>${word}</b><span>${does}</span></div></li>`;
   box.innerHTML = `<div class="sheet"><header><h2>Icons</h2><button type="button" aria-label="Close">&times;</button></header><div id="iconlist" tabindex="-1">${KINDS.map(([name, list]) => `<h3>${name}</h3><ul>${list.map(([icon, tint, word, does, such]) => `<li><i class="disc">${K.svg(icon, tint)}</i>${K.svg(icon, tint)}<div><b>${word}</b><span>${does}</span><small>${such}</small></div></li>`).join("")}</ul>`).join("")}<h3>Rides</h3><ul>${RIDES.map(one(CITY)).join("")}</ul><h3>Buttons and signs</h3><ul>${SIGNS.map(one("var(--key)")).join("")}</ul></div></div>`;
-  document.body.append(button, box);
+  document.getElementById("theme").after(button); document.body.append(box);
   button.addEventListener("click", () => { box.showModal(); document.getElementById("iconlist").focus({ preventScroll: true }); });
   box.addEventListener("click", (e) => { if (e.target === box || e.target.closest("header button")) box.close(); });
   // The page itself must not react to arrow keys and swipes made in the legend.

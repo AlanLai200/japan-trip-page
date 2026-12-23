@@ -15,7 +15,7 @@ window.TRIP_SHORT = {
   "nintendo-tokyo": "Nintendo", nintendo: "Nintendo", "nintendo-osaka": "Nintendo", capcom: "Capcom", sega: "SEGA", "godzilla-store": "Godzilla Store", jojo: "JoJo World", "shibuya-crossing": "Shibuya Crossing", hachiko: "Hachiko", parco: "PARCO", kichijoji: "Harmonica Yokocho",
   "monkey-park": "Monkey Park", bamboo: "Bamboo", togetsukyo: "Togetsukyo Bridge", tenryuji: "Tenryu-ji", okochi: "Okochi Villa", kameyama: "Kameyama Park", inari: "Fushimi Inari", kimono: "Kimono Rental", "kimono-inari": "Kimono Shops", kawaramachi: "Kawaramachi", "sbux-ninenzaka": "Starbucks", uchida: "Uchida Pickles", "inari-stalls": "Food Stalls", sannenzaka: "Sannenzaka", hanamikoji: "Hanamikoji", maikoya: "Maikoya", yotsutsuji: "Yotsutsuji View",
   "higashi-honganji": "Higashi Hongan-ji", shoseien: "Shosei-en", daimaru: "Daimaru Food", takashimaya: "Takashimaya", teramachi: "Teramachi", shinkyogoku: "Shinkyogoku", "nishiki-tenmangu": "Nishiki Tenmangu", koshindo: "Koshin-do", "kamo-river": "Kamo River", "miyako-odori": "Miyako Odori", "philosophers-path": "Philosopher's Path", konnamonja: "Konnamonja",
-  shinsaibashi: "Shinsaibashi", doguyasuji: "Doguyasuji", denden: "Den Den Town", "namba-yasaka": "Namba Yasaka", round1: "Round1", tenjinbashi: "Tenjinbashi", "grand-front": "Grand Front", "umeda-sky": "Umeda Sky", "hoshi-buranko": "Hoshi no Buranko", "cup-noodles": "Cup Noodles", "ninja-house": "Ninja House", "ikoma-view": "Osaka View", "ikoma-cars": "Cable Cars", "sumo-osaka": "Sumo Show", ikoma: "Ikoma Park", sumiyoshi: "Sumiyoshi Taisha", kaiyukan: "Kaiyukan Aquarium", kiyomizu: "Kiyomizu Temple", hozenji: "Hozenji Alley", kuromon: "Kuromon Market"
+  shinsaibashi: "Shinsaibashi", doguyasuji: "Doguyasuji", denden: "Den Den Town", "namba-yasaka": "Namba Yasaka", "kushikatsu-daruma": "Daruma", "new-star": "Smart Ball", shateki: "Shooting", janjan: "Jan Jan Yokocho", ikeda: "Ikeda", round1: "Round1", tenjinbashi: "Tenjinbashi", "grand-front": "Grand Front", "umeda-sky": "Umeda Sky", "hoshi-buranko": "Hoshi no Buranko", "cup-noodles": "Cup Noodles", "ninja-house": "Ninja House", "ikoma-view": "Osaka View", "ikoma-cars": "Cable Cars", "sumo-osaka": "Sumo Show", ikoma: "Ikoma Park", sumiyoshi: "Sumiyoshi Taisha", kaiyukan: "Kaiyukan Aquarium", kiyomizu: "Kiyomizu Temple", hozenji: "Hozenji Alley", kuromon: "Kuromon Market"
 };
 
 // Where each train of a way starts and ends, for the ways without a list of rides. A third entry is a change on the way: name and place.
@@ -33,7 +33,6 @@ window.TRIP_STATIONS = {"shinjuku>disneysea":[["Shinjuku","Tokyo"],["Tokyo","Mai
   "namba>osaka-castle":[["Namba","Hommachi"],["Hommachi","Tanimachi 4-chome"]],
   "osaka-castle>tenjinbashi":[["Tanimachi 4-chome","Minamimorimachi"]],
   "umeda-sky>namba":[["Umeda","Namba"]],
-  "katsuoji>namba":[[],["Minoh-Kayano","Namba"]],
   "ikoma>namba":[["Ikoma-Sanjo","Toriimae"],["Toriimae","Osaka-Namba"]],
   "namba>shin-osaka":[["Namba","Shin-Osaka"]],
   "shin-osaka>shibuya":[["Shin-Osaka","Shinagawa"],["Shinagawa","Shibuya"]],

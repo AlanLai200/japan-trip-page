@@ -365,9 +365,9 @@
           { time: "9:50 AM", end: "11:10 AM", place: "hakone-shrine", in: "red-gate", out: "hakone-shrine", title: "Red Gate & Hakone Shrine", where: "Lake Ashi", short: "Hakone Shrine", detail: "Take the gate photo first. The line gets long.", photos: ["red-gate", "hakone-shrine", "red-gate:1"],
             steps: [["9:50 AM", "10:30 AM", "Red Gate in the Lake", "Line up for a photo under the gate", "red-gate", { min: "2 min", how: "Up the stone steps" }], ["10:35 AM", "11:10 AM", "Hakone Shrine", "Red halls among giant cedars", "hakone-shrine"]],
             next: { mode: "walk", min: "12 min", leave: "11:10 AM", how: "Along the lake to Motohakone Port", walk: "Walkable" } },
-          { time: "11:30 AM", place: "ashi-cruise", title: "Pirate Ship on Lake Ashi", where: "Motohakone", short: "Ship", departs: true, fixed: true, detail: "On a clear day you can see Mt Fuji from the deck.",
+          { time: "11:30 AM", place: "ashi-cruise", title: "Pirate Ship on Lake Ashi", price: "In the Freepass", where: "Motohakone", short: "Ship", departs: true, fixed: true, detail: "On a clear day you can see Mt Fuji from the deck.",
             next: { mode: "boat", min: "25 min", how: "To Togendai, at the north end of the lake", ride: [["Pirate Ship", "#5b6577", "Motohakone Port", "Togendai", "25 min"]], off: "Togendai", arrive: "11:55 AM" } },
-          { time: "11:55 AM", place: "hakone-ropeway", title: "Hakone Ropeway", where: "Togendai", short: "Ropeway", detail: "The ropeway starts in the building at the pier. A cabin leaves about every minute.",
+          { time: "11:55 AM", place: "hakone-ropeway", title: "Hakone Ropeway", price: "In the Freepass", where: "Togendai", short: "Ropeway", detail: "The ropeway starts in the building at the pier. A cabin leaves about every minute.",
             next: { mode: "lift", min: "20 min", leave: "12:05 PM", how: "Up to Owakudani", ride: [["Hakone Ropeway", "#5b6577", "Togendai", "Owakudani and Sounzan", "20 min"]], off: "Owakudani", arrive: "12:25 PM" } },
           { time: "12:25 PM", end: "1:25 PM", place: "owakudani", title: "Owakudani & Lunch", where: "Hakone", short: "Owakudani", photos: ["owakudani", "owakudani:1", "owakudani:2"], show: true, detail: "Steaming valley. Try a black egg, boiled in the hot springs. The restaurant is on the 2nd floor of the station.",
             next: { mode: "train", min: "1 h 40 min", leave: "1:25 PM", change: ["5 min", "11 min", "15 min"], arrive: "About 3:05 PM", how: "Ropeway to Sounzan, cable car to Gora, mountain train to Hakone-Yumoto, then the free shuttle bus",
@@ -396,7 +396,7 @@
             next: { mode: "train", min: "50 min", start: "18 min", leaves: "teamLab", change: "11 min", foot: "8 min", goal: "the temple", arrive: "2:35 PM", how: "Yurakucho subway line to Yurakucho, then the Mita line from Hibiya to Onarimon", ride: [["Yurakucho Line", "#C1A470", "Toyosu", "Wakoshi", "10 min"], ["Mita Line", "#0079C2", "Hibiya", "Meguro and Hiyoshi", "3 min"]], off: "Onarimon" } },
           { time: "2:35 PM", place: "zojoji", title: "Zojo-ji Temple", where: "Shiba Park", short: "Zojo-ji", detail: "The old temple with Tokyo Tower right behind it.",
             next: { mode: "walk", min: "7 min", leave: "3:15 PM", how: "Up behind the temple", walk: "Walkable" } },
-          { time: "3:25 PM", end: "4:20 PM", place: "tokyo-tower", title: "Tokyo Tower", where: "Shiba Park", short: "Tokyo Tower", detail: "Main Deck, ¥1,500. Buy the ticket there.",
+          { time: "3:25 PM", end: "4:20 PM", place: "tokyo-tower", title: "Tokyo Tower", where: "Shiba Park", short: "Tokyo Tower", detail: "Main Deck. Buy the ticket there.",
             next: { mode: "walk", min: "14 min", how: "Downhill to the southwest", walk: "Walkable" } },
           { time: "4:35 PM", place: "azabujuban", title: "Azabu-Juban", where: "Azabu", short: "Azabu-Juban", detail: "Food and small old shops along one main street.",
             next: { mode: "train", min: "23 min", start: "6 min", leaves: "Azabu-Juban", change: "5 min", foot: "3 min", goal: "the main street", leave: "5:45 PM", arrive: "6:08 PM", how: "Namboku subway line to Tameike-Sanno, then the Ginza line to Ginza", ride: [["Namboku Line", "#00AC9B", "Azabu-juban", "Urawa-Misono", "4 min"], ["Ginza Line", "#FF9500", "Tameike-sanno", "Asakusa", "5 min"]], off: "Ginza" } },
@@ -461,7 +461,7 @@
               ["asakusa-shrine", "A quieter shrine next to the main hall.", "", true]
             ],
             next: { mode: "walk", min: "23 min", how: "Over the river on the Sumida River Walk, beside the train tracks", walk: "Walkable" } },
-          { time: "11:30 AM", end: "3:30 PM", set: "12:00 PM", place: "skytree", title: "Explore Skytree", where: "Solamachi", photos: ["skytree", "kirby"], short: "Skytree", detail: "Solamachi is the mall at the foot of the tower. Go up the tower only if the sky is clear.",
+          { time: "11:30 AM", end: "3:30 PM", set: "12:00 PM", place: "skytree", title: "Explore Skytree", price: "", where: "Solamachi", photos: ["skytree", "kirby"], short: "Skytree", detail: "Solamachi is the mall at the foot of the tower. Go up the tower only if the sky is clear.",
             appts: [["12:00 PM", "1:25 PM", "Kirby Café", "Timed table for lunch. East Yard, 4th floor", "kirby-cafe"]],
             groups: [["Go up the tower", 2, "Prices change by date. At the counter each ticket costs ¥500 more. Adding the upper deck once you are up costs ¥1,400."], ["Shops in Solamachi", 4, "The mall is open 10:00 AM to 9:00 PM."]],
             todo: [
@@ -492,7 +492,7 @@
         areas: ["Shinjuku", "Harajuku", "Shibuya", "Tsukiji", "Ginza", "Azabudai", "Tokyo Tower", "Roppongi", "Asakusa", "Skytree", "Akihabara", "Ueno", "Hakone", "Fuji", "Tokyo Disney Resort", "Tokyo Station", "Tokyo Dome", "Odaiba", "Ikebukuro", "Kichijoji", "Yokohama", "Toyosu", "Yanaka", "Shimokitazawa", "Farther out"],
         items: [
             { place: "moffu" },
-            { place: "samurai-show", text: "Doors 10:30 AM, first show 10:50 AM to 12:30 PM. From ¥8,000 with food or two drinks. Bring your passport.", near: ["In Kabukicho, 9 min walk from the Shinjuku hotel"] },
+            { place: "samurai-show", text: "Doors 10:30 AM, first show 10:50 AM to 12:30 PM. From ¥7,000. Bring your passport.", near: ["In Kabukicho, 9 min walk from the Shinjuku hotel"] },
             { place: "gora-park", near: ["6 min walk from Gora Station"] }, { place: "tiramisu" }, { place: "nanohana" }, { place: "chimoto" },
             { place: "ghibli", near: ["Morning of Sun 2, about 45 min from Shibuya"] },
             { place: "meiji-museum", near: ["Near Meiji Shrine, Sat 17, 4 min walk from the South Gate"] },

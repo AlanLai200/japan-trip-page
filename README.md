@@ -18,6 +18,7 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 - `iconkey.js`: temporary, the "Icons" button and its legend. To remove it, delete the file and its line in `index.html`.
 - `routes.js`: the real train and walking routes between stops, from OpenStreetMap. A new pair of stops without one gets a straight line.
 - `viewer.js`: the large photo view.
+- `prices.js`: what it costs one adult to enter each place, checked 2026-12-23.
 - `tools.js`: end times of stops, sunrise and sunset, the Eastern and Japan time converter (behind the Convert button, with `money.js`).
 - `guides.js`: our own drawings inside a stop. Not loaded at the moment.
 - `transit.js` and `transit/`: train and subway lines on the map, one file per city.
