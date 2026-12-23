@@ -1,6 +1,141 @@
 // Pictures for data-tokyo.js and data-osaka.js, from Wikimedia Commons (one from Flickr) under open licenses. The first one is the big one.
 // Keep the name and license of each one: credits.html lists them, as the licenses require.
 window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
+  "womb": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Womb_Nightclub_Tokyo_Main_Room.jpg/500px-Womb_Nightclub_Tokyo_Main_Room.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Womb_Nightclub_Tokyo_Main_Room.jpg",
+      "by": "Yuki Shimazu",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  ],
+  "meiji-museum": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AEIMG_20220129_04.jpg/500px-%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AEIMG_20220129_04.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AEIMG_20220129_04.jpg",
+      "by": "経済特区",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "mipig": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Cute_piggy.jpg/500px-Cute_piggy.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Cute_piggy.jpg",
+      "by": "SaltySemanticSchmuck",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "kith": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Miyashita_Park_2025_May_26_various_01.jpg/500px-Miyashita_Park_2025_May_26_various_01.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Miyashita_Park_2025_May_26_various_01.jpg",
+      "by": "Nesnad",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  ],
+  "mugi-harajuku": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Tokyu_Plaza_Harajuku_01.jpg/500px-Tokyu_Plaza_Harajuku_01.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Tokyu_Plaza_Harajuku_01.jpg",
+      "by": "Ad Meskens",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "uniqlo": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Uniqlo_Ginza_%2835327998300%29.jpg/500px-Uniqlo_Ginza_%2835327998300%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Uniqlo_Ginza_(35327998300).jpg",
+      "by": "othree",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  ],
+  "muji": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Muji_Ginza_Lithuania.jpg/500px-Muji_Ginza_Lithuania.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Muji_Ginza_Lithuania.jpg",
+      "by": "Zykasaa",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "mitsukoshi": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Ginza_Mitsukoshi-1.jpg/500px-Ginza_Mitsukoshi-1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ginza_Mitsukoshi-1.jpg",
+      "by": "江戸村のとくぞう",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "onitsuka": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Onitsuka_Tiger_shop_2016_%2825908953781%29.jpg/500px-Onitsuka_Tiger_shop_2016_%2825908953781%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Onitsuka_Tiger_shop_2016_(25908953781).jpg",
+      "by": "Henry",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  ],
+  "jump-solamachi": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Jump_Shop_Tokyo_Solamachi_20250831_124810.jpg/500px-Jump_Shop_Tokyo_Solamachi_20250831_124810.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Jump_Shop_Tokyo_Solamachi_20250831_124810.jpg",
+      "by": "Taufik",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  ],
+  "zerotokyo": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Tokyu_Kabukicho_Tower_1.jpg/500px-Tokyu_Kabukicho_Tower_1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Tokyu_Kabukicho_Tower_1.jpg",
+      "by": "Kakidai",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "celavi": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Tokyu_Plaza_Shibuya_200124b.jpg/500px-Tokyu_Plaza_Shibuya_200124b.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Tokyu_Plaza_Shibuya_200124b.jpg",
+      "by": "江戸村のとくぞう",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "mugi-tokyo": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Tokyo_Character_Street_%285282387073%29.jpg/500px-Tokyo_Character_Street_%285282387073%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Tokyo_Character_Street_(5282387073).jpg",
+      "by": "DozoDomo",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  ],
+  "mugi-abeno": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Abeno_Q%27s_MALL_-_panoramio_%281%29.jpg/500px-Abeno_Q%27s_MALL_-_panoramio_%281%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Abeno_Q%27s_MALL_-_panoramio_(1).jpg",
+      "by": "DVMG",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+  ],
+  "shibuya-night": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Shibuya_at_night_-_Flickr_-_Ikusuki.jpg/500px-Shibuya_at_night_-_Flickr_-_Ikusuki.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shibuya_at_night_-_Flickr_-_Ikusuki.jpg",
+      "by": "Ikusuki",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  ],
   "haneda": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Tokyo_Haneda_Airport%2C_Departures%2C_Groundside%2C_at_night%2C_2024.jpg/500px-Tokyo_Haneda_Airport%2C_Departures%2C_Groundside%2C_at_night%2C_2024.jpg",

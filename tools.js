@@ -23,6 +23,9 @@ window.TRIP_TOOLS = (() => {
     return `${a < 720 === b < 720 ? s.time.replace(/ (AM|PM)$/, "") : s.time} - ${clock(b)}${z}`;
   }
 
+  // 75 to "1 h 15 min".
+  const span = (n) => [n >= 60 ? `${Math.floor(n / 60)} h` : "", n % 60 ? `${n % 60} min` : ""].filter(Boolean).join(" ");
+
   // Sunrise and sunset, the NOAA solar equations. Two passes, so the sun's position is right for the moment itself.
   function sun(date, [lat, lon], zone) {
     const [y, m, d] = date, rad = Math.PI / 180, sin = (x) => Math.sin(x * rad), cos = (x) => Math.cos(x * rad), tan = (x) => Math.tan(x * rad);
@@ -58,7 +61,7 @@ window.TRIP_TOOLS = (() => {
 
   // Two rows of hours, lined up. During the whole trip Japan is 13 hours ahead of Eastern, so no dates are needed.
   const AHEAD = 13, box = document.getElementById("clock"), button = document.getElementById("clockbtn");
-  const api = { minutes, clock, end, range, sun, wall, instant, setDay: () => {} };
+  const api = { minutes, clock, end, range, travel, span, sun, wall, instant, setDay: () => {} };
   if (!box) return api;
   const hour = (h) => [h % 12 || 12, h < 12 ? "am" : "pm"], part = (h) => (h < 6 || h > 21 ? "n" : h < 8 || h > 17 ? "e" : "d");
   let at = 20; // Eastern hour shown.
