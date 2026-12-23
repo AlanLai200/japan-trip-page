@@ -468,6 +468,46 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "r": 1.5
     }
   ],
+  "senkyaku-banrai": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Toyosu_Senkyaku_Banrai_2F_Toyosu_Menuki_Odori_2024.JPG/500px-Toyosu_Senkyaku_Banrai_2F_Toyosu_Menuki_Odori_2024.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyosu_Senkyaku_Banrai_2F_Toyosu_Menuki_Odori_2024.JPG",
+      "by": "Fotointheworld",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "r": 1.33
+    }
+  ],
+  "toyosu-market": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Toyosu_fish_market-2i.jpg/500px-Toyosu_fish_market-2i.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyosu_fish_market-2i.jpg",
+      "by": "江戸村のとくぞう",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.52
+    }
+  ],
+  "lalaport-toyosu": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E8%B1%8A%E6%B4%B2%E3%83%BC%EF%BC%91.JPG/500px-%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E8%B1%8A%E6%B4%B2%E3%83%BC%EF%BC%91.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E8%B1%8A%E6%B4%B2%E3%83%BC%EF%BC%91.JPG",
+      "by": "江戸村のとくぞう (Edomura no Tokuzo)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "r": 1.33
+    }
+  ],
+  "gundam-base": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/The_Gundam_Base_Tokyo%2C_entrance.jpg/500px-The_Gundam_Base_Tokyo%2C_entrance.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:The_Gundam_Base_Tokyo,_entrance.jpg",
+      "by": "Syced",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "r": 1.33
+    }
+  ],
   "teamlab": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/TeamLab_Borderless%2C_Odaiba%2C_Tokyo%2C_Japan_%2849070857867%29.jpg/500px-TeamLab_Borderless%2C_Odaiba%2C_Tokyo%2C_Japan_%2849070857867%29.jpg",
@@ -1863,24 +1903,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "r": 1.33
     }
   ],
-  "nara-station": [
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Higashimuki-Nara-June_2019.jpg/500px-Higashimuki-Nara-June_2019.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Higashimuki-Nara-June_2019.jpg",
-      "by": "Cun Cun",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "r": 0.75
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Kintetsu_Nara_station_20140902.jpg/500px-Kintetsu_Nara_station_20140902.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Kintetsu_Nara_station_20140902.jpg",
-      "by": "Degueulasse",
-      "license": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "r": 1.5
-    }
-  ],
   "nara-park": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/A_pair_of_deer_in_Nara_Park%2C_Japan.jpg/500px-A_pair_of_deer_in_Nara_Park%2C_Japan.jpg",
@@ -2288,35 +2310,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "r": 1.5
-    }
-  ],
-  "shinagawa": [
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Shinkansen_N700S_series_photographed_at_Higashi-Tagonoura_with_Mount_Fuji_in_the_background%2C_10_April_2023.jpg/500px-Shinkansen_N700S_series_photographed_at_Higashi-Tagonoura_with_Mount_Fuji_in_the_background%2C_10_April_2023.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Shinkansen_N700S_series_photographed_at_Higashi-Tagonoura_with_Mount_Fuji_in_the_background,_10_April_2023.jpg",
-      "by": "Takeshi Aida",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "note": "The bullet train passing Mt Fuji",
-      "r": 1.5
-    }
-  ],
-  "shin-osaka": [
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Shinkansen_N700_leaving_Shin-Osaka_Station_2020-01-21.jpg/500px-Shinkansen_N700_leaving_Shin-Osaka_Station_2020-01-21.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Shinkansen_N700_leaving_Shin-Osaka_Station_2020-01-21.jpg",
-      "by": "brian25_tw",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "r": 1.5
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Shin-%C5%8Csaka_Station.jpg/500px-Shin-%C5%8Csaka_Station.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Shin-%C5%8Csaka_Station.jpg",
-      "by": "EXECUTOR",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "r": 1.38
     }
   ],
   "dulles": [

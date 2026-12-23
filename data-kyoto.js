@@ -22,7 +22,7 @@
 //   title: the event in 1 to 5 words, naming the place. It must fit one line on a phone. where: the part of town, shown inside the row. short: the place name on the stop slider, 12 letters at most, also used for "from → to". end: a set end time, when leave or the next time does not give the right one.
 //   zone: a note after the time, such as "Japan time". departs: true for a stop that is only a leaving time, so it gets no end. once: true for a last stop that is one moment, so it gets no dash.
 //   fixed: true for a stop with a set time (timed ticket, train, flight). The stop before it shows "Leave by".
-//   steps: [[from, to, what, note, place], ...] a short timeline inside a stop. Without a place key a step shows the stop's own place. A step that returns to an earlier place draws the way back.
+//   steps: [[from, to, what, note, place], ...] a short timeline inside a stop. Without a place key a step shows the stop's own place. A step that returns to an earlier place draws the way back. The 7th value false leaves out the star.
 //   guide: a drawing from guides.js, such as "haneda".
 //   A photo has r, its width divided by its height. Up to three stand side by side in their own shape, so pick ones that show the whole place.
 //   photos: ["place", "place:1", ...] other photo sets than the stop's own place. The number picks one photo, counted from 0. Places can have it too.
@@ -34,6 +34,7 @@
 //     A place more than 25 meters from the stop gets a dot on the map: blue for must do, violet for the rest.
 //   groups: [["Go up the tower", 2, "One line"], ...] splits the things to do under headings: the heading, how many of them in order, and a line if it needs one. all: true shows six things to do without the "See all" tile.
 //   extra: [[place key, "40 min", one line], ...] shown under "If there is time".
+//   vital: one line that must not be forgotten, such as the seat with the view. Shown in amber at the top.
 // lists: one Activities page and one Food page per city. They gather every place of the days by themselves; items adds the places that are in no day.
 //   A place with food: ["Katsu", ...] is on the Food page, every other one on the Activities page, never on both. The types are listed in app.js.
 //   branches: [[name, [latitude, longitude], hours, near], ...] on a place that is a chain: one entry per city, only the shops near the plan.
@@ -159,14 +160,14 @@
   days: [
     {
       id: "thu22", tab: "Thu 22", title: "Thursday, April 22", theme: "Bullet Train & Arashiyama", hero: "bamboo", travel: ["tokyo", "kyoto"],
-      start: { time: "7:45 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true, detail: "Wake up at about 7:00 AM.",
+      start: { time: "7:45 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true,
           next: { mode: "train", min: "35 min", start: "15 min", arrive: "8:20 AM", how: "Yamanote line to Shinagawa",
             ride: [["JR Yamanote Line", "#9ACD32", "Shinjuku", "Shibuya and Shinagawa", "20 min"]], off: "Shinagawa" } },
       stops: [
-        { time: "8:30 AM", place: "shinagawa", title: "Bullet Train at Shinagawa", where: "Shinagawa", short: "Shinagawa", departs: true, fixed: true, detail: "Sit on the right side for Mt Fuji, seat E.",
+        { time: "8:30 AM", place: "shinagawa", title: "Bullet Train at Shinagawa", where: "Shinagawa", short: "Shinagawa", departs: true, fixed: true, set: "Seat E", vital: "Sit on the right side for Mt Fuji, seat E.",
           next: { mode: "train", min: "2 h 15 min", how: "Nozomi to Kyoto",
             ride: [["Nozomi Bullet Train", "#6B7480", "Shinagawa", "Hakata", "About 2 h 5 min"]], off: "Kyoto", arrive: "10:45 AM" } },
-        { time: "10:45 AM", place: "kyoto-station", title: "Arrive in Kyoto", where: "Kyoto Station", short: "Kyoto",
+        { time: "10:45 AM", place: "kyoto-station", title: "Arrive in Kyoto", where: "Kyoto Station", short: "Kyoto", photos: [], story: "",
           next: { mode: "train", min: "15 min", foot: "3 min", arrive: "About 11:00 AM", how: "Subway Karasuma line to Shijo",
             ride: [["Karasuma Line", "#3CB371", "Kyoto", "Kokusaikaikan", "3 min"]], off: "Shijo", walk: "Walkable, but 30 min with bags" } },
         { time: "11:15 AM", place: "shijo", title: "Drop Bags in Shijo", where: "Shijo", short: "Shijo", photos: [],
@@ -185,8 +186,11 @@
           ],
           next: { mode: "train", min: "35 min", leave: "5:00 PM", start: "9 min", leaves: "the bridge", change: "7 min", arrive: "About 5:35 PM", how: "Hankyu from Arashiyama, change at Katsura, then to the last stop, Kyoto-Kawaramachi",
             ride: [["Hankyu Arashiyama Line", "#21AB36", "Arashiyama", "Katsura", "7 min"], ["Hankyu Kyoto Line", "#21AB36", "Katsura", "Kyoto-Kawaramachi", "11 min"]], off: "Kyoto-Kawaramachi", walk: "Not walkable, over 2 hours" } },
-        { time: "5:40 PM", place: "kawaramachi", title: "Shijo Kawaramachi Shopping", kind: "shop", where: "Downtown", short: "Kawaramachi", detail: "Start with the ones that close at 8:00 PM.",
+        { time: "5:40 PM", place: "kawaramachi", title: "Shijo Kawaramachi & Pontocho", kind: "shop", where: "Downtown", short: "Kawaramachi", detail: "Most shops close at 8:00 PM. Onitsuka Tiger Kyoto and OPA close at 9:00 PM.",
           todo: [
+            ["pontocho", "Narrow lantern alley, good for dinner.", "", true],
+            ["kamo-river", "Sit by the water in the evening.", "", true],
+            ["arcade", "Claw machines and rhythm games.", "", true],
             ["nintendo", "Mario, Zelda and Kirby goods in Takashimaya, 7th floor.", "", true],
             ["takashimaya", "Department store with a big food floor.", "", true],
             ["bal", "Fashion mall and a big bookstore.", "", true],
@@ -197,13 +201,7 @@
             ["nishiki-tenmangu", "Small lantern-lit shrine beside the arcades.", "", true],
             ["shinkyogoku", "Covered arcade with souvenirs and games.", "", true]
           ],
-          groups: [["Until 8:00 PM", 3], ["Until 9:00 PM", 3], ["Covered arcades", 3]],
-          next: { mode: "walk", min: "6 min", leave: "7:50 PM", how: "East toward the river, then up the alley", walk: "Walkable" } },
-        { time: "8:00 PM", place: "pontocho", title: "Pontocho Alley", where: "Downtown", short: "Pontocho", detail: "Dinner in the alley.",
-          todo: [
-            ["kamo-river", "Sit by the water in the evening.", "", true],
-            ["arcade", "Claw machines and rhythm games.", "", true]
-          ] }
+          groups: [["Pontocho and the river", 3], ["Until 8:00 PM", 3], ["Until 9:00 PM", 3], ["Covered arcades", 3]] }
       ]
     },
     {
@@ -250,7 +248,7 @@
     },
     {
       id: "sat24", tab: "Sat 24", title: "Saturday, April 24", theme: "Fushimi Inari & Osaka", hero: "inari", travel: ["kyoto", "osaka"],
-      start: { time: "6:20 AM", place: "shijo", title: "Leave Shijo Hotel", where: "Shijo", short: "Hotel", photos: [], departs: true, eat: ["Before 6:20 AM", "Eat a snack, bought Friday"], detail: "Little is open this early.",
+      start: { time: "6:20 AM", place: "shijo", title: "Leave Shijo Hotel", where: "Shijo", short: "Hotel", photos: [], departs: true, eat: ["Before 6:20 AM", "Eat a snack, bought Friday"],
           next: { mode: "train", min: "40 min", start: "15 min", foot: "7 min", goal: "the shrine", arrive: "7:00 AM", how: "Keihan line from Gion-Shijo to Fushimi-Inari",
             ride: [["Keihan Main Line", "#5BA094", "Gion-Shijo", "Yodoyabashi", "9 min"]], off: "Fushimi-Inari", walk: "Not walkable, 1 h 10 min" } },
       stops: [
@@ -264,12 +262,7 @@
         { time: "9:25 AM", place: "shijo", title: "Check Out of Shijo Hotel", where: "Shijo", short: "Shijo", photos: [], detail: "Breakfast, then pack and take the bags.",
           next: { mode: "train", min: "1 h 10 min", leave: "10:15 AM", start: "3 min", change: "8 min", foot: "4 min", arrive: "11:25 AM", how: "Hankyu from Karasuma to Osaka-Umeda, then the Midosuji subway to Namba",
             ride: [["Hankyu Kyoto Line", "#21AB36", "Karasuma", "Osaka-Umeda", "41 min"], ["Midosuji Line", "#E5171F", "Umeda", "Nakamozu", "9 min"]], off: "Namba" } },
-        { time: "11:30 AM", place: "namba", title: "Lunch in Namba", kind: "eat", where: "Namba", short: "Namba", photos: [],
-          steps: [["11:30 AM", "11:45 AM", "Drop Bags", "Leave them at the hotel"], ["11:45 AM", "1:15 PM", "Lunch in Namba", "Plenty of places within a few minutes"]],
-          next: { mode: "walk", min: "11 min", leave: "1:15 PM", way: "Namba \u2192 Shinsaibashi", how: "North over the Dotonbori canal", walk: "Walkable" } },
-        { time: "1:30 PM", place: "shinsaibashi", title: "Head Massage in Shinsaibashi", kind: "do", where: "Shinsaibashi", short: "Massage", story: "", detail: "For two people.",
-          next: { mode: "walk", min: "11 min", leave: "2:45 PM", way: "Shinsaibashi \u2192 Namba", how: "Back south over the canal", walk: "Walkable" } },
-        { time: "3:00 PM", end: "6:25 PM", place: "namba", title: "Check In & Rest in Namba", where: "Namba", short: "Hotel", photos: [], detail: "Before the evening out.",
+        { time: "11:30 AM", end: "6:25 PM", place: "namba", title: "Lunch & Rest in Namba", kind: "eat", where: "Namba", short: "Namba", photos: [], story: "", detail: "Drop the bags at the hotel, then lunch nearby. Check-in is at about 3:00 PM.",
           next: { mode: "walk", min: "5 min", how: "North to the canal", walk: "Walkable" } },
         { time: "6:30 PM", place: "dotonbori", out: "hozenji", title: "Dotonbori & Hozenji Alley", kind: "eat", where: "Namba", short: "Dotonbori", photos: [], story: "",
           steps: [["6:30 PM", "7:55 PM", "Dotonbori", "Canal, giant signs and street food", "dotonbori", { min: "3 min", how: "One block south, behind the neon" }], ["8:00 PM", "9:15 PM", "Hozenji Alley", "Quiet stone lane with small bars and a moss-covered statue", "hozenji"]],

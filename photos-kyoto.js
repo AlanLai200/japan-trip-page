@@ -1,24 +1,6 @@
 // Pictures for data-kyoto.js, all from Wikimedia Commons under open licenses. The first one is the big one.
 // Keep the name and license of each one: credits.html lists them, as the licenses require.
 window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
-  "kyoto-station": [
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Kyoto_Station_November_2016_-03.jpg/500px-Kyoto_Station_November_2016_-03.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Kyoto_Station_November_2016_-03.jpg",
-      "by": "Martin Falbisoner",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "r": 0.73
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Skyway_of_Kyoto_Station_Building_at_night_20260921b.jpg/500px-Skyway_of_Kyoto_Station_Building_at_night_20260921b.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Skyway_of_Kyoto_Station_Building_at_night_20260921b.jpg",
-      "by": "掬茶",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "r": 1.5
-    }
-  ],
   "shijo": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Shij%C5%8D_Street_in_Kyoto_at_night%2C_20240818_1942_4620.jpg/500px-Shij%C5%8D_Street_in_Kyoto_at_night%2C_20240818_1942_4620.jpg",

@@ -8,13 +8,13 @@
 [data-theme=dark] .chips button:not([aria-pressed=true]), [data-theme=dark] [data-theme=dark] :is(.leg svg, #cleg svg) { fill: color-mix(in srgb, var(--accent) 55%, #fff); }
 [data-theme=dark] #home[aria-pressed=true] { background: var(--alt); }
 [data-theme=dark] #map { background: #1d2433; }
-.by, #altsall, .on:not(.go-on) > .box2 > .head .num { background: var(--solid) !important; } #zoomto [aria-pressed=true] { background: var(--solid); }
+.by, #altsall, .cur > .head .num { background: var(--solid) !important; } #zoomto [aria-pressed=true] { background: var(--solid); }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--card); color: var(--ink); }
 
 
 /* Stop slider: drag it and the plan scrolls along. Every name has the same width. */
-#jump { padding: 0 10px !important; } #jump, #jump .line { height: calc(40px + (var(--rows, 1) - 1) * 15px); } .dot b { margin-top: calc(var(--row, 0) * 15px); } #jump { cursor: grab; } #jump.held { cursor: grabbing; }
-.dot b { font-size: 13px; line-height: 16px; margin-left: var(--shift, 0); transition: opacity var(--quick); }
+#jump { padding: 0 10px !important; } #jump, #jump .line { height: calc(43px + (var(--rows, 1) - 1) * 16px); } #jump { cursor: grab; } #jump.held { cursor: grabbing; }
+.dot b { font-size: 13px; line-height: 16px; transition: opacity var(--quick); }
 #jump.hop .grip { transition: left .35s cubic-bezier(.3, .7, .3, 1), scale var(--move) var(--spring); } #jump.hop .line i { transition: width .35s cubic-bezier(.3, .7, .3, 1); }
 .grip { background: var(--solid); border-color: var(--card); width: 20px; height: 20px; margin-left: -10px; top: 2.5px; } #jump .line i { background: var(--solid); }
 
@@ -350,7 +350,7 @@ details.locs { margin-top: 8px; } details.locs > summary { display: inline-flex;
 .plan .row, .slim .plan .row { align-self: stretch; grid-template-columns: var(--when) minmax(0, 1fr); column-gap: var(--space); } .plan .way, .slim .plan .way { grid-template-columns: var(--num) var(--when) minmax(0, 1fr); }
 .plan .row .name, .slim .plan .row .name, .plan .way .name, .slim .plan .way .name, .plan .way .time { margin: 0; padding: 0; } .plan .row .name > span:not(.does):not(.ticket) { white-space: normal; min-width: 0; text-wrap: balance; } .plan .row .name > :is(.does, .ticket, em) { flex: none; } .sizing .row .name > span, .sizing .row .name { white-space: nowrap !important; } .sizing .row .name { width: max-content; }
 .plan .head > .links, .plan .leg > .gm { grid-column: 2; justify-self: end; margin: 0; } .plan .head > .links { grid-column: 3; } .plan .box2 .head > .chev, .plan .leg > .chev { grid-column: -2; grid-row: 1; justify-self: end; margin: 0; width: 22px; height: 22px; fill: var(--soft); } .plan :is(.head, .leg):hover > .chev { fill: var(--key); } .row[aria-expanded=true] ~ .chev { transform: rotate(180deg); }
-.plan .leg > .how { grid-row: 2; cursor: auto; } .plan .go-on > .leg { background: color-mix(in srgb, var(--key) 11%, var(--card)) !important; } .plan .stop.on:not(.go-on) > .box2 { background: color-mix(in srgb, var(--key) 7%, var(--card)); }
+.plan .leg > .how { grid-row: 2; cursor: auto; }
 .thead, .slim .thead { grid-template-columns: var(--num) var(--when) minmax(0, 1fr); column-gap: var(--space); padding: 0 var(--edge); } .thead span:first-of-type { grid-column: 2; } .thead span:nth-of-type(2), .slim .thead span:nth-of-type(2) { grid-column: 3; margin: 0; }
 
 /* The panel of a stop. It covers the table of the day and leaves the day header in sight. */
@@ -399,3 +399,16 @@ details.locs { margin-top: 8px; } details.locs > summary { display: inline-flex;
 .tight .ticket > b i { display: inline !important; } .tight .row .name:has(.ticket > b) { flex-wrap: wrap; row-gap: 1px; } .tight .row .name:has(.ticket > b) > span:not(.does):not(.ticket) { flex: 1 1 calc(100% - 30px); } .tight .name > .ticket:has(> b) { margin-left: 25px; padding: 1px 7px 1px 5px !important; } .slim .plan.tight .name > .ticket:has(> b) { margin-left: 0; } .slim .plan.tight .row .name:has(.ticket > b) > span:not(.does):not(.ticket) { flex-basis: 100%; }
 @media (hover: none) { :is(#sprev, #snext):hover:not(:disabled) { background: var(--key-wash); color: var(--key); } }
 @media (max-width: 559px) { #convertbox #money .sums { gap: 6px; } #convertbox #money .sums > * { min-height: 0; height: 42px; padding: 2px; line-height: 1.2; } }
+
+/* The marked row, a stop or a direction: one at a time, over its whole width. */
+.plan > section > .cur { background: color-mix(in srgb, var(--key) 13%, var(--card)) !important; box-shadow: inset 4px 0 0 var(--key); }
+[data-theme=dark] .plan > section > .cur { background: color-mix(in srgb, var(--key) 24%, var(--card)) !important; }
+/* The keyboard ring is a dotted line in the text color, so it never looks like the marked row. */
+.plan .row:focus-visible { outline: none; } .plan :is(.box2, .leg):has(.row:focus-visible) { outline: 2px dotted var(--ink); outline-offset: -4px; }
+/* The timeline: names stand centered under their dots, on two lines at most. */
+#jump { min-width: 0; overflow: hidden; } #jump .track { position: relative; height: 100%; } .dot b { text-align: center; } #jump.far { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; touch-action: pan-x; cursor: default; mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); } #jump.far::-webkit-scrollbar { display: none; }
+#stops #jump { padding: 0 !important; } #jump.far .track { margin: 0 12px; } .grip { touch-action: none; } #jump.far .grip { cursor: grab; } #jump.far .grip::after { content: ""; position: absolute; inset: -14px; }
+/* What must not be forgotten, such as the seat with the view. */
+.vital { border: 1.5px solid color-mix(in srgb, var(--amber) 55%, transparent); font-weight: 700 !important; } .today.vital { font-size: 16px; } .today.vital .glyph { width: 22px; height: 22px; } .bookrow .vital { display: flex !important; align-items: center; gap: 6px; width: fit-content; margin: 3px 0; padding: 3px 9px; border-radius: 9px; background: var(--amber-wash); color: var(--amber) !important; font-size: 14px; } .bookrow .vital .glyph { width: 17px; height: 17px; flex: none; fill: currentColor; }
+/* A row without anything inside has its button where the others have the arrow. */
+.slim .plan .head > .gm, .slim .plan .leg > .gm:last-child { grid-column: 3 / -1; justify-self: end; margin: 0; } .slim .plan .leg > .gm:last-child { grid-column: 2 / -1; }
