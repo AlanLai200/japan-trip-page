@@ -249,3 +249,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 
 /* The hotel in the morning: a small house without a number. */
 .pin .house { width: 15px; height: 15px; fill: currentColor; flex: none; } .pin.spot { display: inline-flex; align-items: center; justify-content: center; gap: 3px; } .pin.home { min-width: 26px; width: 26px; height: 26px; padding: 0; border-radius: 50%; }
+/* Groups of things to do, and what is nice to have */
+.plan .grouphead { margin: 18px 0 0; font-size: 16px; line-height: 1.3; } .plan .groupnote { margin: 2px 0 0; font-size: 14px; line-height: 1.4; } .plan .groupnote + .tiles { margin-top: 10px !important; }
+.tiles.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.optional { display: inline-block; margin-left: 8px; padding: 1px 8px 2px; border-radius: 9px; background: color-mix(in srgb, var(--ink) 11%, transparent); color: var(--ink); font-size: 12px; font-style: normal; font-weight: 600; line-height: 1.4; vertical-align: 1px; }

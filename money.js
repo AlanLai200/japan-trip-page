@@ -29,7 +29,7 @@
   if (ok(saved) && saved.date >= rate.date) rate = saved;
   // Every ¥ price on the page gets its dollar estimate. Runs before app.js reads the data. Places are shared, so a price is never done twice.
   const priced = (v) => {
-    if (typeof v === "string") return v.replace(/¥([\d,]*\d)(?![\d,]| \(\$)/g, (all, n) => `${all} ($${plain(Math.round(n.replace(/,/g, "") / rate.jpy), 0)})`);
+    if (typeof v === "string") return v.replace(/¥([\d,]*\d)(?!,?\d| \(\$)/g, (all, n) => `${all} ($${plain(Math.round(n.replace(/,/g, "") / rate.jpy), 0)})`);
     if (v && typeof v === "object") Object.keys(v).forEach((k) => { v[k] = priced(v[k]); });
     return v;
   };

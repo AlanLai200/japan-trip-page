@@ -549,6 +549,236 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "r": 1.33
     }
   ],
+  "kaminarimon": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Kaminari_Gate%2C_Asakusa%2C_Tokyo.jpg/500px-Kaminari_Gate%2C_Asakusa%2C_Tokyo.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Kaminari_Gate,_Asakusa,_Tokyo.jpg",
+      "by": "Ken Eckert",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.5
+    }
+  ],
+  "kagetsudo": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/%E6%B3%A2%E8%98%BF%E9%BA%B5%E5%8C%85%2C_%E6%B5%85%E8%8D%89%E8%8A%B1%E6%9C%88%E5%A0%82%2C_%E6%B5%85%E8%8D%89%2C_%E6%9D%B1%E4%BA%AC%2C_%E6%97%A5%E6%9C%AC%2C_%E3%82%B8%E3%83%A3%E3%83%B3%E3%83%9C%E3%82%81%E3%82%8D%E3%82%93%E3%81%B1%E3%82%93%2C_%E3%81%82%E3%81%95%E3%81%8F%E3%81%95%2C_%E3%81%A8%E3%81%86%E3%81%8D%E3%82%87%E3%81%86%2C_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93%2C_%E3%81%AB%E3%81%BB%E3%82%93%2C_Asakusa_Kagetsudo_Honten%2C_Asakusa%2C_Tokyo%2C_Japan%2C_Nippon%2C_Nihon_%2822099257744%29.jpg/500px-thumbnail.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:%E6%B3%A2%E8%98%BF%E9%BA%B5%E5%8C%85,_%E6%B5%85%E8%8D%89%E8%8A%B1%E6%9C%88%E5%A0%82,_%E6%B5%85%E8%8D%89,_%E6%9D%B1%E4%BA%AC,_%E6%97%A5%E6%9C%AC,_%E3%82%B8%E3%83%A3%E3%83%B3%E3%83%9C%E3%82%81%E3%82%8D%E3%82%93%E3%81%B1%E3%82%93,_%E3%81%82%E3%81%95%E3%81%8F%E3%81%95,_%E3%81%A8%E3%81%86%E3%81%8D%E3%82%87%E3%81%86,_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93,_%E3%81%AB%E3%81%BB%E3%82%93,_Asakusa_Kagetsudo_Honten,_Asakusa,_Tokyo,_Japan,_Nippon,_Nihon_(22099257744).jpg",
+      "by": "bryan...",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "r": 1.51
+    }
+  ],
+  "kibidango": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/%E7%94%98%E9%85%92_%2877372794%29.jpg/500px-%E7%94%98%E9%85%92_%2877372794%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%94%98%E9%85%92_(77372794).jpg",
+      "by": "Nicholas Wang from Tokyo, Japan",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "r": 1.33
+    }
+  ],
+  "naruto-taiyaki": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Taiyaki_%282914975147%29.jpg/500px-Taiyaki_%282914975147%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Taiyaki_(2914975147).jpg",
+      "by": "yoppy",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.5
+    }
+  ],
+  "asakusa-terrace": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Pnorama_of_Sensoji.jpg/500px-Pnorama_of_Sensoji.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Pnorama_of_Sensoji.jpg",
+      "by": "Kakidai",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.57
+    }
+  ],
+  "sensoji-hall": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/2024-10-20_Tokyo%2C_Sens%C5%8D-ji_3.jpg/500px-2024-10-20_Tokyo%2C_Sens%C5%8D-ji_3.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:2024-10-20_Tokyo,_Sens%C5%8D-ji_3.jpg",
+      "by": "Alexkom000",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "r": 1.5
+    }
+  ],
+  "omikuji": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Getting_fortunes_at_Senso-ji_%283800881455%29.jpg/500px-Getting_fortunes_at_Senso-ji_%283800881455%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Getting_fortunes_at_Senso-ji_(3800881455).jpg",
+      "by": "Andrea Schaffer from Sydney, Australia",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.5
+    }
+  ],
+  "incense": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/People_around_the_incense_burner_in_Sensoji.jpg/500px-People_around_the_incense_burner_in_Sensoji.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:People_around_the_incense_burner_in_Sensoji.jpg",
+      "by": "Dquai",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.78
+    }
+  ],
+  "hozomon": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/2018-09-24_H%C5%8Dz%C5%8Dmon_01.jpg/500px-2018-09-24_H%C5%8Dz%C5%8Dmon_01.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:2018-09-24_H%C5%8Dz%C5%8Dmon_01.jpg",
+      "by": "Sergey Galyonkin",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "r": 1.5
+    }
+  ],
+  "pagoda": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Five-Storey_Pagoda_of_Sens%C5%8D-ji%2C_Asakusa_-_New_Year%27s_Day_2021_%2850786251791%29.jpg/500px-Five-Storey_Pagoda_of_Sens%C5%8D-ji%2C_Asakusa_-_New_Year%27s_Day_2021_%2850786251791%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Five-Storey_Pagoda_of_Sens%C5%8D-ji,_Asakusa_-_New_Year%27s_Day_2021_(50786251791).jpg",
+      "by": "Real Estate Japan from Tokyo, Japan",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.5
+    }
+  ],
+  "asakusa-shrine": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Asakusa_jinja_%E6%B5%85%E8%8D%89%E7%A5%9E%E7%A4%BE.JPG/500px-Asakusa_jinja_%E6%B5%85%E8%8D%89%E7%A5%9E%E7%A4%BE.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Asakusa_jinja_%E6%B5%85%E8%8D%89%E7%A5%9E%E7%A4%BE.JPG",
+      "by": "Arashiyama",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "r": 1.5
+    }
+  ],
+  "tembo-deck": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/2016-10-10_View_from_Tokyo_Skytree_10.jpg/500px-2016-10-10_View_from_Tokyo_Skytree_10.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:2016-10-10_View_from_Tokyo_Skytree_10.jpg",
+      "by": "ume-y",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.5
+    }
+  ],
+  "tembo-both": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/2012-12-07_View_from_Tokyo_Skytree_04.jpg/500px-2012-12-07_View_from_Tokyo_Skytree_04.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:2012-12-07_View_from_Tokyo_Skytree_04.jpg",
+      "by": "Shinji",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.5
+    }
+  ],
+  "rilakkuma": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Rilakumma_store_%40_Tokyo_Solamachi_%40_Tokyo_Skytree_Town_%2811625967276%29.jpg/500px-Rilakumma_store_%40_Tokyo_Solamachi_%40_Tokyo_Skytree_Town_%2811625967276%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rilakumma_store_@_Tokyo_Solamachi_@_Tokyo_Skytree_Town_(11625967276).jpg",
+      "by": "Guilhem Vellut from Annecy, France",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 0.75
+    }
+  ],
+  "radio-kaikan": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Akihabara_%2838525160246%29.jpg/500px-Akihabara_%2838525160246%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Akihabara_(38525160246).jpg",
+      "by": "pohjolanpoluilla",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "r": 1.5
+    }
+  ],
+  "animate": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Animate_Akihabara_%2853443771814%29.jpg/500px-Animate_Akihabara_%2853443771814%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Animate_Akihabara_(53443771814).jpg",
+      "by": "Dick Thomas Johnson from Tokyo, Japan",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.5
+    }
+  ],
+  "mandarake": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/MANDARAKE_COMPLEX_AKIHABARA.JPG/500px-MANDARAKE_COMPLEX_AKIHABARA.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:MANDARAKE_COMPLEX_AKIHABARA.JPG",
+      "by": "正和",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "r": 0.75
+    }
+  ],
+  "super-potato": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Super_Potato%2C_Akihabara_%2822061988538%29.jpg/500px-Super_Potato%2C_Akihabara_%2822061988538%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Super_Potato,_Akihabara_(22061988538).jpg",
+      "by": "Chester from Toronto, Canada",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.33
+    }
+  ],
+  "kotobukiya": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Kotobukiya_Akihabara_shop_%26_Hirose_Technical%2C_Sotokanda_1_%282015-04-13_02.26.02_by_IQRemix%29.jpg/500px-Kotobukiya_Akihabara_shop_%26_Hirose_Technical%2C_Sotokanda_1_%282015-04-13_02.26.02_by_IQRemix%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Kotobukiya_Akihabara_shop_%26_Hirose_Technical,_Sotokanda_1_(2015-04-13_02.26.02_by_IQRemix).jpg",
+      "by": "IQRemix from Canada This photo was taken with Sony ILCE-6000",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "r": 1.5
+    }
+  ],
+  "yodobashi": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/20240114_Yodobashi_Akiba_21.31.17.jpg/500px-20240114_Yodobashi_Akiba_21.31.17.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:20240114_Yodobashi_Akiba_21.31.17.jpg",
+      "by": "Matthide127",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "r": 1.33
+    }
+  ],
+  "gigo": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/GiGo_Building_3_-_Akihabara_31-5-2026.jpg/500px-GiGo_Building_3_-_Akihabara_31-5-2026.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:GiGo_Building_3_-_Akihabara_31-5-2026.jpg",
+      "by": "BWard 1997",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "r": 0.7
+    }
+  ],
+  "pokemon-mega": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Mega_Tokyo_Pok%C3%A9mon_Center_1.jpg/500px-Mega_Tokyo_Pok%C3%A9mon_Center_1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Mega_Tokyo_Pok%C3%A9mon_Center_1.jpg",
+      "by": "Maplestrip",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "r": 1.33
+    }
+  ],
+  "pokemon-tokyo-station": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Pokemon_store_in_Tokyo_Station_01.jpg/500px-Pokemon_store_in_Tokyo_Station_01.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Pokemon_store_in_Tokyo_Station_01.jpg",
+      "by": "電車(新幹線)でゴー！",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "r": 1.33
+    }
+  ],
   "zojoji": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Zojoji_Hondo_2010.jpg/500px-Zojoji_Hondo_2010.jpg",
@@ -831,20 +1061,20 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
   ],
   "nakamise": [
     {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Kaminarimon_%28outer_gate%29%2C_Sensoji_Temple%2C_Akakusa%2C_Tokyo.jpg/500px-Kaminarimon_%28outer_gate%29%2C_Sensoji_Temple%2C_Akakusa%2C_Tokyo.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Kaminarimon_(outer_gate),_Sensoji_Temple,_Akakusa,_Tokyo.jpg",
-      "by": "Daderot",
-      "license": "Public domain",
-      "licenseUrl": "",
-      "r": 1.33
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Nakamise-Dori_%283800868893%29.jpg/500px-Nakamise-Dori_%283800868893%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nakamise-Dori_(3800868893).jpg",
+      "by": "Andrea Schaffer from Sydney, Australia",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.5
     },
     {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Nakamise_street_2020-04-19.jpg/500px-Nakamise_street_2020-04-19.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Nakamise_street_2020-04-19.jpg",
-      "by": "Asanagi",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "r": 1.33
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Asakusa_Nakamise_2021-12_ac.jpg/500px-Asakusa_Nakamise_2021-12_ac.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Asakusa_Nakamise_2021-12_ac.jpg",
+      "by": "Asturio Cantabrio",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.5
     }
   ],
   "sensoji": [

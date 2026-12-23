@@ -12,6 +12,7 @@
 //   card: { color, logo?, text?, sub? } a logo or a name on its own color, for a place without a free photo of its own. It links to the site.
 // days > stops: what happens, in order. "place" points to a key in places.
 //   start: on a day, the way out of the hotel in the morning, with place, time, departs: true and next. It has no row of its own: its way is the first line, marked "Leave", and the hotel is a small house on the map.
+//   finish: on a day, the hotel at night, with time, place, title and short. It has no row either: the way of the last stop leads to it.
 //   kind: what you do at a stop when it is not what its place is for: "see", "do", "shop", "eat", "stay", "train", "bus" or "flight" (kinds.js).
 //   next: how to get to the following stop. mode is "walk", "train", "bus", "taxi" or "plane".
 //   A next leg can have leave: when to go. The page shows it as the end of the stop. Without it, the end is the next time minus the travel time.
@@ -29,6 +30,7 @@
 //   undecided: true marks the stop and gives it a dashed pin.
 //   todo: [[place key, one line, optional website, true for optional], ...] things to do inside a stop, in tiles of three to a row. Give 2, 3, 5 or 6. With 2 or 5, a last tile of the same size opens the rest of the area. Only real choices, nothing to fill a row.
 //     A place more than 25 meters from the stop gets a dot on the map: blue for must do, violet for the rest.
+//   groups: [["Go up the tower", 2, "One line"], ...] splits the things to do under headings: the heading, how many of them in order, and a line if it needs one. all: true shows six things to do without the "See all" tile.
 //   extra: [[place key, "40 min", one line], ...] shown under "If there is time".
 // lists: one Activities page per city. It gathers every place of the days by itself; items adds the places that are in no day.
 //   An item has place, optional text, near (lines saying which day it fits, with the walk or ride from there) and top: true for a must do.
