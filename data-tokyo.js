@@ -311,7 +311,7 @@
               ["center-gai", "Neon main street with arcades and snacks.", "", true],
               ["donki", "Seven floors of everything, open 24 hours.", "", true]
             ],
-            next: { mode: "walk", min: "3 min", how: "Under the tracks", walk: "Walkable" } },
+            next: { mode: "walk", min: "4 min", how: "Under the tracks", walk: "Walkable" } },
           { time: "9:00 PM", place: "nonbei", title: "Night Out in Shibuya", where: "Shibuya", short: "Night Out", photos: [], story: "", detail: "Nonbei Yokocho is between the train tracks and Miyashita Park. The clubs are 5 to 11 min away on foot. They need a passport: ages 20 and up. Last trains leave around midnight, then it is a short taxi to the hotel.",
             todo: [
               ["nonbei", "Start here: tiny old bars, a few seats each.", "", true],

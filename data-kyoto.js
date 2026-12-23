@@ -277,7 +277,7 @@
         { time: "1:30 PM", place: "shijo", title: "Pick Up Bags in Shijo", where: "Shijo", short: "Shijo", photos: [], detail: "Leaving early means a rest before Saturday night in Osaka.", more: "To stay longer in Kyoto, Nanzen-ji and the Philosopher's Path are in Kyoto Activities.",
           next: { mode: "train", min: "1 h 10 min", how: "Hankyu from Karasuma to Osaka-Umeda, 40 to 45 min, then the Midosuji subway to Namba" } },
         { time: "3:00 PM", place: "namba", title: "Check in & Rest in Namba", where: "Namba", short: "Hotel",
-          next: { mode: "walk", min: "4 min", how: "North to the canal", walk: "Walkable" } },
+          next: { mode: "walk", min: "5 min", how: "North to the canal", walk: "Walkable" } },
         { time: "6:30 PM", place: "dotonbori", title: "Explore Dotonbori", kind: "eat", where: "Namba", short: "Dotonbori",
           next: { mode: "walk", min: "3 min", how: "One block south, behind the neon", walk: "Walkable" } },
         { time: "8:00 PM", place: "hozenji", title: "Hozenji Alley", where: "Namba", short: "Hozenji",

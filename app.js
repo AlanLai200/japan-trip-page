@@ -108,7 +108,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 69); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 70); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       // Soft colors: pale water, light roads, so the pins stand out.
@@ -762,7 +762,7 @@
   let shown = new Set();
   const fresh = (list) => list.filter((f) => !shown.has(f.src) && shown.add(f.src));
   // Which line, where to get on, where to change.
-  const rideHtml = (n) => `<ol class="ride">${n.start ? `<li class="foot"><b>Leave ${esc(n.leaves || "hotel")}</b><span>Walk to ${esc(n.ride[0][2])} Station<em>${esc(n.start)}</em></span></li>` : ""}${n.ride.map(([line, color, from, to, min], k) => `<li style="--line:${color}"><b>${k ? "Transfer" : "Get on"} at ${esc(from)}</b>${k ? `<span>${esc(n.change)} to transfer</span>` : ""}<span><i>${esc(line)}</i>toward ${esc(to)}<em>${esc(min)}</em></span></li>`).join("")}${n.foot ? `<li class="foot"><b>Get off at ${esc(n.off)}</b><span>Walk to ${esc(n.goal || "the hotel")}<em>${esc(n.foot)}</em></span></li><li class="off"><b>${esc(n.goal || "Hotel")}</b><span>${esc(n.arrive)}</span></li>` : `<li class="off"><b>Get off at ${esc(n.off)}</b>${n.arrive ? `<span>${esc(n.arrive)}</span>` : ""}</li>`}</ol>`;
+  const rideHtml = (n) => `<ol class="ride">${n.start ? `<li class="foot"><b>Leave ${esc(n.leaves || "hotel")}</b><span>Walk to ${esc(n.ride[0][2])} Station<em>${esc(n.start)}</em></span></li>` : ""}${n.ride.map(([line, color, from, to, min], k) => `<li style="--line:${color}"><b>${k ? "Transfer" : "Get on"} at ${esc(from)}</b>${k ? `<span>${esc(n.change)} to transfer</span>` : ""}<span><i>${esc(line)}</i>toward ${esc(to)}<em>${esc(min)}</em></span></li>`).join("")}${n.foot ? `<li class="foot"><b>Get off at ${esc(n.off)}</b><span>Walk to ${esc(n.goal || "the hotel")}<em>${esc(n.foot)}</em></span></li><li class="off"><b>${esc((n.goal || "Hotel").replace(/^the /, "The "))}</b><span>${esc(n.arrive)}</span></li>` : `<li class="off"><b>Get off at ${esc(n.off)}</b>${n.arrive ? `<span>${esc(n.arrive)}</span>` : ""}</li>`}</ol>`;
   const KINDS = window.TRIP_KINDS, kindChip = (id) => { const k = KINDS.place(id); return `<small class="kind">${k.icon}${k.word}</small>`; };
   // Where a stop is. Left out when the title already names it.
   const whereOf = (s) => { const a = s.where ?? place(s.place).area ?? ""; return s.title.includes(a) || / and /.test(a) ? "" : a; };
@@ -816,7 +816,8 @@
   }
   const fitting = (text) => coded(text.replace(/-/g, "\u2011"));
   // What to book for a stop, from the list in data-trip.js. The first stop at that place has the mark.
-  const bookFor = (s, i) => trip.book.filter((b) => b.at?.includes(`${page.key}/${s.place}`) && items().findIndex((x) => x.place === s.place) === i);
+  const visit = (list, id, n = 1) => { const at = list.flatMap((s, i) => (s.place === id ? [i] : [])); return at[n - 1] ?? -1; }; // Where the day is at this place for the nth time.
+  const bookFor = (s, i) => trip.book.filter((b) => b.at?.some((x) => { const [key, id, n] = x.split("/"); return key === page.key && id === s.place && visit(items(), id, n) === i; }));
   // An optional booking never keeps the mark open.
   const bookMark = (all) => { const list = all.filter((b) => !b.optional); if (!list.length) return ""; const done = list.every((b) => ticks.all()[b.id]); return `<span class="ticket ${done ? "done" : ""}" data-of="${list.map((b) => b.id).join(" ")}" title="${done ? "Booked" : "Needs a booking"}">${KINDS.svg("confirmation_number")}<span class="sr">${done ? "Booked" : "Needs a booking"}</span></span>`; };
   const optional = (b) => (b.optional ? '<em class="optional">Optional</em>' : "");
@@ -1370,7 +1371,7 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-book]"), d = e.target.closest("[data-book-day]");
     if (b) openBook(b, b.dataset.book);
-    if (d) { const [key, id] = d.dataset.bookDay.split("/"), p = pages.find((q) => q.key === key); booker = null; $("book").close(); openFind({ p, i: p.view.stops.findIndex((s) => s.place === id), id, rank: 0 }); }
+    if (d) { const [key, id, n] = d.dataset.bookDay.split("/"), p = pages.find((q) => q.key === key); booker = null; $("book").close(); openFind({ p, i: visit(p.view.stops, id, n), id, rank: 0 }); }
   });
   document.addEventListener("change", (e) => { if (e.target.dataset?.tick) { ticks.set(e.target.dataset.tick, e.target.checked); countLeft(); } });
 
