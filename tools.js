@@ -60,7 +60,7 @@ window.TRIP_TOOLS = (() => {
   }
 
   // Two rows of hours, lined up. During the whole trip Japan is 13 hours ahead of Eastern, so no dates are needed.
-  const AHEAD = 13, box = document.getElementById("clock"), button = document.getElementById("clockbtn");
+  const AHEAD = 13, box = document.getElementById("clock");
   const api = { minutes, clock, end, range, travel, span, sun, wall, instant, setDay: () => {} };
   if (!box) return api;
   const hour = (h) => [h % 12 || 12, h < 12 ? "am" : "pm"], part = (h) => (h < 6 || h > 21 ? "n" : h < 8 || h > 17 ? "e" : "d");
@@ -87,9 +87,5 @@ window.TRIP_TOOLS = (() => {
   zones.addEventListener("click", pickHour); zones.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") pickHour(e); });
   zones.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); set(at + d, true); } });
   box.addEventListener("click", (e) => { const b = e.target.closest("[data-move]"); if (b) zones.scrollBy({ left: b.dataset.move * zones.clientWidth / 2, behavior: "smooth" }); });
-  const close = (back) => { if (box.hidden) return; box.hidden = true; button.setAttribute("aria-expanded", false); if (back) button.focus(); };
-  button.addEventListener("click", () => { if (!box.hidden) return close(); box.hidden = false; button.setAttribute("aria-expanded", true); set(at, true); });
-  document.addEventListener("click", (e) => { if (!e.target.closest("#clock, #clockbtn")) close(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(true); });
   return api;
 })();

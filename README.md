@@ -14,10 +14,10 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 - `maps.js`: short names for the map, the stations of each train, and the walking paths to the places on the cards.
 - `chains.js`: shops and restaurants with more than one location. Each chain is one card with one photo, and its locations are inside it.
 - `app.js`, `index.html`, `style.css`: how the page works and looks. `day.css` styles the day page on top of `style.css`.
-- `icons.js`, `kinds.js`: the icon set (Material Icons Round, Apache License 2.0) and what we do at each place: Sightseeing, Do, Shop, Restaurant, Bar, Snack, Nightlife or Stay. A new place needs one.
+- `icons.js`, `kinds.js`: the icon set (Material Icons Round, Apache License 2.0) and what we do at each place: Sightseeing, Do, Shop, Restaurant, Bar, Snack, Dessert, Nightlife or Stay. A new place needs one.
 - `routes.js`: the real train and walking routes between stops, from OpenStreetMap. A new pair of stops without one gets a straight line.
 - `viewer.js`: the large photo view.
-- `tools.js`: end times of stops, sunrise and sunset, the Eastern and Japan time converter.
+- `tools.js`: end times of stops, sunrise and sunset, the Eastern and Japan time converter (behind the Convert button, with `money.js`).
 - `guides.js`: our own drawings inside a stop. Not loaded at the moment.
 - `transit.js` and `transit/`: train and subway lines on the map, one file per city.
 - `credits.html`: the photo credits page.

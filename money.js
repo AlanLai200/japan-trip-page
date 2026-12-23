@@ -1,6 +1,6 @@
 // Yen and US dollars. The rate comes from the European Central Bank through frankfurter.dev, new once each working day.
 (() => {
-  const box = document.getElementById("money"), button = document.getElementById("moneybtn"), KEY = "trip-yen", HALF_DAY = 432e5;
+  const box = document.getElementById("money"), KEY = "trip-yen", HALF_DAY = 432e5;
   if (!box) return;
   // Yen for one dollar. This one is used until a newer rate has loaded, also with no connection.
   let rate = { jpy: 161.76, date: "2026-12-23" };
@@ -19,7 +19,6 @@
   box.addEventListener("click", (e) => { const b = e.target.closest("[data-yen]"); if (b) { yen.value = plain(+b.dataset.yen); fromYen(); } const d = e.target.closest("[data-usd]"); if (d) { dollars.value = `${d.dataset.usd}.00`; fromUsd(); } });
 
   function draw() {
-    button.querySelector("span").textContent = `¥1,000 = $${usd(1000)}`;
     box.querySelectorAll("[data-yen]").forEach((b) => { b.querySelector("span").textContent = `$${usd(+b.dataset.yen)}`; });
     box.querySelectorAll("[data-usd]").forEach((b) => { b.querySelector("span").textContent = `¥${plain(b.dataset.usd * rate.jpy, 0)}`; });
     if (document.activeElement !== dollars) fromYen();
@@ -46,8 +45,5 @@
   }
   load();
 
-  const close = (back) => { if (box.hidden) return; box.hidden = true; button.setAttribute("aria-expanded", false); if (back) button.focus(); };
-  button.addEventListener("click", () => { if (!box.hidden) return close(); box.hidden = false; button.setAttribute("aria-expanded", true); load(); });
-  document.addEventListener("click", (e) => { if (!e.target.closest("#money, #moneybtn")) close(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(true); });
+  document.getElementById("convert").addEventListener("click", load);
 })();

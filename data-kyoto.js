@@ -160,15 +160,19 @@
     {
       id: "thu22", tab: "Thu 22", title: "Thursday, April 22", theme: "Bullet Train & Arashiyama", hero: "bamboo", travel: ["tokyo", "kyoto"],
       start: { time: "7:45 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true, detail: "Wake up at about 7:00 AM.",
-          next: { mode: "train", min: "20 min", how: "Yamanote line to Shinagawa" } },
+          next: { mode: "train", min: "35 min", start: "15 min", arrive: "8:20 AM", how: "Yamanote line to Shinagawa",
+            ride: [["JR Yamanote Line", "#9ACD32", "Shinjuku", "Shibuya and Shinagawa", "20 min"]], off: "Shinagawa" } },
       stops: [
         { time: "8:30 AM", place: "shinagawa", title: "Bullet Train at Shinagawa", where: "Shinagawa", short: "Shinagawa", departs: true, fixed: true, detail: "Sit on the right side for Mt Fuji, seat E.",
-          next: { mode: "train", min: "2 h 15 min", how: "Nozomi to Kyoto" } },
+          next: { mode: "train", min: "2 h 15 min", how: "Nozomi to Kyoto",
+            ride: [["Nozomi Bullet Train", "#6B7480", "Shinagawa", "Hakata", "About 2 h 5 min"]], off: "Kyoto", arrive: "10:45 AM" } },
         { time: "10:45 AM", place: "kyoto-station", title: "Arrive in Kyoto", where: "Kyoto Station", short: "Kyoto",
-          next: { mode: "train", min: "15 min", how: "Subway Karasuma line to Shijo", walk: "Walkable, but 30 min with bags" } },
+          next: { mode: "train", min: "15 min", foot: "3 min", arrive: "About 11:00 AM", how: "Subway Karasuma line to Shijo",
+            ride: [["Karasuma Line", "#3CB371", "Kyoto", "Kokusaikaikan", "3 min"]], off: "Shijo", walk: "Walkable, but 30 min with bags" } },
         { time: "11:15 AM", place: "shijo", title: "Drop Bags in Shijo", where: "Shijo", short: "Shijo", photos: [],
           todo: [["pokemon", "Kyoto-only Pokémon goods, 3 min from the bags.", "", true]],
-          next: { mode: "train", min: "45 min", leave: "12:30 PM", how: "Hankyu from Karasuma, change at Katsura, then walk from Arashiyama Station", walk: "Not walkable, over 2 hours" } },
+          next: { mode: "train", min: "45 min", leave: "12:30 PM", change: "5 min", foot: "19 min", goal: "Monkey Park", arrive: "1:15 PM", how: "Hankyu from Karasuma, change at Katsura, then walk from Arashiyama Station",
+            ride: [["Hankyu Kyoto Line", "#21AB36", "Karasuma", "Osaka-Umeda", "5 min"], ["Hankyu Arashiyama Line", "#21AB36", "Katsura", "Arashiyama", "7 min"]], off: "Arashiyama", walk: "Not walkable, over 2 hours" } },
         { time: "1:15 PM", place: "togetsukyo", in: "monkey-park", out: "togetsukyo", title: "Explore Arashiyama", where: "Arashiyama", short: "Arashiyama", photos: [], story: "",
           steps: [["1:15 PM", "2:45 PM", "Monkey Park", "Climb the hill to the monkeys. Last entry is about 4:00 PM", "monkey-park", { min: "15 to 20 min", how: "From the park gate, over the bridge. From the top, 27 min" }], ["3:05 PM", "3:40 PM", "Arashiyama Bamboo", "A short path between tall bamboo", "bamboo", { min: "5 min" }], ["3:45 PM", "4:20 PM", "Tenryu-ji Temple", "Zen temple with a pond garden", "tenryuji", { min: "11 min", how: "Down the main street to the river" }], ["4:35 PM", "5:00 PM", "Togetsukyo Bridge", "Wide river with hills behind it", "togetsukyo"]],
           groups: [["Near the bamboo", 3, "", "bamboo"], ["Near the bridge", 2, "", "togetsukyo"]],
@@ -179,7 +183,8 @@
             ["kimono-forest", "Pillars of kimono fabric at the tram station.", "", true],
             ["horinji", "Temple terrace above the river.", "", true]
           ],
-          next: { mode: "train", min: "35 min", leave: "5:00 PM", how: "Hankyu from Arashiyama, change at Katsura, then to the last stop, Kyoto-Kawaramachi", walk: "Not walkable, over 2 hours" } },
+          next: { mode: "train", min: "35 min", leave: "5:00 PM", start: "9 min", leaves: "the bridge", change: "7 min", arrive: "About 5:35 PM", how: "Hankyu from Arashiyama, change at Katsura, then to the last stop, Kyoto-Kawaramachi",
+            ride: [["Hankyu Arashiyama Line", "#21AB36", "Arashiyama", "Katsura", "7 min"], ["Hankyu Kyoto Line", "#21AB36", "Katsura", "Kyoto-Kawaramachi", "11 min"]], off: "Kyoto-Kawaramachi", walk: "Not walkable, over 2 hours" } },
         { time: "5:40 PM", place: "kawaramachi", title: "Shijo Kawaramachi Shopping", kind: "shop", where: "Downtown", short: "Kawaramachi", detail: "Start with the ones that close at 8:00 PM.",
           todo: [
             ["nintendo", "Mario, Zelda and Kirby goods in Takashimaya, 7th floor.", "", true],
@@ -246,16 +251,19 @@
     {
       id: "sat24", tab: "Sat 24", title: "Saturday, April 24", theme: "Fushimi Inari & Osaka", hero: "inari", travel: ["kyoto", "osaka"],
       start: { time: "6:20 AM", place: "shijo", title: "Leave Shijo Hotel", where: "Shijo", short: "Hotel", photos: [], departs: true, eat: ["Before 6:20 AM", "Eat a snack, bought Friday"], detail: "Little is open this early.",
-          next: { mode: "train", min: "40 min", how: "Walk or ride to Gion-Shijo, then Keihan local train to Fushimi-Inari, 10 min on the train", walk: "Not walkable, 1 h 10 min" } },
+          next: { mode: "train", min: "40 min", start: "15 min", foot: "7 min", goal: "the shrine", arrive: "7:00 AM", how: "Keihan line from Gion-Shijo to Fushimi-Inari",
+            ride: [["Keihan Main Line", "#5BA094", "Gion-Shijo", "Yodoyabashi", "9 min"]], off: "Fushimi-Inari", walk: "Not walkable, 1 h 10 min" } },
       stops: [
         { time: "7:00 AM", place: "inari", title: "Fushimi Inari Gates", where: "Fushimi", short: "Inari", detail: "Quietest before 8:00 AM.",
           todo: [
             ["yotsutsuji", "City view, 30 to 40 min up through the gates.", "", true],
             ["sekihoji", "Small quiet temple with a red gate.", "", true]
           ],
-          next: { mode: "train", min: "40 min", leave: "8:45 AM", how: "Keihan from Fushimi-Inari to Gion-Shijo, 9 min on the train, then walk west", walk: "Not walkable, 1 hour" } },
+          next: { mode: "train", min: "40 min", leave: "8:45 AM", start: "7 min", leaves: "the shrine", foot: "15 min", arrive: "9:25 AM", how: "Keihan line from Fushimi-Inari to Gion-Shijo",
+            ride: [["Keihan Main Line", "#5BA094", "Fushimi-Inari", "Demachiyanagi", "8 min"]], off: "Gion-Shijo", walk: "Not walkable, 1 hour" } },
         { time: "9:25 AM", place: "shijo", title: "Check Out of Shijo Hotel", where: "Shijo", short: "Shijo", photos: [], detail: "Breakfast, then pack and take the bags.",
-          next: { mode: "train", min: "1 h 10 min", leave: "10:15 AM", how: "Hankyu from Karasuma to Osaka-Umeda, 40 to 45 min, then the Midosuji subway to Namba" } },
+          next: { mode: "train", min: "1 h 10 min", leave: "10:15 AM", start: "3 min", change: "8 min", foot: "4 min", arrive: "11:25 AM", how: "Hankyu from Karasuma to Osaka-Umeda, then the Midosuji subway to Namba",
+            ride: [["Hankyu Kyoto Line", "#21AB36", "Karasuma", "Osaka-Umeda", "41 min"], ["Midosuji Line", "#E5171F", "Umeda", "Nakamozu", "9 min"]], off: "Namba" } },
         { time: "11:30 AM", place: "namba", title: "Lunch in Namba", kind: "eat", where: "Namba", short: "Namba", photos: [],
           steps: [["11:30 AM", "11:45 AM", "Drop Bags", "Leave them at the hotel"], ["11:45 AM", "1:15 PM", "Lunch in Namba", "Plenty of places within a few minutes"]],
           next: { mode: "walk", min: "11 min", leave: "1:15 PM", way: "Namba \u2192 Shinsaibashi", how: "North over the Dotonbori canal", walk: "Walkable" } },
