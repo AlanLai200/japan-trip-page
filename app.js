@@ -108,7 +108,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 71); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 72); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       // Soft colors: pale water, light roads, so the pins stand out.
@@ -171,8 +171,8 @@
   const STAR = '<span class="star" role="img" aria-label="Must do" title="Must do"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.270 18.180 21l-1.640-7.030L22 9.240l-7.190-.61L12 2 9.190 8.630 2 9.240l5.460 4.730L5.820 21z"/></svg></span>';
   const lettered = (s) => (s.todo || []).map(([id, text, , more]) => ({ id, name: place(id).name, text, more }));
   // Steps in order, each with its place on the map. A step without one happens at the stop itself. back: the step returns to a place from before.
-  const stepsOf = (s) => (s.steps || []).map(([from, to, what, note, id], k, all) => ({ from, to, what, note, k, id: id || s.place, own: !!id, back: !!id && all.slice(0, k).some((x) => x[4] === id) }));
-  const starStep = (x) => x.own && !x.back && isThing(x.id);
+  const stepsOf = (s) => (s.steps || []).map(([from, to, what, note, id, walk], k, all) => ({ from, to, what, note, walk, k, whole: !!s.out, id: id || s.place, own: !!id, back: !!id && all.slice(0, k).some((x) => x[4] === id) }));
+  const starStep = (x) => x.own && !x.back && !x.whole && isThing(x.id);
 
   // ---------- activities: every place in the plan and every extra, each once ----------
   const isThing = (id) => !["stay", "train", "flight"].includes(KINDS.place(id).key) && !["shinjuku-night", "lunch-area"].includes(id);
@@ -323,8 +323,11 @@
   const around = (list) => list.flatMap((s) => [spotAt(s.place), ...(view.hub ? lettered(s) : core(s)).map((t) => spotAt(t.id)), ...(s.todo && view.hub ? [view.hub.at] : [])]);
   const doing = (s) => (s.title && !s.title.includes(place(s.place).name) ? s.title : s.detail ? sentences(s.detail)[0] : place(s.place).about);
 
-  // An area to wander has no spot of its own: close in, its places stand for it.
+  // An area to wander has no spot of its own: its number stands in the middle of its places.
   const areaStop = (s) => !!view.hub && !!s.todo?.length;
+  const homeOf = (s) => { if (!areaStop(s)) return spotAt(s.place); const c = L.latLngBounds(lettered(s).map((t) => spotAt(t.id))).getCenter(); return [c.lat, c.lng]; };
+  // A stop of several places, one after the other, starts at one and ends at another: in and out say where.
+  const inOf = (s) => s.in || s.place, outOf = (s) => s.out || s.place, wayKey = (s, to) => `${outOf(s)}>${inOf(to)}`;
   // The path between two steps, along the way we came if only that one is known.
   const pathOf = (a, b) => { const p = routes[`${a}>${b}`]?.flatMap((x) => x.pts) || routes[`${b}>${a}`]?.flatMap((x) => x.pts).reverse(); return p && [spotAt(a), ...p, spotAt(b)]; };
   // The way a returning step takes: back through every place since the first visit.
@@ -332,7 +335,7 @@
     const list = stepsOf(s).filter((x) => x.own), n = list.findIndex((x) => x.k === k), start = list.findIndex((x) => x.id === list[n].id), ids = list.slice(start, n).map((x) => x.id).reverse();
     return ids.slice(1).flatMap((id, j) => pathOf(ids[j], id) || [spotAt(ids[j]), spotAt(id)]);
   }
-  const routes = window.TRIP_ROUTES || {}, optLines = L.layerGroup(), areaLine = L.layerGroup(), sideLine = L.layerGroup(), pickLine = L.layerGroup().addTo(map);
+  const routes = window.TRIP_ROUTES || {}, optLines = L.layerGroup(), sideLine = L.layerGroup(), pickLine = L.layerGroup().addTo(map);
   let stopPins = [], legs = [], startLeg = null, wayOf = null; // wayOf: the stop whose way back is drawn.
   // Stop i of the day. -1 is the hotel in the morning: it has no row and no number, only its way to the first stop.
   const stopAt = (i) => (i < 0 ? view?.start : items()[i]), legAt = (i) => (i < 0 ? startLeg : legs[i]);
@@ -343,8 +346,8 @@
   // Every way starts at one pin and ends at the other. What a saved route leaves out, such as the walk from a station, is filled in here.
   function legOf(i) {
     const s = stopAt(i), to = nextOf(i), mode = s?.next?.mode;
-    if (!to || !mode || areaStop(to)) return null;
-    const a = spotAt(s.place), b = spotAt(to.place), key = `${s.place}>${to.place}`, known = routes[key], color = owner[s.place].color;
+    if (!to || !mode) return null;
+    const a = spotAt(outOf(s)), b = spotAt(inOf(to)), key = wayKey(s, to), known = routes[key], color = owner[s.place].color;
     if (mode === "plane") return { mode, segs: [{ kind: "plane", color, pts: arc(a, b) }] };
     if (!known) return { mode, segs: [{ kind: mode, color, pts: [a, b] }] };
     if (mode === "walk") return { mode, segs: [{ kind: mode, color, pts: [a, ...known.flatMap((k) => k.pts), b] }] };
@@ -356,11 +359,10 @@
   }
   const DASH = { walk: "1 10", taxi: "12 9", bus: "12 9" };
   // A route is a wide soft band of its color, a white edge and the line. Trains have white dashes. Nothing moves by itself.
-  // quiet: the long ride of a day trip is one thin line.
-  function trace(pts, color, kind, layer, weight = 6, quiet) {
-    const line = (o) => L.polyline(pts, { interactive: false, ...o }).addTo(layer), foot = kind === "walk";
-    traced.push({ pts, layer });
-    if (quiet) { line({ color, weight: 3, opacity: .55, dashArray: DASH[kind] && "3 7" }); return; }
+  // way: the stop it leaves from, so that the ways of the chosen stop can stand out.
+  function trace(pts, color, kind, layer, weight = 6, way) {
+    const all = [], line = (o) => all.push(L.polyline(pts, { interactive: false, ...o }).addTo(layer)), foot = kind === "walk";
+    traced.push({ pts, layer, way, all });
     if (!foot) line({ color, weight: weight + 14, opacity: .28 });
     line({ color: "#fff", weight: weight + 4, opacity: foot ? .8 : 1 });
     line({ color, weight, opacity: 1, dashArray: DASH[kind] });
@@ -374,12 +376,12 @@
     return pts.at(-1);
   }
   // Minutes on foot stand beside their line. placeTags finds the free spot for each and hides those without one.
-  let tags = [], traced = [];
-  const walkTag = (pts, text) => tags.push({ pts, m: L.marker(pts[0], { icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="wt off">${esc(text)}</div>` }), interactive: false, keyboard: false, zIndexOffset: 300 }).addTo(lines) });
+  let tags = [], traced = [], heads = [];
+  const walkTag = (pts, text, way) => tags.push({ pts, way, m: L.marker(pts[0], { icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="wt off">${esc(text)}</div>` }), interactive: false, keyboard: false, zIndexOffset: 300 }).addTo(lines) });
 
   const DOT = 25; // Meters: places closer than this share one dot.
   function drawMap(move = true) {
-    stopCam(); map.closePopup(); [pins, lines, optLines, areaLine, sideLine, pickLine].forEach((l) => l.clearLayers()); stopPins = []; legs = []; startLeg = null; tags = []; traced = []; rider = null;
+    stopCam(); map.closePopup(); [pins, lines, optLines, sideLine, pickLine].forEach((l) => l.clearLayers()); stopPins = []; legs = []; startLeg = null; tags = []; traced = []; heads.forEach((h) => h.remove()); heads = []; rider = null; onWay = null;
     const least = view?.focus === false ? 0 : 5;
     if (map.getZoom() < least) map.setView(city?.at || firstPlace, least, { animate: false }); // Leaflet would glide there and undo the framing below.
     map.setMinZoom(least);
@@ -390,8 +392,8 @@
     list.forEach((s, i) => here.set(s.place, [...(here.get(s.place) || []), i]));
     homes.forEach((id) => here.has(id) || here.set(id, [])); // The hotel in the morning and at night: a house, no number.
     here.forEach((idx, id) => {
-      const home = homes.includes(id), m = pin(spotAt(id), idx.map((i) => i + 1).join(", "), `spot ${idx.length && idx.every((i) => areaStop(list[i])) ? "area" : ""}`, place(id).name, 0).addTo(pins);
-      const own = { m, idx, home, at: spotAt(id), group: null };
+      const home = homes.includes(id), spot = idx.length ? homeOf(list[idx[0]]) : spotAt(id), m = pin(spot, idx.map((i) => i + 1).join(", "), "spot", place(id).name, 0).addTo(pins);
+      const own = { m, idx, home, at: spot, group: null };
       m.on("click", () => {
         if (own.group?.length > 1) { at = ""; zoomButtons(); return frame(own.group.map((p) => p.at)); }
         if (!idx.length) return openPopup(id, place(id).about);
@@ -400,12 +402,9 @@
       m.getElement().style.setProperty("--accent", owner[id].color); stopPins.push(own);
     });
     legs = list.map((s, i) => legOf(i)); startLeg = start ? legOf(-1) : null;
-    const near = focusOf(view), long = (i) => near && [stopAt(i), nextOf(i)].some((s) => !near.includes(s)) && meters(stopAt(i).place, nextOf(i).place) > 12000;
     [...(start ? [-1] : []), ...list.keys()].forEach((i) => {
-      const l = legAt(i); l?.segs.forEach((s) => trace(s.pts, s.color, s.kind, lines, 6, long(i)));
-      if (l?.mode === "walk") walkTag(l.segs[0].pts, stopAt(i).next.min);
-      // The way to an area to wander: one dotted line, until its places open up close in.
-      const to = nextOf(i); if (!l && to && stopAt(i).next && areaStop(to)) trace([spotAt(stopAt(i).place), spotAt(to.place)], owner[to.place].color, "walk", areaLine);
+      const l = legAt(i); l?.segs.forEach((s) => trace(s.pts, s.color, s.kind, lines, 6, i));
+      if (l?.mode === "walk") walkTag(l.segs[0].pts, stopAt(i).next.min, i);
     });
     // A dot for each place of a stop. Must do places show their name, the others only on hover, when chosen or close in.
     const dot = (group, i, minutes) => {
@@ -419,7 +418,7 @@
     if (view.hub) list.forEach((s, i) => shared(lettered(s)).forEach((g) => dot(g, i, true)));
     list.forEach((s, i) => shared(parts(s)).forEach((g) => dot(g, i)));
     // The path inside a big stop, from step to step.
-    list.forEach((s) => { const ids = stepsOf(s).filter((x) => x.own && !x.back).map((x) => x.id); ids.slice(1).forEach((id, k) => { const p = pathOf(ids[k], id); if (p) trace(p, owner[s.place].color, "walk", sideLine, 6); }); });
+    list.forEach((s, i) => { const ids = stepsOf(s).filter((x) => x.own && !x.back).map((x) => x.id); ids.slice(1).forEach((id, k) => { const p = pathOf(ids[k], id); if (p) trace(p, owner[s.place].color, "walk", sideLine, 6, `in${i}`); }); });
     paintPins();
     if (move) camNow();
     respread(); zoomButtons();
@@ -427,23 +426,39 @@
   function paintPins() {
     stopPins.forEach((p) => { const on = (p.group || [p]).some((q) => q.idx.includes(selected)); p.m.getElement().firstChild.classList.toggle("on", on); p.m.setZIndexOffset(on ? 1000 : 0); });
   }
+  // With a stop chosen, the way there and the way on stand out and the others fade. An arrowhead on each says which is which.
+  let onWay = null; // The way being shown on its own.
+  const shownWay = (way) => way === undefined || (onWay !== null ? way === onWay : selected === null || at === "whole" || way === selected - 1 || way === selected || way === `in${selected}`);
+  function aimWays() {
+    traced.forEach(({ way, all }) => all.forEach((l) => l.getElement()?.classList.toggle("dim", !shownWay(way))));
+    heads.forEach((h) => h.remove()); heads = [];
+    if (!isDay() || selected === null || at === "whole" || $("map").classList.contains("moving")) return;
+    const size = map.getSize();
+    (onWay !== null ? [[onWay, false]] : [[selected - 1, true], [selected, false]]).forEach(([i, coming]) => {
+      const l = legAt(i); if (!l) return;
+      const px = l.segs.flatMap((s) => s.pts).map((p) => map.latLngToContainerPoint(p)), list = coming ? [...px].reverse() : px, all = list.slice(1).reduce((n, p, k) => n + p.distanceTo(list[k]), 0);
+      if (all < 46) return;
+      const spot = (d) => { let left = d; for (let k = 1; k < list.length; k++) { const n = list[k].distanceTo(list[k - 1]); if (left <= n && n) return list[k - 1].add(list[k].subtract(list[k - 1]).multiplyBy(left / n)); left -= n; } return list.at(-1); };
+      const d = Math.min(58, all / 2), p = spot(d), a = spot(d - 7), b = spot(d + 7), turn = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + (coming ? 180 : 0);
+      if (p.x < 0 || p.y < 0 || p.x > size.x || p.y > size.y) return;
+      heads.push(L.marker(map.containerPointToLatLng(p), { interactive: false, keyboard: false, zIndexOffset: 250, icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<svg class="head2" viewBox="0 0 24 24" style="--turn:${turn}deg;--c:${coming ? l.segs.at(-1).color : l.segs[0].color}" aria-hidden="true"><path d="M5 3.500 21 12 5 20.500 9 12z"/></svg>` }) }).addTo(map));
+    });
+  }
   // Only the places of one stop are on the map, never those of the stop before.
   const ownPins = (i) => document.querySelectorAll("#map .pin.todo[data-of]").forEach((e) => e.classList.toggle("gone", +e.dataset.of !== i));
   // Options show only at their own stop, close in. Far out, pins that would cover each other become one, such as "2, 3".
   const HOUSE = `<svg class="house" viewBox="0 0 24 24" role="img" aria-label="Hotel"><path d="M12 3 2.500 11.500h2.700V20a1 1 0 0 0 1 1H10v-6h4v6h3.800a1 1 0 0 0 1-1v-8.500h2.700z"/></svg>`;
   function tidy() {
     if (wayOf !== null && wayOf !== selected) mark(null);
-    const area = isDay() ? items().findIndex(areaStop) : -1, big = isDay() && parts(items()[selected]).length > 0, i = big ? selected : area, open = i > -1 && at !== "whole" && at !== "way" && map.getZoom() >= 14.4 && (selected === i || (selected === null && at === "part"));
+    const area = isDay() ? items().findIndex(areaStop) : -1, big = isDay() && parts(items()[selected]).length > 0, i = big ? selected : area, open = i > -1 && at !== "whole" && at !== "way" && map.getZoom() >= 13.6 && (selected === i || (selected === null && at === "part"));
     ownPins(open ? i : -1);
     $("map").classList.toggle("opts", open); $("map").classList.toggle("far", map.getZoom() < 14); $("map").classList.toggle("close", map.getZoom() >= 17.6);
     // The lines to each option are off at first; the button on the map switches them on.
-    if (open && big) sideLine.addTo(map); else sideLine.remove();
+    sideLine.addTo(map);
     $("walks").hidden = !open || big; if (open && !big && walksOn) optLines.addTo(map); else optLines.remove();
-    if (open) areaLine.remove(); else areaLine.addTo(map);
     const groups = [];
     stopPins.forEach((p) => {
       p.group = null; p.spot = map.latLngToContainerPoint(p.at);
-      if (open && p.idx.length && p.idx.every((k) => areaStop(items()[k]))) return;
       const g = groups.find((x) => x[0].spot.distanceTo(p.spot) < 27); if (g) g.push(p); else groups.push([p]);
     });
     groups.forEach((g) => g.forEach((p, k) => {
@@ -451,14 +466,14 @@
       const el = p.m.getElement().firstChild; p.group = g; el.classList.toggle("gone", k > 0);
       if (!k) { const home = g.some((q) => q.home); el.classList.toggle("home", home && !nums.length); el.innerHTML = (home ? HOUSE : "") + (run ? `${nums[0]}-${nums.at(-1)}` : nums.join(", ")); }
     }));
-    paintPins();
+    paintPins(); aimWays();
   }
   const over = (p, q, gap = 4) => Math.max(0, Math.min(p.right, q.right) - Math.max(p.left, q.left) + gap) * Math.max(0, Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) + gap);
   const CONTROLS = "#dock, #walks:not([hidden]), #zoomto:not([hidden]), #legend:not([hidden]), .leaflet-control-zoom, #step, #card, #info";
   const rects = (what) => [...document.querySelectorAll(what)].map((e) => e.getBoundingClientRect()).filter((r) => r.width);
   // Does the line from a to b touch the box? Liang-Barsky clipping.
   const cuts = (a, b, r) => { let lo = 0, hi = 1; const dx = b.x - a.x, dy = b.y - a.y; for (const [p, q] of [[-dx, a.x - r.left], [dx, r.right - a.x], [-dy, a.y - r.top], [dy, r.bottom - a.y]]) { if (!p) { if (q < 0) return false; } else { const t = q / p; if (p < 0) lo = Math.max(lo, t); else hi = Math.min(hi, t); if (lo > hi) return false; } } return true; };
-  const drawn = () => traced.filter((t) => map.hasLayer(t.layer)).map((t) => t.pts.map((p) => map.latLngToContainerPoint(p)));
+  const drawn = () => traced.filter((t) => map.hasLayer(t.layer) && shownWay(t.way)).map((t) => t.pts.map((p) => map.latLngToContainerPoint(p)));
   // Every name may sit above, below, right or left of its dot. Take the sides with the least overlap; a name that still covers something is hidden.
   function spread() {
     tidy();
@@ -494,8 +509,8 @@
     // Names of stations, streets and places in the map picture itself. The picture is larger than the map box, hence the offset.
     const gl = english?.getMaplibreMap?.(), names = gl?.isStyleLoaded?.() ? gl.getStyle().layers.filter((l) => l.type === "symbol").map((l) => l.id) : [], off = names.length && gl.getContainer().getBoundingClientRect();
     const named = (r) => { if (!names.length) return false; const x = box.left - off.left, y = box.top - off.top; return gl.queryRenderedFeatures([[r.left + x + 2, r.top + y + 2], [r.right + x - 2, r.bottom + y - 2]], { layers: names }).length > 0; };
-    tags.forEach(({ m, pts }) => {
-      const el = m.getElement().firstChild; el.classList.remove("off"); const w = el.offsetWidth, h = el.offsetHeight, px = pts.map((p) => map.latLngToContainerPoint(p));
+    tags.forEach(({ m, pts, way }) => {
+      const el = m.getElement().firstChild; if (!shownWay(way)) return el.classList.add("off"); el.classList.remove("off"); const w = el.offsetWidth, h = el.offsetHeight, px = pts.map((p) => map.latLngToContainerPoint(p));
       el.classList.add("off"); if (!w || px.slice(1).reduce((n, p, i) => n + p.distanceTo(px[i]), 0) < 34) return;
       for (const t of [.5, .4, .6, .3, .7, .2, .8]) for (const gap of [9, 16]) for (const side of [1, -1]) {
         const p = map.latLngToContainerPoint(along(pts, t)), q = map.latLngToContainerPoint(along(pts, Math.min(1, t + .04))), o = map.latLngToContainerPoint(along(pts, Math.max(0, t - .04))), len = Math.hypot(q.x - o.x, q.y - o.y) || 1, nx = -(q.y - o.y) / len * side, ny = (q.x - o.x) / len * side;
@@ -605,6 +620,11 @@
     return { c: map.project(b.getCenter(), 0), z: Math.max(map.getMinZoom(), zoom) };
   }
   const point = (p) => map.project(L.latLng(p), 0);
+  // One spot in the middle of the free part of the map, as close in as the other points allow.
+  function centered(spot, pts, most = 17) {
+    const p = pads(), size = map.getSize(), c = point(spot), off = pts.map((q) => point(q).subtract(c)), wide = Math.max(1e-9, ...off.map((q) => Math.abs(q.x))), high = Math.max(1e-9, ...off.map((q) => Math.abs(q.y)));
+    return { c, z: Math.max(map.getMinZoom(), Math.min(most, Math.log2(Math.max(40, size.x / 2 - p.side) / wide), Math.log2(Math.max(40, (size.y - p.top - p.low) / 2) / high))) };
+  }
   // From one view to another so that the target stays put on screen while zooming.
   function blend(a, b, t) {
     const z = a.z + (b.z - a.z) * t, k = Math.abs(a.z - b.z) < .05 ? 1 - t : (2 ** -z - 2 ** -b.z) / (2 ** -a.z - 2 ** -b.z);
@@ -615,8 +635,9 @@
   const opening = () => { const f = focusOf(view); return f ? fit(around(f)) : wide(); };
   function viewAt(i) {
     const s = items()[i];
-    if (areaStop(s)) return fit([view.hub.at, ...lettered(s).map((t) => spotAt(t.id))]);
-    if (core(s).length) return fit([spotAt(s.place), ...core(s).map((t) => spotAt(t.id))], 17);
+    // The number of the stop is in the middle. Its places set how close; one that is only an option never pushes the map far out.
+    if (areaStop(s)) return centered(homeOf(s), [view.hub.at, ...lettered(s).map((t) => spotAt(t.id))]);
+    if (core(s).length) { const all = centered(spotAt(s.place), core(s).map((t) => spotAt(t.id))), must = core(s).filter((t) => !t.more), z = must.length ? centered(spotAt(s.place), must.map((t) => spotAt(t.id))).z : 17; return { c: all.c, z: Math.max(all.z, Math.min(z, 15.4)) }; }
     // Stops a few minutes apart need a closer look than stops across town.
     const near = Math.min(...[i - 1, i + 1].map((k) => (items()[k] ? map.distance(spotAt(s.place), spotAt(items()[k].place)) || 1e6 : 1e6)));
     return fit([spotAt(s.place)], view.focus === false ? 4 : near < 400 ? 17 : near < 1000 ? 16 : 15);
@@ -665,10 +686,26 @@
   // Taps on a pin, a stop or a search result do not come through here: they stay instant.
   let flown = 0;
   function byArrow(run) {
-    const seen = mapSeen() && !quiet(), from = seen && camRaw(), midway = ride > 0;
+    const seen = mapSeen() && !quiet(), from = seen && camRaw(), midway = ride > 0, day = page, was = selected ?? -1;
     rail.classList.toggle("hop", !still.matches); clearTimeout(flown); flown = setTimeout(() => rail.classList.remove("hop"), 500);
     run();
-    if (seen && mapSeen()) fly(from, camRaw(), midway);
+    if (!seen || !mapSeen()) return;
+    const to = camRaw(), now = selected ?? -1, leg = isDay() && page === day && Math.abs(now - was) === 1 && legAt(Math.min(now, was));
+    if (!leg) return fly(from, to, midway);
+    setRaw(from); rideTo(to, leg, now < was);
+  }
+  // An arrow to the next or the previous stop takes the traveler along the way between them, and the camera goes with it: out until the way fits, along, and in again.
+  function rideTo(b, leg, back) {
+    const a = camRaw(), pts = leg.segs.flatMap((s) => s.pts), all = fit(pts, 17), z = Math.min(a.z, b.z, all.z), p = pads(), shift = (v) => ({ z: v.z, c: v.c.subtract([0, (p.low - p.top) / 2 / 2 ** v.z]) }), from = shift(a), to = shift(b);
+    const far = pts.slice(1).reduce((n, q, k) => n + map.distance(q, pts[k]), 0), ms = far > 40000 ? 1500 : leg.mode === "walk" ? 1150 : 1350, t0 = performance.now();
+    const step = (now) => {
+      const t = Math.max(0, Math.min(1, (now - t0) / ms)); riding = true;
+      if (t >= 1) { setRaw(b); rider?.remove(); rider = null; ride = 0; riding = false; $("map").classList.remove("moving"); return respread(); }
+      const go = soft((t - .1) / .8), k = back ? 1 - go : go, here = along(pts, k), mid = { z, c: all.c.add(point(here)).divideBy(2) };
+      setCam({ ...(t < .34 ? blend(from, mid, soft(t / .34)) : t < .66 ? mid : blend(mid, to, soft((t - .66) / .34))), here, seg: segAt(leg, k) });
+      ride = requestAnimationFrame(step);
+    };
+    cancelAnimationFrame(ride); $("map").classList.add("moving"); step(t0);
   }
   const camRaw = () => ({ c: map.project(map.getCenter(), 0), z: map.getZoom() });
   const setRaw = (v) => { map.options.zoomSnap = 0; map.setView(map.unproject(v.c.multiplyBy(2 ** v.z), v.z), v.z, { animate: false }); map.options.zoomSnap = .25; };
@@ -689,15 +726,15 @@
     cancelAnimationFrame(ride); $("map").classList.add("moving"); step(t0);
   }
   // Every other jump on the map is instant: numbered pins, the plan and the two zoom buttons.
-  function see(view, name) { map.closePopup(); stopCam(); map.invalidateSize(false); at = name; setCam(view); respread(); zoomButtons(); }
+  function see(view, name) { map.closePopup(); onWay = null; stopCam(); map.invalidateSize(false); at = name; setCam(view); respread(); zoomButtons(); }
   const travel = (i) => { if (mapSeen()) see(viewAt(i), "part"); };
   // A click on a way between two stops shows all of it. The traveler goes along it once; that is the only animation of the map.
   function playLeg(i) {
-    const leg = legAt(i), pts = leg ? leg.segs.flatMap((s) => s.pts) : [spotAt(stopAt(i).place), spotAt(nextOf(i).place)], all = fit(pts, 17);
-    see(all, "way");
+    const leg = legAt(i), pts = leg ? leg.segs.flatMap((s) => s.pts) : [spotAt(outOf(stopAt(i))), spotAt(inOf(nextOf(i)))], all = fit(pts, 17);
+    see(all, "way"); onWay = i; respread();
     if (leg) glide(all, leg.mode === "walk" ? 1300 : 1700, (t) => ({ ...all, here: along(pts, t), seg: segAt(leg, t) }));
   }
-  const zoomTo = (which) => see(which === "whole" ? wide() : items()[selected] ? viewAt(selected) : items().some(areaStop) ? viewAt(items().findIndex(areaStop)) : fit(around(focusOf(view))), which);
+  const zoomTo = (which) => see(which === "whole" ? wide() : items()[selected] ? viewAt(selected) : fit(around(focusOf(view))), which);
   // A hand on the map takes over until the plan moves again.
   ["pointerdown", "wheel"].forEach((k) => $("map").addEventListener(k, () => { if (ride) stopCam(); riding = false; }, { passive: true }));
   map.on("dragstart", () => { at = ""; zoomButtons(); });
@@ -778,29 +815,38 @@
   let slim = false;
   const rowHtml = (when, long, name) => `<span class="time">${glue(when)}</span>${name}${slim ? "" : `<span class="long">${glue(long)}</span>`}`;
   // Every step is a button that shows its place on the map. The walk back also draws its way.
-  const stepRow = (when, what, note, x, i, must) => { const f = x.own && !x.back && shots(x.id)[0]; return `<li ${x.own && !x.back ? `data-tile="${x.id}"` : ""}>${must ? STAR : ""}<span>${glue(when)}</span><button type="button" data-todo="${x.id}" data-stop="${i}" ${x.back ? `data-back="${x.k}"` : ""} title="Show on the map">${f ? pic(f) : ""}<b>${coded(what)}${note ? `<small>${esc(note)}</small>` : ""}</b></button></li>`; };
-  const stepsHtml = (s, i) => `<ol class="steps">${stepsOf(s).map((x) => stepRow(x.to ? tools.range({ time: x.from, end: x.to }) : x.from, x.what, [x.to && tools.span(tools.minutes(x.to) - tools.minutes(x.from)), x.note].filter(Boolean).join(" | "), x, i, starStep(x))).join("")}</ol>`;
+  const stepRow = (when, what, note, x, i, must, s) => { const f = x.own && !x.back && shots(x.id)[0]; return `<li ${x.own && !x.back ? `data-tile="${x.id}"` : ""}>${must ? STAR : ""}<span>${glue(when)}</span><button type="button" data-todo="${x.id}" data-stop="${i}" ${x.back ? `data-back="${x.k}"` : ""} title="Show on the map">${f ? pic(f) : ""}<b>${coded(what)}${note ? `<small>${esc(note)}</small>` : ""}${s?.out && x.own ? hoursOf(x.id) : ""}</b></button>${x.own && !x.back ? `<span class="links">${s?.out ? web(place(x.id).site, place(x.id).name) : ""}${maps(x.id)}</span>` : ""}</li>`; };
+  // Between two places of one stop: how long on foot, with directions.
+  const stepWalk = (x, to) => (x.walk?.min && to ? `<li class="between">${KINDS.svg(TRAVEL.walk)}<span>${esc(x.walk.min)} walk${x.walk.how ? `<small>${esc(x.walk.how)}</small>` : ""}</span>${dirs(route(x.id, { mode: "walk" }, to.id), place(to.id).name)}</li>` : "");
+  const stepsHtml = (s, i) => `<ol class="steps">${stepsOf(s).map((x) => stepRow(x.to ? tools.range({ time: x.from, end: x.to }) : x.from, x.what, [x.to && tools.span(tools.minutes(x.to) - tools.minutes(x.from)), x.note].filter(Boolean).join(" | "), x, i, starStep(x), s) + stepWalk(x, stepsOf(s)[x.k + 1])).join("")}</ol>`;
   const extraHtml = (list, i) => `<h4 class="extrahead">If there is time</h4><ol class="steps">${list.map(([id, min, note]) => stepRow(`+ ${min}`, place(id).name, note, { id, own: true }, i)).join("")}</ol>`;
   // Every stop and every trip between stops starts closed. A click on its line opens it. opened: the ones open now, such as "b0".
   const opened = new Set(), chevron = `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="${window.TRIP_ICONS.expand_more}"/></svg>`;
   const expands = (id, has) => (has ? `aria-expanded="${opened.has(id)}" aria-controls="${id}"` : "");
   function setOpen(id, on) {
-    const box = $(id); if (!box) return;
+    const box = $(id); if (!box || box.hidden !== on) return;
     box.hidden = !on; $("content").querySelector(`[aria-controls="${id}"]`).setAttribute("aria-expanded", on); if (on) opened.add(id); else opened.delete(id);
     drawAll();
     if (on && !still.matches) box.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "ease-out" });
   }
-  // One button for the whole day: it closes everything when anything is open, else it opens everything.
+  // The chosen stop is the open one. With "Open all" on, everything stays open until it is turned off, on every day.
+  let allOpen = false;
+  function openStop(i) {
+    if (!allOpen) [...opened].filter((id) => id !== `b${i}`).forEach((id) => setOpen(id, false));
+    setOpen(`b${i}`, true);
+  }
+  // Runs a change of the list without moving one row on the screen.
+  function holding(row, change) { const y = row?.getBoundingClientRect().top; change(); if (row) panel.scrollTop += row.getBoundingClientRect().top - y; }
   const theadHtml = () => `<div class="thead"><span>Time</span><span>Event</span>${slim ? "" : '<span class="long">Length</span>'}<button id="allopen" type="button"></button></div>`;
-  const drawAll = () => { const b = $("allopen"); if (b) b.innerHTML = `${KINDS.svg(opened.size ? "unfold_less" : "unfold_more")}${opened.size ? "Close all" : "Open all"}`; };
+  const drawAll = () => { const b = $("allopen"); if (b) b.innerHTML = `${KINDS.svg(allOpen ? "unfold_less" : "unfold_more")}${allOpen ? "Close all" : "Open all"}`; };
   function toggleAll() {
-    const on = !opened.size;
-    $("content").querySelectorAll(".plan .row[aria-controls]").forEach((r) => setOpen(r.getAttribute("aria-controls"), on));
-    if (!on) panel.scrollTop = 0;
+    allOpen = !allOpen;
+    holding(selected === null ? null : stopEls()[selected].querySelector(".head"), () => $("content").querySelectorAll(".plan .row[aria-controls]").forEach((r) => { const id = r.getAttribute("aria-controls"); setOpen(id, allOpen || id === `b${selected}`); }));
+    drawAll(); if (selected === null) panel.scrollTop = 0;
   }
   // The day a place is planned for: a calendar with a check mark. The star stays for must do.
   const dayMark = (days) => (!days?.length ? "" : `<span class="sched" title="In the schedule">${KINDS.svg("event_available")}<span class="sr">In the schedule, </span>${days.slice(0, 2).map((d) => esc(d.p.view.tab)).join(", ")}${days.length > 2 ? ` +${days.length - 2}` : ""}</span>`);
-  const tile = (t, i) => `<li data-tile="${t.id}">${t.more ? "" : STAR}<button type="button" data-todo="${t.id}" data-stop="${i}"><span class="pict">${face(t.id)}</span>${kindChip(t.id)}<b>${esc(t.name)}</b>${flagOf(t.id)}<span>${esc(t.text)}</span>${hoursOf(t.id)}</button><div>${fromHub(t.id, view, view.stops[i].place) ? `<span class="onfoot">${walkLine(t.id, view.stops[i].place)}</span>` : "<span></span>"}<span class="links">${web(place(t.id).site, t.name)}${maps(t.id)}</span></div></li>`;
+  const tile = (t, i, base = view.stops[i].place) => `<li data-tile="${t.id}">${t.more ? "" : STAR}<button type="button" data-todo="${t.id}" data-stop="${i}"><span class="pict">${face(t.id)}</span>${kindChip(t.id)}<b>${esc(t.name)}</b>${flagOf(t.id)}<span>${esc(t.text)}</span>${hoursOf(t.id)}</button><div>${fromHub(t.id, view, base) ? `<span class="onfoot">${walkLine(t.id, base)}</span>` : "<span></span>"}<span class="links">${web(place(t.id).site, t.name)}${maps(t.id)}</span></div></li>`;
   const hasArea = (p, a) => acts(p).some((it) => it.area === a);
   const townOf = (s) => listOf(owner[s.place].name);
   // The last tile, as large as the others: a few pictures of what else the area has.
@@ -809,15 +855,15 @@
     const seen = new Set([s.place, ...list.map((t) => t.id)]), rest = acts(p).filter((it) => it.area === a && !seen.has(it.place)).map((it) => it.place).sort((x, y) => !!shots(y).length - !!shots(x).length).filter((id, i, all) => !shots(id).length || all.findIndex((x) => shots(x)[0]?.src === shots(id)[0].src) === i).slice(0, 4);
     return `<li class="alltile"><button type="button" aria-haspopup="dialog" data-alts="${p.key}" data-area="${slug(a)}"><span class="pict few${rest.length}">${rest.map((id) => `<span>${face(id)}</span>`).join("")}</span><b>See all in ${esc(a)}</b><span>${n} more ${n > 1 ? "places" : "place"}</span></button></li>`;
   }
-  // Things to do in groups, each with its own heading. The tile for the rest of the area ends the last group.
+  // Things to do in groups, each with its own heading. The tile for the rest of the area fills the last row that has room for it.
   function groupsHtml(s, i, list) {
-    let from = 0;
-    return s.groups.map(([name, count, note], k) => { const row = list.slice(from, from += count); return `<h4 class="grouphead">${esc(name)}</h4>${note ? `<p class="groupnote">${esc(note)}</p>` : ""}<ul class="tiles ${row.length === 2 ? "two" : ""}">${row.map((t) => tile(t, i)).join("")}${k === s.groups.length - 1 ? seeAll(s, list, row) : ""}</ul>`; }).join("");
+    let from = 0; const roomy = s.groups.findLastIndex(([, count]) => count % 3 === 2), last = roomy < 0 ? s.groups.length - 1 : roomy;
+    return s.groups.map(([name, count, note, base], k) => { const row = list.slice(from, from += count); return `<h4 class="grouphead">${esc(name)}</h4>${note ? `<p class="groupnote">${esc(note)}</p>` : ""}<ul class="tiles ${row.length === 2 ? "two" : ""}">${row.map((t) => tile(t, i, base)).join("")}${k === last ? seeAll(s, list, row) : ""}</ul>`; }).join("");
   }
   const fitting = (text) => coded(text.replace(/-/g, "\u2011"));
   // What to book for a stop, from the list in data-trip.js. The first stop at that place has the mark.
-  const visit = (list, id, n = 1) => { const at = list.flatMap((s, i) => (s.place === id ? [i] : [])); return at[n - 1] ?? -1; }; // Where the day is at this place for the nth time.
-  const bookFor = (s, i) => trip.book.filter((b) => b.at?.some((x) => { const [key, id, n] = x.split("/"); return key === page.key && id === s.place && visit(items(), id, n) === i; }));
+  const visit = (list, id, n = 1) => { const at = list.flatMap((s, i) => (s.place === id || (s.out && stepsOf(s).some((x) => x.id === id)) ? [i] : [])); return at[n - 1] ?? -1; }; // Where the day is at this place for the nth time.
+  const bookFor = (s, i) => trip.book.filter((b) => b.at?.some((x) => { const [key, id, n] = x.split("/"); return key === page.key && visit(items(), id, n) === i; }));
   // An optional booking never keeps the mark open.
   const bookMark = (all) => { const list = all.filter((b) => !b.optional); if (!list.length) return ""; const done = list.every((b) => ticks.all()[b.id]); return `<span class="ticket ${done ? "done" : ""}" data-of="${list.map((b) => b.id).join(" ")}" title="${done ? "Booked" : "Needs a booking"}">${KINDS.svg("confirmation_number")}<span class="sr">${done ? "Booked" : "Needs a booking"}</span></span>`; };
   const optional = (b) => (b.optional ? '<em class="optional">Optional</em>' : "");
@@ -827,19 +873,19 @@
     const n = s.next; if (!n) return "";
     const swaps = n.ride ? n.ride.length - 1 : 0, from = shortName(s), to = next && shortName(next), way = n.way || (from === to ? to : `${from} \u2192 ${to}`), change = swaps ? `${swaps} transfer${swaps > 1 ? "s" : ""}` : "", out = i < 0;
     const how = n.mode === "walk" ? "" : n.ride ? rideHtml(n) : n.how ? `<p>${n.to ? `To ${esc(n.to.name)}. ` : ""}${esc(n.how)}.${n.walk ? ` ${esc(n.walk)}.` : ""}</p>` : "";
-    const go = n.mode !== "plane" ? route(s.place, n, next?.place) : "", mode = n.name || MODES[n.mode], key = out && s.detail ? `<p class="key">${coded(s.detail)}</p>` : "";
+    const go = n.mode !== "plane" ? route(outOf(s), n, next && inOf(next)) : "", mode = n.name || MODES[n.mode], key = out && s.detail ? `<p class="key">${coded(s.detail)}</p>` : "";
     const extra = slim ? key + facts([esc(mode), glue(goes(s, next)), glue(n.min), change], (go ? pill(go, "Directions", "directions") : "") + mapPill(`data-way="${i}"`)) + how : (how || key) && key + facts([change]) + how;
     return `<div class="leg ${n.mode}"><div class="row way" role="button" tabindex="0" ${extra ? expands(`h${i}`, true) : ""}><span class="by-what" title="${esc(mode)}">${KINDS.svg(TRAVEL[n.mode])}<span class="sr">${esc(mode)}</span></span>${rowHtml(slim ? starts(s, next) : goes(s, next), n.min, `<span class="name">${out ? '<em class="go">Leave</em>' : ""}<span>${fitting(way)}</span></span>`)}${extra ? chevron : ""}</div>${go && !slim ? dirs(go, next ? place(next.place).name : "") : ""}
       ${extra ? `<div id="h${i}" class="how" ${opened.has(`h${i}`) ? "" : "hidden"}>${extra}</div>` : ""}</div>`;
   }
   const startHtml = (s) => (s ? `<section class="start" data-i="-1" style="--accent:${owner[s.place].color}">${eatHtml(s)}${legHtml(s, -1, view.stops[0])}</section>` : "");
   function stopHtml(s, i, all) {
-    const on = i === selected, n = s.next, p = place(s.place), next = nextOf(i), chore = CHORE.test(s.title), full = s.todo?.length || s.steps, story = s.story ?? (full || chore ? "" : p.story || ""), line = s.detail || (story || full || chore || s.story === "" ? "" : p.about), home = chore ? "" : p.site, list = six(s), book = bookFor(s, i);
+    const on = i === selected, n = s.next, p = place(s.place), next = nextOf(i), chore = CHORE.test(s.title), full = s.todo?.length || s.steps, story = s.story ?? (full || chore ? "" : p.story || ""), line = s.detail || (story || full || chore || s.story === "" ? "" : p.about), home = chore || s.out ? "" : p.site, list = six(s), book = bookFor(s, i);
     const fly = view.flight !== undefined && all.findIndex((x) => ["haneda", "dulles"].includes(x.place)) === i ? trip.flights[view.flight] : null, where = whereOf(s);
     const todo = !list.length ? "" : s.groups ? groupsHtml(s, i, list) : `<ul class="tiles ${list.length === 1 ? "two" : ""}">${list.map((t) => tile(t, i)).join("")}${seeAll(s, list)}</ul>`;
     const photos = list.length ? [] : fresh(s.photos ? pick(s.photos) : shots(s.place)).slice(0, 3), fig = figure(photos, p.name) || (list.length || chore || s.photos ? "" : signLink(s.place)), solo = photos.length === 1;
     const deep = `${leaveBy(s, next)}${s.undecided ? '<span class="tag">Undecided</span>' : ""}${line ? `<p class="key">${coded(line)}</p>` : ""}${story ? `<p>${esc(story)}</p>` : ""}${s.steps ? stepsHtml(s, i) : ""}${s.extra ? extraHtml(s.extra, i) : ""}${fly ? `<div class="flight">${flight(fly)}</div>` : ""}${s.guide ? `<p>${link(s.guide[1], s.guide[0], "out")}</p>` : ""}${todo}${solo ? "" : fig}`;
-    const top = `${chore ? "" : hoursOf(s.place)}${bookHtml(book)}${slim ? facts([glue(whenOf(s, next)), glue(lasts(s, next)), esc(where)], (home ? site(home, p.name) : "") + pill(spot(s.place), "Google Maps", "place") + mapPill(`data-onmap="${i}"`)) : deep && where ? facts([esc(where)]) : ""}`;
+    const top = `${chore || s.out ? "" : hoursOf(s.place)}${bookHtml(book)}${slim ? facts([glue(whenOf(s, next)), glue(lasts(s, next)), esc(where)], (home ? site(home, p.name) : "") + pill(spot(s.place), "Google Maps", "place") + mapPill(`data-onmap="${i}"`)) : deep && where ? facts([esc(where)]) : ""}`;
     const inside = top || deep ? top + (solo ? fig : "") + deep + more(s.more ? `<p>${esc(s.more)}</p>` : "") : "";
     return `<section class="stop ${on ? "on" : ""} ${n ? n.mode : "last"}" data-i="${i}" style="--accent:${owner[s.place].color}">${eatHtml(s)}<div class="box2">
       <div class="head">${badge(i)}<div class="row" role="button" tabindex="0" ${expands(`b${i}`, inside)}>${rowHtml(slim ? s.time : whenOf(s, next), lasts(s, next), `<span class="name">${slim ? "" : KINDS.stop(s)}<span>${fitting(s.title)}</span>${bookMark(book)}</span>`)}${inside ? chevron : ""}</div>${slim ? "" : `<span class="links">${web(home, p.name)}${maps(s.place)}</span>`}</div>
@@ -1088,8 +1134,11 @@
     if (!held) return;
     held = false; rail.classList.remove("held");
     lastRead = readAt();
-    // A tap goes to the nearest stop. After a drag the plan and the map stay right where they were let go.
-    if (e.type !== "pointercancel" && pulled !== null) jump(Math.max(0, Math.min(items().length - 1, Math.round(railAt(e)))));
+    // A tap goes to the nearest stop, at once. After a drag the map glides to it.
+    if (e.type === "pointercancel") return;
+    const i = Math.max(0, Math.min(items().length - 1, Math.round(railAt(e))));
+    if (pulled !== null) return jump(i);
+    const seen = mapSeen() && !quiet(), from = seen && camRaw(); jump(i); if (seen) fly(from, camRaw());
   };
   rail.addEventListener("pointerup", letGo); rail.addEventListener("pointercancel", letGo);
   rail.addEventListener("keydown", (e) => {
@@ -1105,6 +1154,7 @@
 
   function drawPanel() {
     sets.length = 0; shown = new Set();
+    if (allOpen && isDay()) [-1, ...items().keys()].forEach((i) => ["b", "h"].forEach((k) => opened.add(k + i)));
     $("content").innerHTML = view ? viewHtml() : homeHtml();
     countLeft();
     drawAll(); drawRail(); drawState(); drawSun(); fitRows();
@@ -1117,7 +1167,7 @@
     $("daytitle").innerHTML = `<span class="dated">${parts.map((x) => `<span>${coded(x)}</span>`).join("")}</span>${isDay() ? `<span class="theme">${coded(view.theme)}</span>` : ""}`; fitTitle();
     const modes = isDay() ? ["plane", "train", "walk", "bus", "taxi"].filter((m) => [view.start, ...view.stops].some((s) => s?.next?.mode === m)) : [], both = modes.includes("bus") && modes.includes("taxi"), used = both ? modes.filter((m) => m !== "taxi") : modes; // Both have the same line.
     $("legend").hidden = !used.length;
-    const named = isDay() ? [view.start || {}, ...view.stops].flatMap((s, i) => (routes[`${s.place}>${(view.stops[i] || view.finish)?.place}`] || []).filter((k) => k.color)) : [], trains = [...new Map(named.map((k) => [k.line, k.color]))];
+    const named = isDay() ? [view.start || {}, ...view.stops].flatMap((s, i) => (((x) => x && routes[wayKey(s, x)])(view.stops[i] || view.finish) || []).filter((k) => k.color)) : [], trains = [...new Map(named.map((k) => [k.line, k.color]))];
     // One "Train" for every line: its mark shows the colors in use today. The line names are in the train's own steps.
     const tones = trains.map(([, c]) => c), mix = tones.length > 1 ? `linear-gradient(90deg, ${tones.map((c, k) => `${c} ${k / tones.length * 100}% ${(k + 1) / tones.length * 100}%`).join(", ")})` : tones[0];
     $("legend").innerHTML = used.map((m) => (m === "train" && mix ? `<span class="rail" style="--c:${mix}">Train</span>` : `<span class="${m}">${both && m === "bus" ? "Bus or taxi" : MODES[m]}</span>`)).join("");
@@ -1140,7 +1190,7 @@
     $("card").style.setProperty("--accent", owner[now ? now.place : face]?.color || ""); // The travel icon takes the stop's city.
     const text = (time, name) => `<span><span class="time">${esc(time)}</span><span class="name">${esc(name)}</span></span>`;
     $("cmain").innerHTML = img(face) + (now ? text(isDay() ? [whenOf(now, after), lasts(now, after)].filter(Boolean).join(", ") : `${selected + 1} of ${list.length}`, now.title || place(now.place).name) : view ? text(view.title, view.theme) : text(trip.dates, trip.title));
-    $("cleg").innerHTML = leg ? `${icon(leg.mode)}<b>${[MODES[leg.mode], goes(now, after), leg.min].filter(Boolean).map(esc).join(", ")}</b>${leg.mode === "plane" ? "" : dirs(route(now.place, leg, after?.place), "")}` : now ? `<span>${esc(place(now.place).name)}</span>${gmap(now.place)}` : view && !isDay() ? filterButton() : `<span>${esc($("where").textContent)} with the right arrow</span>`;
+    $("cleg").innerHTML = leg ? `${icon(leg.mode)}<b>${[MODES[leg.mode], goes(now, after), leg.min].filter(Boolean).map(esc).join(", ")}</b>${leg.mode === "plane" ? "" : dirs(route(outOf(now), leg, after && inOf(after)), "")}` : now ? `<span>${esc(place(now.place).name)}</span>${gmap(now.place)}` : view && !isDay() ? filterButton() : `<span>${esc($("where").textContent)} with the right arrow</span>`;
     $("cprev").disabled = $("prev").disabled; $("cnext").disabled = $("next").disabled;
     $("cprev").setAttribute("aria-label", $("prev").getAttribute("aria-label"));
     $("cnext").setAttribute("aria-label", $("next").getAttribute("aria-label"));
@@ -1152,7 +1202,8 @@
   function select(i, fromMap) {
     if (isDay()) {
       reading(i); pinned = i; moveRail(i); travel(i);
-      const el = stopEls()[i], r = el.querySelector(".box2").getBoundingClientRect(), p = panel.getBoundingClientRect(), top = p.top + (phone.matches ? 0 : $("bar").offsetHeight);
+      const el = stopEls()[i]; holding(el.querySelector(".head"), () => openStop(i));
+      const r = el.querySelector(".box2").getBoundingClientRect(), p = panel.getBoundingClientRect(), top = p.top + (phone.matches ? 0 : $("bar").offsetHeight);
       if (!fromMap) el.querySelector(".row").focus({ preventScroll: true });
       if (r.top >= top && r.bottom <= p.bottom - (phone.matches ? 90 : 10)) return; // Already in view: the list stays still.
       return el.scrollIntoView({ block: "start", behavior: still.matches ? "auto" : "smooth" });
@@ -1215,7 +1266,7 @@
     const list = [], add = (p, i, id, name, text, time, rank) => { const q = id && place(id); list.push({ p, i, id, name, text, time, rank, head: plain(`${name} ${q?.name || ""} ${q?.find || ""} ${q?.ja || ""}`), rest: plain(`${text} ${q?.area || ""} ${q?.about || ""}`) }); };
     dayPages.filter((p) => p.view?.stops).forEach((p) => p.view.stops.forEach((s, i) => {
       const time = tools.minutes(s.time) === null ? "" : s.time;
-      add(p, i, s.place, place(s.place).name && !s.departs && !/^(dinner|lunch|coffee|check|back)/i.test(s.title) ? (s.title.includes(place(s.place).name) ? s.title : `${place(s.place).name}`) : s.title, `${s.title} ${s.where || ""} ${s.short || ""} ${s.detail || ""}`, time, 0);
+      add(p, i, s.place, place(s.place).name && !s.out && !s.departs && !/^(dinner|lunch|coffee|check|back)/i.test(s.title) ? (s.title.includes(place(s.place).name) ? s.title : `${place(s.place).name}`) : s.title, `${s.title} ${s.where || ""} ${s.short || ""} ${s.detail || ""}`, time, 0);
       (s.steps || []).filter((x) => x[4]).forEach((x) => add(p, i, x[4], place(x[4]).name, x[3], x[0], 1));
       (s.extra || []).forEach(([id, , note]) => add(p, i, id, place(id).name, note, time, 1));
       lettered(s).forEach((t) => add(p, i, t.id, t.name, `${t.text} ${s.title}`, time, 1));
@@ -1257,8 +1308,7 @@
   // Go to that day, open the stop and point at the place inside it.
   function openFind(f) {
     closeFind(); show("plan"); go(f.p.key); if (f.rank === 2) return select(items().findIndex((it) => it.place === f.id), true);
-    const box = `b${f.i}`; if ($(box)) setOpen(box, true);
-    select(f.i, true);
+    const box = `b${f.i}`; select(f.i, true);
     if (f.rank === 1 && f.id) { mark(f.id); $(box)?.querySelector(`[data-tile="${f.id}"]`)?.scrollIntoView({ block: "center" }); }
   }
   function closeFind() { $("finder").hidden = true; $("find").setAttribute("aria-expanded", false); }
@@ -1337,8 +1387,8 @@
       if (phone.matches) { if (id) return; show("map"); }
       return rideAlong(i);
     }
-    // A stop that is open but not the current one stays open: the click is for going there.
-    if (id && (on || i === selected)) setOpen(id, on);
+    // Only a click on the chosen stop closes it.
+    if (id && !on && i === selected) { setOpen(id, false); return travel(i); }
     select(i);
   }
   // The row is a div so its text can be selected; Enter and Space still work like a button.
@@ -1391,7 +1441,7 @@
   }
   // Folding, unfolding or turning the phone: lay out first, then place the map once, without an animation.
   const relayout = () => { drawCard(); arrange(); loadShare(); drawMap(); };
-  phone.addEventListener("change", () => { relayout(); if (view && !isDay()) drawPanel(); });
+  phone.addEventListener("change", () => { relayout(); if (view && !isDay()) drawPanel(); else if (selected !== null) setTimeout(() => stopEls()[selected]?.scrollIntoView({ block: "start" }), 160); });
   document.addEventListener("click", (e) => { const b = e.target.closest("button[data-show]"); if (b) show(b.dataset.show); });
   $("cprev").addEventListener("click", () => $("prev").click());
   $("cnext").addEventListener("click", () => $("next").click());

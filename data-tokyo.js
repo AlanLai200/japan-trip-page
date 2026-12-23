@@ -271,7 +271,8 @@
             steps: [["9:30 AM", "9:40 AM", "Forest Walk", "Start under the South Gate", "meiji-gate"], ["9:40 AM", "9:50 AM", "Sake & Wine Barrels", "Both sides of the path", "meiji-barrels"], ["9:50 AM", "9:55 AM", "Great Torii", "The biggest gate, 12 meters tall", "meiji-otorii"], ["9:55 AM", "10:30 AM", "Main Shrine", "Wash hands, then bow twice, clap twice, bow once", "meiji-hall"], ["10:30 AM", "10:45 AM", "Walk Back to South Gate", "Same path, down from the Main Shrine", "meiji-gate"]],
             extra: [["meiji-garden", "40 min", "Pond and Kiyomasa's Well"], ["meiji-museum", "45 min", "Opens at 10:00 AM"]],
             next: { mode: "walk", min: "6 min", how: "Past Harajuku Station", walk: "Walkable" } },
-          { time: "11:00 AM", place: "takeshita", title: "Takeshita Street Shops & Food", where: "Harajuku", short: "Takeshita Street",
+          { time: "11:00 AM", end: "12:30 PM", place: "takeshita", out: "moffu", title: "Takeshita Street & Moffu", where: "Harajuku", short: "Takeshita Street",
+            steps: [["11:00 AM", "11:50 AM", "Takeshita Street", "Shops and snacks", "takeshita", { min: "2 min" }], ["12:00 PM", "12:30 PM", "Capybara Cafe Moffu", "Timed ticket. Line up outside 5 minutes before", "moffu"]],
             todo: [
               ["marion", "The classic Harajuku crepe."],
               ["totti", "Giant rainbow cotton candy, upstairs.", "", true],
@@ -280,8 +281,6 @@
               ["togo", "Quiet shrine and pond behind the street.", "", true],
               ["mipig", "Sit with tiny pigs. Book ahead.", "", true]
             ],
-            next: { mode: "walk", min: "2 min", walk: "Walkable" } },
-          { time: "12:00 PM", end: "12:30 PM", place: "moffu", title: "Capybara Cafe Moffu", where: "Harajuku", short: "Moffu", fixed: true, detail: "Timed ticket for 30 minutes. Line up outside 5 minutes before.",
             next: { mode: "walk", min: "10 min", how: "South across the main avenue", walk: "Walkable" } },
           { time: "12:45 PM", place: "cat-street", title: "Explore Cat Street", where: "Harajuku", short: "Cat Street",
             todo: [
@@ -390,18 +389,15 @@
           { time: "10:30 AM", end: "12:30 PM", place: "samurai-show", title: "Samurai Restaurant Time", where: "Kabukicho", short: "Samurai", fixed: true, detail: "Doors 10:30 AM, show 10:50 AM to 12:30 PM. From ¥8,000 with food or two drinks. Ages 18 and up, so bring your passport.",
             next: { mode: "train", min: "50 min", start: "15 min", leaves: "Shinjuku", change: "8 min", foot: "5 min", goal: "Kaminarimon", arrive: "1:20 PM", how: "Chuo line to Kanda, then the Ginza line to Asakusa",
               ride: [["JR Chuo Line Rapid", "#F15A22", "Shinjuku", "Tokyo", "11 min"], ["Ginza Line", "#FF9500", "Kanda", "Asakusa", "11 min"]], off: "Asakusa" } },
-          { time: "1:20 PM", place: "nakamise", title: "Nakamise Street", where: "Asakusa", short: "Nakamise", detail: "Start at the giant red lantern, then eat your way up the street.",
+          { time: "1:20 PM", end: "3:20 PM", place: "sensoji", in: "nakamise", out: "sensoji", title: "Nakamise & Senso-ji Temple", where: "Asakusa", short: "Asakusa",
+            steps: [["1:20 PM", "2:15 PM", "Nakamise Street", "Start at the giant red lantern, then eat your way up the street", "nakamise", { min: "5 min", how: "Up the street to the temple" }], ["2:20 PM", "3:20 PM", "Senso-ji Temple", "The main hall closes at 5:00 PM", "sensoji"]],
+            groups: [["On Nakamise Street", 5, "", "nakamise"], ["At the temple", 6, "", "sensoji"]],
             todo: [
               ["kaminarimon", "The giant red lantern gate. Start here.", "", true],
               ["kagetsudo", "Jumbo melon bread. It can sell out, so go early.", "", true],
               ["kibidango", "Small millet dumplings, warm on a stick.", "", true],
               ["naruto-taiyaki", "Fish-shaped cake with filling, on Shin-Nakamise.", "", true],
-              ["asakusa-terrace", "Free deck on the 8th floor, across from the lantern. See Nakamise, the temple and Skytree.", "", true]
-            ],
-            next: { mode: "walk", min: "5 min", leave: "2:15 PM", how: "Up the street to the temple", walk: "Walkable" } },
-          { time: "2:20 PM", end: "3:20 PM", place: "sensoji", title: "Senso-ji Temple", where: "Asakusa", short: "Senso-ji", detail: "The main hall closes at 5:00 PM.",
-            all: true,
-            todo: [
+              ["asakusa-terrace", "Free deck on the 8th floor, across from the lantern. See Nakamise, the temple and Skytree.", "", true],
               ["sensoji-hall", "The big red hall.", "", true],
               ["omikuji", "Shake out a number and read your luck, ¥100.", "", true],
               ["incense", "Wave the smoke over yourself, in front of the main hall.", "", true],

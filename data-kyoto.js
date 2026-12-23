@@ -170,19 +170,13 @@
         { time: "11:15 AM", place: "shijo", title: "Drop Bags in Shijo", where: "Shijo", short: "Shijo", photos: [],
           todo: [["pokemon", "Kyoto-only Pokémon goods, 3 min from the bags.", "", true]],
           next: { mode: "train", min: "45 min", leave: "12:30 PM", how: "Hankyu from Karasuma, change at Katsura, then walk from Arashiyama Station", walk: "Not walkable, over 2 hours" } },
-        { time: "1:15 PM", place: "monkey-park", title: "Iwatayama Monkey Park", where: "Arashiyama", short: "Monkey Park", detail: "Includes the climb up. Last entry is about 4:00 PM.",
-          next: { mode: "walk", min: "15 to 20 min", leave: "2:45 PM", how: "From the park gate at the bottom of the hill, over the bridge. From the top, 27 min", walk: "Walkable" } },
-        { time: "3:05 PM", place: "bamboo", title: "Arashiyama Bamboo", where: "Arashiyama", short: "Bamboo",
+        { time: "1:15 PM", place: "togetsukyo", in: "monkey-park", out: "togetsukyo", title: "Explore Arashiyama", where: "Arashiyama", short: "Arashiyama", photos: [], story: "",
+          steps: [["1:15 PM", "2:45 PM", "Monkey Park", "Climb the hill to the monkeys. Last entry is about 4:00 PM", "monkey-park", { min: "15 to 20 min", how: "From the park gate, over the bridge. From the top, 27 min" }], ["3:05 PM", "3:40 PM", "Arashiyama Bamboo", "A short path between tall bamboo", "bamboo", { min: "5 min" }], ["3:45 PM", "4:20 PM", "Tenryu-ji Temple", "Zen temple with a pond garden", "tenryuji", { min: "11 min", how: "Down the main street to the river" }], ["4:35 PM", "5:00 PM", "Togetsukyo Bridge", "Wide river with hills behind it", "togetsukyo"]],
+          groups: [["Near the bamboo", 3, "", "bamboo"], ["Near the bridge", 2, "", "togetsukyo"]],
           todo: [
             ["okochi", "Hillside garden and matcha, at the end of the path.", "", true],
             ["nonomiya", "Tiny shrine in the bamboo.", "", true],
-            ["jojakkoji", "Hillside temple with a pagoda.", "", true]
-          ],
-          next: { mode: "walk", min: "5 min" } },
-        { time: "3:45 PM", place: "tenryuji", title: "Tenryu-ji Temple", where: "Arashiyama", short: "Tenryu-ji",
-          next: { mode: "walk", min: "11 min", how: "Down the main street to the river", walk: "Walkable" } },
-        { time: "4:35 PM", place: "togetsukyo", title: "Togetsukyo Bridge", where: "Arashiyama", short: "Togetsukyo",
-          todo: [
+            ["jojakkoji", "Hillside temple with a pagoda.", "", true],
             ["kimono-forest", "Pillars of kimono fabric at the tram station.", "", true],
             ["horinji", "Temple terrace above the river.", "", true]
           ],
@@ -278,9 +272,8 @@
           next: { mode: "train", min: "1 h 10 min", how: "Hankyu from Karasuma to Osaka-Umeda, 40 to 45 min, then the Midosuji subway to Namba" } },
         { time: "3:00 PM", place: "namba", title: "Check in & Rest in Namba", where: "Namba", short: "Hotel",
           next: { mode: "walk", min: "5 min", how: "North to the canal", walk: "Walkable" } },
-        { time: "6:30 PM", place: "dotonbori", title: "Explore Dotonbori", kind: "eat", where: "Namba", short: "Dotonbori",
-          next: { mode: "walk", min: "3 min", how: "One block south, behind the neon", walk: "Walkable" } },
-        { time: "8:00 PM", place: "hozenji", title: "Hozenji Alley", where: "Namba", short: "Hozenji",
+        { time: "6:30 PM", place: "dotonbori", out: "hozenji", title: "Dotonbori & Hozenji Alley", kind: "eat", where: "Namba", short: "Dotonbori", photos: [], story: "",
+          steps: [["6:30 PM", "7:55 PM", "Dotonbori", "Canal, giant signs and street food", "dotonbori", { min: "3 min", how: "One block south, behind the neon" }], ["8:00 PM", "9:15 PM", "Hozenji Alley", "Quiet stone lane with small bars and a moss-covered statue", "hozenji"]],
           next: { mode: "walk", min: "11 min", how: "Over the canal and west", walk: "Walkable" } },
         { time: "9:30 PM", place: "amerikamura", title: "Night Out in Amerikamura", kind: "eat", where: "Shinsaibashi", short: "Amerikamura", detail: "Bring your passport as ID." }
       ]

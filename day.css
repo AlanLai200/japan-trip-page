@@ -71,7 +71,7 @@
 .list.plan { padding-top: 14px; } .plan .stop + .stop { margin-top: 12px; } .plan .stop { scroll-margin-top: calc(var(--barh, 130px) + 12px); }
 .plan .body .flight { margin: 8px 0 4px; padding: 14px 18px; border-radius: 16px; background: var(--alt); }
 /* Map: walks with their minutes, merged pins, the traveler */
-#map:not(.opts) .pin.todo, #map.opts .pin.area, #map .pin.gone { display: none; }
+#map:not(.opts) .pin.todo, #map .pin.gone { display: none; }
 .wt { position: absolute; transform: translate(-50%, -50%); padding: 3px 8px; border-radius: 10px; background: #fff; color: #1d1d1f; font: 600 12px/1.2 -apple-system, "Helvetica Neue", sans-serif; white-space: nowrap; box-shadow: 0 1px 5px rgb(0 0 0 / .3); } #map.far .wt { display: none; }
 .rider { position: absolute; width: 38px; height: 38px; transform: translate(-50%, -50%); border-radius: 50%; border: 3px solid #fff; display: grid; place-items: center; box-shadow: 0 3px 12px rgb(0 0 0 / .4); } .rider svg { width: 21px; height: 21px; fill: #fff; }
 #legend .rail::before { background: var(--c); height: 6px; border-radius: 3px; } #legend { max-width: calc(100% - 90px); flex-wrap: wrap; row-gap: 3px; } #legend svg { display: none; }
@@ -265,3 +265,11 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 /* Dark: the chosen half of a switch and the main button of a sheet stand out. */
 [data-theme=dark] #dock::before { background: #4a5060; } [data-theme=dark] :is(#filtersdone, #altsall) { background: var(--solid); }
 .body > :has(+ figure .collage > button:only-child) { margin-bottom: 12px; }
+
+/* With a stop chosen, the way there and the way on stand out, each with an arrowhead. The other ways of the day fade. */
+#map path { transition: stroke-opacity var(--quick); } #map path.dim { stroke-opacity: .16; }
+.head2 { position: absolute; width: 22px; height: 22px; transform: translate(-50%, -50%) rotate(var(--turn)); fill: var(--c); stroke: #fff; stroke-width: 2.4; paint-order: stroke; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .4)); overflow: visible; }
+/* A stop of several places: each step has its links, and the walk to the next one stands between them. */
+.plan .steps li:has(> .links) { grid-template-columns: 138px minmax(0, 1fr) auto; } .plan .steps li > .links { align-self: center; } .plan .steps .hours { margin-top: 3px; font-size: 13px; font-weight: 400; }
+.plan .steps li.between { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 0; font-size: 13.5px; color: var(--soft); } .plan .steps .between > .glyph { width: 20px; height: 20px; fill: var(--tint, var(--soft)); flex: none; } .plan .steps .between > span { flex: 1; min-width: 0; } .plan .steps .between small { font-size: 13px; }
+.slim .plan .steps li:has(> .links) { grid-template-columns: minmax(0, 1fr) auto; } .slim .plan .steps li:has(> .links) > span:first-of-type { grid-column: 1 / -1; } .slim .plan .steps li > .links { font-size: inherit; }
