@@ -12,7 +12,7 @@
       story: "A young, scruffy area around Triangle Park with vintage clothes and street art. At night the bars and clubs take over." },
     "shinsaibashi": { name: "Shinsaibashi-suji", ja: "心斎橋筋商店街", area: "Shinsaibashi", at: [34.6728, 135.5014], about: "Covered shopping street, 600 meters long.",
       story: "A covered arcade about 600 meters long, with everything from drugstores to designer shops. It runs straight into Dotonbori." },
-    "kuromon": { name: "Kuromon Market", ja: "黒門市場", area: "Namba", at: [34.6652, 135.507], about: "Covered food market. Go before lunch.",
+    "kuromon": { name: "Kuromon Market", ja: "黒門市場", area: "Namba", food: ["Street Food"], at: [34.6652, 135.507], about: "Covered food market. Go before lunch.",
       story: "A covered market with about 150 shops. Grilled scallops, wagyu skewers, fruit and fresh sea urchin, often cooked while you wait. Prices are aimed at visitors, so look around first." },
     "doguyasuji": { name: "Sennichimae Doguyasuji", ja: "千日前道具屋筋", area: "Namba", at: [34.66393, 135.50352], about: "Kitchen street: knives, takoyaki pans, signs." },
     "denden": { name: "Den Den Town", ja: "でんでんタウン", area: "Namba", at: [34.6603, 135.5058], about: "Osaka's Akihabara: anime, games, figures.",
@@ -61,10 +61,17 @@
       story: "The bullet train station of Osaka, north of the center. Buy lunch boxes inside before you board." },
     "hoshi-buranko": { name: "Hoshi no Buranko", ja: "星のブランコ", area: "Farther out", at: [34.75284, 135.68531], about: "Long footbridge over a forest valley.",
       story: "A 280-meter suspension footbridge, 50 meters above the trees. It is free, but it takes about 40 minutes on foot from Kisaichi Station, partly uphill." },
+    "cup-noodles": { name: "Cup Noodles Museum Osaka Ikeda", ja: "カップヌードルミュージアム 大阪池田", area: "Farther out", at: [34.8181, 135.42668], find: "ramen instant nissin", site: "https://www.cupnoodles-museum.jp/en/osaka_ikeda/", hours: "9:30 AM to 4:30 PM, last entry 3:30 PM, closed Tuesdays", about: "Design your own cup of noodles for ¥500, with a numbered ticket on the day. Entry is free.",
+      story: "You can also make chicken ramen by hand for ¥1,200. Those places can be booked from 3 months ahead, at 10:00 AM Japan time." },
+    "chado": { name: "CHADO", ja: "CHADO 南船場", area: "Shinsaibashi", at: [34.67628, 135.49797], food: ["Matcha & Sweets", "Cafés"], find: "tea latte", card: { color: "#4d6b3c", text: "CHADO" }, about: "Matcha drinks and sweets in Minamisenba." },
+    "motomura-osaka": { name: "Gyukatsu Motomura", ja: "牛かつもと村 大阪", area: "Namba", at: [34.66933, 135.50057], food: ["Katsu"], find: "beef cutlet", card: { color: "#7a1f1c", text: "Motomura", sub: "Gyukatsu" }, site: "https://www.gyukatsu-motomura.com/store", hours: "11:00 AM to 10:00 PM, last order 9:30 PM", about: "Beef cutlet, crisp outside and rare inside. You finish each slice on a small hot stone.",
+      branches: [["Dotonbori", [34.66933, 135.50057], "", "Near Dotonbori, Sat 24, 2 min walk"], ["Namba", [34.66656, 135.50206], "", "Near Namba, Sat 24, 2 min walk"], ["East Shinsaibashi", [34.67278, 135.5029], "", "Near Shinsaibashi, Sun 25, 2 min walk", "Shinsaibashi"], ["LUCUA", [34.70327, 135.49624], "11:00 AM to 11:00 PM, last order 10:30 PM", "Near LUCUA South, Tue 27, 8 min walk", "Umeda"]] },
+    "katsugyu-osaka": { name: "Gyukatsu Kyoto Katsugyu", ja: "牛カツ京都勝牛 大阪", area: "Namba", at: [34.66869, 135.50253], food: ["Katsu"], find: "beef cutlet", photo: "katsugyu", site: "https://gyukatsu-kyotokatsugyu.com/store", about: "Beef cutlet with rice, soup and several dips.",
+      branches: [["Dotonbori", [34.66869, 135.50253], "11:00 AM to 10:00 PM, last order 9:30 PM", "Near Dotonbori, Sat 24, 2 min walk"], ["Namba Station", [34.66734, 135.5018], "11:00 AM to 10:00 PM", "Near Namba, Sat 24, 3 min walk"], ["Honmachi Shinsaibashi", [34.67763, 135.50128], "10:00 AM to 10:00 PM", "Near Shinsaibashi, Sun 25, 7 min walk", "Shinsaibashi"], ["LINKS Umeda", [34.70445, 135.49619], "11:00 AM to 11:00 PM", "Near LUCUA South, Tue 27, 10 min walk", "Umeda"]] },
     "ninja-house": { name: "Ninja Trick House", ja: "NINJA TRICK HOUSE", area: "Namba", at: [34.66529, 135.50168], find: "ninja edion", about: "Hidden doors, scroll hunt and throwing stars. Edion Namba, 8th floor." },
     "pokemon-dx": { photo: "daimaru-s", name: "Pokémon Center Osaka DX", ja: "ポケモンセンターオーサカDX", area: "Shinsaibashi", at: [34.67343, 135.50128], hours: "10:00 AM to 8:00 PM", about: "Pokémon store in Daimaru Shinsaibashi, 9th floor." },
-    "pokemon-cafe": { name: "Pokémon Café Osaka", ja: "ポケモンカフェ", area: "Shinsaibashi", at: [34.67343, 135.50128], site: "https://www.pokemon-cafe.jp/en/", card: { color: "#2b5aa5", text: "Pokémon Café", sub: "Osaka" }, about: "Pokémon-shaped food in Daimaru Shinsaibashi, 9th floor. Bookings open one month ahead." },
-    "kirby-osaka": { name: "Kirby Café Osaka", ja: "カービィカフェ OSAKA", area: "Shinsaibashi", at: [34.67343, 135.50128], find: "nintendo", site: "https://kirbycafe.jp/", card: { color: "#c23a7c", text: "Kirby Café", sub: "Osaka" }, about: "Kirby-shaped food in Daimaru Shinsaibashi, 9th floor. Book a table ahead." },
+    "pokemon-cafe": { name: "Pokémon Café Osaka", ja: "ポケモンカフェ", area: "Shinsaibashi", food: ["Cafés"], at: [34.67343, 135.50128], site: "https://www.pokemon-cafe.jp/en/", card: { color: "#2b5aa5", text: "Pokémon Café", sub: "Osaka" }, about: "Pokémon-shaped food in Daimaru Shinsaibashi, 9th floor. Bookings open one month ahead." },
+    "kirby-osaka": { name: "Kirby Café Osaka", ja: "カービィカフェ OSAKA", area: "Shinsaibashi", food: ["Cafés"], at: [34.67343, 135.50128], find: "nintendo", site: "https://kirbycafe.jp/", card: { color: "#c23a7c", text: "Kirby Café", sub: "Osaka" }, about: "Kirby-shaped food in Daimaru Shinsaibashi, 9th floor. Book a table ahead." },
     "nintendo-osaka": { name: "Nintendo Osaka", area: "Umeda", at: [34.70188, 135.49634], card: { color: "#c4161c", text: "Nintendo", sub: "Osaka" }, hours: "10:00 AM to 8:00 PM", about: "The official Nintendo store, in LUCUA South, 13th floor." },
     "pokemon-osaka": { name: "Pokémon Center Osaka", ja: "ポケモンセンターオーサカ", area: "Umeda", at: [34.70188, 135.49634], card: { color: "#2b5aa5", text: "Pokémon Center", sub: "Osaka" }, hours: "10:00 AM to 8:00 PM", about: "Pokémon store in LUCUA South, 13th floor." },
     "flying-tower": { name: "Flying Tower", ja: "飛行塔", area: "Mt Ikoma", at: [34.67894, 135.67863], about: "Small planes circling a steel tower from 1929, at Ikoma Sanjo." },
@@ -80,7 +87,7 @@
     "jump-hep": { name: "Jump Shop HEP FIVE", ja: "ジャンプショップ 大阪梅田店", area: "Umeda", at: [34.70385, 135.49963], find: "one piece shonen jump umeda", card: { color: "#c4161c", text: "JUMP SHOP", sub: "HEP FIVE" }, hours: "11:00 AM to 9:00 PM", about: "Shonen Jump store in HEP FIVE, 6th floor.", site: "https://jumpshop-benelic.com/pages/shop" },
     "jump-daimaru": { name: "Jump Shop Shinsaibashi", ja: "ジャンプショップ 大阪心斎橋店", area: "Shinsaibashi", at: [34.67343, 135.50128], find: "one piece shonen jump daimaru", card: { color: "#c4161c", text: "JUMP SHOP", sub: "Shinsaibashi" }, hours: "10:00 AM to 8:00 PM", about: "Shonen Jump store in Daimaru, 9th floor.", site: "https://jumpshop-benelic.com/pages/shop" },
     "jump-tennoji": { name: "Jump Shop Tennoji", ja: "ジャンプショップ 大阪天王寺店", area: "Tennoji", at: [34.64706, 135.51347], find: "one piece shonen jump mio", card: { color: "#c4161c", text: "JUMP SHOP", sub: "Tennoji" }, hours: "10:30 AM to 8:30 PM", about: "Shonen Jump store in Tennoji MIO, 6th floor.", site: "https://jumpshop-benelic.com/pages/shop" },
-    "sumo-osaka": { name: "Osaka Sumo Shinsekai", ja: "大阪相撲 新世界", area: "Shinsekai", at: [34.65027, 135.50287], find: "sumo show wrestling", about: "English sumo show, about an hour. Book ahead." },
+    "sumo-osaka": { name: "Osaka Sumo Shinsekai", ja: "大阪相撲 新世界", area: "Shinsekai", at: [34.65027, 135.50287], find: "sumo show wrestling", site: "https://www.osaka-sumo-shinsekai.com/", hours: "Shows at 6:00 PM and 8:00 PM", about: "English sumo show, about an hour. Book ahead." },
     "ikoma": { find: "theme park sanjo", name: "Ikoma Sanjo Amusement Park", ja: "生駒山上遊園地", area: "Mt Ikoma", at: [34.67913, 135.6791], site: "https://www.ikomasanjou.com/", hours: "10:00 AM to 5:00 PM", about: "Retro rides on a mountain. Usually closed Thursdays.",
       story: "A small retro amusement park on top of a mountain, reached by a cable car shaped like a cat or a dog. Entry is free, rides cost extra, and the view over Osaka is huge." },
     "sumiyoshi": { name: "Sumiyoshi Taisha", ja: "住吉大社", area: "Farther out", at: [34.613, 135.4931], about: "Old shrine with a steep red bridge.",
@@ -198,7 +205,7 @@
           next: { mode: "train", min: "1 h", leave: "3:00 PM", how: "Cable car down to Ikoma, then the Kintetsu line to Osaka-Namba" } },
         { time: "4:00 PM", end: "6:45 PM", place: "namba", title: "Rest & Pack at Namba Hotel", where: "Namba", short: "Hotel", photos: [], story: "", detail: "The train to Tokyo leaves at about 10:30 AM tomorrow.",
           next: { mode: "walk", min: "4 min", walk: "Walkable" } },
-        { time: "7:00 PM", place: "dotonbori", title: "Last Night in Dotonbori", where: "Namba", short: "Dotonbori" }
+        { time: "7:00 PM", place: "dotonbori", title: "Last Night in Dotonbori", kind: "eat", where: "Namba", short: "Dotonbori" }
       ] }
   ],
   lists: [
@@ -215,7 +222,6 @@
           { place: "hoshi-buranko", near: ["Instead of Ikoma, Fri 30. Half a day or more"] },
           { place: "kaiyukan", near: ["Instead of Ikoma, Fri 30. Half a day or more"] },
           { place: "sumiyoshi", near: ["Instead of Ikoma, Fri 30. Half a day or more"] },
-          { place: "kuromon", near: ["Near the Namba check-in, Sat 24, 8 min walk"] },
           { place: "doguyasuji", near: ["Near the Namba check-in, Sat 24, 5 min walk", "Near Kuromon Market, Sun 25, 6 min walk", "Near Den Den Town, Sun 25, 8 min walk"] },
           { place: "kofukuji", near: ["Near Kintetsu Nara Station, Mon 26, 7 min walk", "Near the deer in Nara Park, Mon 26, 14 min walk", "Near Naramachi, Mon 26, 11 min walk"] },
           { place: "shinsaibashi", near: ["Near Dotonbori, Sat 24 and Fri 30, 6 min walk"] },
@@ -224,7 +230,16 @@
           { place: "grand-front", near: ["Near Nakazakicho, Tue 27, 17 min walk", "Near Umeda Sky Building, Tue 27, 7 min walk"] },
           { place: "dotonbori", near: ["Near Round1, Sun 25, 5 min walk", "Near Namba, Tue 27, 4 min walk"] },
           { place: "hozenji", near: ["Near Shinsaibashi shopping, Sun 25, 8 min walk", "Near Round1, Sun 25, 3 min walk", "Near Namba, Tue 27, 5 min walk", "Near the free evening in Namba, Wed 28, 5 min walk", "Near Dotonbori, Fri 30, 3 min walk"] },
-          { place: "round1", near: ["Near Hozenji Yokocho, Sat 24, 3 min walk", "Near the Saturday night out, Sat 24, 14 min walk", "Near the free evening in Namba, Wed 28, 3 min walk"] }
+          { place: "round1", near: ["Near Hozenji Yokocho, Sat 24, 3 min walk", "Near the Saturday night out, Sat 24, 14 min walk", "Near the free evening in Namba, Wed 28, 3 min walk"] },
+          { place: "sumo-osaka", near: ["Near Tsutenkaku, Thu 29, in Shinsekai"] },
+          { place: "cup-noodles", near: ["Near Minoh Station, Wed 28, about 15 min by Hankyu to Ikeda, one change, then 5 min on foot"] }
+      ] },
+    { id: "food", tab: "Food", title: "Osaka Food", hero: "kuromon", food: true,
+      items: [
+          { place: "kuromon", near: ["Near the Namba check-in, Sat 24, 8 min walk"] },
+          { place: "chado", near: ["Near Shinsaibashi, Sun 25, 9 min walk", "Near Amerikamura, Sat 24, 7 min walk"] },
+          { place: "motomura-osaka" },
+          { place: "katsugyu-osaka" }
       ] }
   ]
 });

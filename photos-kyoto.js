@@ -171,6 +171,100 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "r": 0.74
     }
   ],
+  "kinkakuji": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/20260427_Goldener_Pavillon_01_im_Kinkaku-Ji-Tempel%2C_Kyoto%2C_Japan_anagoria.jpg/500px-20260427_Goldener_Pavillon_01_im_Kinkaku-Ji-Tempel%2C_Kyoto%2C_Japan_anagoria.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:20260427_Goldener_Pavillon_01_im_Kinkaku-Ji-Tempel,_Kyoto,_Japan_anagoria.jpg",
+      "by": "Anagoria",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.33
+    }
+  ],
+  "nijo-castle": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Ninomaru-Goten_Palace_roof_motif.jpg/500px-Ninomaru-Goten_Palace_roof_motif.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ninomaru-Goten_Palace_roof_motif.jpg",
+      "by": "Nacaru",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.57
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Nijo_Castle_171206_%2825260148398%29.jpg/500px-Nijo_Castle_171206_%2825260148398%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nijo_Castle_171206_(25260148398).jpg",
+      "by": "Gordon Cheung from Hong Kong",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.5
+    }
+  ],
+  "sanjusangendo": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/At_Kyoto_2024_543.jpg/500px-At_Kyoto_2024_543.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:At_Kyoto_2024_543.jpg",
+      "by": "Photograph by Mike Peel (www.mikepeel.net).",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.5
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Sanj%C5%ABsangen-d%C5%8D_ext%C3%A9rieur5720.jpg/500px-Sanj%C5%ABsangen-d%C5%8D_ext%C3%A9rieur5720.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Sanj%C5%ABsangen-d%C5%8D_ext%C3%A9rieur5720.jpg",
+      "by": "Hyppolyte de Saint-Rambert",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.5
+    }
+  ],
+  "nintendo-museum": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Nintendo_Museum_Entrance.jpg/500px-Nintendo_Museum_Entrance.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nintendo_Museum_Entrance.jpg",
+      "by": "Nagomijirap",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.68
+    }
+  ],
+  "kawaramachi": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Shijo_Kawaramachi-2.jpg/500px-Shijo_Kawaramachi-2.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shijo_Kawaramachi-2.jpg",
+      "by": "江戸村のとくぞう",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.51
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Kyoto_at_Night_02.jpg/500px-Kyoto_at_Night_02.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Kyoto_at_Night_02.jpg",
+      "by": "John Gillespie",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "r": 1.5
+    }
+  ],
+  "opa": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Kawaramachi_OPA_on_17th_July_2023.jpg/500px-Kawaramachi_OPA_on_17th_July_2023.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Kawaramachi_OPA_on_17th_July_2023.jpg",
+      "by": "Tokumeigakarinoaoshima",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.33
+    }
+  ],
+  "katsugyu": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/%E7%89%9B%E3%82%AB%E3%83%84%E4%BA%AC%E9%83%BD%E5%8B%9D%E7%89%9B%E3%81%AE%E5%92%8C%E7%89%9B%E3%82%AB%E3%83%84.jpg/500px-%E7%89%9B%E3%82%AB%E3%83%84%E4%BA%AC%E9%83%BD%E5%8B%9D%E7%89%9B%E3%81%AE%E5%92%8C%E7%89%9B%E3%82%AB%E3%83%84.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%89%9B%E3%82%AB%E3%83%84%E4%BA%AC%E9%83%BD%E5%8B%9D%E7%89%9B%E3%81%AE%E5%92%8C%E7%89%9B%E3%82%AB%E3%83%84.jpg",
+      "by": "Gourmet police",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.34
+    }
+  ],
   "nishiki": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Nishiki_ichiba_kyoto.jpg/500px-Nishiki_ichiba_kyoto.jpg",

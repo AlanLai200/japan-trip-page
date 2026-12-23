@@ -26,7 +26,8 @@ window.TRIP = {
     { id: "nozomi2", when: "Wed Mar 31, 9:00 PM Eastern", what: "Bullet train to Tokyo, May 1", at: ["tokyo2-sat1/shin-osaka"], note: "Golden Week, so book as soon as it opens." },
     { id: "ghibli", when: "Fri Apr 9, 9:00 PM Eastern", what: "Ghibli Museum for May 2", at: ["tokyo2-sun2/shibuya"], note: "May 2 can sell out fast." },
     { id: "sky", when: "Around Apr 17 to 18", what: "Shibuya Sky for May 2", at: ["tokyo2-sun2/shibuya-sky"], note: "Most guides say 14 days ahead at midnight Japan time, some say up to 4 weeks. Sunset goes first." },
-    { id: "tea", when: "Any time in March", what: "Tea ceremony in Kyoto, Apr 24", at: ["kyoto-sat24/gion-area"], note: "About 10:30 AM, in or near Gion." }
+    { id: "tea", when: "Any time in March", what: "Tea ceremony in Kyoto, Apr 24", at: ["kyoto-sat24/gion-area"], note: "About 10:30 AM, in or near Gion." },
+    { id: "kimono", when: "Any time", what: "Kimono rental for Apr 23", at: ["kyoto-fri23/kimono"], note: "11:40 AM, near Kiyomizu-dera, from ¥3,278. Free to cancel until 1:00 PM the day before." }
   ],
   know: [
     ["Before you fly", "Fill in Visit Japan Web for immigration and customs. Add a Suica card to your phone wallet. Set up an eSIM."],

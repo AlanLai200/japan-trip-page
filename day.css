@@ -13,8 +13,9 @@
 
 
 /* Stop slider: drag it and the plan scrolls along. Every name has the same width. */
-#jump { padding: 0 24px !important; } #jump, #jump .line { height: 54px; } #jump { cursor: grab; } #jump.held { cursor: grabbing; }
-.dot b { width: var(--label, 80px); font-size: var(--type, 13px); line-height: 15px; text-align: center; white-space: normal; text-wrap: balance; } #jump.tight .dot b { width: max-content; white-space: nowrap; }
+#jump { padding: 0 10px !important; } #jump, #jump .line { height: 40px; } #jump { cursor: grab; } #jump.held { cursor: grabbing; }
+.dot b { font-size: 13px; line-height: 16px; margin-left: var(--shift, 0); transition: opacity var(--quick); } .dot.quiet b { opacity: 0; visibility: hidden; }
+#jump.hop .grip { transition: left .35s cubic-bezier(.3, .7, .3, 1), scale var(--move) var(--spring); } #jump.hop .line i { transition: width .35s cubic-bezier(.3, .7, .3, 1); }
 .grip { background: var(--solid); border-color: var(--card); width: 20px; height: 20px; margin-left: -10px; top: 2.5px; } #jump .line i { background: var(--solid); }
 
 /* Day head: title, small photo, and the light of the day as one bar */
@@ -59,7 +60,7 @@
 #clock { width: min(760px, calc(100% - 2 * var(--pad))); padding: 14px 16px 16px; background: var(--card); } #clock p { margin: 0 0 10px; font-size: 17px; color: var(--ink); } #clock p i { font-style: normal; color: var(--soft); padding: 0 4px; } #clock p small { font-size: 13px; color: var(--soft); }
 #clock .zones { position: relative; display: block; overflow-x: auto; scrollbar-width: none; border-radius: 10px; } #clock .zrow { display: grid; grid-template-columns: 62px repeat(24, minmax(27px, 1fr)); } .zrow + .zrow { margin-top: 6px; } .zrow > span { position: sticky; left: 0; z-index: 2; background: var(--card); font-size: 14px; font-weight: 600; display: flex; align-items: center; }
 #clock .zrow button { min-height: 42px; padding: 0; text-align: center; font-size: 10px; font-weight: 400; line-height: 1.15; color: #1d1d1f; } #clock .zrow b { display: block; font-size: 15px; font-weight: 600; } .zrow .n { background: #7d95c9; color: #fff !important; } .zrow .e { background: #d5ecfa; } .zrow .d { background: #fff8dc; } .zrow button:nth-child(2) { border-radius: 9px 0 0 9px; } .zrow button:last-child { border-radius: 0 9px 9px 0; }
-.zmark { position: absolute; top: 0; bottom: 0; border: 2.5px solid var(--solid); border-radius: 8px; pointer-events: none; }
+.zmark { transition: left .15s ease-out; position: absolute; top: 0; bottom: 0; border: 2.5px solid var(--solid); border-radius: 8px; pointer-events: none; }
 #clock .zrow { min-width: max-content; }
 [data-theme=dark] #jump .line::before { background: rgb(235 235 245 / .28); } [data-theme=dark] .dot { border-color: color-mix(in srgb, var(--accent) 55%, #fff); background: var(--card); }
 /* Round 4 header: the day, the plan of the day and the slider stay in place together. */
@@ -80,8 +81,10 @@
 @media (max-width: 559px) { #panel { margin-top: -2px; } }
 [data-theme=dark] .chips button:not([aria-pressed=true]) { color: color-mix(in srgb, var(--accent) 45%, #fff); } [data-theme=dark] .grid button:not([aria-pressed=true]) { color: color-mix(in srgb, var(--from) 40%, #fff); } [data-theme=dark] .grid button:not([aria-pressed=true]) span { color: inherit !important; } [data-theme=dark] .grid button:not([aria-pressed=true]).split span:last-child { color: color-mix(in srgb, var(--to) 40%, #fff) !important; }
 /* Round 5 header: title as plain text on one line, then the four buttons. */
-#days { gap: 4px; align-items: center; } #daytitle { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 11px; font-size: 24px; line-height: 1.25; } #daytitle span:not(.code) { white-space: nowrap; } #daytitle > span + span::before { content: ""; display: inline-block; width: 2px; height: .8em; margin-right: 11px; vertical-align: -.06em; border-radius: 1px; background: color-mix(in srgb, var(--soft) 45%, transparent); }
-#daytitle .theme { font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--soft); }
+#days { gap: 4px; align-items: center; } #daytitle { display: block; flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
+/* Two lines on every day, so the header has one height: date and city, then the theme. --fit shrinks a line that is too long for its place. */
+#daytitle .dated { display: flex; align-items: center; height: 28px; font-size: calc(22px * var(--fit, 1)); } #daytitle .dated > span + span::before { content: ""; display: inline-block; width: 2px; height: .8em; margin: 0 10px; vertical-align: -.06em; border-radius: 1px; background: color-mix(in srgb, var(--soft) 45%, transparent); }
+#daytitle .theme { display: block; height: 21px; line-height: 21px; font-size: calc(16px * var(--fitb, 1)); font-weight: 600; letter-spacing: -.01em; color: var(--soft); }
 #days .round { flex: none; width: 40px; height: 40px; margin-left: 4px; background: var(--fill); display: grid; place-items: center; overflow: visible; } #days .round svg { width: 21px; height: 21px; fill: var(--ink); } #days .round[aria-expanded=true] { background: var(--ink); } #days .round[aria-expanded=true] svg { fill: var(--card); }
 #picker { right: var(--pad); left: auto; width: min(540px, calc(100% - 2 * var(--pad))); }
 .code { border-bottom: 2px dotted color-mix(in srgb, var(--soft) 60%, transparent); cursor: help; } #tip { position: fixed; z-index: 2000; padding: 6px 11px; border-radius: 10px; background: #1d1d1f; color: #fff; font-size: 14px; font-weight: 500; white-space: nowrap; box-shadow: 0 4px 16px rgb(0 0 0 / .35); pointer-events: none; } [data-theme=dark] #tip { background: #f5f5f7; color: #1d1d1f; }
@@ -93,12 +96,10 @@
 /* Map: name and minutes in one label, and routes that move the way you go */
 .pin.todo span { display: flex; align-items: center; gap: 7px; } .pin.todo em { font-style: normal; font-size: 12px; font-weight: 600; color: #0a4fa0; padding-left: 7px; border-left: 1.5px solid rgb(0 0 0 / .16); }
 @media (max-width: 559px) {
-  #daytitle { font-size: 20px; gap: 0 8px; } #daytitle > span + span::before { margin-right: 8px; } #daytitle .theme { font-size: 15px; } #daytitle .theme::before { display: none !important; }
+  #daytitle .dated { font-size: calc(20px * var(--fit, 1)); } #daytitle .dated > span + span::before { margin: 0 8px; } #daytitle .theme { font-size: calc(15px * var(--fitb, 1)); }
   #days #before, #days #after { width: 30px; } #days .round { width: 38px; height: 38px; margin-left: 2px; } #days { gap: 2px; }
   #toolbox { grid-template-columns: 1fr 1fr; } .plan .row .name { font-size: 19px; } .box2 { padding: 14px; } .plan .body { padding-left: 0; }
 }
-#daytitle { overflow: hidden; gap: 0; font-size: 22px; } #daytitle > span { position: relative; left: -20px; padding-left: 20px; } #daytitle > span + span::before { position: absolute; left: 9px; top: .22em; margin: 0; } #daytitle .theme { font-size: 16px; } #daytitle .theme::before { top: .2em !important; }
-@media (max-width: 559px) { #daytitle { font-size: 20px; } #daytitle .theme { font-size: 14px; line-height: 1.2; } }
 .pin.on { background: var(--solid); }
 .code, .fl .code { display: inline; font-size: inherit; color: inherit; }
 /* Round 6: one icon set, everything closed at first, times in one column. */
@@ -137,7 +138,6 @@
 @media (max-width: 559px) { #toolbox { grid-template-columns: 1fr 1fr; } #toolbox > button, #toolbox > #ridebtn { grid-column: auto; } #toolbox > #theme { grid-column: 1 / -1; } #money .sums { grid-template-columns: repeat(3, minmax(0, 1fr)); } #money .swap { gap: 8px; } }
 /* Without this, iOS reads two quick taps as a zoom and drops the second. */
 button, a, summary, [role=button], #card { touch-action: manipulation; }
-#daytitle > span.theme:not(.code) { white-space: normal; }
 /* The day as one table. Every row is one line: number or travel icon, time, event, length, arrow, links. fitRows() in app.js sets --when, --long and --name. */
 #content { --num: 28px; --when: 136px; --long: 60px; --name: 16px; --gap: 9px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -179,7 +179,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 @media (max-width: 559px) { .tiles .pict { height: 88px; margin: 0 -10px 8px !important; } }
 /* A logo or a name on its own color, for a place without a photo. */
 .ncard { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 100%; height: 100%; padding: 6px; background: var(--c); color: #2b2320; text-align: center; container: card / size; } .ncard.dark { color: #fff; } .ncard img { flex: 0 1 auto; min-height: 0; width: auto !important; height: auto !important; max-width: 86%; max-height: 82%; margin: 0 !important; object-fit: contain !important; border-radius: 0 !important; background: none !important; } .ncard:has(small) img { max-height: 68%; } .ncard b { font-size: 21px !important; line-height: 1.1 !important; } .ncard small { font-size: 12px; font-weight: 600; line-height: 1.2; }
-@container card (max-width: 100px) { .ncard small { display: none; } .ncard:has(small) img { max-height: 90%; } .ncard { padding: 3px; } .ncard b { font-size: 11px !important; letter-spacing: -.01em; } }
+@container card (max-width: 100px) { .ncard small { display: none; } .ncard:has(small) img { max-height: 90%; } .ncard { padding: 3px; } .ncard b { font-size: min(11px, 150cqw / var(--long, 8)) !important; letter-spacing: -.01em; } }
 .signlink { display: block; height: 150px; border-radius: 14px; overflow: hidden; } .leaflet-popup-content .signlink { display: block; height: 116px; padding: 0; margin: -4px -6px 8px; border-radius: 12px; }
 /* In the schedule: a calendar with a check mark and the day. */
 .sched { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 600; color: var(--plan); white-space: nowrap; } .sched .glyph { width: 17px; height: 17px; fill: var(--plan) !important; } :root { --plan: #1f7a3d; --other: #6a1fff; } [data-theme=dark] { --plan: #7ddb98; --other: #a97bff; }
@@ -203,7 +203,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .same { list-style: none; margin: 6px 0 0; padding: 0; max-height: 210px; overflow-y: auto; } .same button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; font-size: 14.5px; font-weight: 500; } .same li + li { border-top: .5px solid var(--line); } .same button:hover { color: var(--key); }
 .pin.todo.ends i { visibility: hidden; } .pin.todo.ends span { left: auto; right: 28px; bottom: auto; top: 50%; transform: translateY(-50%); background: var(--solid); color: #fff; }
 .slim .plan .row .time { font-size: 13px; } .slim .thead { padding: 0 10px; } #content.slim { --gap: 7px; } .slim .box2, .slim .plan .leg, .slim .plan .eat { padding-left: 10px; padding-right: 10px; }
-#jump.tight, #jump.tight .line { height: 40px; } .tiles .sched { margin: 1px 0 2px; }
+.tiles .sched { margin: 1px 0 2px; }
 #cleg .openfilters { height: 44px; box-shadow: none; background: none; justify-content: flex-start; font-size: 15px; color: var(--key); } #cmain small, #cmain .when { white-space: nowrap; }
 #cmain .time { font-size: 13px; white-space: nowrap; }
 .plan .body > .acts + .steps, .plan .body > .facts + .steps { margin-top: 10px; }
@@ -239,10 +239,11 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 
 /* A narrow bar, on a phone or in half of a small screen: the day and its arrows on one row, the buttons on the next, so the date is never cut off. */
 #bar { container: bar / inline-size; }
+@container bar (max-width: 700px) { #tobook b { display: none; } #tobook { padding: 0 10px; } #daytitle .dated { font-size: calc(19px * var(--fit, 1)); } #daytitle .theme { font-size: calc(15px * var(--fitb, 1)); } }
 @container bar (max-width: 500px) {
   #days { display: grid; grid-template-columns: auto 1fr 38px 38px 38px; gap: 6px; } #daytitle { grid-area: 1 / 1 / 2 / 4; } #days #before { grid-area: 1 / 4; width: 38px; } #days #after { grid-area: 1 / 5; width: 38px; }
   #days #tobook { grid-area: 2 / 1; height: 36px; margin: 0; } #days #tobook b { display: block; } #days .round { grid-row: 2; margin: 0; width: 36px; height: 36px; } #find { grid-column: 3; } #pick { grid-column: 4; } #tools { grid-column: 5; }
-  #picker, #toolbox, #finder { top: calc(100px + env(safe-area-inset-top)); } #picker { left: 12px; right: 12px; width: auto !important; max-height: calc(100dvh - 130px); }
+  #picker, #toolbox, #finder { top: calc(112px + env(safe-area-inset-top)); } #picker { left: 12px; right: 12px; width: auto !important; max-height: calc(100dvh - 130px); }
 }
 #booklist { padding-bottom: 24px; } .bookrow { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--card); border-radius: 14px; } .bookrow + .bookrow { margin-top: 8px; } .bookrow .tick { flex: 1; margin: 0; padding: 0; border: 0; } .bookrow .site { margin: 0; flex: none; } .bookrow.pick { box-shadow: 0 0 0 2.5px var(--key); }
 .bookall { display: flex; align-items: center; gap: 12px; width: 100%; margin: 14px 0; padding: 14px 16px; border-radius: 18px; background: var(--key-wash); } .bookall .glyph { width: 28px; height: 28px; fill: var(--key); } .bookall > span { flex: 1; } .bookall b, .bookall span span { display: block; } .bookall b { font-size: 18px; } .bookall span span { font-size: 14.5px; color: var(--soft); } .bookall:hover b { color: var(--key); }
@@ -253,3 +254,8 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .plan .grouphead { margin: 18px 0 0; font-size: 16px; line-height: 1.3; } .plan .groupnote { margin: 2px 0 0; font-size: 14px; line-height: 1.4; } .plan .groupnote + .tiles { margin-top: 10px !important; }
 .tiles.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .optional { display: inline-block; margin-left: 8px; padding: 1px 8px 2px; border-radius: 9px; background: color-mix(in srgb, var(--ink) 11%, transparent); color: var(--ink); font-size: 12px; font-style: normal; font-weight: 600; line-height: 1.4; vertical-align: 1px; }
+
+/* A chain: one entry, its shops near the plan below it. */
+.branches { list-style: none; margin: 12px 0 0; padding: 0; } .branches li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: .5px solid var(--line); } .branches li > span { flex: 1; min-width: 0; } .branches b, .branches li > span > span { display: block; } .branches b { font-size: 16px; font-weight: 600; } .branches li > span > span { font-size: 14.5px; line-height: 1.4; color: var(--soft); }
+/* The words that slide in must not cover the arrows. */
+#cprev, #cnext { position: relative; z-index: 1; }

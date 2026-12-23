@@ -779,6 +779,118 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "r": 1.33
     }
   ],
+  "isetan": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Isetan_Department_Store_Shinjuku_Store_%282019-05-01%29.jpg/500px-Isetan_Department_Store_Shinjuku_Store_%282019-05-01%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Isetan_Department_Store_Shinjuku_Store_(2019-05-01).jpg",
+      "by": "Lombroso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.33
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Shinjuku_Isetan_Department_Store.jpg/500px-Shinjuku_Isetan_Department_Store.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shinjuku_Isetan_Department_Store.jpg",
+      "by": "Unknown",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "r": 1.33
+    }
+  ],
+  "tnm": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Tokyo_National_Museum_%2852504311843%29.jpg/500px-Tokyo_National_Museum_%2852504311843%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Tokyo_National_Museum_(52504311843).jpg",
+      "by": "Dick Thomas Johnson",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.5
+    }
+  ],
+  "teamlab-planets": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Photos_at_teamlab_planets_tokyo.jpg/500px-Photos_at_teamlab_planets_tokyo.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Photos_at_teamlab_planets_tokyo.jpg",
+      "by": "Sasa0403",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.78
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Overhead_and_underfoot_%2848297984357%29.jpg/500px-Overhead_and_underfoot_%2848297984357%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Overhead_and_underfoot_(48297984357).jpg",
+      "by": "Big Ben in Japan",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "r": 1.6
+    }
+  ],
+  "hakone": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/A_view_of_Lake_Ashi_with_Peace_Torii_gate%2C_Hakone%2C_Japan1.jpg/500px-A_view_of_Lake_Ashi_with_Peace_Torii_gate%2C_Hakone%2C_Japan1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_view_of_Lake_Ashi_with_Peace_Torii_gate,_Hakone,_Japan1.jpg",
+      "by": "Joli Rumi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.78
+    }
+  ],
+  "kamakura": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Great_Buddha_of_Kamakura_%2819660381206%29.jpg/500px-Great_Buddha_of_Kamakura_%2819660381206%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Great_Buddha_of_Kamakura_(19660381206).jpg",
+      "by": "Yoshikazu TAKADA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.5
+    }
+  ],
+  "shimokitazawa": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Shimokitazawa_-_Shimokitazawa11002.jpg/500px-Shimokitazawa_-_Shimokitazawa11002.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shimokitazawa_-_Shimokitazawa11002.jpg",
+      "by": "lumoplank",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "r": 1.5
+    }
+  ],
+  "yanaka": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Yanaka_Ginza_%2852492088947%29.jpg/500px-Yanaka_Ginza_%2852492088947%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Yanaka_Ginza_(52492088947).jpg",
+      "by": "Dick Thomas Johnson from Tokyo, Japan",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.5
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Yanaka_Ginza_1.jpg/500px-Yanaka_Ginza_1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Yanaka_Ginza_1.jpg",
+      "by": "Christophe95",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.33
+    }
+  ],
+  "cup-noodles": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/CUPNOODLES_MUSEUM_Osaka_Ikeda.jpg/500px-CUPNOODLES_MUSEUM_Osaka_Ikeda.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:CUPNOODLES_MUSEUM_Osaka_Ikeda.jpg",
+      "by": "Tokumeigakarinoaoshima",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.33
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/240810_Cupnoodles_Museum_Osaka_Ikeda_Ikeda_Osaka_pref_Japan01s3.jpg/500px-240810_Cupnoodles_Museum_Osaka_Ikeda_Ikeda_Osaka_pref_Japan01s3.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:240810_Cupnoodles_Museum_Osaka_Ikeda_Ikeda_Osaka_pref_Japan01s3.jpg",
+      "by": "663highland",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.5
+    }
+  ],
   "zojoji": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Zojoji_Hondo_2010.jpg/500px-Zojoji_Hondo_2010.jpg",
