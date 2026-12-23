@@ -347,3 +347,15 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 @media (max-width: 559px) { #card { transition: opacity var(--quick), visibility var(--quick); } #mapwrap:has(.leaflet-popup) #card { opacity: 0; visibility: hidden; } }
 @media (min-width: 560px) { @container mapwrap (max-width: 640px) { #ridebtn { bottom: calc(var(--low) + 62px); } } }
 .leaflet-popup-content .hubfar { flex-wrap: nowrap; } .hubfar .gm { flex: none; }
+
+/* Chains: one card, every location inside it, city by city. */
+.chain { clear: both; margin-top: 12px; border-radius: 14px; background: var(--alt); overflow: clip; } .alt .chain, .alts .chain { margin-top: 8px; }
+.town + .town { border-top: .5px solid var(--line); } .town summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; cursor: pointer; list-style: none; } .town summary::-webkit-details-marker { display: none; }
+.town summary b { font-size: 15.5px; font-weight: 600; } .town summary span { flex: 1; font-size: 13.5px; color: var(--soft); } .town summary .chev { transition: transform var(--quick); } .town[open] summary .chev { transform: rotate(180deg); }
+.town .branches { margin: 0; padding: 0 12px 4px; } .town .branches li { align-items: flex-start; } .town .branches li > .links { flex: none; display: flex; gap: 4px; } .town .branches .sched { display: inline-flex; margin: 2px 0; } .town .branches li.now > span > b { color: var(--key); }
+.locs { color: var(--key); font-size: 13.5px; font-weight: 600; } .tiles li > button.locs { flex: none; display: grid; place-items: center; width: auto; height: 34px; min-height: 0; margin: 0 9px 9px; padding: 0 8px; border-radius: 10px; background: var(--key-wash); color: var(--key); font-size: 13.5px; font-weight: 600; text-align: center; }
+details.locs { margin-top: 8px; } details.locs > summary { display: inline-flex; align-items: center; min-height: 32px; cursor: pointer; }
+.chaintop { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: center; } .chaintop img { width: 84px; height: 72px; object-fit: cover; border-radius: 11px; display: block; } .chaintop .thumb { display: block; width: 84px; overflow: hidden; } .chaintop p { font-size: 15px; margin: 0; }
+/* An area to wander: a soft tint, no lines. */
+.tint path { fill: var(--c); stroke: var(--c); fill: oklch(from var(--c) .66 .19 h); stroke: oklch(from var(--c) .66 .19 h); opacity: .2; } .leaflet-tint-pane { mix-blend-mode: multiply; } /* Brighter than the city color, or it turns the streets gray. */
+:root[data-theme=dark] .tint path { fill: var(--c); stroke: var(--c); opacity: .3; } :root[data-theme=dark] .leaflet-tint-pane { mix-blend-mode: normal; }

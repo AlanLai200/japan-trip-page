@@ -2541,16 +2541,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "r": 1.33
     }
   ],
-  "sumo-osaka": [
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Night_of_Tsutenkaku_%26_Shinsekai_Osaka_2026-11.jpg/500px-Night_of_Tsutenkaku_%26_Shinsekai_Osaka_2026-11.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Night_of_Tsutenkaku_%26_Shinsekai_Osaka_2026-11.jpg",
-      "by": "Mr.ちゅらさん",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "r": 1.33
-    }
-  ],
   "donki": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Shibuyamegadonkihonten.jpg/500px-Shibuyamegadonkihonten.jpg",

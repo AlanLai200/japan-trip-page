@@ -3,7 +3,7 @@
 //
 // order: position in the trip. color: the color of this stay. hero: the place whose photo tops the day.
 // route: replaces the city names of a day. cell: replaces the city name in the calendar. sun: [{ name, at, zone }] replaces the city for sunrise and sunset.
-// focus: false keeps the map on the whole day. Without it, a day with a long trip zooms in to the part around its hero place.
+// focus: false keeps the map on the whole day. Without it, a day with a long trip zooms in to the part around its hero place. focus: 3 zooms in to its first three stops.
 // alert: one line shown at the top of a day. travel: [from, to] city ids on a day with two cities. A day can use places from any city.
 // places: every spot once, with its real position [latitude, longitude]. "ja" is the name in Japanese.
 //   about: one short line. story: the longer description.
@@ -123,9 +123,9 @@
       story: "The basement is a whole floor of bento, sushi, sweets and pastries. Ready-made food is often marked down near closing time." },
     "takashimaya": { name: "Takashimaya Kyoto", ja: "京都髙島屋", area: "Downtown", at: [35.00307, 135.76843], hours: "10:30 AM to 8:00 PM", site: "https://www.takashimaya.co.jp/kyoto/", about: "Department store with a big basement food floor.",
       story: "A department store at Shijo Kawaramachi with a big basement food floor. Nintendo Kyoto is in the same complex." },
-    "pokemon": { name: "Pokémon Center Kyoto", ja: "ポケモンセンターキョウト", area: "Downtown", at: [35.00337, 135.75837], hours: "10:00 AM to 8:00 PM", about: "In SUINA Muromachi, 2nd floor.",
+    "pokemon": { name: "Pokémon Center Kyoto", ja: "ポケモンセンターキョウト", area: "Downtown", at: [35.00337, 135.75837], hours: "10:00 AM to 8:00 PM", about: "Kyoto-only goods, in SUINA Muromachi, 2nd floor.",
       story: "Official Pokémon store with Kyoto-only goods. In SUINA Muromachi, 2nd floor. 10:00 AM to 8:00 PM." },
-    "nintendo": { name: "Nintendo Kyoto", area: "Downtown", at: [35.00341, 135.76804], hours: "10:00 AM to 8:00 PM", about: "At Takashimaya.",
+    "nintendo": { name: "Nintendo Kyoto", area: "Downtown", at: [35.00341, 135.76804], hours: "10:00 AM to 8:00 PM", about: "At Takashimaya, 7th floor.",
       story: "Nintendo's own store, with Mario, Zelda, Animal Crossing and Splatoon goods, and games to try. At Takashimaya. 10:00 AM to 8:00 PM." },
     "mugi-kyoto": { name: "Mugiwara Store Kyoto", ja: "麦わらストア MINI 京都", area: "Downtown", at: [35.00531, 135.76901], find: "one piece straw hat luffy kiddy land", card: { color: "#a8431f", text: "Mugiwara Store", sub: "Kyoto" }, hours: "11:00 AM to 9:00 PM", about: "Small One Piece store in Kiddy Land, 1st floor.", site: "https://www.mugiwara-store.com/store/626/" },
     "teramachi": { name: "Teramachi Arcade", ja: "寺町通", area: "Downtown", at: [35.00616, 135.76694], about: "Covered shopping street.",
@@ -256,8 +256,12 @@
           next: { mode: "train", min: "40 min", leave: "8:45 AM", how: "Keihan from Fushimi-Inari to Gion-Shijo, 9 min on the train, then walk west", walk: "Not walkable, 1 hour" } },
         { time: "9:25 AM", place: "shijo", title: "Check Out of Shijo Hotel", where: "Shijo", short: "Shijo", photos: [], detail: "Breakfast, then pack and take the bags.",
           next: { mode: "train", min: "1 h 10 min", leave: "10:15 AM", how: "Hankyu from Karasuma to Osaka-Umeda, 40 to 45 min, then the Midosuji subway to Namba" } },
-        { time: "11:30 AM", place: "namba", title: "Lunch & Rest in Namba", where: "Namba", short: "Namba", photos: [],
-          steps: [["11:30 AM", "11:45 AM", "Drop Bags", "Leave them at the hotel"], ["11:45 AM", "3:00 PM", "Lunch in Namba", "Plenty of places within a few minutes"], ["3:00 PM", "6:25 PM", "Check In & Rest", "Before the evening out"]],
+        { time: "11:30 AM", place: "namba", title: "Lunch in Namba", kind: "eat", where: "Namba", short: "Namba", photos: [],
+          steps: [["11:30 AM", "11:45 AM", "Drop Bags", "Leave them at the hotel"], ["11:45 AM", "1:15 PM", "Lunch in Namba", "Plenty of places within a few minutes"]],
+          next: { mode: "walk", min: "11 min", leave: "1:15 PM", way: "Namba \u2192 Shinsaibashi", how: "North over the Dotonbori canal", walk: "Walkable" } },
+        { time: "1:30 PM", place: "shinsaibashi", title: "Head Massage in Shinsaibashi", kind: "do", where: "Shinsaibashi", short: "Massage", story: "", detail: "For two people.",
+          next: { mode: "walk", min: "11 min", leave: "2:45 PM", way: "Shinsaibashi \u2192 Namba", how: "Back south over the canal", walk: "Walkable" } },
+        { time: "3:00 PM", end: "6:25 PM", place: "namba", title: "Check In & Rest in Namba", where: "Namba", short: "Hotel", photos: [], detail: "Before the evening out.",
           next: { mode: "walk", min: "5 min", how: "North to the canal", walk: "Walkable" } },
         { time: "6:30 PM", place: "dotonbori", out: "hozenji", title: "Dotonbori & Hozenji Alley", kind: "eat", where: "Namba", short: "Dotonbori", photos: [], story: "",
           steps: [["6:30 PM", "7:55 PM", "Dotonbori", "Canal, giant signs and street food", "dotonbori", { min: "3 min", how: "One block south, behind the neon" }], ["8:00 PM", "9:15 PM", "Hozenji Alley", "Quiet stone lane with small bars and a moss-covered statue", "hozenji"]],

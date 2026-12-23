@@ -9,6 +9,12 @@
   const HOME = { key: "trip" };
   // Places are shared, so a travel day can use stops from two cities.
   const places = Object.assign({}, ...cities.map((c) => c.places));
+  // A chain is one card with one photo. Its locations stay places of their own, all with the photo of the chain.
+  const CHAINS = window.TRIP_CHAINS || {}, chainOf = {};
+  Object.entries(CHAINS).forEach(([key, c]) => Object.keys(c.places).forEach((id) => {
+    const p = places[id]; chainOf[id] = key; delete p.photo; p.photos = c.photo ? [c.photo] : []; if (c.card) p.card = c.card; c.about ||= p.about;
+    p.find = [p.find, c.name, (cities.find((x) => x.places[id]) || {}).name, ...(p.branches || []).flatMap((b) => [b[0], b[4]])].filter(Boolean).join(" ");
+  }));
   const owner = {};
   cities.forEach((c) => Object.keys(c.places).forEach((id) => { owner[id] ??= c; }));
   cities.forEach((c) => c.lists.forEach((l) => { l.areas ??= c.lists[0].areas; }));
@@ -110,7 +116,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 76); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 77); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -190,9 +196,27 @@
   const listOf = (town, food) => listPages.find((p) => p.city.name === town && !!p.view.food === !!food);
   // A chain is one entry with its shops near the plan, so it is in the area of each of them.
   const shopsOf = (id) => (place(id).branches || []).map(([name, at, hours, near, area]) => ({ name, at, hours: hours || place(id).hours, near, area: area || place(id).area }));
-  const actsOf = {};
+  const actsOf = {}, mergedOf = {};
+  // The entries of a page: a chain is one, with its locations in this city as its parts.
+  function acts(p) {
+    if (mergedOf[p.key]) return mergedOf[p.key];
+    const out = [], groups = new Map();
+    rawActs(p).forEach((it) => { const c = chainOf[it.place]; if (!c) return out.push(it); if (groups.has(c)) return groups.get(c).push(it); groups.set(c, [it]); out.push({ chain: c }); });
+    return (mergedOf[p.key] = out.map((it) => (it.chain ? joined(it.chain, groups.get(it.chain)) : it)));
+  }
+  // The location that is a must do, or in the schedule, stands for its chain.
+  function joined(chain, all) {
+    const parts = [...all].sort((a, b) => b.top - a.top || !!b.days.length - !!a.days.length), many = (k) => [...new Set(parts.flatMap((x) => x[k]))], days = [];
+    parts.forEach((x) => x.days.forEach((d) => days.some((y) => y.p === d.p) || days.push({ ...d, id: x.place })));
+    return { ...parts[0], chain, parts, areas: many("areas"), types: many("types"), top: parts.some((x) => x.top), days: days.sort((a, b) => pages.indexOf(a.p) - pages.indexOf(b.p)), text: "", near: [] };
+  }
+  const holds = (it, id) => it.place === id || !!it.parts?.some((x) => x.place === id), nameOf = (it) => (it.chain ? CHAINS[it.chain].name : place(it.place).name);
+  // Every location of a chain, city by city, from the Activities and the Food pages.
+  const TOWNS = [...new Set(cities.map((c) => c.name))];
+  const sitesOf = (c) => TOWNS.map((town) => [town, listPages.filter((p) => p.city.name === town).flatMap((p) => rawActs(p).filter((it) => chainOf[it.place] === c)).flatMap((it) => { const q = place(it.place), shops = shopsOf(it.place);
+    return shops.length ? shops.map((b) => ({ ...b, id: it.place, near: b.near ? [b.near] : [], href: branchSpot(it.place, b), site: q.site })) : [{ id: it.place, name: CHAINS[c].places[it.place] || q.name, area: q.area, at: q.at, hours: q.hours, note: it.text || q.about, near: it.near || [], href: spot(it.place), site: q.site, top: it.top, days: it.days }]; })]).filter(([, list]) => list.length);
   // p: an Activities or a Food page. A place is on one of the two, never on both.
-  function acts({ key, city: { name: town }, view: { items: more, food } }) {
+  function rawActs({ key, city: { name: town }, view: { items: more, food } }) {
     if (actsOf[key]) return actsOf[key];
     const all = new Map(), add = (id, must, p, i) => {
       if (owner[id].name !== town || !isThing(id) || place(id).errand || !!place(id).food !== !!food) return;
@@ -211,9 +235,10 @@
   }
   // The filters of an Activities page. They combine, drive the list and the map, and ride in the address.
   const STATUS = [["must", "Must do"], ["planned", "In the schedule"], ["open", "Not planned"]], SORTS = [["", "Must do first"], ["area", "Area"], ["day", "Day"], ["name", "Name"]];
-  const passes = (it, f) => (!f.area || it.areas.some((a) => slug(a) === f.area)) && (!f.type || it.types.some((t) => slug(t) === f.type)) && (!f.series || it.series === f.series) && (!f.status || (f.status === "must" ? it.top : (f.status === "planned") === !!it.days.length));
+  const passes = (it, f) => (it.parts ? it.parts.some((x) => passes(x, f)) : fitsAll(it, f));
+  const fitsAll = (it, f) => (!f.area || it.areas.some((a) => slug(a) === f.area)) && (!f.type || it.types.some((t) => slug(t) === f.type)) && (!f.series || it.series === f.series) && (!f.status || (f.status === "must" ? it.top : (f.status === "planned") === !!it.days.length));
   const areaRank = (it) => view.areas.indexOf(it.area), dayRank = (it) => (it.days[0] ? pages.indexOf(it.days[0].p) * 100 + it.days[0].i : 1e6);
-  const byName = (a, b) => place(a.place).name.localeCompare(place(b.place).name);
+  const byName = (a, b) => nameOf(a).localeCompare(nameOf(b));
   const ORDER = { "": (a, b) => b.top - a.top || !!b.days.length - !!a.days.length || areaRank(a) - areaRank(b) || byName(a, b), area: (a, b) => areaRank(a) - areaRank(b) || b.top - a.top || byName(a, b), day: (a, b) => dayRank(a) - dayRank(b) || b.top - a.top || byName(a, b), name: byName };
   let listed = ["", []];
   function items() {
@@ -252,15 +277,18 @@
   // Where the walk to a place of a stop starts: the first place of its group, or the stop itself.
   function baseOf(s, id) { let k = (s.todo || []).findIndex((t) => t[0] === id); if (k < 0 || !s.groups) return s.place; return s.groups.find(([, n]) => (k -= n) < 0)?.[3] || s.place; }
   // Every place of an area, to do and to eat.
-  const inArea = (town, a) => [listOf(town), listOf(town, true)].filter(Boolean).flatMap((p) => acts(p)).filter((it) => it.areas.includes(a));
+  const inArea = (town, a) => [listOf(town), listOf(town, true)].filter(Boolean).flatMap((p) => acts(p)).filter((it) => it.areas.includes(a)).map((it) => (it.chain ? joined(it.chain, it.parts.filter((x) => x.areas.includes(a))) : it));
+  const seenIn = (seen, it) => (it.parts || [it]).some((x) => seen.has(x.place));
   // How many places the area of a stop has besides the ones shown.
-  const moreIn = (s, list) => { const seen = new Set([s.place, ...trailOf(s).map((x) => x.id), ...list.map((t) => t.id)]); return inArea(owner[s.place].name, place(s.place).area).filter((it) => !seen.has(it.place)).length; };
+  const moreIn = (s, list) => { const seen = new Set([s.place, ...trailOf(s).map((x) => x.id), ...list.map((t) => t.id)]); return inArea(owner[s.place].name, place(s.place).area).filter((it) => !seenIn(seen, it)).length; };
   // The places of a stop with a dot of their own on the map: its steps, or without steps the places on its cards. Anything else shows only when it is chosen.
   function parts(s) {
     if (!s) return []; const seen = new Set(), steps = stepsOf(s).filter((x) => x.own).map((x) => ({ id: x.id, text: x.note }));
-    if (steps.length) return steps.filter((x) => !seen.has(x.id) && seen.add(x.id));
+    if (steps.length) return [...steps, ...(s.free ? six(s) : [])].filter((x) => !seen.has(x.id) && seen.add(x.id));
     return six(s).filter((x) => areaStop(s) || meters(x.id, s.place) > 25);
   }
+  // An area to wander: its places come in any order, so it has no lines, only a soft tint, dots and names.
+  const loose = (s) => { if (!s) return false; if (s.free) return true; if (trailOf(s).length) return false; return parts(s).reduce((g, t) => (g.some((x) => meters(x, t.id) < 25) ? g : [...g, t.id]), []).length >= 3; };
   const textOf = (s, id) => [...lettered(s), ...parts(s), ...(s.extra || []).map(([x, , text]) => ({ id: x, text }))].find((x) => x.id === id)?.text || place(id).about;
   const core = (s) => parts(s).filter((x) => !x.more || meters(x.id, s.place) < 700); // A place farther off does not widen the view.
   const spot = (id) => `https://www.google.com/maps/search/?api=1&query=${place(id).at.join(",")}`;
@@ -296,14 +324,15 @@
     return !list.length ? signLink(id) : `<div class="strip"><div class="reel">${list.map((f, i) => `<button type="button" data-set="${n}" data-n="${i}" aria-label="Enlarge photo ${i + 1} of ${list.length}, ${esc(place(id).name)}">${pic(f)}</button>`).join("")}</div>${list.length < 2 ? "" : `<button type="button" class="turn" data-turn="-1" aria-label="Previous photo" disabled>&#8249;</button><button type="button" class="turn" data-turn="1" aria-label="Next photo">&#8250;</button><span class="at">1 / ${list.length}</span>`}</div>`;
   }
   // what: the line on what we do there.
-  const popup = (id, what) => `${strip(id)}<div class="ptitle"><b>${esc(place(id).name)}</b>${maps(id)}</div>${flagOf(id)}${hoursOf(id)}${what ? `<p>${esc(what)}</p>` : ""}${fromHub(id) ? `<p class="hubfar">${walkLine(id)} ${dirs(hubRoute(id), place(id).name)}</p>` : ""}${what === place(id).about ? "" : `<p class="long">${esc(place(id).about)}</p>`}${site(place(id).site, place(id).name)}`;
+  const popup = (id, what, b) => b && place(id).branches ? `${strip(id)}<div class="ptitle"><b>${esc(place(id).name)}, ${esc(b.name)}</b><a class="gm" href="${esc(b.href)}" target="_blank" rel="noopener" title="Open in Google Maps" aria-label="Open ${esc(place(id).name)} ${esc(b.name)} in Google Maps">${window.TRIP_KINDS.svg("place")}</a></div>${b.hours ? `<span class="hours">${window.TRIP_KINDS.svg("schedule")}<span>Open ${esc(b.hours)}</span></span>` : ""}${site(place(id).site, place(id).name)}` : `${strip(id)}<div class="ptitle"><b>${esc(place(id).name)}</b>${maps(id)}</div>${flagOf(id)}${hoursOf(id)}${what ? `<p>${esc(what)}</p>` : ""}${fromHub(id) ? `<p class="hubfar">${walkLine(id)} ${dirs(hubRoute(id), place(id).name)}</p>` : ""}${what === place(id).about ? "" : `<p class="long">${esc(place(id).about)}</p>`}${site(place(id).site, place(id).name)}`;
   const walkLine = (id, base) => { const f = fromHub(id, view, base); return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS.walk}"/></svg><span><b>${f.min} min</b> from ${esc(view.hub ? view.hub.name : place(base).name)}, ${f.far}</span>`; };
   const hubRoute = (id) => "https://www.google.com/maps/dir/?api=1&" + new URLSearchParams({ origin: view.hub.at.join(","), destination: place(id).at.join(","), travelmode: "walking" });
   // Phone: space at the bottom of the map taken by the stop card and the Plan/Map switch.
   const covered = () => $("mapwrap").clientHeight - $("card").offsetTop;
-  function openPopup(id, what, autoPan = true) {
+  // b: one location of a chain, when it is not the place itself.
+  function openPopup(id, what, autoPan = true, b) {
     const small = phone.matches;
-    L.popup({ autoPan, offset: [0, -8], minWidth: 240, maxWidth: 240, autoPanPaddingTopLeft: [12, small ? 92 : 98], autoPanPaddingBottomRight: [12, small ? covered() + 10 : 72] }).setLatLng(spotAt(id)).setContent(popup(id, what)).openOn(map);
+    L.popup({ autoPan, offset: [0, -8], minWidth: 240, maxWidth: 240, autoPanPaddingTopLeft: [12, small ? 92 : 98], autoPanPaddingBottomRight: [12, small ? covered() + 10 : 72] }).setLatLng(b?.at || spotAt(id)).setContent(popup(id, what, b)).openOn(map);
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-turn]"), reel = b?.closest(".strip").querySelector(".reel");
@@ -322,7 +351,7 @@
 
   // The part of a day with a long trip that matters most: the stops around its hero place.
   function focusOf(v) {
-    if (!v?.stops || v.focus === false) return null;
+    if (!v?.stops || v.focus === false) return null; if (v.focus) return v.stops.slice(0, v.focus);
     const far = (a, b) => map.distance(spotAt(a), spotAt(b)), all = v.stops.map((s) => s.place), size = (list) => Math.max(0, ...list.flatMap((a) => list.map((b) => far(a, b))));
     const whole = size([...hotels(v), ...all]), groups = [[v.stops[0]]];
     v.stops.slice(1).forEach((s, i) => (far(all[i], s.place) > whole / 4 ? groups.push([s]) : groups.at(-1).push(s)));
@@ -349,6 +378,7 @@
   // The steps of a stop that have a place, in order, and the way to step n from the one before it.
   const trailOf = (s) => stepsOf(s).filter((x) => x.own);
   const stepWay = (s, n) => { const t = trailOf(s); return !t[n] || !n ? null : pathOf(t[n - 1].id, t[n].id) || (t[n].back ? wayBack(s, t[n].k) : null); };
+  map.createPane("tint").style.zIndex = 350; map.getPane("tint").style.pointerEvents = "none"; // Above the streets, below every line and pin.
   const routes = window.TRIP_ROUTES || {}, sideLine = L.layerGroup(), pickLine = L.layerGroup().addTo(map);
   let stopPins = [], legs = [], startLeg = null, stepAt = null, stations = []; // stepAt: the chosen step inside the chosen stop.
   // Stop i of the day. -1 is the hotel in the morning: it has no row and no number, only its way to the first stop.
@@ -429,14 +459,14 @@
     // A dot for each place of a stop, all in one color. "onpin": the place under the number has only its name.
     const dot = (group, i) => {
       const [t] = group, name = label(t.id), s = list[i];
-      const m = L.marker(spotAt(t.id), { riseOnHover: true, title: "", alt: place(t.id).name, zIndexOffset: 600, icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="pin todo ${!areaStop(s) && meters(t.id, s.place) < DOT ? "onpin" : ""}"><i></i><span><b>${esc(name)}${group.length > 1 ? ` +${group.length - 1}` : ""}</b></span></div>` }) })
+      const m = L.marker(spotAt(t.id), { riseOnHover: true, title: "", alt: place(t.id).name, zIndexOffset: 600, icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="pin todo ${!areaStop(s) && meters(t.id, s.place) < DOT ? "onpin" : ""}"><i></i><span><b>${esc(name)}${group.length > 1 && !trailOf(s).some((x) => x.id === t.id) ? ` +${group.length - 1}` : ""}</b></span></div>` }) })
         .on("click", () => (group.length > 1 ? listPopup(group.map((x) => x.id), i) : (openPopup(t.id, t.text), mark(t.id, true)))).addTo(pins), el = m.getElement();
       el.style.setProperty("--accent", owner[s.place].color); el.setAttribute("aria-label", group.map((x) => place(x.id).name).join(", ")); el.dataset.places = group.map((x) => x.id).join(" "); el.firstChild.dataset.of = i;
     };
     const shared = (all) => all.reduce((g, t) => { const same = g.find((x) => meters(x[0].id, t.id) < DOT); if (same) same.push(t); else g.push([t]); return g; }, []);
     list.forEach((s, i) => shared(parts(s)).forEach((g) => dot(g, i)));
     // The path inside a stop, from step to step. "free": its places can come in any order, so it has none.
-    list.forEach((s, i) => { if (!s.free) trailOf(s).forEach((x, n) => { const p = !x.back && stepWay(s, n); if (p) trace(p, owner[s.place].color, "walk", sideLine, 6, `in${i}`); }); });
+    list.forEach((s, i) => { if (!loose(s)) trailOf(s).forEach((x, n) => { const p = !x.back && stepWay(s, n); if (p) trace(p, owner[s.place].color, "walk", sideLine, 6, `in${i}`); }); });
     paintPins();
     if (move) camNow();
     respread(); zoomButtons();
@@ -449,13 +479,16 @@
   }
   // With a stop chosen, the way there and the way on stand out and the others fade. An arrowhead on a train or bus line says which is which; dots on foot stay plain.
   let onWay = null; // The way being shown on its own.
-  const shownWay = (way) => way === undefined || (typeof way === "string" ? way === `in${selected}` && at === "part" && onWay === null : onWay !== null ? way === onWay : selected === null || at === "whole" || way === selected - 1 || way === selected);
+  // An area without a set order has no lines at all. While the traveler rides in or out, the way still shows.
+  const calm = () => isDay() && at === "part" && onWay === null && selected !== null && loose(items()[selected]);
+  const shownWay = (way) => calm() ? stepAt === null && typeof way === "number" && $("map").classList.contains("moving") && (way === selected - 1 || way === selected) : way === undefined || (typeof way === "string" ? way === `in${selected}` && at === "part" && onWay === null : onWay !== null ? way === onWay : selected === null || at === "whole" || way === selected - 1 || way === selected);
   // The whole day is only numbers and routes. Names of places, stations and minutes wait for a chosen stop or way.
   const closeUp = () => isDay() && (onWay !== null || (selected !== null && at === "part"));
   function aimWays() {
-    traced.forEach(({ way, all }) => all.forEach((l) => l.getElement()?.classList.toggle(typeof way === "string" ? "gone" : "dim", !shownWay(way))));
+    const none = calm(); // Faded elsewhere, gone altogether in an area without a set order.
+    traced.forEach(({ way, all }) => { const off = !shownWay(way), side = none || typeof way === "string"; all.forEach((l) => { const c = l.getElement()?.classList; c?.toggle("gone", off && side); c?.toggle("dim", off && !side); }); });
     heads.forEach((h) => h.remove()); heads = [];
-    if (!isDay() || selected === null || at === "whole" || $("map").classList.contains("moving")) return;
+    if (!isDay() || selected === null || at === "whole" || calm() || $("map").classList.contains("moving")) return;
     const size = map.getSize();
     (onWay !== null ? [[onWay, false]] : [[selected - 1, true], [selected, false]]).forEach(([i, coming]) => {
       const l = legAt(i); if (!l) return;
@@ -469,13 +502,28 @@
       heads.push(L.marker(map.containerPointToLatLng(p), { interactive: false, keyboard: false, zIndexOffset: 250, icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<svg class="head2" viewBox="0 0 24 24" style="--turn:${turn}deg;--c:${coming ? l.segs.at(-1).color : l.segs[0].color}" aria-hidden="true"><path d="M5 3.500 21 12 5 20.500 9 12z"/></svg>` }) }).addTo(map));
     });
   }
+  // The soft tint under such an area: the outline of its places, made wide and blurred, in the color of the city.
+  let haze = null, hazeOf = "";
+  function drawTint() {
+    const s = calm() ? items()[selected] : null, k = s ? `${page.key}/${selected}` : ""; if (k === hazeOf) return;
+    haze?.remove(); haze = null; hazeOf = k;
+    transit?.show(!s); $("legend").hidden = !!s || !$("legend").innerHTML; under(); // No train lines either, so no legend.
+    if (!s) return;
+    const Z = 16, all = [homeOf(s), ...core(s).map((t) => spotAt(t.id))].map((p) => map.project(p, Z)), box = L.bounds(all), pad = Math.max(70, Math.min(230, box.getSize().distanceTo([0, 0]) * .2));
+    // The convex outline, by Andrew's monotone chain.
+    const list = [...all].sort((a, b) => a.x - b.x || a.y - b.y), side = (pts) => { const h = []; pts.forEach((p) => { while (h.length > 1 && (h.at(-1).x - h.at(-2).x) * (p.y - h.at(-2).y) - (h.at(-1).y - h.at(-2).y) * (p.x - h.at(-2).x) <= 0) h.pop(); h.push(p); }); return h.slice(0, -1); };
+    const hull = [...side(list), ...side([...list].reverse())], m = pad * 2.6, a = box.min.subtract([m, m]), b = box.max.add([m, m]), size = b.subtract(a);
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("viewBox", `0 0 ${size.x} ${size.y}`); svg.setAttribute("class", "tint"); svg.setAttribute("aria-hidden", "true"); svg.style.setProperty("--c", owner[s.place].color);
+    svg.innerHTML = `<defs><filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="${size.x}" height="${size.y}"><feGaussianBlur stdDeviation="${pad * .42}"/></filter></defs><path filter="url(#soft)" stroke-width="${pad * 1.7}" stroke-linejoin="round" d="M${hull.map((p) => `${(p.x - a.x).toFixed(1)} ${(p.y - a.y).toFixed(1)}`).join("L")}Z"/>`;
+    haze = L.svgOverlay(svg, [map.unproject(a, Z), map.unproject(b, Z)], { pane: "tint", interactive: false }).addTo(map);
+  }
   // Only the places of one stop are on the map, never those of the stop before.
   const ownPins = (i) => document.querySelectorAll("#map .pin.todo[data-of]").forEach((e) => e.classList.toggle("gone", +e.dataset.of !== i));
   // Options show only at their own stop, close in. Far out, pins that would cover each other become one, such as "2, 3".
   const HOUSE = `<svg class="house" viewBox="0 0 24 24" role="img" aria-label="Hotel"><path d="M12 3 2.500 11.500h2.700V20a1 1 0 0 0 1 1H10v-6h4v6h3.800a1 1 0 0 0 1-1v-8.500h2.700z"/></svg>`;
   function tidy() {
     const open = isDay() && selected !== null && at === "part" && parts(items()[selected]).length > 0 && map.getZoom() >= 13;
-    ownPins(open ? selected : -1);
+    ownPins(open ? selected : -1); drawTint();
     $("map").classList.toggle("opts", open); $("map").classList.toggle("far", map.getZoom() < 13);
     sideLine.addTo(map);
     const groups = [];
@@ -566,7 +614,7 @@
     if (view && !isDay()) return;
     pickLine.clearLayers(); traced = traced.filter((t) => t.layer !== pickLine);
     if (id) {
-      stepAt = null; const s = items()[selected], way = s && pathTo(s, id); if (way) trace(way, KEY, "walk", pickLine, 6);
+      stepAt = null; const s = items()[selected], way = s && !loose(s) && pathTo(s, id); if (way) trace(way, KEY, "walk", pickLine, 6);
       // A place that has no dot, such as an alternative, gets an open ring as long as it is chosen.
       if (![...document.querySelectorAll("#map [data-places]")].some((e) => !e.firstChild.classList.contains("gone") && e.dataset.places.split(" ").includes(id))) L.marker(spotAt(id), { interactive: false, keyboard: false, zIndexOffset: 900, icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="pin todo alt"><i></i></div>` }) }).addTo(pickLine);
     }
@@ -585,7 +633,7 @@
     const b = e.target.closest("[data-same]"); if (!b) return;
     const id = b.dataset.same;
     if (isDay()) { openPopup(id, textOf(items()[+b.dataset.stop], id)); mark(id, true); }
-    else { select(items().findIndex((it) => it.place === id), "pin"); openPopup(id, place(id).about); }
+    else { select(items().findIndex((it) => holds(it, id)), "pin"); openPopup(id, place(id).about); }
   });
 
   // ---------- the map of an Activities page ----------
@@ -597,29 +645,31 @@
     const mid = (k) => list.map((it) => spotAt(it.place)[k]).sort((a, b) => a - b)[list.length >> 1], near = list.filter((it) => map.distance(spotAt(it.place), [mid(0), mid(1)]) < 8000);
     return near.length > list.length / 3 ? near : list;
   }
+  // Where an entry is on the map. A chain has a pin for each of its locations in this city, only in the chosen area.
+  const pointsOf = (it) => { const all = it.chain && (sitesOf(it.chain).find(([t]) => t === page.city.name)?.[1] || []).filter((b) => !filter.area || slug(b.area) === filter.area); return all?.length ? all : [{ id: it.place, at: spotAt(it.place) }]; };
+  const near15 = (pts) => { const close = pts.filter((p) => map.distance(p, city.at) < 15000); return close.length ? close : pts; }; // Yokohama would shrink the city.
   function drawActs(move) {
     const list = items(), sel = list[selected];
     clustered = ""; at = "part";
-    if (move) { map.invalidateSize(false); setCam(list.length ? fit(sel ? [spotAt(sel.place), ...shopsOf(sel.place).map((b) => b.at)] : dense(list).map((it) => spotAt(it.place)), 16) : { c: point(city.at), z: 12 }); }
+    if (move) { map.invalidateSize(false); setCam(list.length ? fit(sel ? near15(pointsOf(sel).map((x) => x.at)) : dense(list).map((it) => spotAt(it.place)), 16) : { c: point(city.at), z: 12 }); }
     respread(); zoomButtons();
   }
   function drawClusters() {
     const list = items(), z = map.getZoom(), k = `${page.key}${query()}|${selected}|${z}`; if (k === clustered) return;
     clustered = k; pins.clearLayers(); $("map").classList.remove("opts", "far");
     const groups = [];
-    // The other shops of the chosen chain.
-    if (list[selected]) shopsOf(list[selected].place).filter((b) => map.distance(b.at, spotAt(list[selected].place)) > 25).forEach((b) => pin(b.at, `${KINDS.place(list[selected].place).icon}<span>${esc(b.name)}</span>`, "act on show", b.name, 950).addTo(pins));
-    list.forEach((it, i) => { const q = map.project(spotAt(it.place), z), g = i !== selected && groups.find((x) => !x.all.includes(selected) && x.q.distanceTo(q) < 44); if (g) { g.all.push(i); } else groups.push({ q, all: [i] }); });
-    const names = [];
+    const dots = list.flatMap((it, i) => pointsOf(it).map((b) => ({ ...b, i })));
+    dots.forEach((d) => { const q = map.project(d.at, z), g = d.i !== selected && groups.find((x) => !x.all.some((y) => y.i === selected) && x.q.distanceTo(q) < 44); if (g) g.all.push(d); else groups.push({ q, all: [d] }); });
+    const names = [], open = (d) => { select(d.i, "pin"); openPopup(d.id, d.href && place(d.id).branches ? "" : place(d.id).about, true, d); };
     groups.forEach(({ all }) => {
-      const on = all.includes(selected);
+      const on = all.some((d) => d.i === selected);
       if (all.length === 1) {
-        const it = list[all[0]], p = place(it.place), m = pin(spotAt(it.place), `${KINDS.place(it.place).icon}<span>${esc(label(it.place))}</span>`, `act ${on ? "on" : ""}`, "", on ? 1000 : 100).addTo(pins);
-        m.on("click", () => { select(all[0], "pin"); openPopup(it.place, p.about); }); names.push([on, m.getElement().querySelector("span")]); return;
+        const [d] = all, it = list[d.i], m = pin(d.at, `${KINDS.place(d.id).icon}<span>${esc(it.chain && (on || place(d.id).branches) ? d.name : label(d.id))}</span>`, `act ${on ? "on" : ""}`, "", on ? 1000 : 100).addTo(pins);
+        m.on("click", () => (d.i === selected ? openPopup(d.id, place(d.id).about, true, d) : open(d))); names.push([on, m.getElement().querySelector("span")]); return;
       }
-      const spots = all.map((i) => spotAt(list[i].place)), b = L.latLngBounds(spots);
-      pin(b.getCenter(), String(all.length), `clus ${on ? "on" : ""} ${all.length > 9 ? "big" : ""}`, `${all.length} places`, on ? 900 : 200).addTo(pins).on("click", () => {
-        if (map.distance(b.getNorthWest(), b.getSouthEast()) < 40 || z >= 18.7) return listPopup(all.map((i) => list[i].place));
+      const spots = all.map((d) => d.at), b = L.latLngBounds(spots), ids = [...new Set(all.map((d) => d.id))];
+      pin(b.getCenter(), String(all.length), `clus ${all.length > 9 ? "big" : ""}`, `${all.length} places`, 200).addTo(pins).on("click", () => {
+        if (map.distance(b.getNorthWest(), b.getSouthEast()) < 40 || z >= 18.7) return listPopup(ids);
         const v = fit(spots, 18.8); see({ c: v.c, z: Math.max(v.z, Math.min(18.8, z + 1)) }, "part");
       });
     });
@@ -676,6 +726,7 @@
   function viewAt(i) {
     const s = items()[i];
     // The number of the stop is in the middle. Its places set how close; one that is only an option never pushes the map far out.
+    if (loose(s)) { const v = fit([homeOf(s), ...core(s).map((t) => spotAt(t.id))], 17); return { ...v, z: v.z - .25 }; } // All of the area, clear of the buttons at the edges.
     if (areaStop(s)) return centered(homeOf(s), six(s).map((t) => spotAt(t.id)), 16.5);
     if (core(s).length) { const all = centered(spotAt(s.place), core(s).map((t) => spotAt(t.id))), must = core(s).filter((t) => !t.more), z = must.length ? centered(spotAt(s.place), must.map((t) => spotAt(t.id))).z : 17; return { c: all.c, z: Math.max(all.z, Math.min(z, 15.4)) }; }
     // Stops a few minutes apart need a closer look than stops across town.
@@ -745,7 +796,7 @@
       setCam({ ...(t < .34 ? blend(from, mid, soft(t / .34)) : t < .66 ? mid : blend(mid, to, soft((t - .66) / .34))), here, seg: segAt(leg, k) });
       ride = requestAnimationFrame(step);
     };
-    cancelAnimationFrame(ride); $("map").classList.add("moving"); step(t0);
+    cancelAnimationFrame(ride); $("map").classList.add("moving"); if (stepAt === null) aimWays(); step(t0);
   }
   const camRaw = () => ({ c: map.project(map.getCenter(), 0), z: map.getZoom() });
   const setRaw = (v) => { map.options.zoomSnap = 0; map.setView(map.unproject(v.c.multiplyBy(2 ** v.z), v.z), v.z, { animate: false }); map.options.zoomSnap = .25; };
@@ -886,13 +937,16 @@
   }
   // The day a place is planned for: a calendar with a check mark. The star stays for must do.
   const dayMark = (days) => (!days?.length ? "" : `<span class="sched" title="In the schedule">${KINDS.svg("event_available")}<span class="sr">In the schedule, </span>${days.slice(0, 2).map((d) => esc(d.p.view.tab)).join(", ")}${days.length > 2 ? ` +${days.length - 2}` : ""}</span>`);
-  const tile = (t, i, base = view.stops[i].place) => `<li data-tile="${t.id}">${t.more ? "" : STAR}<button type="button" data-todo="${t.id}" data-stop="${i}"><span class="pict">${face(t.id)}</span>${kindChip(t.id)}<b>${esc(t.name)}</b>${flagOf(t.id)}<span>${esc(t.text)}</span>${hoursOf(t.id)}</button><div>${fromHub(t.id, view, base) ? `<span class="onfoot">${walkLine(t.id, base)}</span>` : "<span></span>"}<span class="links">${web(place(t.id).site, t.name)}${maps(t.id)}</span></div></li>`;
-  const hasArea = (p, a) => acts(p).some((it) => it.area === a);
+  // The way from a card to every location of its chain.
+  const countOf = (c) => sitesOf(c).reduce((n, [, list]) => n + list.length, 0);
+  const chainButton = (id) => (chainOf[id] ? `<button type="button" class="locs" aria-haspopup="dialog" data-chain="${chainOf[id]}" data-here="${id}">All ${countOf(chainOf[id])} locations</button>` : "");
+  const tile = (t, i, base = view.stops[i].place) => `<li data-tile="${t.id}">${t.more ? "" : STAR}<button type="button" data-todo="${t.id}" data-stop="${i}"><span class="pict">${face(t.id)}</span>${kindChip(t.id)}<b>${esc(t.name)}</b>${flagOf(t.id)}<span>${esc(t.text)}</span>${hoursOf(t.id)}</button><div>${fromHub(t.id, view, base) ? `<span class="onfoot">${walkLine(t.id, base)}</span>` : "<span></span>"}<span class="links">${web(place(t.id).site, t.name)}${maps(t.id)}</span></div>${chainButton(t.id)}</li>`;
+  const hasArea = (p, a) => acts(p).some((it) => (it.parts || [it]).some((x) => x.area === a));
   // The cards of a stop: six at most, four on a narrow plan, must do always among them. Then the way to all of the area, as a tile where a row has a gap, else as a bar.
   function cardsHtml(s, i) {
     const all = six(s); if (!all.length) return "";
     const list = all.slice(0, Math.max(slim ? 4 : 6, all.filter((t) => !t.more).length)), n = list.length, two = !slim && (n === 1 || n === 4), cols = slim || two ? 2 : 3, a = place(s.place).area, more = moreIn(s, list), gap = n % cols === cols - 1;
-    const seen = new Set([s.place, ...trailOf(s).map((x) => x.id), ...list.map((t) => t.id)]), rest = inArea(owner[s.place].name, a).filter((it) => !seen.has(it.place)).map((it) => it.place).sort((x, y) => !!shots(y).length - !!shots(x).length).filter((id, k, l) => !shots(id).length || l.findIndex((x) => shots(x)[0]?.src === shots(id)[0].src) === k).slice(0, 4);
+    const seen = new Set([s.place, ...trailOf(s).map((x) => x.id), ...list.map((t) => t.id)]), rest = inArea(owner[s.place].name, a).filter((it) => !seenIn(seen, it)).map((it) => it.place).sort((x, y) => !!shots(y).length - !!shots(x).length).filter((id, k, l) => !shots(id).length || l.findIndex((x) => shots(x)[0]?.src === shots(id)[0].src) === k).slice(0, 4);
     const button = `<button type="button" aria-haspopup="dialog" data-alts="${owner[s.place].name}" data-area="${slug(a)}" data-from="${i}"><span class="pict few${rest.length}">${rest.map((id) => `<span>${face(id)}</span>`).join("")}</span><b>See all in ${esc(a)}</b><span>${more} more ${more > 1 ? "places" : "place"}</span></button>`;
     return `<ul class="tiles ${two ? "two" : ""}">${list.map((t) => tile(t, i, baseOf(s, t.id))).join("")}${more && gap ? `<li class="alltile">${button}</li>` : ""}</ul>${more && !gap ? `<div class="allbar">${button}</div>` : ""}`;
   }
@@ -1009,22 +1063,31 @@
   // ---------- the activities of one area, in a sheet over the day ----------
   let opener = null;
   const starred = (name, on) => (on ? esc(name).replace(/\S+$/, (w) => `<span class="keep">${w}${STAR}</span>`) : esc(name)); // The star never starts a line of its own.
-  const typeLine = (it) => `<small class="type"><span>${esc(it.types[0])}</span><span>${it.areas.length > 1 ? `${it.areas.length} areas` : esc(it.area)}</span></small>`;
-  const branchHtml = (id) => { const list = shopsOf(id); return !list.length ? "" : `<ul class="branches">${list.map((b) => `<li><span><b>${esc(b.name)}</b>${b.near ? `<span>${esc(b.near)}</span>` : ""}${b.hours && b.hours !== place(id).hours ? `<span class="time">${esc(b.hours)}</span>` : ""}</span><a class="gm" href="${esc(branchSpot(id, b))}" target="_blank" rel="noopener" title="Open in Google Maps" aria-label="Open ${esc(place(id).name)} ${esc(b.name)} in Google Maps">${KINDS.svg("place")}</a></li>`).join("")}</ul>`; };
+  const typeLine = (it) => `<small class="type"><span>${esc(it.types[0])}</span><span>${it.chain ? `${countOf(it.chain)} locations` : it.areas.length > 1 ? `${it.areas.length} areas` : esc(it.area)}</span></small>`;
+  // All locations of a chain. The city being viewed comes first and is open. here: the location of the day.
+  const chainHtml = (c, town, here) => `<div class="chain">${sitesOf(c).sort(([a], [b]) => (b === town) - (a === town)).map(([name, list]) => `<details class="town" ${name === town ? "open" : ""}><summary><b>${esc(name)}</b><span>${list.length} ${list.length > 1 ? "locations" : "location"}</span>${chevron}</summary><ul class="branches">${list.map((b) => `<li data-branch="${b.id}" ${here === b.id ? 'class="now"' : ""}><span><b>${starred(b.name, b.top)}</b>${b.area && b.area !== b.name ? `<span class="where">${esc(b.area)}</span>` : ""}${dayMark(b.days)}${b.hours ? `<span class="time">${/^\d/.test(b.hours) ? "Open " : ""}${esc(b.hours)}</span>` : ""}${b.note ? `<span>${esc(b.note)}</span>` : ""}${b.near.map((x) => `<span>${esc(x)}</span>`).join("")}</span><span class="links">${web(b.site, `${CHAINS[c].name} ${b.name}`)}<a class="gm" href="${esc(b.href)}" target="_blank" rel="noopener" title="Open in Google Maps" aria-label="Open ${esc(CHAINS[c].name)} ${esc(b.name)} in Google Maps">${KINDS.svg("place")}</a></span></li>`).join("")}</ul></details>`).join("")}</div>`;
   // Every place of an area, the ones of this stop first, with filters. A place can be shown on the map of the day.
   let altFrom, altKind = "";
   function openAlts(b) {
     opener = b; altFrom = b.dataset.from === undefined ? undefined : +b.dataset.from; altKind = "";
     drawAlts(); $("alts").showModal(); $("altslist").focus({ preventScroll: true }); $("altslist").scrollTop = 0;
   }
+  // The same sheet for one chain, from a card on a day.
+  function openChain(b) {
+    const c = b.dataset.chain, id = b.dataset.here, q = CHAINS[c], set = shots(id), town = owner[id].name, list = listOf(town, !!place(id).food);
+    opener = b; $("alts").style.setProperty("--accent", owner[id].color); $("altstitle").textContent = q.name; $("altsfilter").innerHTML = "";
+    $("altslist").innerHTML = `<div class="chaintop"><${set.length ? `button type="button" class="thumb" data-set="${keep(set, q.name)}" data-n="0" aria-label="Enlarge photo of ${esc(q.name)}"` : 'span class="thumb"'}>${face(id)}</${set.length ? "button" : "span"}><p>${esc(q.about)}</p></div>${chainHtml(c, town, id)}`;
+    $("altsall").textContent = `Open ${list.view.title}`; $("altsall").dataset.key = list.key;
+    $("alts").showModal(); $("altslist").focus({ preventScroll: true }); $("altslist").scrollTop = 0;
+  }
   function drawAlts() {
     const town = opener.dataset.alts, a = opener.dataset.area, area = listOf(town).view.areas.find((x) => slug(x) === a), s = items()[altFrom], own = new Set(s ? [s.place, ...stepsOf(s).filter((x) => x.own).map((x) => x.id), ...lettered(s).map((t) => t.id)] : []);
     const all = inArea(town, area).sort((x, y) => y.top - x.top || !!y.days.length - !!x.days.length || byName(x, y)), kinds = [["", "All"], ["must", "Must do"], ...[...new Set(all.map((it) => KINDS.place(it.place).word))].map((w) => [w, w])], fits = (it, k) => !k || (k === "must" ? it.top : KINDS.place(it.place).word === k);
-    const list = all.filter((it) => fits(it, altKind)), here = list.filter((it) => own.has(it.place)), rest = list.filter((it) => !own.has(it.place));
+    const list = all.filter((it) => fits(it, altKind)), here = list.filter((it) => seenIn(own, it)), rest = list.filter((it) => !seenIn(own, it));
     $("alts").style.setProperty("--accent", owner[all[0].place].color);
     $("altstitle").textContent = area;
     $("altsfilter").innerHTML = kinds.map(([k, text]) => [k, text, all.filter((it) => fits(it, k)).length]).filter(([, , n]) => n).map(([k, text, n]) => `<button type="button" data-kind="${esc(k)}" aria-pressed="${k === altKind}">${esc(text)} <i>${n}</i></button>`).join("");
-    const row = (it) => { const q = place(it.place), set = shots(it.place); return `<article class="alt"><${set.length ? `button type="button" class="thumb" data-set="${keep(set, q.name)}" data-n="0" aria-label="Enlarge photo of ${esc(q.name)}"` : 'span class="thumb"'}>${face(it.place)}</${set.length ? "button" : "span"}><div><div class="ptitle"><b>${starred(q.name, it.top)}</b></div>${kindChip(it.place)}${dayMark(it.days)}${flagOf(it.place)}${hoursOf(it.place)}<p>${esc(q.about)}</p><div class="acts">${isDay() ? `<button type="button" class="site" data-altmap="${it.place}">${KINDS.svg("route")}Show on map</button>` : ""}${site(q.site, q.name)}${pill(spot(it.place), "Google Maps", "place")}</div></div></article>`; };
+    const row = (it) => { const q = place(it.place), set = shots(it.place); return `<article class="alt"><${set.length ? `button type="button" class="thumb" data-set="${keep(set, q.name)}" data-n="0" aria-label="Enlarge photo of ${esc(q.name)}"` : 'span class="thumb"'}>${face(it.place)}</${set.length ? "button" : "span"}><div><div class="ptitle"><b>${starred(q.name, it.top)}</b></div>${kindChip(it.place)}${dayMark(it.days)}${flagOf(it.place)}${hoursOf(it.place)}<p>${esc(q.about)}</p>${it.chain ? `<details class="more locs"><summary>All ${countOf(it.chain)} locations</summary>${chainHtml(it.chain, town, it.place)}</details>` : ""}<div class="acts">${isDay() && !(q.branches && q.area !== area) ? `<button type="button" class="site" data-altmap="${it.place}">${KINDS.svg("route")}Show on map</button>` : ""}${site(q.site, q.name)}${q.branches ? "" : pill(spot(it.place), "Google Maps", "place")}</div></div></article>`; };
     const part = (name, rows) => (rows.length ? `${name ? `<h3>${esc(name)}</h3>` : ""}<div class="list">${rows.map(row).join("")}</div>` : "");
     $("altslist").innerHTML = here.length ? part("At this stop", here) + part(`More in ${area}`, rest) : part("", rest);
     $("altsall").textContent = `Open ${town} Activities`; $("altsall").dataset.key = `${listOf(town).key}?area=${a}`;
@@ -1071,9 +1134,10 @@
     }).join("")}</ol>${p.book ? `<p>${esc(p.book)}</p>` : ""}</div>`;
   }
   function actHtml(it, i) {
-    const p = place(it.place), on = i === selected, set = shots(it.place);
-    return `<section class="act ${on ? "on" : ""}" data-i="${i}" style="--accent:${owner[it.place].color}"><div class="row" role="button" tabindex="0" aria-expanded="${on}"><span class="pict">${face(it.place)}</span><span class="what"><b>${starred(p.name, it.top)}</b>${typeLine(it)}</span>${dayMark(it.days)}${chevron}</div>
-      ${on ? `<div class="body">${set.length === 1 ? figure(set, p.name) : ""}${flagOf(it.place)}${hoursOf(it.place)}<p>${esc(p.about)}</p>${p.story ? `<p>${esc(p.story)}</p>` : ""}${it.text ? `<p>${esc(it.text)}</p>` : ""}${(it.near || []).map((x) => `<span class="fit">${esc(x)}</span>`).join("")}${branchHtml(it.place)}${tripHtml(p)}<div class="acts">${site(p.site, p.name)}${p.branches ? "" : pill(spot(it.place), "Google Maps", "place")}${phone.matches ? mapPill(`data-onmap="${i}"`) : ""}${it.days.map((d, k) => `<button type="button" class="site" data-open-day="${k}">${KINDS.svg("event_available")}Open ${esc(d.p.view.tab)}</button>`).join("")}</div>${set.length === 1 ? "" : figure(set, p.name) || signLink(it.place)}</div>` : ""}</section>`;
+    const p = place(it.place), on = i === selected, set = shots(it.place), openDay = it.days.map((d, k) => `<button type="button" class="site" data-open-day="${k}">${KINDS.svg("event_available")}Open ${esc(d.p.view.tab)}</button>`).join("");
+    const chainBody = () => `<div class="body">${set.length ? figure(set, nameOf(it)) : ""}<p>${esc(CHAINS[it.chain].about)}</p>${chainHtml(it.chain, page.city.name)}<div class="acts">${phone.matches ? mapPill(`data-onmap="${i}"`) : ""}${openDay}</div></div>`;
+    return `<section class="act ${on ? "on" : ""}" data-i="${i}" style="--accent:${owner[it.place].color}"><div class="row" role="button" tabindex="0" aria-expanded="${on}"><span class="pict">${face(it.place)}</span><span class="what"><b>${it.chain ? esc(nameOf(it)) : starred(p.name, it.top)}</b>${typeLine(it)}</span>${dayMark(it.days)}${chevron}</div>
+      ${on && it.chain ? chainBody() : on ? `<div class="body">${set.length === 1 ? figure(set, p.name) : ""}${flagOf(it.place)}${hoursOf(it.place)}<p>${esc(p.about)}</p>${p.story ? `<p>${esc(p.story)}</p>` : ""}${it.text ? `<p>${esc(it.text)}</p>` : ""}${(it.near || []).map((x) => `<span class="fit">${esc(x)}</span>`).join("")}${tripHtml(p)}<div class="acts">${site(p.site, p.name)}${pill(spot(it.place), "Google Maps", "place")}${phone.matches ? mapPill(`data-onmap="${i}"`) : ""}${openDay}</div>${set.length === 1 ? "" : figure(set, p.name) || signLink(it.place)}</div>` : ""}</section>`;
   }
   // Sorted by area or by day, the list gets a heading for each.
   const headOf = (it) => (filter.sort === "area" ? it.area : filter.sort === "day" ? (it.days[0] ? dayName(it.days[0].p.view) : "Not planned") : "");
@@ -1228,7 +1292,7 @@
     $("daytitle").innerHTML = `<span class="dated">${parts.map((x) => `<span>${coded(x)}</span>`).join("")}</span>${isDay() ? `<span class="theme">${coded(view.theme)}</span>` : ""}`; fitTitle();
     const DASHED = ["bus", "taxi", "boat", "lift"], modes = isDay() ? ["plane", "train", "walk", ...DASHED].filter((m) => [view.start, ...view.stops].some((s) => s?.next?.mode === m)) : [], dashed = modes.filter((m) => DASHED.includes(m)), used = modes.filter((m) => !dashed.slice(1).includes(m)); // They all have the same line.
     const either = dashed.map((m, k) => (k ? `${k === dashed.length - 1 ? " or " : ", "}${MODES[m].toLowerCase()}` : MODES[m])).join("");
-    $("legend").hidden = !used.length;
+    $("legend").hidden = !used.length || calm();
     const named = isDay() ? [view.start || {}, ...view.stops].flatMap((s, i) => (((x) => x && routes[wayKey(s, x)])(view.stops[i] || view.finish) || []).filter((k) => k.color)) : [], trains = [...new Map(named.map((k) => [k.line, k.color]))];
     // One "Train" for every line: its mark shows the colors in use today. The line names are in the train's own steps.
     const tones = trains.map(([, c]) => c), mix = tones.length > 1 ? `linear-gradient(90deg, ${tones.map((c, k) => `${c} ${k / tones.length * 100}% ${(k + 1) / tones.length * 100}%`).join(", ")})` : tones[0];
@@ -1237,7 +1301,7 @@
     $("dock").firstElementChild.textContent = view && !isDay() ? "List" : "Plan";
     const end = selected === list.length - 1 && isDay(), nextDay = dayPages[at + 1];
     const s = stepAt !== null && now ? trailOf(now) : null, k = s ? s.findIndex((x) => x.k === stepAt) : -1;
-    $("where").textContent = s ? `Step ${k + 1} of ${s.length}: ${s[k].what}` : now ? `${selected + 1} of ${list.length}: ${now.title || place(now.place).name}` : !view ? "Start the trip" : isDay() ? "Start the day" : "Go through the list";
+    $("where").textContent = s ? `Step ${k + 1} of ${s.length}: ${s[k].what}` : now ? `${selected + 1} of ${list.length}: ${now.title || nameOf(now)}` : !view ? "Start the trip" : isDay() ? "Start the day" : "Go through the list";
     const first = isDay() && !selected && !s; $("prev").disabled = s ? false : first ? at < 2 : !selected; $("prev").setAttribute("aria-label", first ? "Previous day" : "Previous stop");
     $("next").disabled = view ? (selected === list.length - 1 && !(end && nextDay) && !s?.[k + 1]) : false;
     $("sprev").disabled = !selected && !s; $("snext").disabled = selected === list.length - 1 && !s?.[k + 1];
@@ -1253,7 +1317,7 @@
     const face = step ? step.id : now ? now.place : view ? view.hero : "chureito";
     $("card").style.setProperty("--accent", owner[now ? now.place : face]?.color || ""); // The travel icon takes the stop's city.
     const text = (time, name) => `<span><span class="time">${esc(time)}</span><span class="name">${esc(name)}</span></span>`;
-    $("cmain").innerHTML = img(face) + (step ? text(step.to ? tools.range({ time: step.from, end: step.to }) : step.from, step.what) : now ? text(isDay() ? [whenOf(now, after), lasts(now, after)].filter(Boolean).join(", ") : `${selected + 1} of ${list.length}`, now.title || place(now.place).name) : view ? text(view.title, view.theme) : text(trip.dates, trip.title));
+    $("cmain").innerHTML = img(face) + (step ? text(step.to ? tools.range({ time: step.from, end: step.to }) : step.from, step.what) : now ? text(isDay() ? [whenOf(now, after), lasts(now, after)].filter(Boolean).join(", ") : `${selected + 1} of ${list.length}`, now.title || nameOf(now)) : view ? text(view.title, view.theme) : text(trip.dates, trip.title));
     $("cleg").innerHTML = step ? `<span>Step ${k + 1} of ${steps.length}, ${esc(shortName(now))}</span>${gmap(step.id)}` : leg ? `${icon(leg.mode)}<b>${[MODES[leg.mode], goes(now, after), leg.min].filter(Boolean).map(esc).join(", ")}</b>${leg.mode === "plane" ? "" : dirs(route(outOf(now), leg, after && inOf(after)), "")}` : now ? `<span>${esc(place(now.place).name)}</span>${gmap(now.place)}` : view && !isDay() ? filterButton() : `<span>${esc($("where").textContent)} with the right arrow</span>`;
     $("cprev").disabled = $("prev").disabled; $("cnext").disabled = $("next").disabled;
     $("cprev").setAttribute("aria-label", $("prev").getAttribute("aria-label"));
@@ -1335,7 +1399,7 @@
       (s.extra || []).forEach(([id, , note]) => add(p, i, id, place(id).name, note, time, 1));
       lettered(s).forEach((t) => add(p, i, t.id, t.name, `${t.text} ${s.title}`, time, 1));
     }));
-    listPages.forEach((p) => acts(p).forEach((it) => add(p, 0, it.place, place(it.place).name, `${it.types.join(" ")} ${(it.near || []).join(" ")} ${shopsOf(it.place).map((b) => `${b.name} ${b.area}`).join(" ")}`, "", 2)));
+    listPages.forEach((p) => rawActs(p).forEach((it) => add(p, 0, it.place, place(it.place).name, `${it.types.join(" ")} ${(it.near || []).join(" ")} ${shopsOf(it.place).map((b) => `${b.name} ${b.area}`).join(" ")}`, "", 2)));
     return list;
   }
   function search(text) {
@@ -1371,7 +1435,7 @@
   }
   // Go to that day, open the stop and point at the place inside it.
   function openFind(f) {
-    closeFind(); show("plan"); go(f.p.key); if (f.rank === 2) return select(items().findIndex((it) => it.place === f.id), true);
+    closeFind(); show("plan"); go(f.p.key); if (f.rank === 2) { select(items().findIndex((it) => holds(it, f.id)), true); const b = $("content").querySelector(`.act.on [data-branch="${f.id}"]`); if (b && !place(f.id).branches) { b.classList.add("now"); b.scrollIntoView({ block: "center" }); } return; }
     const box = `b${f.i}`; select(f.i, true);
     if (f.rank === 1 && f.id) { mark(f.id); $(box)?.querySelector(`[data-tile="${f.id}"]`)?.scrollIntoView({ block: "center" }); }
   }
@@ -1426,7 +1490,8 @@
     const alts = e.target.closest("[data-alts]"), m = e.target.closest("[data-onmap]"), w = e.target.closest("[data-way]"), d = e.target.closest("[data-open-day]");
     if (e.target.closest("#allopen")) return toggleAll();
     if (alts) return openAlts(alts);
-    if (d) { const it = items()[selected], day = it.days[+d.dataset.openDay]; return openFind({ ...day, id: it.place, rank: 1 }); }
+    const locs = e.target.closest("button[data-chain]"); if (locs) return openChain(locs);
+    if (d) { const it = items()[selected], day = it.days[+d.dataset.openDay]; return openFind({ ...day, id: day.id || it.place, rank: 1 }); }
     if (w) { if (phone.matches) show("map"); return rideAlong(+w.dataset.way); }
     if (m) { const i = +m.dataset.onmap; show("map"); if (isDay()) { reading(i); pinned = i; moveRail(i); return travel(i); } if (selected !== i) select(i, true); else drawMap(); return; }
     const t = e.target.closest("[data-todo]");
@@ -1457,7 +1522,7 @@
   function pickStep(i, k, back) {
     const from = hold(i), s = items()[i], t = trailOf(s), n = t.findIndex((x) => x.k === k), way = stepWay(s, back ? n + 1 : n);
     stepAt = k; setCam(way ? fit(way, 17) : { c: point(spotAt(t[n].id)), z: 16.5 }); const to = camRaw();
-    if (way) trace(way, KEY, "walk", pickLine, 7);
+    if (way && !loose(s)) trace(way, KEY, "walk", pickLine, 7);
     document.querySelectorAll("#map [data-places]").forEach((e) => e.firstChild.classList.toggle("here", e.firstChild.dataset.of === String(i) && e.dataset.places.split(" ").includes(t[n].id)));
     $("content").querySelectorAll(".steps li.pick, [data-tile].pick").forEach((e) => e.classList.remove("pick")); $("content").querySelector(`[data-stop="${i}"][data-step="${k}"]`)?.closest("li").classList.add("pick");
     drawState(); zoomButtons();

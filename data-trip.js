@@ -13,7 +13,7 @@ window.TRIP = {
   // at: "page/place" of each stop that needs it, or "page/place/2" for the second visit of that day. The stop gets a ticket mark and says when booking opens.
   // Only what can be booked before the trip. Something that is booked on the day itself is a "today" line of its stop.
   book: [
-    { id: "hotels", when: "Now", what: "Four hotels", at: ["tokyo-fri16/shinjuku", "kyoto-thu22/shijo", "kyoto-sat24/namba", "tokyo2-sat1/shibuya"], note: "Shinjuku, Shijo (Kyoto), Namba (Osaka) and Shibuya. Shibuya and the last Osaka nights fall in Golden Week." },
+    { id: "hotels", when: "Now", what: "Four hotels", at: ["tokyo-fri16/shinjuku", "kyoto-thu22/shijo", "kyoto-sat24/namba/2", "tokyo2-sat1/shibuya"], note: "Shinjuku, Shijo (Kyoto), Namba (Osaka) and Shibuya. Shibuya and the last Osaka nights fall in Golden Week." },
     { id: "odori", when: "Tue Jan 5, 8:00 PM Eastern", optional: true, what: "Miyako Odori", note: "The Gion geiko dance. No refunds." },
     { id: "driver", when: "Before Apr 15", what: "Driver to Washington Dulles", at: ["tokyo-thu15/dulles"], note: "Arrive about 9:30 AM, three hours before the 12:30 PM flight." },
     { id: "disney", when: "Sat Feb 20, 12:00 AM Eastern", what: "DisneySea for Apr 20", at: ["tokyo-tue20/disneysea"], note: "Goes on sale 2 months ahead, 2:00 PM Japan time." },
@@ -29,7 +29,7 @@ window.TRIP = {
     { id: "sky", when: "Fri Apr 2, 11:00 AM Eastern", what: "Shibuya Sky for Apr 17, 5:20 PM", at: ["tokyo-sat17/shibuya-sky"], note: "Tickets open 14 days ahead at midnight Japan time, from ¥3,400 after 3:00 PM. Sunset goes first." },
     { id: "ghibli", when: "Fri Apr 9, 9:00 PM Eastern", what: "Ghibli Museum for May 2", at: ["tokyo2-sun2/shibuya"], note: "May 2 can sell out fast." },
     { id: "maikoya", when: "Any time in March", what: "Kimono and tea ceremony for Apr 23, 11:40 AM", at: ["kyoto-fri23/maikoya"], note: "MAIKOYA Gion Kiyomizu, about 90 minutes, from ¥5,000. The kimono goes back before 6:00 PM." },
-    { id: "sumo", when: "Any time", optional: true, what: "Osaka sumo show for Apr 29", at: ["osaka-thu29/shinsekai/2"], note: "In Shinsekai, 6:00 PM or 8:00 PM, 45 to 60 minutes in English. One drink included." }
+    { id: "sumo", when: "Any time", what: "Osaka Sumo Shinsekai for Apr 29, 6:00 PM", at: ["osaka-thu29/sumo-osaka"], note: "In Shinsekai, 45 to 60 minutes in English. One drink included. Doors open 40 minutes before." }
   ],
   know: [
     ["Before you fly", "Fill in Visit Japan Web for immigration and customs. Add a Suica card to your phone wallet. Set up an eSIM."],
