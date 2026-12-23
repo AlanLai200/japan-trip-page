@@ -4,7 +4,7 @@
   /* Color rule: city colors (--accent, set per stop, pin or day) mark only places. Every control, link and selection uses --key, which never changes. */
   --accent: #0a62c4; --key: #c23b22; --key-wash: #f8e7e4;
   --now: var(--key); --amber: #8a4b00; --amber-wash: #fff1d6; --link: var(--key);
-  /* Time of day on the alternatives lists: a label color and its pale wash. */
+  /* Time of day in the calendar and tags: a label color and its pale wash. */
   --all: #48484f; --all-wash: #e9e9ef; --day: var(--amber); --day-wash: var(--amber-wash);
   --noon: #a3430f; --noon-wash: #fde4d2; --dusk: #7b3a86; --dusk-wash: #f3e3f6; --night: #2c3d73; --night-wash: #e2e7f6;
   /* Motion: --quick for color and fades, --move with --spring for anything that moves. */
@@ -131,12 +131,12 @@ h4 { font-size: 14px; font-weight: 600; margin: 0; } .body > h4 { margin-top: 14
 .plan .stop.last { padding-bottom: 18px; }
 .stop { --how: color-mix(in srgb, var(--accent) 45%, var(--card)); } .stop.walk { --how: radial-gradient(circle at 2px 2px, var(--accent) 1.9px, transparent 2.1px) 0 0 / 4px 9px repeat-y; } .stop.bus, .stop.taxi { --how: repeating-linear-gradient(var(--accent) 0 9px, transparent 9px 15px); }
 
-/* Alternatives: a sheet over the day */
-#alts { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); overflow: hidden; } #alts::backdrop { background: rgb(0 0 0 / .35); animation: fade var(--quick); }
+/* Activities of one area, and the filters on a phone: a sheet over the page */
+#alts, #filters { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); overflow: hidden; } #alts::backdrop, #filters::backdrop { background: rgb(0 0 0 / .35); animation: fade var(--quick); }
 .sheet { position: absolute; right: 0; top: 0; bottom: 0; width: min(480px, 100%); display: flex; flex-direction: column; background: var(--ground); box-shadow: 0 0 50px rgb(0 0 0 / .3); animation: slide .4s cubic-bezier(.32, .72, 0, 1); } @keyframes slide { from { transform: translateX(100%); } } @keyframes rise { from { transform: translateY(100%); } }
-.sheet header { display: flex; align-items: center; gap: 12px; padding: 16px 14px 8px 20px; } .sheet h2 { flex: 1; margin: 0; font-size: 22px; letter-spacing: -.02em; } #altsclose { width: 40px; height: 40px; border-radius: 50%; background: var(--fill); text-align: center; font-size: 24px; line-height: 36px; }
+.sheet header { display: flex; align-items: center; gap: 12px; padding: 16px 14px 8px 20px; } .sheet h2 { flex: 1; margin: 0; font-size: 22px; letter-spacing: -.02em; } #altsclose, #filtersclose { width: 40px; height: 40px; border-radius: 50%; background: var(--fill); text-align: center; font-size: 24px; line-height: 36px; }
 #altslist { flex: 1; overflow-y: auto; padding: 0 16px 16px; overscroll-behavior: contain; } #altslist:focus { outline: none; } #altslist h3:first-child { margin-top: 6px; }
-.sheet footer { padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); border-top: .5px solid var(--line); } #altsall { width: 100%; height: 44px; border-radius: 22px; background: var(--key); color: #fff; font-weight: 600; text-align: center; }
+.sheet footer { padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); border-top: .5px solid var(--line); } #altsall, #filtersdone { width: 100%; height: 44px; border-radius: 22px; background: var(--key); color: #fff; font-weight: 600; text-align: center; }
 .alt { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 12px; } .alt:nth-child(even) { background: var(--alt); } .alt img { width: 84px; height: 72px; object-fit: cover; border-radius: 11px; display: block; } .alt p { font-size: 14px; } .alt.bare { grid-template-columns: 1fr; } .thumb { height: 72px; cursor: zoom-in; border-radius: 11px; }
 .ptitle { display: flex; align-items: flex-start; gap: 4px; } .ptitle b { flex: 1; min-width: 0; font-size: 16px; line-height: 1.3; padding-top: 3px; } .ptitle .ico { margin: -2px -4px 0 0; }
 

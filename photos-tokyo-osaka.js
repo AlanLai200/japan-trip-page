@@ -1,6 +1,87 @@
 // Pictures for data-tokyo.js and data-osaka.js, from Wikimedia Commons (one from Flickr) under open licenses. The first one is the big one.
 // Keep the name and license of each one: credits.html lists them, as the licenses require.
 window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
+  "soaring": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Soaring_-_Fantastic_Flight%2C_Tokyo_DisneySea_%2853427552464%29.jpg/500px-Soaring_-_Fantastic_Flight%2C_Tokyo_DisneySea_%2853427552464%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Soaring_-_Fantastic_Flight,_Tokyo_DisneySea_(53427552464).jpg",
+      "by": "Jeremy Thompson",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  ],
+  "journey": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Mount_Prometheus_night.jpg/500px-Mount_Prometheus_night.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Mount_Prometheus_night.jpg",
+      "by": "Mikepanhu",
+      "license": "Public domain"
+    }
+  ],
+  "hozanji": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Hozan-ji_keidai_001.jpg/500px-Hozan-ji_keidai_001.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hozan-ji_keidai_001.jpg",
+      "by": "Naokijp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Tahoto_of_Hozan-ji_Temple.jpg/500px-Tahoto_of_Hozan-ji_Temple.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Tahoto_of_Hozan-ji_Temple.jpg",
+      "by": "うぃき野郎",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "flying-tower": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Ikoma_Hikoutou01.jpg/500px-Ikoma_Hikoutou01.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ikoma_Hikoutou01.jpg",
+      "by": "8-hachiro",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Ikoma_Hikoutou02.jpg/500px-Ikoma_Hikoutou02.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ikoma_Hikoutou02.jpg",
+      "by": "8-hachiro",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "pokemon-shibuya": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Pok%C3%A9mon_Center_Shibuya_%2852506444605%29.jpg/500px-Pok%C3%A9mon_Center_Shibuya_%2852506444605%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Pok%C3%A9mon_Center_Shibuya_(52506444605).jpg",
+      "by": "Dick Thomas Johnson from Tokyo, Japan",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/2024.01.22_Pok%C3%A9mon_Center_Shibuya_02.jpg/500px-2024.01.22_Pok%C3%A9mon_Center_Shibuya_02.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:2024.01.22_Pok%C3%A9mon_Center_Shibuya_02.jpg",
+      "by": "人人生來平等",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "capcom": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Capcom_Store_Tokyo_at_Shibuya_PARCO_-_Dec_2019.jpg/500px-Capcom_Store_Tokyo_at_Shibuya_PARCO_-_Dec_2019.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Capcom_Store_Tokyo_at_Shibuya_PARCO_-_Dec_2019.jpg",
+      "by": "Cabeza2000",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Shibuya_Parco_6F_CAPCOM_Store_2024.JPG/500px-Shibuya_Parco_6F_CAPCOM_Store_2024.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Shibuya_Parco_6F_CAPCOM_Store_2024.JPG",
+      "by": "Fotointheworld",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  ],
   "womb": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Womb_Nightclub_Tokyo_Main_Room.jpg/500px-Womb_Nightclub_Tokyo_Main_Room.jpg",
@@ -1510,15 +1591,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Kyoww",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    }
-  ],
-  "moffu": [
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Capybara_Izu_Shaboten_001.jpg/500px-Capybara_Izu_Shaboten_001.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Capybara_Izu_Shaboten_001.jpg",
-      "by": "Flickr user yto (Tatsuo Yamashita)",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
   ],
   "gyoza-lou": [
