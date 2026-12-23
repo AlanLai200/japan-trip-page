@@ -12,27 +12,27 @@
       ["photo_camera", SEE, "Sightseeing", "Look around and take photos", "Shibuya Crossing, Osaka Castle"]]],
     ["Do", [
       ["attractions", DO, "Theme park", "Go on rides", "Tokyo DisneySea, Ikoma Sanjo"],
-      ["palette", DO, "Workshop", "Make something yourself", "Cup Noodles Museum, tea ceremony"],
+      ["brush", DO, "Workshop", "Make something yourself", "Cup Noodles Museum"],
+      ["emoji_food_beverage", DO, "Culture", "Try an old Japanese custom", "Tea ceremony, kimono, calligraphy"],
       ["pets", DO, "Animals", "Meet or watch animals", "Moffu, Osaka Aquarium Kaiyukan"],
       ["theater_comedy", DO, "Show", "Sit down and watch", "Osaka Sumo Shinsekai, Samurai Restaurant"],
       ["sports_esports", DO, "Games", "Play arcade games, sports or challenges", "GiGO, Round1"],
       ["hot_tub", DO, "Hot spring", "Take a bath", "Hakone Yuryo"],
       ["auto_awesome", DO, "Digital art", "Walk through rooms of light", "teamLab Planets, teamLab Borderless"],
-      ["checkroom", DO, "Dress up", "Rent a kimono for the day", "Old Kyoto in Kimono"],
-      ["sports_motorsports", DO, "Go-karts", "Drive a kart on the street", "Street Kart"],
-      ["directions_boat", DO, "Boat ride", "Ride for the view", "Lake Ashi Pirate Ship"],
-      ["gondola_lift", DO, "Ropeway", "Ride up for the view", "Hakone Ropeway, Mt Fuji Panoramic Ropeway"]]],
+      ["sail_boat", DO, "Boat ride", "Ride for the view", "Lake Ashi Pirate Ship"],
+      ["gondola_lift", DO, "Cable car", "Hanging cabin over the mountain", "Hakone Ropeway, Mt Fuji Panoramic Ropeway"],
+      ["train", DO, "Mountain train", "Ride a small train up the slope", "Animal Cable Cars at Ikoma"]]],
     ["Food and drinks", [
       ["ramen_dining", "#c4560a", "Restaurant", "Sit down for a meal", "Gyukatsu Motomura, Kirby Café"],
       ["kebab_dining", "#b56a00", "Snack", "Street food and quick bites", "Tsukiji, Kuromon Market"],
       ["icecream", "#c2417c", "Dessert", "Sweets, matcha and coffee", "Naruto Taiyaki, Marion Crepes"],
-      ["local_bar", "#9b2c4a", "Bar", "Have a drink", "Golden Gai, Kiyamachi"]]],
+      ["sports_bar", "#9b2c4a", "Bar", "Have a drink", "Golden Gai, Kiyamachi"]]],
     ["Shops, nights and hotels", [
       ["shopping_bag", "#0f7f86", "Shop", "Go shopping", "Onitsuka Tiger, Den Den Town"],
-      ["nightlife", "#8a6400", "Nightlife", "Go to a club", "WOMB, WARP Shinjuku"],
+      ["music_note", "#8a6400", "Nightlife", "Go to a club", "WOMB, WARP Shinjuku"],
       ["hotel", "#3560c4", "Stay", "The area of your hotel", "Shinjuku, Namba"]]]
   ];
-  const RIDES = [["directions_walk", "Walk", "Go on foot"], ["train", "Train", "Train, subway or bullet train"], ["directions_bus", "Bus", "City bus or highway bus"], ["local_taxi", "Taxi", "Kyoto hotel to the kimono shop"], ["directions_boat", "Boat", "Lake Ashi Pirate Ship"], ["gondola_lift", "Ropeway", "Ropeway or cable car"], ["flight", "Plane", "Flights to and from Japan"]];
+  const RIDES = [["directions_walk", "Walk", "Go on foot"], ["train", "Train", "Train, subway or bullet train"], ["bus_side", "Bus", "City bus or highway bus"], ["taxi_side", "Taxi", "Booked in the Uber app"], ["sail_boat", "Boat", "Lake Ashi Pirate Ship"], ["gondola_lift", "Cable car", "Hanging cabin over the mountain"], ["plane_side", "Plane", "Flights to and from Japan"]];
   const SIGNS = [["star", "Star", "Must do"], ["confirmation_number", "Ticket", "Needs a booking"], ["event_available", "In the schedule", "This place is already on a day"], ["currency_yen", "Yen", "What it costs to enter"], ["schedule", "Clock", "Opening hours"], ["language", "Website", "Opens the official site"], ["place", "Map pin", "Opens Google Maps"], ["directions", "Directions", "Opens the way there in Google Maps"], ["route", "Route", "Shows it on the map of this page"], ["landscape", "Mountain", "Best side to see Mt Fuji"], ["wb_twilight", "Sun", "Sunrise and sunset"]];
   const style = document.createElement("style");
   style.textContent = `

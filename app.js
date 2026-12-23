@@ -3,7 +3,7 @@
   const cities = window.TRIP_CITIES.sort((a, b) => a.order - b.order);
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  const MODES = { walk: "Walk", train: "Train", bus: "Bus", taxi: "Taxi", boat: "Boat", lift: "Ropeway", plane: "Plane" };
+  const MODES = { walk: "Walk", train: "Train", bus: "Bus", taxi: "Taxi", boat: "Boat", lift: "Cable car", plane: "Plane" };
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   // Every page in order: the trip overview, then each day and the Activities and Food pages of each stay.
   const HOME = { key: "trip" };
@@ -25,12 +25,7 @@
   let page = HOME, city = null, view = null, selected = null, filter = {}; // filter: what an Activities page shows, as in its address.
 
   const ICONS = {
-    walk: "M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7",
-    train: "M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2.23l2-2H14l2 2h2v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-3.58-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm2 0V6h5v4h-5zm3.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z",
-    bus: "M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z",
-    taxi: "M18.92 6.01C18.72 5.42 18.16 5 17.5 5H15V3H9v2H6.5c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z",
-    boat: window.TRIP_ICONS.directions_boat, lift: window.TRIP_ICONS.gondola_lift,
-    plane: "M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z",
+    walk: window.TRIP_ICONS.directions_walk, train: window.TRIP_ICONS.train, bus: window.TRIP_ICONS.bus_side, taxi: window.TRIP_ICONS.taxi_side, boat: window.TRIP_ICONS.sail_boat, lift: window.TRIP_ICONS.gondola_lift, plane: window.TRIP_ICONS.plane_side,
     pin: "M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z",
     map: "M20.5 3l-.2 0L15 5.100 9 3 3.400 4.900c-.2.1-.4.3-.4.5V20.500c0 .3.2.5.5.5l.2 0L9 18.900l6 2.100 5.600-1.900c.2-.1.4-.3.4-.5V3.500c0-.3-.2-.5-.5-.5zM15 19l-6-2.100V5l6 2.100V19z"
   };
@@ -116,7 +111,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 82); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 83); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -327,7 +322,7 @@
   // What it costs to enter a place, from prices.js. The short form is for rows and steps.
   const costOf = (id) => { const c = window.TRIP_PRICES[id]; return Array.isArray(c) ? c : c ? [c] : []; };
   const fee = (text) => (text ? ` <i class="fee">${esc(text).replace(/ /g, "&nbsp;")}</i>` : "");
-  const entryOf = (id) => { const [cost, note] = costOf(id); return cost ? `<span class="hours cost">${KINDS.svg("currency_yen")}<span>${esc(/^(Free|Paid entry)$/.test(cost) ? cost.replace("Free", "Free entry") : `${["boat", "lift"].includes(KINDS.place(id).key) ? "Ride" : "Entry"} ${cost.replace("From", "from")}`)}${note ? `, ${esc(note)}` : ""}</span></span>` : ""; };
+  const entryOf = (id) => { const [cost, note] = costOf(id); return cost ? `<span class="hours cost">${KINDS.svg("currency_yen")}<span>${esc(/^(Free|Paid entry)$/.test(cost) ? cost.replace("Free", "Free entry") : `${["boat", "lift", "rail"].includes(KINDS.place(id).key) ? "Ride" : "Entry"} ${cost.replace("From", "from")}`)}${note ? `, ${esc(note)}` : ""}</span></span>` : ""; };
   const thumb = (id) => { const list = shots(id); return list.length ? `<button type="button" class="enlarge" data-set="${keep(list, place(id).name)}" data-n="0" aria-label="Enlarge photo of ${esc(place(id).name)}">${pic(list[0])}</button>` : face(id); };
   const flagOf = (id) => (place(id).flagship ? '<em class="flag">Flagship</em>' : place(id).optional ? '<em class="optional">Optional</em>' : "");
   // One photo at a time: swipe, or use the arrows.
@@ -903,7 +898,7 @@
   const KINDS = window.TRIP_KINDS;
   // Where a stop is. Left out when the title already names it.
   const whereOf = (s) => { const a = s.where ?? place(s.place).area ?? ""; return s.title.includes(a) || / and /.test(a) ? "" : a; };
-  const TRAVEL = { walk: "directions_walk", train: "train", bus: "directions_bus", taxi: "local_taxi", boat: "directions_boat", lift: "gondola_lift", plane: "flight" };
+  const TRAVEL = { walk: "directions_walk", train: "train", bus: "bus_side", taxi: "taxi_side", boat: "sail_boat", lift: "gondola_lift", plane: "plane_side" };
   // Every line shows when and for how long, events and travel alike. The last stop of a day has no end: "7:30 PM -".
   const whenOf = (s, next) => { const t = tools.range(s, next); return !next && !s.once && tools.minutes(s.time) !== null && tools.end(s, next) === null ? `${t} -` : t; };
   const lasts = (s, next) => { const a = tools.minutes(s.time), b = tools.end(s, next); return a === null || b === null ? "" : tools.span(b - a); };

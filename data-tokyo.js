@@ -101,7 +101,6 @@
     "calligraphy": { card: { color: "#2b2b30", text: "Calligraphy", sub: "Shinjuku" }, name: "Calligraphy Workshop, Shinjuku", ja: "Chopsticks Studio Shinjuku", area: "Shinjuku", at: [35.69342, 139.70293], find: "shodo brush kanji chopsticks studio", site: "https://www.klook.com/activity/137782-calligraphy-workshop-in-tokyo/", about: "Write kanji with brush and ink, about 90 minutes. At Chopsticks Studio in Kabukicho, booked on Klook." },
     "tnm": { name: "Tokyo National Museum", ja: "東京国立博物館", area: "Ueno", at: [35.71904, 139.77596], find: "samurai swords art", site: "https://www.tnm.jp/", hours: "9:30 AM to 5:00 PM, Friday and Saturday to 8:00 PM, closed Mondays", about: "Japan's oldest museum: samurai armor, swords, screens and Buddhas. ¥1,000." },
     "teamlab-planets": { name: "teamLab Planets", ja: "チームラボプラネッツ", area: "Toyosu", at: [35.64888, 139.79002], find: "team lab digital art water", site: "https://www.teamlab.art/e/planets/", hours: "8:00 AM to 10:00 PM, last entry 9:00 PM", about: "Digital art you walk through barefoot, partly in water." },
-    "street-kart": { name: "Street Kart Shibuya", ja: "ストリートカート 渋谷", area: "Shibuya", at: [35.65775, 139.69437], find: "go kart go-kart mario driving", site: "https://kart.st/en/", hours: "10:00 AM to 10:00 PM", card: { color: "#d6272e", text: "Street Kart", sub: "Shibuya" }, about: "Drive a go-kart through the streets with a guide. Needs an International Driving Permit from home." },
     "hakone-yumoto": { name: "Hakone-Yumoto Station", ja: "箱根湯本駅", area: "Hakone", at: [35.23319, 139.10346], find: "hakone", about: "Where the Romancecar ends and the mountain buses and trains start.",
       story: "The gateway to Hakone, at the bottom of the valley. The buses to the lake leave from the stops in front of the station." },
     "hakone-shrine": { name: "Hakone Shrine", ja: "箱根神社", area: "Hakone", at: [35.20397, 139.02558], find: "hakone jinja", site: "https://hakonejinja.or.jp/", about: "Red shrine among giant cedars, just above the lake.",
@@ -577,7 +576,6 @@
             { place: "tnm", near: ["17 min walk from Ueno Station, which is 5 min by train from Akihabara, Wed 21"] },
             { place: "hamarikyu", near: ["Near Tsukiji Outer Market, Mon 19, 12 min walk", "Near Ginza, Mon 19, 16 min walk"] },
             { place: "teamlab-planets" },
-            { place: "street-kart", near: ["Near Shibuya Crossing, Sat 17, 9 min walk"] },
             { place: "shimokitazawa", near: ["About 10 min by train from Shinjuku, about 5 min from Shibuya"] },
             { place: "yanaka", near: ["About 20 min by train from Shinjuku to Nippori, then 9 min on foot"] },
             { place: "kamakura", near: ["About 1 h by direct train from Shinjuku or Shibuya. A full day"] }
