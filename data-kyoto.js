@@ -92,6 +92,7 @@
       story: "Official Pokemon store with Kyoto-only goods. In SUINA Muromachi, 2nd floor. 10:00 AM to 8:00 PM." },
     "nintendo": { name: "Nintendo Kyoto", area: "Downtown", at: [35.00341, 135.76804], about: "At Takashimaya. 10:00 AM to 8:00 PM.",
       story: "Nintendo's own store, with Mario, Zelda, Animal Crossing and Splatoon goods, and games to try. At Takashimaya. 10:00 AM to 8:00 PM." },
+    "mugi-kyoto": { name: "Mugiwara Store Kyoto", ja: "麦わらストア MINI 京都", area: "One Piece and Jump", at: [35.00531, 135.76901], find: "one piece straw hat luffy kiddy land", about: "Small One Piece store in Kiddy Land, 1st floor. Open 11:00 AM to 9:00 PM.", site: "https://www.mugiwara-store.com/store/626/" },
     "teramachi": { name: "Teramachi arcade", ja: "寺町通", area: "Downtown", at: [35.00616, 135.76694], about: "Covered shopping street.",
       story: "A long covered shopping street with clothes, tea, incense, books and snacks. It runs side by side with Shinkyogoku." },
     "shinkyogoku": { name: "Shinkyogoku arcade", ja: "新京極通", area: "Downtown", at: [35.00621, 135.76732], about: "Covered shopping street next to Teramachi.",
@@ -178,6 +179,7 @@
         { time: "12:30 PM", place: "lunch-area", title: "Lunch & Shops", where: "Teramachi", short: "Teramachi",
           todo: [
             ["nintendo", "Mario, Zelda and Kirby goods in Takashimaya, 7th floor.", "", true],
+            ["mugi-kyoto", "Small One Piece store in Kiddy Land, 1st floor.", "", true],
             ["pokemon", "Kyoto-only Pokemon goods, on the way back to the bags.", "", true],
             ["teramachi", "Covered arcade with food and small shops.", "", true]
           ],
@@ -198,8 +200,10 @@
   lists: [
     {
       id: "alts", tab: "Alternatives", title: "Kyoto Alternatives", theme: "Places close to the plan, by time of day", hero: "nanzenji",
-      areas: ["Kyoto Station", "Downtown", "Gion and Higashiyama", "Nanzen-ji and Ginkaku-ji", "Fushimi and Tofuku-ji", "Arashiyama"],
+      areas: ["Kyoto Station", "Downtown", "Gion and Higashiyama", "Nanzen-ji and Ginkaku-ji", "Fushimi and Tofuku-ji", "Arashiyama", "One Piece and Jump"],
       groups: [
+        { when: "all", title: "One Piece store", items: [
+          { place: "mugi-kyoto", near: ["Near lunch in the Teramachi area, Sat 24, 5 min walk", "Near Nishiki Market lunch, Fri 23, 6 min walk"] } ] },
         { when: "day", title: "Daytime", items: [
           { place: "kyoto-tower", near: ["Near the arrival at Kyoto Station, Thu 22, 2 min walk"] },
           { place: "higashi-honganji", near: ["Near the arrival at Kyoto Station, Thu 22, 11 min walk"] },

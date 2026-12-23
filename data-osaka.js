@@ -63,6 +63,12 @@
       story: "A 280-meter suspension footbridge, 50 meters above the trees. It is free, but it takes about 40 minutes on foot from Kisaichi Station, partly uphill." },
     "ninja-house": { name: "Ninja Trick House", ja: "NINJA TRICK HOUSE", area: "Namba and Shinsaibashi", at: [34.66529, 135.50168], find: "ninja edion", about: "Hidden doors, scroll hunt and throwing stars. Edion Namba, 8th floor." },
     "lucua": { name: "LUCUA South", ja: "ルクアサウス", area: "Umeda and Tenma", at: [34.70188, 135.49634], find: "nintendo osaka pokemon center one piece mugiwara jump shop characters world lucua", about: "Four floors of character stores over Osaka Station. Open 10:00 AM to 8:00 PM." },
+    "mugi-umeda": { name: "Mugiwara Store Umeda", ja: "麦わらストア 梅田店", area: "One Piece and Jump", at: [34.70188, 135.49634], find: "one piece straw hat luffy lucua", about: "One Piece store in LUCUA South, 13th floor. Open 10:00 AM to 8:00 PM.", site: "https://www.mugiwara-store.com/store/umeda/" },
+    "mugi-abeno": { name: "Mugiwara Store Abeno", ja: "麦わらストア あべの店", area: "One Piece and Jump", at: [34.64605, 135.51277], find: "one piece straw hat luffy qs mall", about: "One Piece store in Abeno Q's Mall, 3rd floor. Open 10:00 AM to 9:00 PM.", site: "https://www.mugiwara-store.com/store/abeno/" },
+    "jump-lucua": { name: "Jump Shop LUCUA South", ja: "ジャンプショップ 大阪ルクア サウス店", area: "One Piece and Jump", at: [34.70188, 135.49634], find: "one piece shonen jump umeda", about: "Shonen Jump store in LUCUA South, 12th floor. Open 10:00 AM to 8:00 PM.", site: "https://jumpshop-benelic.com/pages/shop" },
+    "jump-hep": { name: "Jump Shop HEP FIVE", ja: "ジャンプショップ 大阪梅田店", area: "One Piece and Jump", at: [34.70385, 135.49963], find: "one piece shonen jump umeda", about: "Shonen Jump store in HEP FIVE, 6th floor. Open 11:00 AM to 9:00 PM.", site: "https://jumpshop-benelic.com/pages/shop" },
+    "jump-daimaru": { name: "Jump Shop Shinsaibashi", ja: "ジャンプショップ 大阪心斎橋店", area: "One Piece and Jump", at: [34.67343, 135.50128], find: "one piece shonen jump daimaru", about: "Shonen Jump store in Daimaru, 9th floor. Open 10:00 AM to 8:00 PM.", site: "https://jumpshop-benelic.com/pages/shop" },
+    "jump-tennoji": { name: "Jump Shop Tennoji", ja: "ジャンプショップ 大阪天王寺店", area: "One Piece and Jump", at: [34.64706, 135.51347], find: "one piece shonen jump mio", about: "Shonen Jump store in Tennoji MIO, 6th floor. Open 10:30 AM to 8:30 PM.", site: "https://jumpshop-benelic.com/pages/shop" },
     "sumo-osaka": { name: "Osaka Sumo Shinsekai", ja: "大阪相撲 新世界", area: "Tennoji and Shinsekai", at: [34.65027, 135.50287], find: "sumo show wrestling", about: "English sumo show, about an hour. Book ahead." },
     "ikoma": { find: "theme park sanjo", name: "Ikoma Sanjo Amusement Park", ja: "生駒山上遊園地", area: "Farther out", at: [34.67913, 135.6791], about: "Retro rides on a mountain. Usually closed Thursdays.",
       story: "A small retro amusement park on top of a mountain, reached by a cable car shaped like a cat or a dog. Entry is free, rides cost extra, and the view over Osaka is huge." },
@@ -84,7 +90,8 @@
           todo: [
             ["Pokemon Center Osaka DX", "Daimaru Shinsaibashi, 9th floor. Next to the Pokemon Café."],
             ["Kirby Café Osaka", "Same floor. Book here if Tokyo is full.", "https://kirbycafe.jp/", true],
-            ["Pokemon Café", "Same floor. Bookings open one month ahead.", "https://www.pokemon-cafe.jp/en/", true]
+            ["Pokemon Café", "Same floor. Bookings open one month ahead.", "https://www.pokemon-cafe.jp/en/", true],
+            ["jump-daimaru", "Shonen Jump goods, same floor.", "", true]
           ],
           next: { mode: "walk", min: "23 min", how: "Back south, past the canal", walk: "Walkable" } },
         { time: "5:30 PM", end: "7:45 PM", place: "denden", title: "Anime & Dinner", where: "Den Den Town", icon: "shopping_bag", short: "Den Den", detail: "Shops first: many close at 8:00 PM.",
@@ -122,10 +129,10 @@
           next: { mode: "walk", min: "17 min", leave: "3:50 PM", how: "West to Osaka Station", walk: "Walkable" } },
         { time: "4:10 PM", place: "lucua", title: "Character Shops", where: "LUCUA South", short: "LUCUA", detail: "Floors 10 to 13, right at Osaka Station. Some days need an entry ticket for these floors.",
           todo: [
-            ["Mugiwara Store", "The One Piece store."],
+            ["mugi-umeda", "The One Piece store, 13th floor.", "", true],
             ["Nintendo Osaka", "13th floor."],
             ["Pokemon Center Osaka", "13th floor.", "", true],
-            ["Jump Shop", "Shonen Jump goods.", "", true]
+            ["jump-lucua", "Shonen Jump goods, 12th floor.", "", true]
           ],
           next: { mode: "walk", min: "16 min", leave: "5:10 PM", how: "West under the tracks", walk: "Walkable" } },
         { time: "5:30 PM", place: "umeda-sky", title: "Umeda Sky Sunset", where: "Umeda", short: "Umeda Sky", detail: "Sunset is about 6:40 PM. Open until 10:30 PM.",
@@ -155,6 +162,7 @@
         { time: "2:00 PM", place: "tsutenkaku", title: "Tsutenkaku Tower", where: "Shinsekai", short: "Tsutenkaku",
           next: { mode: "walk", min: "19 min", how: "South-east past the zoo", walk: "Walkable" } },
         { time: "4:30 PM", place: "harukas", title: "Harukas City View", where: "Tennoji", short: "Harukas", detail: "Skip it if you went up in Umeda on Tuesday.",
+          todo: [["mugi-abeno", "One Piece store in Q's Mall, 3rd floor.", "", true], ["jump-tennoji", "Shonen Jump goods in MIO, 6th floor.", "", true]],
           next: { mode: "walk", min: "20 min", leave: "5:30 PM", how: "Back west past the zoo", walk: "Walkable" } },
         { time: "6:00 PM", place: "shinsekai", title: "Dinner & Sumo", where: "Shinsekai", short: "Sumo", photos: [], story: "",
           todo: [["sumo-osaka", "English sumo show, about an hour. Book ahead.", "", true], ["tsutenkaku", "The tower lit up at night.", "", true]] }
@@ -179,8 +187,15 @@
   ],
   lists: [
     { id: "alts", tab: "Alternatives", title: "Osaka Alternatives", theme: "Places close to the plan, by time of day", hero: "kobe-harbor",
-      areas: ["Namba and Shinsaibashi", "Umeda and Tenma", "Nara", "Farther out"],
+      areas: ["Namba and Shinsaibashi", "Umeda and Tenma", "Nara", "Farther out", "One Piece and Jump"],
       groups: [
+        { when: "all", title: "One Piece and Jump stores", items: [
+          { place: "mugi-umeda", near: ["Part of LUCUA South, Tue 27"] },
+          { place: "jump-lucua", near: ["Part of LUCUA South, Tue 27"] },
+          { place: "jump-hep", near: ["Near LUCUA South, Tue 27, 8 min walk"] },
+          { place: "jump-daimaru", near: ["Part of Shinsaibashi shopping, Sun 25"] },
+          { place: "mugi-abeno", near: ["Near Abeno Harukas, Thu 29, 3 min walk"] },
+          { place: "jump-tennoji", near: ["Near Abeno Harukas, Thu 29, 5 min walk"] } ] },
         { when: "all", title: "All day", items: [
           { place: "kobe-harbor", title: "Kobe", near: ["Instead of Ikoma, Fri 30. Half a day or more"] },
           { place: "hoshi-buranko", near: ["Instead of Ikoma, Fri 30. Half a day or more"] } ] },

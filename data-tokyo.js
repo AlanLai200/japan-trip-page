@@ -11,7 +11,18 @@
     "golden-gai": { name: "Golden Gai", ja: "新宿ゴールデン街", area: "Shinjuku", at: [35.69399, 139.7047], about: "About 200 tiny bars in six alleys.",
       story: "Six little alleys packed with about 200 bars, many with only five or six seats. Some charge a cover, so check the sign at the door." },
     "shinjuku-night": { name: "Shinjuku", area: "Shinjuku", at: [35.6943, 139.7025], photos: ["godzilla", "kabukicho", "omoide"], about: "Food alleys, neon streets and tiny bars, all close together." },
-    "one-piece-base": { name: "ONE PIECE BASE SHOP", find: "one piece museum store luffy mugiwara", ja: "ONE PIECE BASE SHOP 新宿マルイ本館", area: "Shinjuku", at: [35.69092, 139.70407], about: "The One Piece flagship store, Shinjuku Marui 4th floor.",
+    "mugi-shibuya": { name: "Mugiwara Store Shibuya", ja: "麦わらストア 渋谷本店", area: "One Piece and Jump", at: [35.65977, 139.70078], find: "one piece straw hat luffy", about: "The main One Piece store, in MAGNET on the 6th floor. Open 10:00 AM to 9:00 PM.", site: "https://www.mugiwara-store.com/store/shibuya/" },
+    "mugi-harajuku": { name: "Mugiwara Store Harajuku", ja: "麦わらストア 原宿", area: "One Piece and Jump", at: [35.66852, 139.70497], find: "one piece straw hat luffy harakado", about: "One Piece store in the Harakado building. Open 11:00 AM to 9:00 PM.", site: "https://www.mugiwara-store.com/store/harajuku/" },
+    "mugi-tokyo": { name: "Mugiwara Store Tokyo Station", ja: "麦わらストア 東京駅店", area: "One Piece and Jump", at: [35.68125, 139.76760], find: "one piece straw hat luffy character street", about: "One Piece store on Tokyo Character Street, underground at Tokyo Station. Open 10:00 AM to 8:30 PM.", site: "https://www.mugiwara-store.com/store/tokyo/" },
+    "mugi-ikebukuro": { name: "Mugiwara Store Ikebukuro", ja: "麦わらストア 池袋店", area: "One Piece and Jump", at: [35.72900, 139.71950], find: "one piece straw hat luffy sunshine city", about: "One Piece store in Sunshine City, Alpa 2nd floor. Open 10:00 AM to 8:00 PM.", site: "https://www.mugiwara-store.com/store/ikebukuro/" },
+    "mugi-odaiba": { name: "Mugiwara Store Odaiba", ja: "麦わらストア お台場店", area: "One Piece and Jump", at: [35.62508, 139.77560], find: "one piece straw hat luffy divercity gundam", about: "One Piece store in DiverCity, 2nd floor. Open 11:00 AM to 8:00 PM, weekends 10:00 AM to 9:00 PM.", site: "https://www.mugiwara-store.com/store/odaiba/" },
+    "jump-parco": { name: "Jump Shop Shibuya", ja: "ジャンプショップ 渋谷店", area: "One Piece and Jump", at: [35.66193, 139.69875], find: "one piece shonen jump parco", about: "Shonen Jump store in PARCO, 6th floor. Open 10:00 AM to 9:00 PM.", site: "https://jumpshop-benelic.com/pages/shop" },
+    "jump-solamachi": { name: "Jump Shop Skytree", ja: "ジャンプショップ ソラマチ店", area: "One Piece and Jump", at: [35.71020, 139.81240], find: "one piece shonen jump solamachi", about: "Shonen Jump store in Solamachi, 4th floor. Open 10:00 AM to 9:00 PM.", site: "https://jumpshop-benelic.com/pages/shop" },
+    "jump-tokyo": { name: "Jump Shop Tokyo Station", ja: "ジャンプショップ 東京駅店", area: "One Piece and Jump", at: [35.68105, 139.76775], find: "one piece shonen jump character street", about: "Shonen Jump store on Tokyo Character Street, underground at Tokyo Station. Open 10:00 AM to 8:30 PM.", site: "https://jumpshop-benelic.com/pages/shop" },
+    "jump-dome": { name: "Jump Shop Tokyo Dome City", ja: "ジャンプショップ 東京ドームシティ店", area: "One Piece and Jump", at: [35.70315, 139.75215], find: "one piece shonen jump", about: "Shonen Jump store beside Tokyo Dome. Open 10:30 AM to 7:00 PM, weekends from 10:00 AM.", site: "https://jumpshop-benelic.com/pages/shop" },
+    "jump-ikebukuro": { name: "Jump Shop Ikebukuro", ja: "ジャンプショップ 池袋店", area: "One Piece and Jump", at: [35.73060, 139.71200], find: "one piece shonen jump parco", about: "Shonen Jump store in Ikebukuro PARCO, 2nd basement floor. Open 11:00 AM to 9:00 PM.", site: "https://jumpshop-benelic.com/pages/shop" },
+    "jump-yokohama": { name: "Jump Shop Yokohama", ja: "ジャンプショップ 横浜店", area: "One Piece and Jump", at: [35.45509, 139.63145], find: "one piece shonen jump landmark", about: "Shonen Jump store in Landmark Plaza, 2nd floor. Open 11:00 AM to 8:00 PM.", site: "https://jumpshop-benelic.com/pages/shop" },
+    "one-piece-base": { name: "ONE PIECE BASE SHOP", find: "one piece museum store luffy mugiwara", ja: "ONE PIECE BASE SHOP 新宿マルイ本館", area: "One Piece and Jump", at: [35.69092, 139.70407], about: "The One Piece flagship store, Shinjuku Marui 4th floor.",
       story: "The official One Piece store, opened in December 2025 on the whole 4th floor of the Shinjuku Marui main building. Most of its goods are sold only here, and there is T-shirt printing and giant gashapon. Entry is by timed ticket from the ONE PIECE BASE app, or a same-day ticket handed out at the shop.",
       site: "https://baseshop.onepiece-base.com/en" },
     "godzilla": { name: "Godzilla Head", ja: "ゴジラヘッド", area: "Shinjuku", at: [35.69536, 139.70203], about: "Life-size Godzilla on the Shinjuku Toho Building.",
@@ -191,7 +202,8 @@
             todo: [
               ["gyoza-lou", "Crisp gyoza, fast and cheap.", "", true],
               ["maisen", "Famous fried pork cutlets.", "", true],
-              ["omotesando", "Tree-lined avenue with design stores.", "", true]
+              ["omotesando", "Tree-lined avenue with design stores.", "", true],
+              ["mugi-harajuku", "One Piece store in Harakado, on the way from Takeshita.", "", true]
             ],
             next: { mode: "walk", min: "8 min", leave: "2:05 PM", how: "South down Cat Street into Shibuya", walk: "Walkable" } },
           { time: "2:15 PM", place: "miyashita", title: "Shopping", where: "Miyashita Park", short: "Miyashita",
@@ -208,6 +220,7 @@
               ["shibuya-crossing", "Cross it once, then watch it from above."],
               ["hachiko", "The loyal dog's statue, beside the crossing."],
               ["mag8", "Rooftop right over the crossing. Ticket with a drink.", "", true],
+              ["mugi-shibuya", "The main One Piece store, same building as MAG8, 6th floor.", "", true],
               ["nonbei", "Tiny old bars for dinner or a drink.", "", true],
               ["parco", "Nintendo and Pokemon. Also planned for May 1.", "", true],
               ["center-gai", "Neon main street with arcades and snacks.", "", true],
@@ -292,7 +305,7 @@
               ["Kirby Café", "Kirby-shaped food and drinks. Book a table ahead. East Yard, 4th floor.", "https://kirbycafe.jp/tokyo/"],
               ["Pokemon Center Skytree Town", "East Yard, 4th floor."],
               ["Kirby Café shop", "Kirby goods, walk in. Steps from the Pokemon Center.", "", true],
-              ["Jump Shop", "One Piece and other Shonen Jump goods.", "", true]
+              ["jump-solamachi", "One Piece and other Shonen Jump goods, 4th floor.", "", true]
             ],
             next: { mode: "train", min: "50 min", leave: "2:05 PM", how: "Hanzomon line from Oshiage to Kudanshita, then the Shinjuku line to Shinjuku-sanchome" } },
           { time: "3:00 PM", place: "shinjuku", title: "Shopping", where: "Shinjuku", short: "Shinjuku", photos: [], story: "",
@@ -309,8 +322,21 @@
     ],
     lists: [
       { id: "alts", tab: "Alternatives", title: "Tokyo Alternatives", theme: "Places close to the plan, by time of day", hero: "ueno-park",
-        areas: ["Shinjuku", "Harajuku", "Shibuya", "Ginza and Tsukiji", "Azabudai and Tokyo Tower", "Asakusa and Skytree", "Akihabara and Ueno", "Fuji", "Tokyo Disney Resort"],
+        areas: ["Shinjuku", "Harajuku", "Shibuya", "Ginza and Tsukiji", "Azabudai and Tokyo Tower", "Asakusa and Skytree", "Akihabara and Ueno", "Fuji", "Tokyo Disney Resort", "One Piece and Jump"],
         groups: [
+          { when: "all", title: "One Piece and Jump stores", items: [
+            { place: "one-piece-base", near: ["Part of Shinjuku shopping, Wed 21"] },
+            { place: "mugi-shibuya", near: ["Part of the Shibuya evening, Sat 17", "Near Shibuya Crossing, Sat 1, 2 min walk"] },
+            { place: "mugi-harajuku", near: ["Near Cat Street lunch, Sat 17, 5 min walk"] },
+            { place: "jump-parco", near: ["Part of PARCO, Sat 1"] },
+            { place: "jump-solamachi", near: ["Part of Skytree, Wed 21"] },
+            { place: "mugi-tokyo", near: ["Near Ginza, Mon 19, 19 min walk"] },
+            { place: "jump-tokyo", near: ["Near Ginza, Mon 19, 19 min walk"] },
+            { place: "mugi-ikebukuro", near: ["About 25 min from Shinjuku, by train and on foot"] },
+            { place: "jump-ikebukuro", near: ["About 15 min by train from Shinjuku"] },
+            { place: "jump-dome", near: ["Near Akihabara, 2 stops by train to Suidobashi. Closes at 7:00 PM"] },
+            { place: "mugi-odaiba", near: ["About 35 min by train from Shinjuku"] },
+            { place: "jump-yokohama", near: ["About 45 min by train from Shibuya"] } ] },
           { when: "day", title: "Daytime", items: [
             { place: "hanazono", near: ["Part of the Shinjuku evening, Fri 16, 2 min walk from Golden Gai"] },
             { place: "yoyogi", near: ["Near Meiji Jingu, Sat 17, 24 min walk", "Near Takeshita Street, Sat 17, 18 min walk"] },
@@ -363,7 +389,7 @@
             todo: [
               ["Nintendo Tokyo", "The official Nintendo store, with Mario, Zelda, Splatoon and Animal Crossing goods."],
               ["Pokemon Center Shibuya", "Across from Nintendo, with goods sold only in Shibuya."],
-              ["Jump Shop", "Shueisha's Weekly Shonen Jump store: One Piece and more.", "", true],
+              ["jump-parco", "One Piece and other Shonen Jump goods, 6th floor.", "", true],
               ["Capcom Store Tokyo", "Street Fighter, Monster Hunter and Resident Evil.", "", true],
               ["SEGA Store Tokyo", "Sonic, Persona and other SEGA and Atlus games.", "", true],
               ["Godzilla Store", "Godzilla figures and goods.", "", true],
