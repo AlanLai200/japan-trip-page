@@ -218,7 +218,7 @@
             ["nishiki-tenmangu", "Lantern-lit shrine at the east end.", "", true]
           ],
           next: { mode: "taxi", min: "15 min", leave: "11:20 AM", how: "East over the river. Longer in traffic", walk: "Walkable, 21 min" } },
-        { time: "11:40 AM", end: "4:20 PM", place: "maikoya", out: "sannenzaka", title: "Old Kyoto in Kimono", kind: "do", where: "Higashiyama", short: "Kimono", photos: [], story: "", fixed: true, detail: "Wear the kimono from the tea ceremony until 6:00 PM.",
+        { time: "11:40 AM", end: "4:20 PM", place: "maikoya", out: "sannenzaka", title: "Old Kyoto in Kimono", kind: "dress", where: "Higashiyama", short: "Kimono", photos: [], story: "", fixed: true, detail: "Wear the kimono from the tea ceremony until 6:00 PM.",
           steps: [["11:40 AM", "1:10 PM", "Kimono & Tea Ceremony", "Get dressed, then whisk your own matcha at MAIKOYA", "maikoya", { min: "16 min", how: "East and uphill past the shops" }], ["1:25 PM", "2:40 PM", "Kiyomizu Temple", "Big wooden stage over the valley", "kiyomizu", { min: "9 min", how: "Downhill on stone lanes and steps" }], ["2:50 PM", "4:20 PM", "Sannenzaka Streets", "Old stone lanes with tea shops", "sannenzaka"]],
           groups: [["Near Sannenzaka", 6, "", "sannenzaka"]],
           todo: [
@@ -233,7 +233,7 @@
         { time: "4:35 PM", place: "yasaka", title: "Yasaka Shrine", where: "Gion", short: "Yasaka",
           todo: [["maruyama", "Park with ponds, right behind the shrine.", "", true]],
           next: { mode: "walk", min: "13 min", leave: "5:10 PM", how: "South along Higashioji street", walk: "Walkable" } },
-        { time: "5:25 PM", place: "maikoya", title: "Return the Kimono", kind: "do", where: "Higashiyama", short: "Kimono back", photos: [], story: "", fixed: true, detail: "MAIKOYA takes it back until 6:00 PM.",
+        { time: "5:25 PM", place: "maikoya", title: "Return the Kimono", kind: "dress", where: "Higashiyama", short: "Kimono back", photos: [], story: "", fixed: true, detail: "MAIKOYA takes it back until 6:00 PM.",
           next: { mode: "walk", min: "8 min", leave: "5:40 PM", how: "North into Gion", walk: "Walkable" } },
         { time: "5:50 PM", place: "hanamikoji", title: "Hanamikoji Street", where: "Gion", short: "Hanamikoji",
           next: { mode: "walk", min: "7 min", leave: "6:10 PM", how: "North across Shijo street", walk: "Walkable" } },
