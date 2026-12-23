@@ -1084,6 +1084,26 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "r": 1.5
     }
   ],
+  "meiji-jingu": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Meiji-jing%C5%AB_main_hall.jpg/500px-Meiji-jing%C5%AB_main_hall.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Meiji-jing%C5%AB_main_hall.jpg",
+      "by": "Hyppolyte de Saint-Rambert",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.59
+    }
+  ],
+  "miya-roof": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Miyashita_Park_lawn_and_Fujiko_F._Fujio_object_IMG_3280.jpg/500px-Miyashita_Park_lawn_and_Fujiko_F._Fujio_object_IMG_3280.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Miyashita_Park_lawn_and_Fujiko_F._Fujio_object_IMG_3280.jpg",
+      "by": "Bject",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "r": 1.5
+    }
+  ],
   "zojoji": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Zojoji_Hondo_2010.jpg/500px-Zojoji_Hondo_2010.jpg",
@@ -1254,7 +1274,7 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "r": 1.78
     }
   ],
-  "meiji-jingu": [
+  "meiji-gate": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Meiji_Shrine_Minami-sando-torii_2023-01-26.jpg/500px-Meiji_Shrine_Minami-sando-torii_2023-01-26.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Meiji_Shrine_Minami-sando-torii_2023-01-26.jpg",

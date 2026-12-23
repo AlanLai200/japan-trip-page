@@ -20,7 +20,7 @@ window.TRIP = {
     { id: "teamlab", when: "From February", what: "teamLab Borderless for Apr 19, 2:30 PM", at: ["tokyo-mon19/teamlab"], note: "Tickets are for a fixed entry time." },
     { id: "romancecar", when: "Wed Mar 17, 9:00 PM Eastern", what: "Romancecar seats for Apr 18", at: ["tokyo-sun18/odakyu-shinjuku"], note: "7:00 AM from Shinjuku (Hakone No. 1) and 6:45 PM back from Hakone-Yumoto (Hakone No. 28). ¥1,150 per seat online, on top of the Hakone Freepass, ¥7,100 for 2 days." },
     { id: "yuryo", when: "Thu Mar 18", what: "Private hot spring bath for Apr 18, 4:00 PM", at: ["tokyo-sun18/hakone-yuryo"], note: "Hakone Yuryo, room for two with an open-air bath, 2 hours, ¥11,400. Opens 1 month ahead on TableCheck." },
-    { id: "capybara", when: "Thu Mar 18", what: "Capybara Cafe Moffu for Apr 17, 12:00 PM", at: ["tokyo-sat17/moffu"], note: "On Takeshita Street, ¥4,000. Opens 30 days ahead on TableCheck." },
+    { id: "capybara", when: "Thu Mar 18", what: "Capybara Cafe Moffu for Apr 17, 10:30 AM", at: ["tokyo-sat17/moffu"], note: "On Takeshita Street, ¥4,000. Opens 30 days ahead on TableCheck." },
     { id: "samurai", when: "In March", what: "Samurai Restaurant Time for Apr 21, 10:50 AM", at: ["tokyo-wed21/samurai-show"], note: "In Kabukicho, first show, from ¥8,000. Doors open 10:30 AM. Ages 18 and up." },
     { id: "kirby", when: "In March", what: "Kirby Café for Apr 21, 4:00 PM", at: ["tokyo-wed21/skytree"], note: "Tokyo Solamachi. Kirby Café Osaka is near the Shinsaibashi stop on Apr 25." },
     { id: "skytree", when: "In March", optional: true, what: "Tokyo Skytree deck for Apr 21", at: ["tokyo-wed21/skytree"], note: "Lower deck from ¥1,800, both decks from ¥3,000. Buying online saves ¥500 per ticket." },

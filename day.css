@@ -327,7 +327,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 [data-theme=dark] .stn { color: #f0f1f5; } [data-theme=dark] .stn span { text-shadow: 0 0 2px #11141c, 0 0 2px #11141c, 0 0 3px #11141c, 0 0 4px #11141c; }
 .head2 { position: absolute; width: 22px; height: 22px; transform: translate(-50%, -50%) rotate(var(--turn)); fill: var(--c); stroke: #fff; stroke-width: 2.4; paint-order: stroke; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .4)); overflow: visible; }
 /* The white dashes on a train line run the way the train goes: one dash and gap each round. */
-@media (prefers-reduced-motion: no-preference) { #map.rides path.flow:not(.dim) { animation: flow 1.5s linear infinite; } } @keyframes flow { from { stroke-dashoffset: 34; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: no-preference) { #map.rides path.flow:not(.dim) { animation: flow 5s linear infinite; } } @keyframes flow { from { stroke-dashoffset: 34; } to { stroke-dashoffset: 0; } }
 
 @media (max-width: 559px) {
   #theme { left: 14px; bottom: calc(var(--foot, 14px) + 4px); width: 46px; height: 46px; } #ridebtn { right: 10px; bottom: calc(var(--foot) + 194px); }

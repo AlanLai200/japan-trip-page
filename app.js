@@ -110,7 +110,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 75); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 76); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -380,7 +380,7 @@
     if (!foot) line({ color, weight: weight + 14, opacity: .28 });
     line({ color: "#fff", weight: weight + 4, opacity: foot ? .8 : 1 });
     line({ color, weight, opacity: 1, dashArray: DASH[kind] });
-    if (kind === "train") line({ color: "#fff", weight: 2.2, opacity: .85, dashArray: "8 26", className: "flow" });
+    if (kind === "train") line({ color: "#fff", weight: 2.2, opacity: .6, dashArray: "8 26", className: "flow" });
   }
   // A point part of the way along a line, by distance.
   function along(pts, t) {
@@ -877,7 +877,7 @@
   }
   // Runs a change of the list without moving one row on the screen.
   function holding(row, change) { const y = row?.getBoundingClientRect().top; change(); if (row) panel.scrollTop += row.getBoundingClientRect().top - y; }
-  const theadHtml = () => `<div class="thead"><span>Time</span><span>Event</span><button id="allopen" type="button"></button></div>`;
+  const theadHtml = () => `<div class="thead"><span>Time (Length)</span><span>Event</span><button id="allopen" type="button"></button></div>`;
   const drawAll = () => { const b = $("allopen"); if (b) b.innerHTML = `${KINDS.svg(allOpen ? "unfold_less" : "unfold_more")}${allOpen ? "Close all" : "Open all"}`; };
   function toggleAll() {
     allOpen = !allOpen;
