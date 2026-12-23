@@ -906,6 +906,14 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "by": "Fg2 at English Wikipedia",
       "license": "Public domain",
       "r": 1.22
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/A_view_of_Lake_Ashi_with_Peace_Torii_gate%2C_Hakone%2C_Japan1.jpg/500px-A_view_of_Lake_Ashi_with_Peace_Torii_gate%2C_Hakone%2C_Japan1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_view_of_Lake_Ashi_with_Peace_Torii_gate,_Hakone,_Japan1.jpg",
+      "by": "Joli Rumi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.78
     }
   ],
   "ashi-cruise": [
@@ -946,11 +954,11 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "r": 1.78
     },
     {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Fumaroles_in_%C5%8Cwakudani_2.jpg/500px-Fumaroles_in_%C5%8Cwakudani_2.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Fumaroles_in_%C5%8Cwakudani_2.jpg",
-      "by": "Christophe95",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Kuro-Tamago.JPG/500px-Kuro-Tamago.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Kuro-Tamago.JPG",
+      "by": "AmwayIsACult",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "r": 1.33
     },
     {
@@ -974,12 +982,52 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
   ],
   "open-air": [
     {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/220622_Hakone_Open-air_Museum_Japan01s3.jpg/500px-220622_Hakone_Open-air_Museum_Japan01s3.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:220622_Hakone_Open-air_Museum_Japan01s3.jpg",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Hakone_Open-air_Museum_in_Hakone_tozan_Railway.jpg/500px-Hakone_Open-air_Museum_in_Hakone_tozan_Railway.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hakone_Open-air_Museum_in_Hakone_tozan_Railway.jpg",
+      "by": "Rsa",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "r": 1.33
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/220622_Hakone_Open-air_Museum_Japan09s3.jpg/500px-220622_Hakone_Open-air_Museum_Japan09s3.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:220622_Hakone_Open-air_Museum_Japan09s3.jpg",
       "by": "663highland",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "r": 1.5
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Hakone_Open-air_Museum_20211202-1.jpg/500px-Hakone_Open-air_Museum_20211202-1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hakone_Open-air_Museum_20211202-1.jpg",
+      "by": "Suicasmo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 0.75
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/220622_Hakone_Open-air_Museum_Japan05s3.jpg/500px-220622_Hakone_Open-air_Museum_Japan05s3.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:220622_Hakone_Open-air_Museum_Japan05s3.jpg",
+      "by": "663highland",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.5
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Hakone_Open-air_Museum_20211202-5.jpg/500px-Hakone_Open-air_Museum_20211202-5.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hakone_Open-air_Museum_20211202-5.jpg",
+      "by": "Suicasmo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.33
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Hakone5.jpg/500px-Hakone5.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hakone5.jpg",
+      "by": "leon&amp;mae",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.33
     }
   ],
   "gora-park": [
@@ -1016,6 +1064,24 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "license": "CC BY-SA 3.0",
       "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
       "r": 1.33
+    }
+  ],
+  "yumoto-street": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Hakone-Yumoto_main_street.jpg/500px-Hakone-Yumoto_main_street.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hakone-Yumoto_main_street.jpg",
+      "by": "Christophe95",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.33
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Hakone_Town_%2839702918035%29.jpg/500px-Hakone_Town_%2839702918035%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hakone_Town_(39702918035).jpg",
+      "by": "Los Paseos from Earth",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "r": 1.5
     }
   ],
   "zojoji": [

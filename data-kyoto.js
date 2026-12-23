@@ -14,6 +14,7 @@
 // days > stops: what happens, in order. "place" points to a key in places.
 //   start: on a day, the way out of the hotel in the morning, with place, time, departs: true and next. It has no row of its own: its way is the first line, marked "Leave", and the hotel is a small house on the map.
 //   finish: on a day, the hotel at night, with time, place, title and short. It has no row either: the way of the last stop leads to it.
+//   show: true on a stop shows its photos under its tiles. set: "5:20 PM" on a stop shows that time beside its ticket on the closed row; { set: true } on a step makes the step stand out.
 //   kind: what you do at a stop when it is not what its place is for: "see", "do", "shop", "eat", "stay", "train", "bus" or "flight" (kinds.js).
 //   next: how to get to the following stop. mode is "walk", "train", "bus", "taxi" or "plane".
 //   A next leg can have leave: when to go. The page shows it as the end of the stop. Without it, the end is the next time minus the travel time.

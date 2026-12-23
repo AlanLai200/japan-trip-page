@@ -118,9 +118,9 @@
 /* Must do: a red star at the top right. No star means it is optional. */
 .star { display: inline-grid; place-items: center; width: 20px; height: 20px; vertical-align: -3px; } .star svg { width: 100%; height: 100%; fill: #e0241b; stroke: #fff; stroke-width: 1.6; paint-order: stroke; }
 .starkey { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin: 8px 14px 0; color: var(--soft); font-size: 13px; }
-.tiles li, .todo li, .plan .steps li { position: relative; } .tiles li > .star { position: absolute; z-index: 2; top: 8px; right: 8px; width: 28px; height: 28px; pointer-events: none; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .4)); }
-.todo li > .star { position: absolute; z-index: 2; top: 6px; right: 6px; pointer-events: none; } .plan .steps li > .star { position: absolute; top: 8px; right: 0; pointer-events: none; }
-.plan .steps li:has(> .star) { padding-right: 26px; } .plan .steps button img { float: right; width: 74px; height: 52px; margin: 0 6px 0 10px; border-radius: 9px; object-fit: cover; }
+.tiles li, .todo li, :is(.plan, .trip) .steps li { position: relative; } .tiles li > .star { position: absolute; z-index: 2; top: 8px; right: 8px; width: 28px; height: 28px; pointer-events: none; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .4)); }
+.todo li > .star { position: absolute; z-index: 2; top: 6px; right: 6px; pointer-events: none; } :is(.plan, .trip) .steps li > .star { position: absolute; top: 8px; right: 0; pointer-events: none; }
+:is(.plan, .trip) .steps li:has(> .star) { padding-right: 26px; } :is(.plan, .trip) .steps button img { float: right; width: 74px; height: 52px; margin: 0 6px 0 10px; border-radius: 9px; object-fit: cover; }
 /* Search */
 #finder { position: absolute; z-index: 9; right: var(--pad); top: 56px; width: min(460px, calc(100% - 2 * var(--pad))); padding: 10px; border-radius: 20px; background: var(--card); box-shadow: 0 0 0 .5px var(--line), 0 18px 50px rgb(0 0 0 / .26); }
 #finder[hidden] { display: none; } #findtext { width: 100%; height: 44px; padding: 0 14px; border: 0; border-radius: 13px; background: var(--fill); color: var(--ink); font: inherit; font-size: 17px; }
@@ -158,8 +158,8 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .facts { display: flex; flex-wrap: wrap; gap: 2px 0; font-size: 14.5px !important; color: var(--soft); } .facts span + span::before { content: "|"; margin: 0 8px; opacity: .55; } .slim .facts span:first-child { color: var(--ink); font-weight: 600; }
 .acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts .site { margin: 0; }
 .site { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin: 8px 0 2px; padding: 0 14px 0 10px; border-radius: 18px; background: var(--key-wash); color: var(--key); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; } .site svg, .leg .site svg { width: 19px; height: 19px; margin: 0; fill: var(--key) !important; } .site:hover { background: var(--solid); color: #fff; text-decoration: none; } .site:hover svg { fill: #fff !important; }
-.plan .steps { margin: 0; padding: 2px 14px; border-radius: 14px; background: var(--alt); } .plan .steps li { display: grid; grid-template-columns: 138px minmax(0, 1fr); gap: var(--gap); align-items: baseline; padding: 8px 0; font-size: 14.5px; } .plan .steps li + li { border-top: .5px solid var(--line); } .plan .steps li::before, .plan .steps li::after { display: none; } .plan .steps small { display: block; font-size: 13px; font-weight: 400; color: var(--soft); }
-.plan .steps button { display: block; width: 100%; padding: 0; } .plan .steps button:hover b, .plan .steps li.pick b { color: var(--key); } .plan .extrahead { margin: 14px 0 6px 14px; font-size: 14.5px; }
+:is(.plan, .trip) .steps { margin: 0; padding: 2px 14px; border-radius: 14px; background: var(--alt); } :is(.plan, .trip) .steps li { display: grid; grid-template-columns: 138px minmax(0, 1fr); gap: var(--gap); align-items: baseline; padding: 8px 0; font-size: 14.5px; } :is(.plan, .trip) .steps li + li { border-top: .5px solid var(--line); } :is(.plan, .trip) .steps li::before, :is(.plan, .trip) .steps li::after { display: none; } :is(.plan, .trip) .steps small { display: block; font-size: 13px; font-weight: 400; color: var(--soft); }
+:is(.plan, .trip) .steps button { display: block; width: 100%; padding: 0; } :is(.plan, .trip) .steps button:hover b, :is(.plan, .trip) .steps li.pick b { color: var(--key); } .plan .extrahead { margin: 14px 0 6px 14px; font-size: 14.5px; }
 .plan .body .flight { margin: 10px 0 0; padding: 12px 14px; border-radius: 14px; }
 .plan .sunline { margin: 0 !important; padding: 5px 14px; }
 .legs small { display: block; font-size: 13px; color: var(--soft); } .legs b { font-size: 16px; } .flight > .time, .flights .time { font-size: 15px; font-weight: 600; color: var(--ink); }
@@ -170,7 +170,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .slim .thead { grid-template-columns: var(--num) var(--when) minmax(0, 1fr) auto; padding: 0 12px; } .slim .box2, .slim .plan .leg, .slim .plan .eat { padding-left: 12px; padding-right: 12px; }
 #content.slim { --num: 26px; --gap: 8px; } .slim .plan .num { width: 26px; height: 26px; font-size: 13px; }
 .slim .plan .head { grid-template-columns: var(--num) minmax(0, 1fr); padding: 3px 0; } .slim .plan .leg { grid-template-columns: minmax(0, 1fr); } .slim .plan .row { grid-template-columns: var(--when) minmax(0, 1fr) 20px; min-height: 44px; } .slim .plan .way { grid-template-columns: var(--num) var(--when) minmax(0, 1fr) 20px; min-height: 40px; }
-.slim .leg .how { padding-left: 0; } .slim .plan .steps { padding: 2px 12px; } .slim .plan .steps li { grid-template-columns: 126px minmax(0, 1fr); font-size: 14px; }
+.slim .leg .how { padding-left: 0; } .slim :is(.plan, .trip) .steps { padding: 2px 12px; } .slim :is(.plan, .trip) .steps li { grid-template-columns: 126px minmax(0, 1fr); font-size: 14px; }
 @media (max-width: 559px) { #panel { --pad: 12px !important; } #walks { right: 12px; top: 48px; } }
 /* Things to do: always six, three across or two when narrow. */
 .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .slim .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -207,8 +207,8 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 #cleg .openfilters { height: 44px; box-shadow: none; background: none; justify-content: flex-start; font-size: 15px; color: var(--key); } #cmain small, #cmain .when { white-space: nowrap; }
 #cmain .time { font-size: 13px; white-space: nowrap; }
 .plan .body > .acts + .steps, .plan .body > .facts + .steps { margin-top: 10px; }
-.slim .plan .steps li { grid-template-columns: minmax(0, 1fr); gap: 1px; } .slim .plan .steps li > span:not(.star) { font-size: 13px; color: var(--soft); }
-.slim .plan .steps button img { margin-top: -16px; } .slim .acts { gap: 5px; } .slim .acts .site { padding: 0 9px 0 7px; gap: 4px; font-size: 13px; } .slim .acts .site svg { width: 17px; height: 17px; }
+.slim :is(.plan, .trip) .steps li { grid-template-columns: minmax(0, 1fr); gap: 1px; } .slim :is(.plan, .trip) .steps li > span:not(.star) { font-size: 13px; color: var(--soft); }
+.slim :is(.plan, .trip) .steps button img { margin-top: -16px; } .slim .acts { gap: 5px; } .slim .acts .site { padding: 0 9px 0 7px; gap: 4px; font-size: 13px; } .slim .acts .site svg { width: 17px; height: 17px; }
 #cmain .ncard { width: 64px; height: 56px; border-radius: 12px; }
 #cleg .openfilters .glyph { fill: var(--key); }
 [data-theme=dark] #cleg > svg { fill: color-mix(in srgb, var(--accent) 45%, #fff); }
@@ -270,7 +270,14 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 #map path { transition: stroke-opacity var(--quick); } #map path.dim { stroke-opacity: .16; }
 .head2 { position: absolute; width: 22px; height: 22px; transform: translate(-50%, -50%) rotate(var(--turn)); fill: var(--c); stroke: #fff; stroke-width: 2.4; paint-order: stroke; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .4)); overflow: visible; }
 /* A stop of several places: each step has its links, and the walk to the next one stands between them. */
-.plan .steps li:has(> .links) { grid-template-columns: 138px minmax(0, 1fr) auto; } .plan .steps li > .links { align-self: center; } .plan .steps .hours { margin-top: 3px; font-size: 13px; font-weight: 400; }
-.plan .steps li.between { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 0; font-size: 13.5px; color: var(--soft); } .plan .steps .between > .glyph { width: 20px; height: 20px; fill: var(--tint, var(--soft)); flex: none; } .plan .steps .between > span { flex: 1; min-width: 0; } .plan .steps .between small { font-size: 13px; }
-.slim .plan .steps li:has(> .links) { grid-template-columns: minmax(0, 1fr) auto; } .slim .plan .steps li:has(> .links) > span:first-of-type { grid-column: 1 / -1; } .slim .plan .steps li > .links { font-size: inherit; }
+:is(.plan, .trip) .steps li:has(> .links) { grid-template-columns: 138px minmax(0, 1fr) auto; } :is(.plan, .trip) .steps li > .links { align-self: center; } :is(.plan, .trip) .steps .hours { margin-top: 3px; font-size: 13px; font-weight: 400; }
+:is(.plan, .trip) .steps li.between { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 0; font-size: 13.5px; color: var(--soft); } :is(.plan, .trip) .steps .between > .glyph { width: 20px; height: 20px; fill: var(--tint, var(--soft)); flex: none; } :is(.plan, .trip) .steps .between > span { flex: 1; min-width: 0; } :is(.plan, .trip) .steps .between small { font-size: 13px; }
+.slim :is(.plan, .trip) .steps li:has(> .links) { grid-template-columns: minmax(0, 1fr) auto; } .slim :is(.plan, .trip) .steps li:has(> .links) > span:first-of-type { grid-column: 1 / -1; } .slim :is(.plan, .trip) .steps li > .links { font-size: inherit; }
 .by + .steps { margin-top: 8px; }
+/* A fixed time in a combined stop: its ticket shows the time on the closed row, and its step stands out. */
+.ticket:has(> b) { grid-auto-flow: column; align-items: center; gap: 3px; padding: 2px 7px 2px 5px; border-radius: 10px; background: color-mix(in srgb, var(--key) 14%, var(--card)); } .ticket > b { font-size: 12px; font-weight: 700; color: var(--key); font-variant-numeric: tabular-nums; }
+.ticket > b i { font-style: normal; } .tight .ticket > b i { display: none; } .tight .name:has(.ticket > b) { gap: 4px; } .tight .ticket:has(> b) { gap: 1px; padding: 2px 4px 2px 2px; border-radius: 7px; } .tight .ticket > b { font-size: 11.5px; } .tight .ticket:has(> b) .glyph { width: 14px; height: 14px; }
+.plan .steps li.set { margin: 4px -10px; padding: 8px 10px !important; border-radius: 12px; background: color-mix(in srgb, var(--key) 13%, var(--card)); } .plan .steps li.set b > .glyph { width: 17px; height: 17px; margin-left: 5px; vertical-align: -3px; fill: var(--key) !important; }
+.trip { margin: 10px 0; } .trip .steps li > div { min-width: 0; } .trip .steps img { float: right; width: 74px; height: 52px; margin: 0 6px 0 10px; border-radius: 9px; object-fit: cover; } .trip .steps b { font-weight: 600; } .trip .steps small { display: block; font-size: 13px; font-weight: 400; color: var(--soft); }
+.tiles .optional, .act .body > .optional { align-self: flex-start; justify-self: start; margin: 3px 0 1px; }
+.collage + .collage { margin-top: 8px; }
