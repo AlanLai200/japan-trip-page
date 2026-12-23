@@ -11,7 +11,7 @@ window.TRIP_KINDS = (() => {
     ["location_city", "View", "#19789f", "mag8 tocho tokyo-tower skytree shibuya-sky umeda-sky tsutenkaku harukas kyoto-tower chureito fuji-ropeway yotsutsuji"],
     ["park", "Park", "#2b8344", "miya-roof meiji-garden gyoen hamarikyu yoyogi sumida-park ueno-park oishi-park oshino inokashira bamboo okochi kameyama shoseien maruyama kamo-river philosophers-path nara-park minoh-falls"],
     ["palette", "Museum", "#0f8577", "meiji-museum teamlab nezu ghibli miyako-odori"],
-    ["attractions", "Fun", "#b8307f", "moffu samurai-show ninja-house sumo-osaka noa mipig disneysea round1 arcade ikoma kaiyukan monkey-park"],
+    ["attractions", "Fun", "#b8307f", "moffu cappiness-oshiage cappiness-shinjuku capyneko samurai-show ninja-house sumo-osaka noa mipig disneysea round1 arcade ikoma kaiyukan monkey-park"],
     ["train", "Station", "#5b6577", "kawaguchiko shinagawa kyoto-station nara-station minoh-station shin-osaka shinjuku shibuya shijo namba"]
   ];
   // The wording of a stop says more than its place: dinner at a station is food.

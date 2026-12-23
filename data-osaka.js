@@ -77,19 +77,19 @@
     { id: "sun25", tab: "Sun 25", title: "Sunday, April 25", theme: "Easy Day in Namba", hero: "namba-yasaka",
       stops: [
         { time: "10:30 AM", place: "kuromon", title: "Kuromon Breakfast", where: "Namba", short: "Kuromon", detail: "Some stalls close on Sundays. Friday, April 30 is the better morning if you want a certain shop.",
-          next: { mode: "walk", min: "8 min", how: "South along Sakaisuji", walk: "Walkable" } },
-        { time: "12:00 PM", place: "denden", title: "Anime & Games", where: "Den Den Town", short: "Den Den",
-          todo: [["ninja-house", "Hidden doors and throwing stars. Edion Namba, 8th floor.", "", true], ["doguyasuji", "Kitchen street with knives and fake food.", "", true]],
-          next: { mode: "walk", min: "15 min", how: "West, under the train tracks", walk: "Walkable" } },
-        { time: "2:00 PM", place: "namba-yasaka", title: "Yasaka Lion Shrine", where: "Namba", short: "Yasaka", detail: "Closes at about 5:00 PM.",
+          next: { mode: "walk", min: "18 min", how: "Southwest, under the train tracks", walk: "Walkable" } },
+        { time: "12:00 PM", place: "namba-yasaka", title: "Yasaka Lion Shrine", where: "Namba", short: "Yasaka", detail: "Closes at about 5:00 PM.",
           next: { mode: "walk", min: "20 min", how: "North through Namba", walk: "Walkable" } },
-        { time: "3:00 PM", place: "shinsaibashi", title: "Shopping & Cafés", where: "Shinsaibashi", photos: ["shinsaibashi", "daimaru-s"], short: "Shinsaibashi", detail: "Rest at the hotel after this.",
+        { time: "1:00 PM", place: "shinsaibashi", title: "Shopping & Cafés", where: "Shinsaibashi", photos: ["shinsaibashi", "daimaru-s"], short: "Shinsaibashi", detail: "Rest at the hotel after this.",
           todo: [
             ["Pokemon Center Osaka DX", "Daimaru Shinsaibashi, 9th floor. Next to the Pokemon Café."],
             ["Kirby Café Osaka", "Same floor. Book here if Tokyo is full.", "https://kirbycafe.jp/", true],
             ["Pokemon Café", "Same floor. Bookings open one month ahead.", "https://www.pokemon-cafe.jp/en/", true]
           ],
-          next: { mode: "walk", min: "11 min", how: "Back south, past the canal", walk: "Walkable" } },
+          next: { mode: "walk", min: "23 min", how: "Back south, past the canal", walk: "Walkable" } },
+        { time: "5:30 PM", end: "7:45 PM", place: "denden", title: "Anime & Dinner", where: "Den Den Town", icon: "shopping_bag", short: "Den Den", detail: "Shops first: many close at 8:00 PM.",
+          todo: [["ninja-house", "Hidden doors and throwing stars. Edion Namba, 8th floor.", "", true], ["doguyasuji", "Kitchen street with knives and fake food.", "", true]],
+          next: { mode: "walk", min: "12 min", how: "North up Sakaisuji", walk: "Walkable" } },
         { time: "8:00 PM", place: "round1", title: "Games Night", where: "Round1", short: "Round1", detail: "Spo-Cha, arcade or bowling. Check the hours for that night." }
       ] },
     { id: "mon26", tab: "Mon 26", title: "Monday, April 26", theme: "Nara Day Trip", hero: "nara-park",

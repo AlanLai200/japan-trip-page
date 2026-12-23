@@ -65,6 +65,9 @@
     "takeshita": { name: "Takeshita Street", ja: "竹下通り", area: "Harajuku", at: [35.67116, 139.70496], about: "Crepes, candy colors and teen fashion.",
       story: "A short, loud street of crepes, giant cotton candy and teen fashion. The Kawaii Land animal cafe from your saved list is in this area. It gets packed by noon." },
     "moffu": { name: "Capybara Cafe Moffu", ja: "カピバラカフェ moffu 原宿", area: "Harajuku", at: [35.67084, 139.70557], find: "capybara cappybara", about: "Sit with capybaras for 30 minutes. Drinks included.", site: "https://www.tablecheck.com/en/capibaramoffu-takeshitastreet" },
+    "cappiness-oshiage": { name: "CAPPINESS Oshiage", ja: "CAPPINESS 押上", area: "Asakusa and Skytree", at: [35.71157, 139.80972], photo: "moffu", find: "capybara cappybara cafe", about: "Pet and feed capybaras for 40 minutes. Snacks and drinks included.", site: "https://cappiness.jp/" },
+    "cappiness-shinjuku": { name: "CAPPINESS Shinjuku", ja: "CAPPINESS 新宿", area: "Shinjuku", at: [35.71013, 139.69505], photo: "moffu", find: "capybara cappybara cafe takadanobaba", about: "Pet and feed capybaras for 40 minutes, in Takadanobaba. Snacks and drinks included.", site: "https://cappiness.jp/" },
+    "capyneko": { name: "Capyneko Harajuku", ja: "カピねこ 原宿", area: "Harajuku", at: [35.67091, 139.70543], photo: "moffu", find: "capybara cappybara cafe cat", about: "Capybaras and rescue cats in one room for 40 minutes.", site: "https://capyneko.tokyo/" },
     "gyoza-lou": { name: "Harajuku Gyoza Lou", ja: "原宿餃子樓", area: "Harajuku", at: [35.66756, 139.70619], about: "Cheap, crisp gyoza at a long counter. Expect a line." },
     "maisen": { name: "Tonkatsu Maisen", ja: "まい泉 青山本店", area: "Harajuku", at: [35.66797, 139.71153], about: "Fried pork cutlets in an old bathhouse." },
     "samurai-show": { name: "Samurai Restaurant Time", ja: "サムライレストランタイム", area: "Shinjuku", at: [35.6945, 139.70308], photo: "kabukicho", find: "samuri robot restaurant", about: "Loud samurai and festival show with lights and drums. Ages 18 and up, bring ID." },
@@ -275,7 +278,7 @@
             next: { mode: "train", min: "55 min", leave: "9:00 PM", how: "Same way back" } },
           { time: "10:00 PM", place: "shinjuku", title: "Back at Hotel", where: "Shinjuku", short: "Shinjuku" }
         ] },
-      { id: "wed21", tab: "Wed 21", title: "Wednesday, April 21", theme: "Old Tokyo, Anime & Samurai", hero: "sensoji",
+      { id: "wed21", tab: "Wed 21", title: "Wednesday, April 21", theme: "Old Tokyo, Samurai & Akihabara", hero: "sensoji",
         stops: [
           { time: "7:40 AM", place: "shinjuku", title: "Leave Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true, story: "",
             next: { mode: "train", min: "50 min", start: "15 min", change: "7 min", foot: "6 min", goal: "Senso-ji", arrive: "8:30 AM", how: "Chuo line to Kanda, then the Ginza line to Asakusa",
@@ -291,15 +294,16 @@
               ["Kirby Café shop", "Kirby goods, walk in. Steps from the Pokemon Center.", "", true],
               ["Jump Shop", "One Piece and other Shonen Jump goods.", "", true]
             ],
-            next: { mode: "train", min: "25 min", leave: "1:05 PM", how: "Subway from Oshiage, one change, to Akihabara" } },
-          { time: "1:30 PM", place: "akihabara", title: "Anime & Games", where: "Akihabara", short: "Akihabara",
-            next: { mode: "train", min: "35 min", leave: "3:10 PM", start: "4 min", leaves: "Akihabara", foot: "12 min", goal: "the show", arrive: "3:45 PM", how: "Yellow Sobu line to Shinjuku",
-              ride: [["JR Chuo-Sobu Line", "#FFD400", "Akihabara", "Shinjuku and Nakano", "19 min"]], off: "Shinjuku" } },
+            next: { mode: "train", min: "50 min", leave: "2:05 PM", how: "Hanzomon line from Oshiage to Kudanshita, then the Shinjuku line to Shinjuku-sanchome" } },
+          { time: "3:00 PM", place: "one-piece-base", title: "One Piece Shop", where: "Shinjuku Marui", short: "One Piece", detail: "ONE PIECE BASE SHOP, 4th floor. Reserve entry in the ONE PIECE BASE app.",
+            next: { mode: "walk", min: "8 min", how: "North past Golden Gai", walk: "Walkable" } },
           { time: "4:00 PM", end: "6:10 PM", place: "samurai-show", title: "Samurai Show", where: "Kabukicho", icon: "attractions", short: "Samurai", fixed: true, detail: "Timed ticket at Samurai Restaurant Time. Ages 18 and up, so bring your passport.",
-            next: { mode: "walk", min: "8 min", how: "South past Golden Gai", walk: "Walkable" } },
-          { time: "6:20 PM", place: "one-piece-base", title: "One Piece Shop", where: "Shinjuku Marui", short: "One Piece", detail: "ONE PIECE BASE SHOP, 4th floor. Closes at 8:00 PM. Reserve entry in the ONE PIECE BASE app.",
-            next: { mode: "walk", min: "6 min", walk: "Walkable" } },
-          { time: "7:30 PM", place: "shinjuku", title: "Dinner & Pack", where: "Shinjuku", short: "Shinjuku", detail: "The train to Kyoto leaves at about 8:30 AM tomorrow." }
+            next: { mode: "train", min: "35 min", start: "12 min", leaves: "Shinjuku", foot: "4 min", goal: "the main street", arrive: "6:45 PM", how: "Yellow Sobu line to Akihabara",
+              ride: [["JR Chuo-Sobu Line", "#FFD400", "Shinjuku", "Akihabara and Chiba", "19 min"]], off: "Akihabara" } },
+          { time: "6:45 PM", end: "9:15 PM", place: "akihabara", title: "Anime & Dinner", where: "Akihabara", icon: "shopping_bag", short: "Akihabara", detail: "Shops first: many close at 8:00 PM. Yodobashi Camera stays open until 10:00 PM, with restaurants upstairs.",
+            next: { mode: "train", min: "35 min", start: "4 min", leaves: "Akihabara", foot: "12 min", goal: "the hotel", arrive: "9:50 PM", how: "Yellow Sobu line to Shinjuku",
+              ride: [["JR Chuo-Sobu Line", "#FFD400", "Akihabara", "Shinjuku and Nakano", "19 min"]], off: "Shinjuku" } },
+          { time: "9:50 PM", place: "shinjuku", title: "Back at Hotel", where: "Shinjuku", short: "Hotel", photos: [], story: "", detail: "Pack tonight. The train to Kyoto leaves at about 8:30 AM tomorrow." }
         ] }
     ],
     lists: [
@@ -319,6 +323,9 @@
             { place: "ueno-park", near: ["Near Akihabara, Wed 21, 5 min by train"] },
             { place: "ameyoko", near: ["Near Akihabara, Wed 21, 17 min walk"] } ] },
           { when: "noon", title: "Afternoon", items: [
+            { place: "cappiness-oshiage", top: true, near: ["Near Skytree, Wed 21, 7 min walk"] },
+            { place: "capyneko", near: ["Near Takeshita Street, Sat 17, 2 min walk"] },
+            { place: "cappiness-shinjuku", near: ["Near the hotel, 4 min by train to Takadanobaba"] },
             { place: "omotesando", top: true, near: ["Near Cat Street lunch, Sat 17, 6 min walk"] },
             { place: "aoyama", near: ["Near Cat Street lunch, Sat 17, 16 min walk"] },
             { place: "parco", top: true, near: ["Near Miyashita Park, Sat 17 and Sun 2, 6 min walk"] },
@@ -327,12 +334,12 @@
             { place: "cat-street", near: ["Near Miyashita Park, Sun 2, 8 min walk"] } ] },
           { when: "dusk", title: "Evening", items: [
             { place: "tocho", title: "Free city view", text: "About 12 min on foot from Shinjuku Station.", near: ["Near the Shinjuku evening, Fri 16, 13 min walk from Omoide Yokocho"] },
-            { place: "omoide", top: true, near: ["Near dinner in Shinjuku, Sun 18 and Wed 21, 3 min walk"] },
+            { place: "omoide", top: true, near: ["Near dinner in Shinjuku, Sun 18, 3 min walk"] },
             { place: "azabudai", near: ["Near dinner in Azabu-Juban, Mon 19, 12 min walk"] },
             { place: "ikspiari", near: ["Near DisneySea, Tue 20, 20 min walk"] },
             { place: "shibuya-crossing", top: true, near: ["Near Shibuya Sky, Sun 2, 4 min walk", "Near breakfast in Shibuya, Mon 3, 4 min walk"] } ] },
           { when: "night", title: "Night", items: [
-            { place: "kabukicho", near: ["Part of the Shinjuku evening, Fri 16", "From the Shibuya night out, Sat 17, 15 min by train, near the hotel", "Near dinner in Shinjuku, Sun 18 and Wed 21, 8 min walk"] },
+            { place: "kabukicho", near: ["Part of the Shinjuku evening, Fri 16", "From the Shibuya night out, Sat 17, 15 min by train, near the hotel", "Near dinner in Shinjuku, Sun 18, 8 min walk"] },
             { place: "golden-gai", top: true, near: ["From the Shibuya night out, Sat 17, 15 min by train, near the hotel"] },
             { place: "nonbei", near: ["Near the last dinner in Shibuya, Sun 2, 4 min walk"] } ] }
         ] }
