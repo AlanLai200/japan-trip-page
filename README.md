@@ -11,6 +11,7 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 - `photos-kyoto.js`, `photos-tokyo-osaka.js`: pictures for each place, with their credits.
 - `logos/`: logos of cafés and stores, from their official sites or Commons. A place without a free photo or logo gets a name card in its own color (`card` in the data file).
 - `walks.js`: walking distance and minutes from a stop to the things to do in it, from OpenStreetMap routing.
+- `maps.js`: short names for the map, the stations of each train, and the walking paths to the places on the cards.
 - `app.js`, `index.html`, `style.css`: how the page works and looks. `day.css` styles the day page on top of `style.css`.
 - `icons.js`, `kinds.js`: the icon set (Material Icons Round, Apache License 2.0) and what we do at each place: See, Do, Shop, Eat & Drink or Stay. A new place needs one.
 - `routes.js`: the real train and walking routes between stops, from OpenStreetMap. A new pair of stops without one gets a straight line.

@@ -11,6 +11,7 @@ window.TRIP = {
   // id: never change it, the tick marks are saved under it.
   // optional: true for something nice to have. It gets an "Optional" label and is left out of the number on the To Book button.
   // at: "page/place" of each stop that needs it, or "page/place/2" for the second visit of that day. The stop gets a ticket mark and says when booking opens.
+  // Only what can be booked before the trip. Something that is booked on the day itself is a "today" line of its stop.
   book: [
     { id: "hotels", when: "Now", what: "Four hotels", at: ["tokyo-fri16/shinjuku", "kyoto-thu22/shijo", "kyoto-sat24/namba", "tokyo2-sat1/shibuya"], note: "Shinjuku, Shijo (Kyoto), Namba (Osaka) and Shibuya. Shibuya and the last Osaka nights fall in Golden Week." },
     { id: "odori", when: "Tue Jan 5, 8:00 PM Eastern", optional: true, what: "Miyako Odori", note: "The Gion geiko dance. No refunds." },

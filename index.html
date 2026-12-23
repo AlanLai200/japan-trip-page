@@ -9,29 +9,28 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h14v2H1zM2 7h12v2H2zM3 5h2v10H3zM11 5h2v10h-2z' fill='%23d6452a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=74">
-<link rel="stylesheet" href="day.css?v=74">
+<link rel="stylesheet" href="style.css?v=75">
+<link rel="stylesheet" href="day.css?v=75">
 </head>
 <body>
 <div id="app">
   <main id="panel">
     <div id="bar">
       <nav id="days" aria-label="Days">
-        <h1 id="daytitle"></h1>
-        <button id="before" type="button" aria-label="Previous day" title="Previous day">&#8249;</button>
-        <button id="after" type="button" aria-label="Next day" title="Next day">&#8250;</button>
-        <button id="find" class="round" type="button" aria-expanded="false" aria-controls="finder" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.470 6.470 0 0 0 16 9.500 6.500 6.500 0 1 0 9.500 16c1.610 0 3.090-.59 4.230-1.570l.27.28v.79l5 4.990L20.490 19zm-6 0a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9z"/></svg></button>
-        <button id="pick" class="round" type="button" aria-expanded="false" aria-controls="picker" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V3a1 1 0 0 1 1-1zM5 10v10h14V10H5zm2 2h3v3H7v-3z"/></svg></button>
-        <button id="tobook" type="button" aria-haspopup="dialog" title="To Book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v4c1.1 0 2 .9 2 2s-.9 2-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2zm-9 7.500h-2v-2h2v2zm0-4.500h-2v-2h2v2zm0-4.500h-2v-2h2v2z"/></svg><b>To Book</b><i data-left></i></button>
-        <button id="tools" class="round" type="button" aria-expanded="false" aria-controls="toolbox" aria-label="Tools" title="Tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.700 19l-9.100-9.100c.9-2.300.4-5-1.500-6.900-2-2-5-2.400-7.400-1.300L9 6 6 9 1.600 4.700C.4 7.100.9 10.100 2.900 12.100c1.900 1.900 4.600 2.400 6.900 1.500l9.100 9.100c.4.4 1 .4 1.400 0l2.300-2.300c.5-.4.5-1.100.1-1.400z"/></svg></button>
+        <div id="daybox">
+          <button id="before" type="button" aria-label="Previous day" title="Previous day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.500 4.500 8 12l7.500 7.500"/></svg></button>
+          <h1 id="daytitle"></h1>
+          <button id="after" type="button" aria-label="Next day" title="Next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4.500 16 12l-7.500 7.500"/></svg></button>
+        </div>
+        <button id="find" class="round" type="button" aria-expanded="false" aria-controls="finder" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.470 6.470 0 0 0 16 9.500 6.500 6.500 0 1 0 9.500 16c1.610 0 3.090-.59 4.230-1.570l.27.28v.79l5 4.990L20.490 19zm-6 0a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9z"/></svg><b>Search</b></button>
+        <button id="pick" class="round" type="button" aria-expanded="false" aria-controls="picker" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V3a1 1 0 0 1 1-1zM5 10v10h14V10H5zm2 2h3v3H7v-3z"/></svg><b>Calendar</b></button>
+        <button id="tools" class="round" type="button" aria-expanded="false" aria-controls="toolbox" aria-label="Tools" title="Tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.700 19l-9.100-9.100c.9-2.300.4-5-1.500-6.900-2-2-5-2.400-7.400-1.300L9 6 6 9 1.600 4.700C.4 7.100.9 10.100 2.900 12.100c1.900 1.900 4.600 2.400 6.900 1.500l9.100 9.100c.4.4 1 .4 1.400 0l2.300-2.300c.5-.4.5-1.100.1-1.400z"/></svg><b>Tools</b></button>
       </nav>
       <!-- One box per tool. A box opens a tool or switches something on and off. -->
       <div id="toolbox" role="group" aria-label="Tools" hidden>
         <button id="clockbtn" type="button" aria-expanded="false" aria-controls="clock"><i data-icon="schedule"></i><b>Time Converter</b><span>Eastern & Japan</span></button>
         <button id="moneybtn" type="button" aria-expanded="false" aria-controls="money"><i data-icon="currency_yen"></i><b>Yen Converter</b><span></span></button>
         <button id="sunbtn" type="button" aria-pressed="false"><i data-icon="wb_twilight"></i><b>Sunrise & Sunset</b><span id="sunnow"></span></button>
-        <button id="ridebtn" type="button" aria-pressed="true"><i data-icon="route"></i><b>Map Animation</b><span></span></button>
-        <button id="theme" type="button" aria-pressed="false"><i data-icon="dark_mode"></i><b>Dark Mode</b><span></span></button>
         <div id="clock" role="group" aria-label="Eastern and Japan time" hidden></div>
         <div id="money" role="group" aria-label="Yen and US dollars" hidden></div>
       </div>
@@ -40,7 +39,12 @@
         <ul id="found" role="listbox" aria-label="Results"></ul>
       </div>
       <div id="picker" hidden></div>
-      <div id="jump" role="slider" tabindex="0" aria-label="Stop" aria-valuemin="1" hidden></div>
+      <!-- The stops of the day. The arrows at the ends go from stop to stop, like the ones on the map. -->
+      <div id="stops" hidden>
+        <button id="sprev" type="button" aria-label="Previous stop" title="Previous stop">&#8249;</button>
+        <div id="jump" role="slider" tabindex="0" aria-label="Stop" aria-valuemin="1" hidden></div>
+        <button id="snext" type="button" aria-label="Next stop" title="Next stop">&#8250;</button>
+      </div>
     </div>
     <div id="content"></div>
   </main>
@@ -52,7 +56,7 @@
       <button id="whole" type="button" aria-pressed="true">All stops</button>
       <button id="part" type="button" aria-pressed="false"></button>
     </div>
-    <button id="walks" type="button" aria-pressed="false" aria-label="Walking lines" title="Walking lines" hidden><i data-icon="directions_walk"></i></button>
+    <button id="ridebtn" type="button" aria-label="Map animation" aria-pressed="true" title="Map animation"><i data-icon="route"></i><b>Animation</b><span></span></button>
     <div id="step">
       <button id="prev" type="button" aria-label="Previous stop">&#8249;</button>
       <span id="where" aria-live="polite"></span>
@@ -66,6 +70,7 @@
     </div>
     <button id="info" type="button" aria-label="Map and photo credits" aria-expanded="false">i</button>
   </section>
+  <button id="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><i data-icon="dark_mode"></i><i data-icon="wb_sunny"></i></button>
   <nav id="dock" aria-label="View">
     <button type="button" data-show="plan" aria-pressed="true">Plan</button>
     <button type="button" data-show="map" aria-pressed="false">Map</button>
@@ -74,6 +79,7 @@
 <dialog id="alts" aria-labelledby="altstitle">
   <div class="sheet">
     <header><h2 id="altstitle"></h2><button id="altsclose" type="button" aria-label="Close">&times;</button></header>
+    <div id="altsfilter" role="group" aria-label="Filters"></div>
     <div id="altslist" tabindex="-1"></div>
     <footer><button id="altsall" type="button">See all</button></footer>
   </div>
@@ -102,20 +108,21 @@
 <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
 <!-- One plan file per city, two photo files. -->
-<script src="data-trip.js?v=74"></script>
-<script src="data-tokyo.js?v=74"></script>
-<script src="data-kyoto.js?v=74"></script>
-<script src="data-osaka.js?v=74"></script>
-<script src="photos-kyoto.js?v=74"></script>
-<script src="photos-tokyo-osaka.js?v=74"></script>
-<script src="icons.js?v=74"></script>
-<script src="kinds.js?v=74"></script>
-<script src="tools.js?v=74"></script>
-<script src="money.js?v=74"></script>
-<script src="transit.js?v=74"></script>
-<script src="walks.js?v=74"></script>
-<script src="routes.js?v=74"></script>
-<script src="viewer.js?v=74"></script>
-<script src="app.js?v=74"></script>
+<script src="data-trip.js?v=75"></script>
+<script src="data-tokyo.js?v=75"></script>
+<script src="data-kyoto.js?v=75"></script>
+<script src="data-osaka.js?v=75"></script>
+<script src="photos-kyoto.js?v=75"></script>
+<script src="photos-tokyo-osaka.js?v=75"></script>
+<script src="icons.js?v=75"></script>
+<script src="kinds.js?v=75"></script>
+<script src="tools.js?v=75"></script>
+<script src="money.js?v=75"></script>
+<script src="transit.js?v=75"></script>
+<script src="walks.js?v=75"></script>
+<script src="maps.js?v=75"></script>
+<script src="routes.js?v=75"></script>
+<script src="viewer.js?v=75"></script>
+<script src="app.js?v=75"></script>
 </body>
 </html>

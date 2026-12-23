@@ -65,21 +65,28 @@ window.TRIP_TOOLS = (() => {
   if (!box) return api;
   const hour = (h) => [h % 12 || 12, h < 12 ? "am" : "pm"], part = (h) => (h < 6 || h > 21 ? "n" : h < 8 || h > 17 ? "e" : "d");
   let at = 20; // Eastern hour shown.
-  const cell = (h, k) => { const [n, m] = hour(h); return `<button type="button" class="${part(h)}" data-h="${k}" tabindex="-1"><b>${n}</b>${m}</button>`; };
-  const row = (name, add) => `<div class="zrow"><span>${name}</span>${Array.from({ length: 24 }, (_, k) => cell((k + add) % 24, k)).join("")}</div>`;
-  box.innerHTML = `<p aria-live="polite"></p><div class="zones" tabindex="0" role="slider" aria-label="Hour, Eastern" aria-valuemin="0" aria-valuemax="23">${row("Eastern", 0)}${row("Japan", AHEAD)}<div class="zmark"></div></div>`;
+  const cell = (h, k) => { const [n, m] = hour(h); return `<button type="button" class="${part(h)}" title="${n} ${m}" data-h="${k}" tabindex="-1"><b>${n}</b>${m}</button>`; };
+  const row = (add) => `<div class="zrow">${Array.from({ length: 24 }, (_, k) => cell((k + add) % 24, k)).join("")}</div>`;
+  // The names stand still; only the hours scroll. The width of an hour is a whole part of the box, so no hour is ever cut.
+  box.innerHTML = `<div class="zhead"><button type="button" data-move="-1" aria-label="Earlier hours">&#8249;</button><p aria-live="polite"></p><button type="button" data-move="1" aria-label="Later hours">&#8250;</button></div><div class="zbox"><div class="znames"><span>Eastern</span><span>Japan</span></div><div class="zones" tabindex="0" role="slider" aria-label="Hour, Eastern" aria-valuemin="0" aria-valuemax="23">${row(0)}${row(AHEAD)}<div class="zmark"></div></div></div>`;
   const zones = box.querySelector(".zones"), line = box.querySelector("p"), mark = box.querySelector(".zmark");
+  function sized() {
+    const wide = zones.clientWidth, n = wide >= 480 ? 24 : 12; if (!wide) return;
+    zones.style.setProperty("--hour", `${wide / n}px`); box.classList.toggle("part", n < 24); set(at, true);
+  }
+  new ResizeObserver(sized).observe(zones);
   function set(k, center) {
     at = Math.max(0, Math.min(23, k));
     const say = (h) => hour(h % 24).join(" ").toUpperCase(), cells = zones.querySelectorAll(`[data-h="${at}"]`);
     line.innerHTML = `<b>${say(at)}</b> Eastern <i>=</i> <b>${say(at + AHEAD)}</b> Japan${at + AHEAD > 23 ? " <small>next day</small>" : ""}`;
     zones.setAttribute("aria-valuenow", at); zones.setAttribute("aria-valuetext", line.textContent);
     mark.style.left = `${cells[0].offsetLeft}px`; mark.style.width = `${cells[0].offsetWidth}px`;
-    if (center) zones.scrollLeft = cells[0].offsetLeft - zones.clientWidth / 2;
+    if (center) { const w = cells[0].offsetWidth, n = Math.round(zones.clientWidth / w); zones.scrollLeft = Math.max(0, Math.min(24 - n, at - Math.floor(n / 2))) * zones.scrollWidth / 24; }
   }
   const pickHour = (e) => { const c = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-h]"); if (c) set(+c.dataset.h); };
   zones.addEventListener("click", pickHour); zones.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") pickHour(e); });
   zones.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); set(at + d, true); } });
+  box.addEventListener("click", (e) => { const b = e.target.closest("[data-move]"); if (b) zones.scrollBy({ left: b.dataset.move * zones.clientWidth / 2, behavior: "smooth" }); });
   const close = (back) => { if (box.hidden) return; box.hidden = true; button.setAttribute("aria-expanded", false); if (back) button.focus(); };
   button.addEventListener("click", () => { if (!box.hidden) return close(); box.hidden = false; button.setAttribute("aria-expanded", true); set(at, true); });
   document.addEventListener("click", (e) => { if (!e.target.closest("#clock, #clockbtn")) close(); });

@@ -6,7 +6,7 @@
   --all: #d2d2d8; --all-wash: #33353f; --noon: #ffae80; --noon-wash: #43291a; --dusk: #dfa6ea; --dusk-wash: #3a2440; --night: #aebdf5; --night-wash: #26305a;
 }
 [data-theme=dark] .chips button:not([aria-pressed=true]), [data-theme=dark] [data-theme=dark] :is(.leg svg, #cleg svg) { fill: color-mix(in srgb, var(--accent) 55%, #fff); }
-[data-theme=dark] :is(#home, #pick, #before, #after)[aria-pressed=true] { background: var(--alt); }
+[data-theme=dark] #home[aria-pressed=true] { background: var(--alt); }
 [data-theme=dark] #map { background: #1d2433; }
 .by, #altsall, .on > .box2 > .head .num { background: var(--solid) !important; } #zoomto [aria-pressed=true] { background: var(--solid); }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--card); color: var(--ink); }
@@ -39,7 +39,7 @@
 #info { background: var(--glass); }
 #map.grab { cursor: grabbing; } .leaflet-popup-content .hubfar { display: flex; align-items: center; gap: 4px; margin-top: 7px; font-size: 13px; flex-wrap: wrap; } .leaflet-popup-content .hubfar b { font-size: 13px; } .hubfar a { margin-left: auto; font-weight: 600; }
 .pin.todo { min-width: 0; width: 14px; height: 14px; padding: 0; border-radius: 50%; border: 0; background: none; } .pin.todo i { position: absolute; inset: 0; border-radius: 50%; background: var(--accent); border: 2.5px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .4); }
-.pin.todo span { position: absolute; left: 50%; bottom: 17px; transform: translateX(-50%); padding: 5px 11px 6px; border-radius: 13px; background: #fff; color: #1d1d1f; box-shadow: 0 2px 9px rgb(0 0 0 / .3); text-align: center; } .pin.todo b, .pin.todo small { display: block; } .pin.todo b { font-size: 13px; font-weight: 700; } .pin.todo small { margin-top: 3px; font-size: 11px; font-weight: 500; color: #5a5a60; }
+.pin.todo span { position: absolute; left: 50%; bottom: 17px; transform: translateX(calc(-50% + var(--dx, 0px))); padding: 5px 11px 6px; border-radius: 13px; background: #fff; color: #1d1d1f; box-shadow: 0 2px 9px rgb(0 0 0 / .3); text-align: center; } .pin.todo b, .pin.todo small { display: block; } .pin.todo b { font-size: 13px; font-weight: 700; } .pin.todo small { margin-top: 3px; font-size: 11px; font-weight: 500; color: #5a5a60; }
 .pin.todo.low span { bottom: auto; top: 17px; } .pin.todo.east span { left: 17px; bottom: auto; top: 50%; transform: translateY(-50%); } .pin.todo.west span { left: auto; right: 17px; bottom: auto; top: 50%; transform: translateY(-50%); }
 .pin.todo.pick span { background: var(--solid); color: #fff; } .pin.todo.pick small { color: #ffe3dc; } .pin.todo:hover { scale: 1; } #map.far .pin.todo span, #map.far .pin.hub { display: none; }
 .pin.hub { height: 26px; padding: 0 10px; border-radius: 13px; background: #1d1d1f; font-size: 12px; }
@@ -58,10 +58,7 @@
 .ride b, .ride span { display: block; } .ride span { font-size: 14px; color: var(--soft); margin-top: 2px; } .ride i { display: inline-block; font-style: normal; font-weight: 600; padding: 1px 8px; margin-right: 6px; border-radius: 7px; background: color-mix(in srgb, var(--line) 24%, var(--card)); color: var(--ink); } .ride em { font-style: normal; } .ride em::before { content: "| "; margin-left: 5px; }
 /* Time tool */
 #clock { width: min(760px, calc(100% - 2 * var(--pad))); padding: 14px 16px 16px; background: var(--card); } #clock p { margin: 0 0 10px; font-size: 17px; color: var(--ink); } #clock p i { font-style: normal; color: var(--soft); padding: 0 4px; } #clock p small { font-size: 13px; color: var(--soft); }
-#clock .zones { position: relative; display: block; overflow-x: auto; scrollbar-width: none; border-radius: 10px; } #clock .zrow { display: grid; grid-template-columns: 62px repeat(24, minmax(27px, 1fr)); } .zrow + .zrow { margin-top: 6px; } .zrow > span { position: sticky; left: 0; z-index: 2; background: var(--card); font-size: 14px; font-weight: 600; display: flex; align-items: center; }
-#clock .zrow button { min-height: 42px; padding: 0; text-align: center; font-size: 10px; font-weight: 400; line-height: 1.15; color: #1d1d1f; } #clock .zrow b { display: block; font-size: 15px; font-weight: 600; } .zrow .n { background: #7d95c9; color: #fff !important; } .zrow .e { background: #d5ecfa; } .zrow .d { background: #fff8dc; } .zrow button:nth-child(2) { border-radius: 9px 0 0 9px; } .zrow button:last-child { border-radius: 0 9px 9px 0; }
 .zmark { transition: left .15s ease-out; position: absolute; top: 0; bottom: 0; border: 2.5px solid var(--solid); border-radius: 8px; pointer-events: none; }
-#clock .zrow { min-width: max-content; }
 [data-theme=dark] #jump .line::before { background: rgb(235 235 245 / .28); } [data-theme=dark] .dot { border-color: color-mix(in srgb, var(--accent) 55%, #fff); background: var(--card); }
 /* Round 4 header: the day, the plan of the day and the slider stay in place together. */
 #toolbox { position: absolute; z-index: 8; right: var(--pad); top: 56px; width: min(420px, calc(100% - 2 * var(--pad))); padding: 4px 18px; border-radius: 20px; background: var(--card); box-shadow: 0 0 0 .5px var(--line), 0 18px 50px rgb(0 0 0 / .26); animation: drop var(--quick) ease-out; }
@@ -110,8 +107,6 @@
 .sunline { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 8px 0 0 !important; font-size: 14px; color: var(--soft); } .sunline .glyph { width: 20px; height: 20px; fill: #c9781a; } .sunline b { color: var(--ink); } .sunline::before, .sunline::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .tiles li { position: relative; } .tiles .kind { position: absolute; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px 3px 6px; border-radius: 12px; background: rgb(255 255 255 / .95); color: #1d1d1f; font-size: 12px; font-weight: 600; box-shadow: 0 1px 4px rgb(0 0 0 / .25); } .tiles .kind .glyph { width: 15px; height: 15px; fill: var(--tint) !important; }
 #toolbox > button i { display: grid; } #toolbox .glyph { width: 28px; height: 28px; fill: var(--ink); } #toolbox > button:is([aria-pressed=true], [aria-expanded=true]) .glyph { fill: var(--key); }
-/* Map: a button for the lines to each option */
-#walks { position: absolute; z-index: 900; right: 14px; top: 106px; width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; background: var(--glass); box-shadow: 0 0 0 .5px var(--line), 0 4px 14px rgb(0 0 0 / .14); } #walks .glyph { fill: var(--ink); } #walks[aria-pressed=true] { background: var(--solid); } #walks[aria-pressed=true] .glyph { fill: #fff; }
 .leaflet-popup-content .hubfar .gm { margin-left: auto; width: 30px; height: 30px; }
 .plan .key + .steps { margin-top: 10px; }
 #map.moving .pin.todo { display: none; } .plan .way { cursor: pointer; }
@@ -201,7 +196,6 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .pin.clus { min-width: 38px; height: 38px; border-radius: 50%; padding: 0; background: var(--other); box-shadow: 0 0 0 5px color-mix(in srgb, var(--other) 28%, transparent), 0 2px 8px rgb(0 0 0 / .3); font-size: 15px; } .pin.clus.big { min-width: 46px; height: 46px; font-size: 17px; } [data-theme=dark] .pin.clus { background: #7a45e6; } .pin.clus.on { background: var(--solid); }
 .pin.act { min-width: 30px; width: 30px; height: 30px; padding: 0; border-radius: 50%; background: #fff; border: 2.5px solid var(--other); } .pin.act .glyph { width: 17px; height: 17px; fill: var(--tint) !important; } .pin.act.on { background: var(--solid); border-color: #fff; } .pin.act.on .glyph { fill: #fff !important; } .pin.act span { position: absolute; left: 50%; bottom: 31px; transform: translateX(-50%); padding: 4px 9px 5px; border-radius: 12px; background: #fff; color: #1d1d1f; font-size: 13px; box-shadow: 0 2px 9px rgb(0 0 0 / .3); visibility: hidden; pointer-events: none; } .pin.act:hover span, .pin.act span.show { visibility: visible; }
 .same { list-style: none; margin: 6px 0 0; padding: 0; max-height: 210px; overflow-y: auto; } .same button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; font-size: 14.5px; font-weight: 500; } .same li + li { border-top: .5px solid var(--line); } .same button:hover { color: var(--key); }
-.pin.todo.ends i { visibility: hidden; } .pin.todo.ends span { left: auto; right: 28px; bottom: auto; top: 50%; transform: translateY(-50%); background: var(--solid); color: #fff; }
 .slim .plan .row .time { font-size: 13px; } .slim .thead { padding: 0 10px; } #content.slim { --gap: 7px; } .slim .box2, .slim .plan .leg, .slim .plan .eat { padding-left: 10px; padding-right: 10px; }
 .tiles .sched { margin: 1px 0 2px; }
 #cleg .openfilters { height: 44px; box-shadow: none; background: none; justify-content: flex-start; font-size: 15px; color: var(--key); } #cmain small, #cmain .when { white-space: nowrap; }
@@ -222,8 +216,6 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .tiles .ncard { padding-top: 30px; } .alltile .ncard { padding-top: 2px !important; }
 .tiles button > .hours { display: flex; margin-top: 5px; font-size: 13px !important; line-height: 1.3; color: var(--ink); } .tiles .hours .glyph { width: 15px; height: 15px; margin-top: 1px; }
 .ticket { flex: none; display: grid; } .ticket .glyph { fill: var(--key) !important; } .ticket.done .glyph { fill: #2b8344 !important; } [data-theme=dark] .ticket.done .glyph { fill: #6fd08c !important; }
-.tobook { display: flex; align-items: center; gap: 10px; width: 100%; margin: 4px 0 10px; padding: 10px 12px; border-radius: 14px; background: var(--key-wash); } .tobook .glyph { flex: none; width: 24px; height: 24px; fill: var(--key); } .tobook span { display: block; } .tobook b { display: block; font-size: 15px; line-height: 1.3; } .tobook .state { font-size: 14px; color: var(--key); } .tobook i { font-style: normal; } .tobook .state i:last-child, .tobook.done .state i:first-child { display: none; } .tobook.done .state i:last-child { display: inline; }
-.tobook.done { background: color-mix(in srgb, #2b8344 14%, var(--card)); } .tobook.done .state { color: #20632f; } .tobook.done .glyph { fill: #2b8344; } [data-theme=dark] .tobook.done :is(.state, .glyph) { color: #6fd08c; fill: #6fd08c; } .tobook:hover b { text-decoration: underline; }
 .go { flex: none; padding: 1px 8px 2px; border-radius: 8px; background: var(--solid); color: #fff; font-style: normal; font-size: 12.5px; font-weight: 700; } .plan .start .leg { border-top: 0; } .plan .start .way .time { color: var(--ink); font-weight: 600; } .plan .start + .stop .box2 { border-top: .5px solid var(--line); }
 
 /* The last tile leads to the rest of the area. It has the size of the others. */
@@ -235,7 +227,6 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .body > figure:has(.collage > button:only-child) { float: right; width: min(46%, calc(var(--one, 1.4) * 200px)); margin: 2px 0 8px 16px; } .body > figure:has(.collage > button:only-child) .collage { max-width: none; } .slim .body > figure:has(.collage > button:only-child) { width: 42%; margin-left: 12px; }
 
 /* The ticket button of the top bar, and the list behind it. */
-#tobook { position: relative; flex: none; display: flex; align-items: center; gap: 6px; margin: 0 4px; padding: 0 12px 0 10px; background: var(--key-wash); color: var(--key); white-space: nowrap; } #tobook svg { width: 20px; height: 20px; fill: currentColor; } #tobook b { font-weight: 600; } [data-left] { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--solid); color: #fff; font-size: 12px; font-style: normal; font-weight: 700; }
 
 /* A narrow bar, on a phone or in half of a small screen: the day and its arrows on one row, the buttons on the next, so the date is never cut off. */
 #bar { container: bar / inline-size; }
@@ -268,11 +259,10 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 
 /* With a stop chosen, the way there and the way on stand out, each with an arrowhead. The other ways of the day fade. */
 #map path { transition: stroke-opacity var(--quick); } #map path.dim { stroke-opacity: .16; }
-.head2 { position: absolute; width: 22px; height: 22px; transform: translate(-50%, -50%) rotate(var(--turn)); fill: var(--c); stroke: #fff; stroke-width: 2.4; paint-order: stroke; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .4)); overflow: visible; }
 /* A stop of several places: each step has its links, and the walk to the next one stands between them. */
 :is(.plan, .trip) .steps li:has(> .links) { grid-template-columns: 138px minmax(0, 1fr) auto; } :is(.plan, .trip) .steps li > .links { align-self: center; } :is(.plan, .trip) .steps .hours { margin-top: 3px; font-size: 13px; font-weight: 400; }
 :is(.plan, .trip) .steps li.between { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 0; font-size: 13.5px; color: var(--soft); } :is(.plan, .trip) .steps .between > .glyph { width: 20px; height: 20px; fill: var(--tint, var(--soft)); flex: none; } :is(.plan, .trip) .steps .between > span { flex: 1; min-width: 0; } :is(.plan, .trip) .steps .between small { font-size: 13px; }
-.slim :is(.plan, .trip) .steps li:has(> .links) { grid-template-columns: minmax(0, 1fr) auto; } .slim :is(.plan, .trip) .steps li:has(> .links) > span:first-of-type { grid-column: 1 / -1; } .slim :is(.plan, .trip) .steps li > .links { font-size: inherit; }
+.slim :is(.plan, .trip) .steps li:has(> .links) { grid-template-columns: minmax(0, 1fr) auto; } .slim :is(.plan, .trip) .steps li:has(> .links) > span:not(.star):not(.links) { grid-column: 1 / -1; } .slim :is(.plan, .trip) .steps li > .links { font-size: inherit; }
 .by + .steps { margin-top: 8px; }
 /* A fixed time in a combined stop: its ticket shows the time on the closed row, and its step stands out. */
 .ticket:has(> b) { grid-auto-flow: column; align-items: center; gap: 3px; padding: 2px 7px 2px 5px; border-radius: 10px; background: color-mix(in srgb, var(--key) 14%, var(--card)); } .ticket > b { font-size: 12px; font-weight: 700; color: var(--key); font-variant-numeric: tabular-nums; }
@@ -281,3 +271,79 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .trip { margin: 10px 0; } .trip .steps li > div { min-width: 0; } .trip .steps img { float: right; width: 74px; height: 52px; margin: 0 6px 0 10px; border-radius: 9px; object-fit: cover; } .trip .steps b { font-weight: 600; } .trip .steps small { display: block; font-size: 13px; font-weight: 400; color: var(--soft); }
 .tiles .optional, .act .body > .optional { align-self: flex-start; justify-self: start; margin: 3px 0 1px; }
 .collage + .collage { margin-top: 8px; }
+
+[data-left] { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--solid); color: #fff; font-size: 12px; font-style: normal; font-weight: 700; }
+
+/* Header: big plain arrows beside the date change the day. The small round ones at the ends of the timeline change the stop. */
+#daybox { flex: 1; display: flex; align-items: center; min-width: 0; } #daybox #daytitle { flex: 0 1 300px; text-align: center; } #daytitle .dated { justify-content: center; }
+#days #before, #days #after { flex: none; display: grid; place-items: center; width: 36px; height: 44px; border-radius: 12px; } #days :is(#before, #after):hover { background: var(--fill); } #daybox svg { width: 26px; height: 26px; fill: none; stroke: var(--key); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } #daybox button:disabled svg { stroke: #b6b6bb; }
+#days .round b { display: none; font-size: 14.5px; font-weight: 600; } #days .round[aria-expanded=true] b { color: var(--card); }
+@container bar (min-width: 640px) { #days .round { display: flex; align-items: center; gap: 6px; width: auto; padding: 0 13px 0 10px; border-radius: 20px; } #days .round b { display: block; } #days .round svg { width: 19px; height: 19px; } }
+#stops { display: grid; grid-template-columns: 26px minmax(0, 1fr) 26px; gap: 14px; margin-top: 8px; } #stops[hidden] { display: none; } #stops #jump { margin: 0; }
+#sprev, #snext { position: relative; width: 26px; height: 26px; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 1.5px var(--line); color: var(--ink); font-size: 20px; line-height: 21px; text-align: center; } #sprev::after, #snext::after { content: ""; position: absolute; inset: -9px; } :is(#sprev, #snext):hover:not(:disabled) { background: var(--ink); color: var(--card); } :is(#sprev, #snext):disabled { opacity: .35; cursor: default; }
+@container bar (max-width: 500px) {
+  #days { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; } #daybox { flex: 1 0 100%; } #daybox #daytitle { flex: 1; } #days .round { display: flex; align-items: center; justify-content: center; gap: 6px; flex: 1; width: auto; height: 36px; margin: 0; border-radius: 18px; } #days .round b { display: block; } #days .round svg { width: 18px; height: 18px; }
+}
+
+/* Dark Mode is always in reach, at the bottom left of the page. */
+#theme { position: fixed; z-index: 16; left: calc(14px + env(safe-area-inset-left)); bottom: max(18px, calc(env(safe-area-inset-bottom) + 6px)); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--card); box-shadow: 0 0 0 .5px var(--line), 0 4px 16px rgb(0 0 0 / .22); } #theme .glyph { width: 23px; height: 23px; fill: var(--ink); } #theme i { display: grid; } #theme[aria-pressed=false] i:nth-of-type(2), #theme[aria-pressed=true] i:nth-of-type(1) { display: none; } #theme span { display: none; }
+#panel { padding-bottom: 80px; }
+
+/* Map Animation: an on and off switch at the bottom right of the map. */
+#mapwrap { container: mapwrap / inline-size; }
+#ridebtn { position: absolute; z-index: 900; right: 14px; bottom: calc(var(--low) + 32px); display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 10px; border-radius: 19px; background: var(--glass); box-shadow: 0 0 0 .5px var(--line), 0 4px 14px rgb(0 0 0 / .14); } #ridebtn i { display: grid; } #ridebtn .glyph { width: 20px; height: 20px; fill: var(--ink); } #ridebtn b { display: none; font-size: 13.5px; font-weight: 600; }
+#ridebtn span { position: relative; width: 34px; height: 20px; border-radius: 10px; background: color-mix(in srgb, var(--soft) 55%, transparent); font-size: 0; transition: background var(--quick); } #ridebtn span::after { content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform var(--quick); } #ridebtn[aria-pressed=true] span { background: #2b8344; } #ridebtn[aria-pressed=true] span::after { transform: translateX(14px); }
+@container mapwrap (min-width: 760px) { #ridebtn b { display: block; } }
+
+/* Tools */
+#toolbox { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } #toolbox > button { grid-column: auto !important; }
+#clock .zhead { display: flex; align-items: center; justify-content: space-between; min-height: 34px; margin-bottom: 8px; } #clock .zhead p { flex: 1; margin: 0; } #clock .zhead button { display: none; width: 34px; height: 34px; border-radius: 50%; background: var(--ground); font-size: 24px; line-height: 28px; text-align: center; color: var(--key); } #clock.part .zhead button { display: block; } #clock.part .zhead p { text-align: center; }
+.zbox { display: grid !important; grid-template-columns: 62px minmax(0, 1fr); } .znames { display: grid !important; grid-template-rows: 42px 42px; gap: 6px; align-items: center; font-size: 14px; font-weight: 600; }
+#clock .zones { position: relative; display: block; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; border-radius: 9px; } #clock .zones::-webkit-scrollbar { display: none; } #clock .zrow { display: grid; grid-template-columns: repeat(24, var(--hour, 27px)); } #clock .zrow + .zrow { margin-top: 6px; }
+#clock .zrow button { min-width: 0; height: 42px; min-height: 0; padding: 0; scroll-snap-align: start; text-align: center; font-size: 10px; font-weight: 400; line-height: 1.15; color: #1d1d1f; } #clock .zrow b { display: block; font-size: 14px; font-weight: 600; }
+/* Both rows are rounded at the edge of the box, wherever the hours stand. */
+#clock .zones { clip-path: inset(0 round 9px); }
+#money .sums + .sums { margin-top: 8px; }
+
+/* The table: time and length are one column, then clear space, then the event. The header row stays in sight. */
+.plan .row, .slim .plan .row { grid-template-columns: var(--when) minmax(0, 1fr) 22px; column-gap: 0; } .plan .way, .slim .plan .way { grid-template-columns: var(--num) var(--when) minmax(0, 1fr) 22px; column-gap: 0; }
+.plan .row .time { padding-left: 0; } .plan .row .time i { margin-left: 5px; font-style: normal; font-weight: 400; color: var(--soft); } .plan .row .name { margin-left: 22px; } .plan .way .by-what { justify-self: start; margin-left: 3px; } .plan .way .time { margin-left: var(--gap); } .plan .way .name { margin-left: calc(22px + var(--gap)); }
+.thead, .slim .thead { position: sticky; top: var(--barh, 110px); z-index: 3; grid-template-columns: var(--num) var(--when) minmax(0, 1fr) auto; } .thead span:nth-of-type(2) { margin-left: 14px; }
+.stack .row .time { line-height: 1.25; } .stack .row .time i, .slim .plan .row .time i { display: block; margin: 0; font-size: 12px; } .slim .plan .row .time { line-height: 1.25; } .slim .plan .row .name { margin-left: 14px; } .slim .plan .way .name { margin-left: calc(14px + var(--gap)); } .slim .thead span:nth-of-type(2) { margin-left: 7px; }
+.plan .stop { scroll-margin-top: calc(var(--barh, 130px) + 52px); }
+@media (max-width: 559px) { .thead, .slim .thead { top: 0; } .plan .stop { scroll-margin-top: 48px; } }
+.today { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 10px !important; padding: 9px 12px; border-radius: 12px; background: var(--amber-wash); color: var(--amber); font-size: 14.5px; font-weight: 600; line-height: 1.35; } .today .glyph { width: 19px; height: 19px; fill: currentColor !important; }
+
+/* Everything in an area: one bar under the cards, or the last tile where a row has room. */
+.allbar { margin-top: 10px; } .allbar button { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; width: 100%; padding: 8px; border-radius: 16px; background: var(--key-wash); } .allbar .pict { grid-row: 1 / 3; display: flex; gap: 3px; height: 48px; border-radius: 11px; } .allbar .pict > span { width: 48px; height: 48px; overflow: hidden; } .allbar .pict img { width: 100%; height: 100%; object-fit: cover; display: block; } .allbar b { align-self: end; font-size: 15.5px; color: var(--key); } .allbar b + span { align-self: start; font-size: 13.5px; color: var(--soft); } .allbar .ncard { padding: 2px; } .allbar .ncard b { font-size: 9px !important; color: inherit; } .allbar .ncard small { display: none; } .slim .allbar .pict > span:nth-child(n+3) { display: none; } .allbar .pict.few0 { display: none; }
+#altsfilter { flex: none; display: flex; gap: 6px; padding: 2px 16px 10px; overflow-x: auto; scrollbar-width: none; } #altsfilter button { flex: none; height: 36px; padding: 0 13px; border-radius: 18px; background: var(--fill); font-size: 14px; font-weight: 600; white-space: nowrap; } #altsfilter i { font-style: normal; font-weight: 500; color: var(--soft); } #altsfilter [aria-pressed=true] { background: var(--solid); color: #fff; } #altsfilter [aria-pressed=true] i { color: #ffe3dc; } #altsfilter::-webkit-scrollbar { display: none; }
+
+/* Map: one color for all places inside an area. The chosen one is red. */
+#map path.gone { display: none; }
+#map .pin.faint { opacity: .45; }
+.pin.todo.pick i, .pin.todo.here i { background: var(--solid); inset: -3px; } .pin.todo.here span { background: var(--solid); color: #fff; } .pin.todo.onpin i { visibility: hidden; } .pin.todo.onpin span { bottom: 25px; } .pin.todo.onpin.low span { bottom: auto; top: 25px; } .pin.todo.onpin.east span { left: 29px; bottom: auto; } .pin.todo.onpin.west span { right: 29px; bottom: auto; }
+.pin.todo.alt { display: block !important; } .pin.todo.alt i { inset: -4px; background: #fff; border: 5px solid var(--solid); }
+.stn { position: absolute; font: 600 11.5px/1.15 -apple-system, "Helvetica Neue", sans-serif; color: #33333a; white-space: nowrap; } .stn.off { display: none; } .stn i { position: absolute; left: -6px; top: -6px; box-sizing: border-box; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2.5px solid #1d1d1f; } .stn span { position: absolute; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; } .stn.mute span { display: none; } .stn.east span { left: 10px; top: -7px; } .stn.west span { right: 10px; top: -7px; } .stn.low span { top: 9px; transform: translateX(-50%); } .stn.up span { bottom: 9px; transform: translateX(-50%); }
+[data-theme=dark] .stn { color: #f0f1f5; } [data-theme=dark] .stn span { text-shadow: 0 0 2px #11141c, 0 0 2px #11141c, 0 0 3px #11141c, 0 0 4px #11141c; }
+.head2 { position: absolute; width: 22px; height: 22px; transform: translate(-50%, -50%) rotate(var(--turn)); fill: var(--c); stroke: #fff; stroke-width: 2.4; paint-order: stroke; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .4)); overflow: visible; }
+/* The white dashes on a train line run the way the train goes: one dash and gap each round. */
+@media (prefers-reduced-motion: no-preference) { #map.rides path.flow:not(.dim) { animation: flow 1.5s linear infinite; } } @keyframes flow { from { stroke-dashoffset: 34; } to { stroke-dashoffset: 0; } }
+
+@media (max-width: 559px) {
+  #theme { left: 14px; bottom: calc(var(--foot, 14px) + 4px); width: 46px; height: 46px; } #ridebtn { right: 10px; bottom: calc(var(--foot) + 194px); }
+  #stops { margin-top: 6px; gap: 10px; }
+}
+@media (max-width: 559px) and (max-height: 640px) { #ridebtn { bottom: calc(var(--foot) + 177px); } #theme { bottom: calc(var(--foot) + 2px); } }
+.alt .kind { display: inline-flex; align-items: center; gap: 4px; margin: 1px 10px 2px 0; font-size: 13px; color: var(--soft); vertical-align: middle; } .alt .kind .glyph { width: 16px; height: 16px; fill: var(--tint) !important; } .alt .sched, .alt .flag { vertical-align: middle; } .alt .acts { margin-top: 8px; }
+.plan .row .name { padding-right: 4px; }
+/* Night, morning and evening, day. */
+.zrow .n { background: #7d95c9; color: #fff !important; } .zrow .e { background: #d5ecfa; } .zrow .d { background: #fff8dc; }
+#clock.part .zhead p { font-size: 15px; white-space: nowrap; } #clock.part .zhead p small { font-size: 12px; } #toolbox #clockbtn[aria-expanded] svg { stroke: none; } @container bar (min-width: 501px) { #toolbox, #picker, #finder { top: 62px; } }
+/* A sheet slides in from outside. The dialog around it must not scroll to follow the focus, which iOS did. */
+#alts, #filters, #book { overflow: clip; }
+.alt .ptitle .star { margin-left: 5px; } @media (max-width: 559px) { .alt .acts { gap: 5px; } .alt .acts .site { padding: 0 9px 0 7px; gap: 4px; font-size: 13px; } .alt .acts .site svg { width: 17px; height: 17px; } }
+@media (max-width: 559px) { .leaflet-popup-content .strip, .leaflet-popup-content .signlink { height: 90px; } }
+/* On a phone the card of an open place takes the room of the stop card, so its pin and the way to it stay in view. */
+@media (max-width: 559px) { #card { transition: opacity var(--quick), visibility var(--quick); } #mapwrap:has(.leaflet-popup) #card { opacity: 0; visibility: hidden; } }
+@media (min-width: 560px) { @container mapwrap (max-width: 640px) { #ridebtn { bottom: calc(var(--low) + 62px); } } }
+.leaflet-popup-content .hubfar { flex-wrap: nowrap; } .hubfar .gm { flex: none; }

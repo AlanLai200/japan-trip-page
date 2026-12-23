@@ -11,7 +11,7 @@
     "golden-gai": { name: "Golden Gai", ja: "新宿ゴールデン街", area: "Shinjuku", food: ["Bars"], at: [35.69399, 139.7047], about: "About 200 tiny bars in six alleys.",
       story: "Six little alleys packed with about 200 bars, many with only five or six seats. Some charge a cover, so check the sign at the door." },
     "shinjuku-night": { name: "Shinjuku", area: "Shinjuku", at: [35.6943, 139.7025], photos: ["godzilla", "kabukicho", "omoide"], about: "Food alleys, neon streets and tiny bars, all close together." },
-    "mugi-shibuya": { photo: "mag8", name: "Mugiwara Store Shibuya", ja: "麦わらストア 渋谷本店", area: "Shibuya", at: [35.65977, 139.70078], find: "one piece straw hat luffy", hours: "10:00 AM to 9:00 PM", about: "The main One Piece store, in MAGNET on the 6th floor.", site: "https://www.mugiwara-store.com/store/shibuya/" },
+    "mugi-shibuya": { name: "Mugiwara Store Shibuya", ja: "麦わらストア 渋谷本店", area: "Shibuya", at: [35.65977, 139.70078], find: "one piece straw hat luffy", card: { color: "#a8431f", text: "Mugiwara Store", sub: "Ikebukuro" }, hours: "10:00 AM to 9:00 PM", about: "The main One Piece store, in MAGNET on the 6th floor.", site: "https://www.mugiwara-store.com/store/shibuya/" },
     "mugi-harajuku": { name: "Mugiwara Store Harajuku", ja: "麦わらストア 原宿", area: "Harajuku", at: [35.66852, 139.70497], find: "one piece straw hat luffy harakado", hours: "11:00 AM to 9:00 PM", about: "One Piece store in the Harakado building.", site: "https://www.mugiwara-store.com/store/harajuku/" },
     "mugi-tokyo": { name: "Mugiwara Store Tokyo Station", ja: "麦わらストア 東京駅店", area: "Tokyo Station", at: [35.68125, 139.76760], find: "one piece straw hat luffy character street", hours: "10:00 AM to 8:30 PM", about: "One Piece store on Tokyo Character Street, underground at Tokyo Station.", site: "https://www.mugiwara-store.com/store/tokyo/" },
     "mugi-ikebukuro": { name: "Mugiwara Store Ikebukuro", ja: "麦わらストア 池袋店", area: "Ikebukuro", at: [35.72900, 139.71950], find: "one piece straw hat luffy sunshine city", card: { color: "#a8431f", text: "Mugiwara Store", sub: "Ikebukuro" }, hours: "10:00 AM to 8:00 PM", about: "One Piece store in Sunshine City, Alpa 2nd floor.", site: "https://www.mugiwara-store.com/store/ikebukuro/" },
@@ -73,9 +73,9 @@
     "meiji-hall": { name: "Main Shrine", ja: "明治神宮 本殿", area: "Harajuku", at: [35.67575, 139.69945], about: "The courtyard and prayer hall at the center of the forest." },
     "meiji-garden": { name: "Inner Garden", ja: "明治神宮御苑", area: "Harajuku", at: [35.67385, 139.7004], hours: "9:00 AM to 4:30 PM", about: "Pond, forest path and Kiyomasa's Well.", site: "https://www.meijijingu.or.jp/midokoro/gyoen/" },
     "meiji-museum": { name: "Meiji Shrine Museum", find: "jingu", ja: "明治神宮ミュージアム", area: "Harajuku", at: [35.67227, 139.70217], hours: "10:00 AM to 4:30 PM, closed Thursdays", about: "Imperial belongings in a Kengo Kuma building.", site: "https://www.meijijingu.or.jp/en/whattosee/museum/" },
-    "takeshita": { name: "Takeshita Street", ja: "竹下通り", area: "Harajuku", at: [35.67116, 139.70496], about: "Crepes, candy colors and teen fashion.",
+    "takeshita": { name: "Takeshita Street", ja: "竹下通り", area: "Harajuku", at: [35.67116, 139.70496], about: "Crepes, candy colors and teen fashion. Most shops open around 11:00 AM.",
       story: "A short, loud street of crepes, giant cotton candy and teen fashion. The Kawaii Land animal cafe is in this area. It gets packed by noon." },
-    "moffu": { card: { color: "#6f4a2f", text: "Moffu", sub: "Capybara Cafe" }, name: "Capybara Cafe Moffu", ja: "カピバラカフェ moffu 原宿", area: "Harajuku", at: [35.67084, 139.70557], find: "capybara cappybara cafe harajuku", about: "30 minutes for ¥4,000, drink included. Rated 4.8 on Google. No refunds. Tickets open 30 days ahead.", site: "https://www.tablecheck.com/en/capibaramoffu-takeshitastreet" },
+    "moffu": { card: { color: "#6f4a2f", text: "Moffu", sub: "Capybara Cafe" }, name: "Capybara Cafe Moffu", ja: "カピバラカフェ moffu 原宿", area: "Harajuku", at: [35.67084, 139.70557], find: "capybara cappybara cafe harajuku", hours: "10:00 AM to 8:00 PM", about: "30 minutes for ¥4,000, drink included. Rated 4.8 on Google. No refunds. Tickets open 30 days ahead.", site: "https://www.tablecheck.com/en/capibaramoffu-takeshitastreet" },
     "cappiness-oshiage": { card: { color: "#e6efd9", logo: "logos/cappiness.png", sub: "Oshiage" }, name: "CAPPINESS Oshiage", ja: "CAPPINESS 押上", area: "Skytree", at: [35.71157, 139.80972], find: "capybara cappybara cafe skytree", hours: "10:15 AM to 1:00 PM and 3:00 PM to 5:30 PM", about: "40 minutes for ¥4,000, snacks and drinks included. Three capybaras. Rated 4.9 on Google. Free to cancel until 24 hours before.", site: "https://cappiness.jp/capybara_cafe/cappiness_oshiage" },
     "cappiness-shinjuku": { card: { color: "#d9e6f2", logo: "logos/cappiness.png", sub: "Shinjuku" }, name: "CAPPINESS Shinjuku", ja: "CAPPINESS 新宿", area: "Shinjuku", at: [35.71013, 139.69505], find: "capybara cappybara cafe takadanobaba", about: "40 minutes for ¥4,000, snacks and drinks included. Rated 4.9 on Google. Free to cancel until 24 hours before. In Takadanobaba.", site: "https://cappiness.jp/" },
     "capyneko": { card: { color: "#f7e9ff", logo: "logos/capyneko.png" }, name: "Capyneko Harajuku", ja: "カピねこ 原宿", area: "Harajuku", at: [35.67091, 139.70543], find: "capybara cappybara cafe cat", hours: "10:00 AM to 7:00 PM", about: "Capybaras and rescue cats together, 40 minutes for ¥3,850. Treats are ¥550 more. Rated 4.8 on Google.", site: "https://capyneko.tokyo/" },
@@ -140,7 +140,7 @@
           next: { mode: "bus", min: "2 h 30 min", leave: "3:45 PM", how: "Red bus to the station, then the highway bus to Shinjuku. Sunday traffic can add an hour" } },
         { time: "7:00 PM", place: "shinjuku", title: "Back in Shinjuku", kind: "bus", where: "Shinjuku", short: "Shinjuku" }
       ] },
-    "open-air": { name: "Hakone Open-Air Museum", ja: "彫刻の森美術館", area: "Hakone", at: [35.24428, 139.05208], optional: true, shots: 6, find: "sculpture art picasso", site: "https://www.hakone-oam.or.jp/en/", hours: "9:00 AM to 5:00 PM, last entry 4:30 PM", about: "About 120 sculptures on green lawns, with mountains all around. ¥2,000, about 2 hours.",
+    "open-air": { name: "Hakone Open-Air Museum", ja: "彫刻の森美術館", area: "Hakone", at: [35.24428, 139.05208], shots: 6, find: "sculpture art picasso", site: "https://www.hakone-oam.or.jp/en/", hours: "9:00 AM to 5:00 PM, last entry 4:30 PM", about: "About 120 sculptures on green lawns, with mountains all around. ¥2,000, about 2 hours.",
       story: "Climb the stairs inside the Symphonic Sculpture, a tower of stained glass. There is a Picasso pavilion, a wooden dome with a giant net for children, and a hot spring footbath. It is 2 min on foot from Chokoku-no-Mori Station." },
     "gora-park": { name: "Hakone Gora Park", ja: "箱根強羅公園", area: "Hakone", at: [35.25045, 139.04467], find: "garden", about: "Hillside garden around a big fountain." },
     "hakone-yuryo": { name: "Hakone Yuryo", ja: "箱根湯寮", area: "Hakone", at: [35.23383, 139.09583], card: { color: "#4a5a3c", text: "Hakone Yuryo", sub: "Hot spring" }, find: "onsen hot spring bath private", site: "https://www.hakoneyuryo.jp/english/spa/hotspring/", hours: "10:00 AM to 9:00 PM on weekends", about: "Hot spring baths in the forest, with private open-air rooms.",
@@ -156,7 +156,7 @@
       branches: [["Shinjuku Otakibashi-dori", [35.69439, 139.69873], "11:00 AM to 10:30 PM, last order 10:00 PM", "Near Shinjuku, Sun 18, 8 min walk"], ["Harajuku Meiji-dori", [35.66932, 139.70615], "10:30 AM to 9:30 PM, last order 9:00 PM", "Near Takeshita Street, Sat 17, 4 min walk", "Harajuku"], ["Shibuya Dogenzaka", [35.6573, 139.69617], "10:30 AM to 10:00 PM, last order 9:30 PM", "Near Shibuya Crossing, Sat 17, 7 min walk", "Shibuya"], ["Asakusa Orange Street", [35.71162, 139.79465], "10:30 AM to 10:30 PM, last order 10:00 PM", "Near Nakamise Street, Wed 21, 3 min walk", "Asakusa"], ["Akihabara", [35.69878, 139.77472], "11:00 AM to 11:00 PM, last order 10:00 PM", "Near Akihabara, Wed 21, 5 min walk", "Akihabara"]] },
     "gyoza-lou": { name: "Harajuku Gyoza Lou", ja: "原宿餃子樓", area: "Harajuku", food: ["Gyoza"], at: [35.66756, 139.70619], about: "Cheap, crisp gyoza at a long counter. Expect a line." },
     "maisen": { name: "Tonkatsu Maisen", ja: "まい泉 青山本店", area: "Harajuku", food: ["Katsu"], at: [35.66797, 139.71153], about: "Fried pork cutlets in an old bathhouse." },
-    "samurai-show": { name: "Samurai Restaurant Time", ja: "サムライレストランタイム", area: "Shinjuku", at: [35.6945, 139.70308], site: "https://samurai-restaurant.tokyo/", photo: "kabukicho", find: "samuri robot restaurant", about: "Loud samurai and festival show with lights and drums. Ages 18 and up, bring ID." },
+    "samurai-show": { name: "Samurai Restaurant Time", ja: "サムライレストランタイム", area: "Shinjuku", at: [35.6945, 139.70308], site: "https://samurai-restaurant.tokyo/", card: { color: "#5a1420", text: "Samurai Restaurant", sub: "Live show" }, find: "samuri robot restaurant", about: "Loud samurai and festival show with lights and drums. Ages 18 and up, bring ID." },
     "marion": { name: "Marion Crepes", ja: "マリオンクレープ 原宿竹下通り店", area: "Harajuku", food: ["Matcha & Sweets", "Street Food"], at: [35.67126, 139.70491], photos: ["takeshita:1"], about: "The best-known crepe stand on the street." },
     "totti": { name: "Totti Candy Factory", ja: "TOTTI CANDY FACTORY 原宿", area: "Harajuku", food: ["Matcha & Sweets", "Street Food"], at: [35.67121, 139.70457], about: "Rainbow cotton candy, on the 2nd floor.", site: "https://www.totticandy.com/" },
     "noa": { name: "Purikura Land Noa", ja: "プリクラショップNOA 原宿", area: "Harajuku", at: [35.67142, 139.70369], about: "A shop full of photo sticker booths." },
@@ -312,7 +312,7 @@
             extra: [["meiji-garden", "40 min", "Pond and Kiyomasa's Well"], ["meiji-museum", "45 min", "Opens at 10:00 AM"]],
             next: { mode: "walk", min: "6 min", how: "Past Harajuku Station", walk: "Walkable" } },
           { time: "11:00 AM", end: "12:30 PM", place: "takeshita", out: "moffu", title: "Takeshita Street & Moffu", where: "Harajuku", short: "Takeshita Street",
-            steps: [["11:00 AM", "11:50 AM", "Takeshita Street", "Shops and snacks", "takeshita", { min: "2 min" }], ["12:00 PM", "12:30 PM", "Capybara Cafe Moffu", "Timed ticket. Line up outside 5 minutes before", "moffu"]],
+            steps: [["11:00 AM", "11:50 AM", "Takeshita Street", "Shops and snacks. Most shops open around 11:00 AM", "takeshita", { min: "2 min" }], ["12:00 PM", "12:30 PM", "Capybara Cafe Moffu", "Timed ticket. Line up outside 5 minutes before", "moffu"]],
             todo: [
               ["marion", "The classic Harajuku crepe."],
               ["totti", "Giant rainbow cotton candy, upstairs.", "", true],
@@ -323,7 +323,7 @@
             ],
             next: { mode: "train", min: "20 min", start: "6 min", leaves: "the cafe", foot: "3 min", goal: "the crossing", arrive: "About 1:00 PM", how: "Yamanote line, one stop to Shibuya",
               ride: [["JR Yamanote Line", "#9ACD32", "Harajuku", "Shibuya and Shinagawa", "3 min"]], off: "Shibuya", walk: "Walkable, 24 min" } },
-          { time: "1:00 PM", end: "8:55 PM", set: "5:20 PM", place: "shibuya-sky", in: "shibuya-crossing", out: "shibuya-crossing", title: "Shibuya Sky & Shopping", where: "Shibuya", short: "Shibuya", photos: [], story: "", detail: "Only Shibuya Sky has a fixed time. The shops are optional, in any order.",
+          { time: "1:00 PM", end: "8:55 PM", set: "5:20 PM", free: true, place: "shibuya-sky", in: "shibuya-crossing", out: "shibuya-crossing", title: "Shibuya Sky & Shopping", where: "Shibuya", short: "Shibuya", photos: [], story: "", detail: "Only Shibuya Sky has a fixed time. The shops are optional, in any order.",
             steps: [["1:00 PM", "2:20 PM", "Lunch & Shops at the Crossing", "Lunch at Shibuya Yokocho or on Center Gai", "shibuya-crossing", { min: "6 min", how: "Uphill past the crossing" }], ["2:30 PM", "4:45 PM", "Shibuya PARCO", "Optional. Nintendo, Pokémon and Jump on the 6th floor", "parco", { min: "9 min", how: "Back down and across the station" }], ["5:20 PM", "7:00 PM", "Shibuya Sky", "Timed ticket. Sunset is about 6:15 PM", "shibuya-sky", { min: "5 min", how: "Down and across the station square", set: true }], ["7:15 PM", "8:55 PM", "Crossing at Night & Dinner", "Restaurants line Center Gai", "shibuya-crossing"]],
             groups: [["Around the crossing", 5, "", "shibuya-crossing"], ["In Shibuya PARCO", 6, "", "parco"]],
             todo: [
@@ -361,7 +361,6 @@
             next: { mode: "lift", min: "20 min", leave: "12:05 PM", how: "Up to Owakudani. A cabin leaves about every minute" } },
           { time: "12:25 PM", place: "owakudani", title: "Owakudani & Lunch", where: "Hakone", short: "Owakudani", photos: ["owakudani", "owakudani:1", "owakudani:2"], show: true, detail: "Steaming valley. Try a black egg, boiled in the hot springs. The restaurant is on the 2nd floor of the station.",
             todo: [
-              ["open-air", "About 2 h, 2 min from Chokoku-no-Mori Station, on the train down.", "", true],
               ["gora-park", "Garden with a big fountain, 6 min from Gora Station.", "", true]
             ],
             next: { mode: "train", min: "1 h 15 min", leave: "1:40 PM", change: "5 min", how: "Ropeway to Sounzan, cable car to Gora, then the mountain train down",
@@ -415,7 +414,7 @@
         start: { time: "7:00 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true,
             next: { mode: "train", min: "55 min", how: "Chuo line to Tokyo Station, Keiyo line to Maihama, then the resort monorail" } },
         stops: [
-          { time: "8:00 AM", place: "disneysea", title: "Tokyo DisneySea", where: "Tokyo Disney Resort", short: "DisneySea", detail: "Be at the gate by 8:00 AM. It can open early. Order: Fantasy Springs passes in the app, one big ride, harbor show after dark. Some big rides close their lines hours before the park closes, so ride them first.",
+          { time: "8:00 AM", place: "disneysea", title: "Tokyo DisneySea", where: "Tokyo Disney Resort", short: "DisneySea", today: "Only on the day: get Fantasy Springs passes in the Disney app as soon as you are in the park.", detail: "Be at the gate by 8:00 AM. It can open early. After the passes, go to one big ride. The harbor show is after dark. Some big rides close their lines hours before the park closes, so ride them first.",
             todo: [
               ["fantasy-springs", "Frozen, Tangled and Peter Pan rides. Get the pass in the app first."],
               ["soaring", "The longest line in the park. Go early."],
@@ -484,6 +483,7 @@
         items: [
             { place: "moffu" },
             { place: "ghibli", near: ["Morning of Sun 2, about 45 min from Shibuya"] },
+            { place: "open-air", near: ["Near Gora on the way down from Owakudani, Sun 18, 2 min walk from Chokoku-no-Mori Station"] },
             { place: "capyneko", near: ["Near Takeshita Street, Sat 17, 2 min walk"] },
             { place: "cappiness-oshiage", near: ["Near Skytree, Wed 21, 6 min walk"] },
             { place: "capyba-asakusa", near: ["Near Senso-ji, Wed 21, 9 min walk"] },
