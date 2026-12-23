@@ -175,13 +175,11 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 /* Things to do: always six, three across or two when narrow. */
 .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .slim .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pict { flex: none; display: block; overflow: hidden; } .tiles .pict { height: 104px; margin: 0 -12px 9px !important; } .tiles button > .pict { font-size: inherit; line-height: normal; } .tiles .pict > img { width: 100%; height: 100%; margin: 0; }
-.nopic { display: grid; place-items: center; width: 100%; height: 100%; background: color-mix(in srgb, var(--soft) 14%, var(--card)); } .nopic .glyph { width: 40%; height: 40%; max-width: 44px; max-height: 44px; margin: 0; }
 .tiles b { font-size: 15.5px; } .tiles button > span:last-child { font-size: 13.5px; } .tiles li > div { padding: 8px 8px 9px 12px; } .tiles .links { gap: 5px; } .tiles .gm { width: 30px; height: 30px; } .tiles .gm .glyph { width: 18px; height: 18px; }
 @media (max-width: 559px) { .tiles .pict { height: 88px; margin: 0 -10px 8px !important; } }
-.seeall { display: block; width: 100%; min-height: 44px; margin-top: 10px; border-radius: 14px; background: var(--key-wash); color: var(--key); font-size: 15px; font-weight: 600; text-align: center; } .seeall:hover { background: var(--solid); color: #fff; }
 /* A logo or a name on its own color, for a place without a photo. */
 .ncard { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 100%; height: 100%; padding: 6px; background: var(--c); color: #2b2320; text-align: center; container: card / size; } .ncard.dark { color: #fff; } .ncard img { flex: 0 1 auto; min-height: 0; width: auto !important; height: auto !important; max-width: 86%; max-height: 82%; margin: 0 !important; object-fit: contain !important; border-radius: 0 !important; background: none !important; } .ncard:has(small) img { max-height: 68%; } .ncard b { font-size: 21px !important; line-height: 1.1 !important; } .ncard small { font-size: 12px; font-weight: 600; line-height: 1.2; }
-@container card (max-width: 100px) { .ncard small { display: none; } .ncard:has(small) img { max-height: 90%; } .ncard b { font-size: 14px !important; } }
+@container card (max-width: 100px) { .ncard small { display: none; } .ncard:has(small) img { max-height: 90%; } .ncard { padding: 3px; } .ncard b { font-size: 11px !important; letter-spacing: -.01em; } }
 .signlink { display: block; height: 150px; border-radius: 14px; overflow: hidden; } .leaflet-popup-content .signlink { display: block; height: 116px; padding: 0; margin: -4px -6px 8px; border-radius: 12px; }
 /* In the schedule: a calendar with a check mark and the day. */
 .sched { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 600; color: var(--plan); white-space: nowrap; } .sched .glyph { width: 17px; height: 17px; fill: var(--plan) !important; } :root { --plan: #1f7a3d; --other: #6a1fff; } [data-theme=dark] { --plan: #7ddb98; --other: #a97bff; }
@@ -207,13 +205,47 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .slim .plan .row .time { font-size: 13px; } .slim .thead { padding: 0 10px; } #content.slim { --gap: 7px; } .slim .box2, .slim .plan .leg, .slim .plan .eat { padding-left: 10px; padding-right: 10px; }
 #jump.tight, #jump.tight .line { height: 40px; } .tiles .sched { margin: 1px 0 2px; }
 #cleg .openfilters { height: 44px; box-shadow: none; background: none; justify-content: flex-start; font-size: 15px; color: var(--key); } #cmain small, #cmain .when { white-space: nowrap; }
-.tiles .nopic { padding-top: 24px; } .tiles .nopic .glyph { height: auto; }
 #cmain .time { font-size: 13px; white-space: nowrap; }
 .plan .body > .acts + .steps, .plan .body > .facts + .steps { margin-top: 10px; }
 .slim .plan .steps li { grid-template-columns: minmax(0, 1fr); gap: 1px; } .slim .plan .steps li > span:not(.star) { font-size: 13px; color: var(--soft); }
 .slim .plan .steps button img { margin-top: -16px; } .slim .acts { gap: 5px; } .slim .acts .site { padding: 0 9px 0 7px; gap: 4px; font-size: 13px; } .slim .acts .site svg { width: 17px; height: 17px; }
-#cmain .ncard, #cmain .nopic { width: 64px; height: 56px; border-radius: 12px; }
+#cmain .ncard { width: 64px; height: 56px; border-radius: 12px; }
 #cleg .openfilters .glyph { fill: var(--key); }
 [data-theme=dark] #cleg > svg { fill: color-mix(in srgb, var(--accent) 45%, #fff); }
 .keep { white-space: nowrap; }
 .slim .act .row { grid-template: "pict what arrow" auto "pict day arrow" auto / 58px minmax(0, 1fr) 20px; gap: 0 10px; } .slim .act .pict { grid-area: pict; } .slim .act .what { grid-area: what; } .slim .act .sched { grid-area: day; justify-self: start; margin-top: 2px; } .slim .act .chev { grid-area: arrow; } .slim .act .row:not(:has(.sched)) .what { grid-row: 1 / 3; }
+
+/* What we do: one icon per stop. A ticket marks what needs a booking, a flag the main store of a brand, a clock the opening hours. */
+.does { display: grid; flex: none; } .hours { display: flex; align-items: flex-start; gap: 5px; font-size: 14.5px; font-weight: 600; color: var(--ink); } .hours .glyph { flex: none; width: 17px; height: 17px; margin: 1.5px 0 0; fill: var(--soft); }
+.body > .hours + *, .leaflet-popup-content .hours + p { margin-top: 8px; } .leaflet-popup-content .hours { font-size: 13.5px; margin: 2px 0 4px; color: inherit; }
+.flag { display: inline-block; align-self: flex-start; margin: 3px 0 1px; padding: 1px 8px 2px; border-radius: 8px; background: var(--amber-wash); color: var(--amber); font-size: 12px; font-weight: 700; font-style: normal; line-height: 1.45; }
+.tiles .ncard { padding-top: 30px; } .alltile .ncard { padding-top: 2px !important; }
+.tiles button > .hours { display: flex; margin-top: 5px; font-size: 13px !important; line-height: 1.3; color: var(--ink); } .tiles .hours .glyph { width: 15px; height: 15px; margin-top: 1px; }
+.ticket { flex: none; display: grid; } .ticket .glyph { fill: var(--key) !important; } .ticket.done .glyph { fill: #2b8344 !important; } [data-theme=dark] .ticket.done .glyph { fill: #6fd08c !important; }
+.tobook { display: flex; align-items: center; gap: 10px; width: 100%; margin: 4px 0 10px; padding: 10px 12px; border-radius: 14px; background: var(--key-wash); } .tobook .glyph { flex: none; width: 24px; height: 24px; fill: var(--key); } .tobook span { display: block; } .tobook b { display: block; font-size: 15px; line-height: 1.3; } .tobook .state { font-size: 14px; color: var(--key); } .tobook i { font-style: normal; } .tobook .state i:last-child, .tobook.done .state i:first-child { display: none; } .tobook.done .state i:last-child { display: inline; }
+.tobook.done { background: color-mix(in srgb, #2b8344 14%, var(--card)); } .tobook.done .state { color: #20632f; } .tobook.done .glyph { fill: #2b8344; } [data-theme=dark] .tobook.done :is(.state, .glyph) { color: #6fd08c; fill: #6fd08c; } .tobook:hover b { text-decoration: underline; }
+.go { flex: none; padding: 1px 8px 2px; border-radius: 8px; background: var(--solid); color: #fff; font-style: normal; font-size: 12.5px; font-weight: 700; } .plan .start .leg { border-top: 0; } .plan .start .way .time { color: var(--ink); font-weight: 600; } .plan .start + .stop .box2 { border-top: .5px solid var(--line); }
+
+/* The last tile leads to the rest of the area. It has the size of the others. */
+.alltile { background: var(--key-wash) !important; } .alltile .pict { display: grid !important; grid-template: 1fr 1fr / 1fr 1fr; gap: 2px; } .alltile .pict > span { overflow: hidden; min-width: 0; min-height: 0; } .alltile .pict.few1 { grid-template: 1fr / 1fr; } .alltile .pict.few2 { grid-template: 1fr / 1fr 1fr; } .alltile .pict.few3 > span:first-child { grid-row: 1 / 3; }
+.alltile .pict img { width: 100%; height: 100%; margin: 0; } .alltile b { color: var(--key); } .alltile .ncard { padding: 2px; } .alltile .ncard b { font-size: 11px !important; color: inherit; } .alltile .ncard small { display: none; }
+
+/* Photos of a stop keep their own shape and stand side by side. One photo alone sits small beside the text. */
+.body { display: flow-root; } figure { margin: 14px 0 0; } .collage { display: flex; gap: 8px; max-width: calc(var(--sum) * 230px); height: auto; border-radius: 0; overflow: visible; } .collage button { flex: 1 1 0; min-width: 0; height: auto; border-radius: 12px; overflow: hidden; } .collage img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.body > figure:has(.collage > button:only-child) { float: right; width: min(46%, calc(var(--one, 1.4) * 200px)); margin: 2px 0 8px 16px; } .body > figure:has(.collage > button:only-child) .collage { max-width: none; } .slim .body > figure:has(.collage > button:only-child) { width: 42%; margin-left: 12px; }
+
+/* The ticket button of the top bar, and the list behind it. */
+#tobook { position: relative; flex: none; display: flex; align-items: center; gap: 6px; margin: 0 4px; padding: 0 12px 0 10px; background: var(--key-wash); color: var(--key); white-space: nowrap; } #tobook svg { width: 20px; height: 20px; fill: currentColor; } #tobook b { font-weight: 600; } [data-left] { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--solid); color: #fff; font-size: 12px; font-style: normal; font-weight: 700; }
+
+/* A narrow bar, on a phone or in half of a small screen: the day and its arrows on one row, the buttons on the next, so the date is never cut off. */
+#bar { container: bar / inline-size; }
+@container bar (max-width: 500px) {
+  #days { display: grid; grid-template-columns: auto 1fr 38px 38px 38px; gap: 6px; } #daytitle { grid-area: 1 / 1 / 2 / 4; } #days #before { grid-area: 1 / 4; width: 38px; } #days #after { grid-area: 1 / 5; width: 38px; }
+  #days #tobook { grid-area: 2 / 1; height: 36px; margin: 0; } #days #tobook b { display: block; } #days .round { grid-row: 2; margin: 0; width: 36px; height: 36px; } #find { grid-column: 3; } #pick { grid-column: 4; } #tools { grid-column: 5; }
+  #picker, #toolbox, #finder { top: calc(100px + env(safe-area-inset-top)); } #picker { left: 12px; right: 12px; width: auto !important; max-height: calc(100dvh - 130px); }
+}
+#booklist { padding-bottom: 24px; } .bookrow { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--card); border-radius: 14px; } .bookrow + .bookrow { margin-top: 8px; } .bookrow .tick { flex: 1; margin: 0; padding: 0; border: 0; } .bookrow .site { margin: 0; flex: none; } .bookrow.pick { box-shadow: 0 0 0 2.5px var(--key); }
+.bookall { display: flex; align-items: center; gap: 12px; width: 100%; margin: 14px 0; padding: 14px 16px; border-radius: 18px; background: var(--key-wash); } .bookall .glyph { width: 28px; height: 28px; fill: var(--key); } .bookall > span { flex: 1; } .bookall b, .bookall span span { display: block; } .bookall b { font-size: 18px; } .bookall span span { font-size: 14.5px; color: var(--soft); } .bookall:hover b { color: var(--key); }
+
+/* The hotel in the morning: a small house without a number. */
+.pin .house { width: 15px; height: 15px; fill: currentColor; flex: none; } .pin.spot { display: inline-flex; align-items: center; justify-content: center; gap: 3px; } .pin.home { min-width: 26px; width: 26px; height: 26px; padding: 0; border-radius: 50%; }

@@ -6,13 +6,13 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 
 ## Files
 
-- `data-trip.js`: flights, booking list, open questions, tips.
+- `data-trip.js`: flights, booking list (`at` puts a ticket mark on the stops), open questions, tips.
 - `data-tokyo.js`, `data-kyoto.js`, `data-osaka.js`: the days, stops and extra activities. Tokyo holds both Tokyo stays. Each city's Activities page gathers every place of its days plus these extras.
 - `photos-kyoto.js`, `photos-tokyo-osaka.js`: pictures for each place, with their credits.
-- `logos/`: logos of the capybara cafés, from their official sites. A place without a free photo or logo gets a name card in its own color (`card` in the data file).
+- `logos/`: logos of cafés and stores, from their official sites or Commons. A place without a free photo or logo gets a name card in its own color (`card` in the data file).
 - `walks.js`: walking distance and minutes from a stop to the things to do in it, from OpenStreetMap routing.
 - `app.js`, `index.html`, `style.css`: how the page works and looks. `day.css` styles the day page on top of `style.css`.
-- `icons.js`, `kinds.js`: the icon set (Material Icons Round, Apache License 2.0) and the type of each place. A new place needs a type.
+- `icons.js`, `kinds.js`: the icon set (Material Icons Round, Apache License 2.0) and what we do at each place: See, Do, Shop, Eat & Drink or Stay. A new place needs one.
 - `routes.js`: the real train and walking routes between stops, from OpenStreetMap. A new pair of stops without one gets a straight line.
 - `viewer.js`: the large photo view.
 - `tools.js`: end times of stops, sunrise and sunset, the Eastern and Japan time converter.
@@ -31,7 +31,7 @@ The `order` and dates of each stay are in its data file. Booking ticks are saved
 
 ## Credits
 
-The photo and map licenses require a credit on a public page. Photo credits are on `credits.html`, built from the photo files, so a new photo is credited automatically. Café logos are listed there too. The map credit and a "Photo credits" link to that page are behind the "i" button on the map. Do not remove either one.
+The photo and map licenses require a credit on a public page. Photo credits are on `credits.html`, built from the photo files, so a new photo is credited automatically. Logos are listed there too. The map credit and a "Photo credits" link to that page are behind the "i" button on the map. Do not remove either one.
 
 ## Activities pages
 
