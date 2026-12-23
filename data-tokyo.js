@@ -170,6 +170,9 @@
     "yokocho": { name: "Shibuya Yokocho", ja: "渋谷横丁", area: "Shibuya", food: ["Restaurants", "Bars"], at: [35.6609, 139.70181], about: "Long food alley under the park, with 19 stalls.", site: "https://shibuya-yokocho.com/" },
     "gbl": { name: "GBL", ja: "GBL 宮下公園", area: "Shibuya", at: [35.66125, 139.70172], about: "Studio Ghibli clothing store, South building, 3rd floor." },
     "kith": { name: "Kith Tokyo", ja: "KITH TOKYO", area: "Shibuya", at: [35.66303, 139.702], hours: "11:00 AM to 9:00 PM", about: "The New York streetwear store, North building." },
+    "knot-shibuya": { name: "Knot Shibuya", ja: "Knot 渋谷スクランブルスクエア", area: "Shibuya", at: [35.65838, 139.70222], find: "watch maker custom strap scramble square", card: { color: "#27384a", text: "Knot", sub: "Shibuya" }, hours: "10:00 AM to 9:00 PM", about: "Choose your watch, strap and buckle. In Shibuya Scramble Square, 11th floor.", site: "https://en.knot-designs.com/pages/shibuya-scramble-square-stores" },
+    "knot-omotesando": { name: "Knot Omotesando", ja: "東京都渋谷区神宮前4-21-7", area: "Harajuku", at: [35.66806, 139.70821], find: "watch maker custom strap", card: { color: "#27384a", text: "Knot", sub: "Omotesando" }, hours: "11:00 AM to 7:00 PM", about: "Choose your watch, strap and buckle. The brand's main store.", site: "https://en.knot-designs.com/pages/stores-omotesando" },
+    "kuoe-omotesando": { name: "Kuoe Omotesando", ja: "東京都渋谷区神宮前4-3-17", area: "Harajuku", at: [35.66713, 139.71025], find: "watch kyoto", card: { color: "#3d3a35", text: "KUOE", sub: "Omotesando" }, hours: "11:00 AM to 5:30 PM, closed Tuesdays", about: "Classic watches from a small Kyoto brand.", site: "https://kuoe-en.com/retailers" },
     "tower": { name: "Tower Records", ja: "タワーレコード渋谷店", area: "Shibuya", at: [35.66191, 139.7011], hours: "11:00 AM to 10:00 PM", about: "A whole building of music." },
     "mag8": { name: "Crossing View MAG8", ja: "MAGNET by SHIBUYA109 MAG8", area: "Shibuya", at: [35.65966, 139.70084], hours: "10:00 AM to 10:00 PM, last entry 9:30 PM", about: "Rooftop view of the crossing.", site: "https://magnetbyshibuya109.jp/MAG8" },
     "hachiko": { name: "Hachiko Statue", ja: "忠犬ハチ公像", area: "Shibuya", at: [35.65906, 139.70063], about: "The dog who waited here for his owner every day." },
@@ -614,6 +617,8 @@
               ["maisen", "Famous fried pork cutlets.", "", true],
               ["mugi-harajuku", "One Piece store in Harakado, on the main avenue.", "", true],
               ["aoyama", "Design stores and striking buildings.", "", true],
+              ["knot-omotesando", "Choose your watch, strap and buckle.", "", true],
+              ["kuoe-omotesando", "Classic watches from Kyoto. Closes at 5:30 PM.", "", true],
               ["nezu", "Asian art and a quiet garden. Timed ticket.", "", true]
             ],
             next: { mode: "walk", min: "9 min", leave: "4:50 PM", how: "South down Cat Street into Shibuya", walk: "Walkable" } },
@@ -623,7 +628,8 @@
               ["gbl", "Studio Ghibli clothes and gifts, 3rd floor."],
               ["yokocho", "19 food stalls from all over Japan.", "", true],
               ["kith", "Sneakers, streetwear and an ice cream bar.", "", true],
-              ["tower", "The big yellow music store.", "", true]
+              ["tower", "The big yellow music store.", "", true],
+              ["knot-shibuya", "Watches you put together yourself. Scramble Square, 11th floor.", "", true]
             ],
             next: { mode: "walk", min: "6 min", leave: "6:50 PM", how: "Under the tracks, then west", walk: "Walkable" } },
           { time: "7:00 PM", place: "center-gai", title: "Dinner in Shibuya", kind: "eat", where: "Shibuya", short: "Dinner",
@@ -648,6 +654,8 @@
               ["donki", "Snacks and gifts to take home.", "", true],
               ["tower", "Music, one of the last big record stores.", "", true],
               ["gbl", "Studio Ghibli clothes and gifts, 3rd floor.", "", true],
+              ["knot-shibuya", "Watches you put together yourself. Scramble Square, 11th floor.", "", true],
+              ["knot-omotesando", "The main Knot store, near Cat Street.", "", true],
               ["cat-street", "Quiet lane of sneakers and vintage, off a tree-lined avenue.", "", true]
             ],
             next: { mode: "walk", min: "8 min", how: "South along the tracks", walk: "Walkable" } },

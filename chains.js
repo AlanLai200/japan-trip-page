@@ -16,6 +16,10 @@ window.TRIP_CHAINS = {
     places: { "ghibli-store": "Skytree", donguri: "Ninenzaka" } },
   onitsuka: { name: "Onitsuka Tiger", about: "Japanese sneakers.", photo: "onitsuka:0",
     places: { onitsuka: "Ginza", "onitsuka-kyoto": "Kyoto" } },
+  knot: { name: "Knot", about: "Japanese watches. Choose the watch, strap and buckle.", card: { color: "#27384a", text: "Knot", sub: "Watches" },
+    places: { "knot-shibuya": "Shibuya", "knot-omotesando": "Omotesando", "knot-namba": "Namba Parks" } },
+  kuoe: { name: "Kuoe", about: "Classic watches from a small Kyoto brand.", card: { color: "#3d3a35", text: "KUOE", sub: "Watches" },
+    places: { "kuoe-omotesando": "Omotesando", "kuoe-kyoto": "Kyoto", "kuoe-sanjo": "Sanjo" } },
   katsugyu: { name: "Gyukatsu Kyoto Katsugyu", photo: "katsugyu:0", places: { "katsugyu-tokyo": "", "katsugyu-kyoto": "", "katsugyu-osaka": "" } },
   motomura: { name: "Gyukatsu Motomura", places: { "motomura-tokyo": "", "motomura-kyoto": "", "motomura-osaka": "" } }
 };

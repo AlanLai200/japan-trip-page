@@ -75,6 +75,9 @@
     "bal": { name: "Kyoto BAL", ja: "京都BAL", area: "Downtown", at: [35.00678, 135.76957], hours: "11:00 AM to 8:00 PM", card: { color: "#1d1d1f", text: "BAL", sub: "Kyoto" }, site: "https://www.bal-bldg.com/kyoto/", about: "Calm fashion mall with a big bookstore in the basement." },
     "opa": { name: "Kawaramachi OPA", ja: "河原町オーパ", area: "Downtown", at: [35.0045, 135.76877], hours: "11:00 AM to 9:00 PM", site: "https://www.opa-club.com/kawaramachi", about: "Fashion mall with many small shops." },
     "onitsuka-kyoto": { name: "Onitsuka Tiger Kyoto", ja: "オニツカタイガー 京都", area: "Downtown", at: [35.0045, 135.76877], find: "shoes sneakers", card: { color: "#8a6b00", text: "Onitsuka Tiger", sub: "Kyoto" }, hours: "11:00 AM to 9:00 PM", about: "Sneakers, in Kawaramachi OPA, 1st floor. No embroidery here, that is Ginza only." },
+    "kuoe-kyoto": { name: "Kuoe Kyoto", ja: "京都市中京区永楽町224", area: "Downtown", at: [35.00798, 135.7668], find: "watch flagship", card: { color: "#3d3a35", text: "KUOE", sub: "Kyoto" }, hours: "11:00 AM to 5:30 PM, closed Tuesdays", about: "Classic watches from a small Kyoto brand. The flagship store.", site: "https://kuoe-en.com/retailers" },
+    "kuoe-sanjo": { name: "Kuoe Sanjo", ja: "京都市中京区弁慶石町55", area: "Downtown", at: [35.00878, 135.76669], find: "watch kyoto", card: { color: "#3d3a35", text: "KUOE", sub: "Sanjo" }, hours: "11:00 AM to 5:30 PM, closed Thursdays", about: "Classic watches from a small Kyoto brand, 2nd floor.", site: "https://kuoe-en.com/retailers" },
+    "knis": { name: "KNIS Kyoto", ja: "京都市中京区天性寺前町533-1", area: "Downtown", at: [35.00927, 135.76701], find: "watch custom strap", card: { color: "#5a4632", text: "KNIS", sub: "Kyoto" }, hours: "10:00 AM to 6:00 PM", about: "Choose a watch case and strap. Galerie Yamashita Building No. 2, 2nd floor.", site: "https://en.knis-kyoto.com/pages/store" },
     "gokago": { card: { color: "#2f5a3c", text: "GOKAGO", sub: "Matcha" }, name: "GOKAGO", ja: "五香 GOKAGO", area: "Higashiyama", at: [34.99575, 135.7811], food: ["Matcha & Sweets"], find: "matcha latte tea", hours: "10:30 AM to 6:00 PM", about: "Matcha whisked by hand to order, for lattes to take along." },
     "sbux-ninenzaka": { card: { color: "#0b5d45", text: "Starbucks", sub: "Yasaka Chaya" }, name: "Starbucks Ninenzaka Yasaka Chaya", ja: "スターバックス 京都二寧坂ヤサカ茶屋店", area: "Higashiyama", at: [34.99828, 135.78081], food: ["Cafés"], find: "coffee", site: "https://store.starbucks.co.jp/detail-1476/", hours: "8:00 AM to 8:00 PM", about: "Coffee in an old wooden house, with tatami rooms upstairs." },
     "donguri": { name: "Donguri Republic Ninenzaka", ja: "どんぐり共和国 二寧坂店", area: "Higashiyama", at: [34.99856, 135.78044], find: "studio ghibli totoro", card: { color: "#3f7d3a", text: "Donguri Republic", sub: "Ninenzaka" }, about: "Studio Ghibli store with a big Totoro." },
@@ -267,6 +270,7 @@
           next: { mode: "walk", min: "5 min", how: "North to the canal", walk: "Walkable" } },
         { time: "6:30 PM", place: "dotonbori", out: "hozenji", title: "Dotonbori & Hozenji Alley", kind: "eat", where: "Namba", short: "Dotonbori", photos: [], story: "",
           steps: [["6:30 PM", "7:55 PM", "Dotonbori", "Canal, giant signs and street food", "dotonbori", { min: "3 min", how: "One block south, behind the neon" }], ["8:00 PM", "9:15 PM", "Hozenji Alley", "Quiet stone lane with small bars and a moss-covered statue", "hozenji"]],
+          todo: [["pachinko", "Noisy ball-drop game hall. Ages 18 and up, bring your passport. Pick the 1 yen machines, about 30 min.", "", true]],
           next: { mode: "walk", min: "11 min", how: "Over the canal and west", walk: "Walkable" } },
         { time: "9:30 PM", place: "amerikamura", title: "Night Out in Amerikamura", kind: "bar", where: "Shinsaibashi", short: "Amerikamura", detail: "Bring your passport as ID." }
       ]
@@ -318,6 +322,9 @@
           { place: "bal", near: ["Near Shijo Kawaramachi, Thu 22, 5 min walk"] },
           { place: "opa", near: ["Near Shijo Kawaramachi, Thu 22, 1 min walk"] },
           { place: "onitsuka-kyoto", near: ["Near Shijo Kawaramachi, Thu 22, 1 min walk"] },
+          { place: "kuoe-kyoto", near: ["Near Shijo Kawaramachi, Thu 22, 8 min walk"] },
+          { place: "kuoe-sanjo", near: ["Near Shijo Kawaramachi, Thu 22, 10 min walk"] },
+          { place: "knis", near: ["Near Shijo Kawaramachi, Thu 22, 10 min walk"] },
           { place: "donguri", near: ["Near Sannenzaka, Fri 23, 3 min walk"] },
           { place: "kimono-inari", near: ["Near Fushimi Inari, Sat 24, 6 min walk"] },
           { place: "kimono", near: ["Near Kiyomizu-dera, Fri 23, 9 min walk"] },
