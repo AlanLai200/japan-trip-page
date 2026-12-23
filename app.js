@@ -45,16 +45,17 @@
   const app = $("app"), bar = $("split"), stacked = matchMedia("(max-width: 559px), (max-width: 820px) and (orientation: portrait)");
   // Phones show one thing at a time: the plan or the map, each full screen. Wider screens show both.
   const phone = matchMedia("(max-width: 559px)");
+  let least = 0; // Pixels: the plan can shrink until the longest event name of the day just fits. Set by fitRows().
   let share; // Percent of the screen: list width side by side, map height when stacked.
-  const key = () => (stacked.matches ? "trip-map-height" : "trip-plan-part"); // A new name whenever the first width changes, so older saved widths no longer count.
+  const key = () => (stacked.matches ? "trip-map-height" : "trip-plan-width"); // A new name whenever the first width changes, so older saved widths no longer count.
   function setShare(v) {
-    share = Math.min(75, Math.max(stacked.matches ? 18 : 25, v));
+    share = Math.min(75, Math.max(stacked.matches ? 18 : Math.max(20, Math.min(45, least / innerWidth * 100)), v));
     app.style.setProperty("--share", share + "%");
     bar.setAttribute("aria-valuenow", Math.round(share));
   }
   function loadShare() {
     bar.setAttribute("aria-orientation", stacked.matches ? "horizontal" : "vertical");
-    setShare(+store.get(key()) || (stacked.matches ? 38 : 48));
+    setShare(+store.get(key()) || (stacked.matches ? 38 : Math.min(48, 656 / innerWidth * 100)));
   }
   loadShare();
 
@@ -98,7 +99,7 @@
 
   // ---------- map ----------
   const firstPlace = cities[0].at;
-  const map = L.map("map", { zoomControl: false, minZoom: 5, keyboard: false }).setView(firstPlace, 7); // The vector layer needs a view before it is added.
+  const map = L.map("map", { zoomControl: false, minZoom: 5, keyboard: false, inertiaMaxSpeed: 600 }).setView(firstPlace, 7); // The vector layer needs a view before it is added.
   L.control.zoom({ position: "topright" }).addTo(map);
   const credit = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const detailed = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: credit });
@@ -116,7 +117,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 77); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 78); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -187,12 +188,12 @@
   const isThing = (id) => !["stay", "train", "flight"].includes(KINDS.place(id).key) && id !== "shinjuku-night";
   const SERIES = [["one-piece", "One Piece", /^(mugi|one-piece)/], ["shonen-jump", "Shonen Jump", /^jump-/], ["nintendo", "Nintendo", /^(nintendo|kirby)/], ["pokemon", "Pok\u00e9mon", /^pokemon/]];
   const ANIME = /^(capcom|sega|godzilla-store|jojo|parco|lucua|akihabara|denden|gbl|ghibli|ghibli-store|chiikawa|sanrio|ultraman|gashapon|rilakkuma|radio-kaikan|animate|mandarake|super-potato|gachapon|kotobukiya|gigo)$/, CAPY = /^(moffu|capyneko|cappiness|capyba)/;
-  const TYPES = ["See", "Do", "Shop", "Nightlife", "Anime", "Capybara"], FOODS = ["Katsu", "Steak", "Gyoza", "Ramen", "Sushi", "Street Food", "Matcha & Sweets", "Cafés", "Food Halls", "Restaurants", "Bars", "Anime"];
+  const TYPES = ["Sightseeing", "Do", "Shop", "Nightlife", "Anime", "Capybara"], FOODS = ["Restaurant", "Bar", "Snack"];
   const typeList = () => (view.food ? FOODS : TYPES);
   // The types of older links.
-  const OLD_TYPES = { shopping: "shop", sight: "see", shrine: "see", temple: "see", park: "see", view: "see", museum: "see", fun: "do" };
+  const OLD_TYPES = { shopping: "shop", fun: "do", ...Object.fromEntries(["see", "sight", "shrine", "temple", "park", "view", "museum"].map((k) => [k, "sightseeing"])), ...Object.fromEntries(["katsu", "steak", "gyoza", "restaurants"].map((k) => [k, "restaurant"])), bars: "bar", ...Object.fromEntries(["sushi", "street-food", "matcha-sweets", "caf-s", "cafes", "food-halls"].map((k) => [k, "snack"])) };
   const seriesOf = (id) => SERIES.find(([, , test]) => test.test(id))?.[0];
-  const typesOf = (id) => [CAPY.test(id) && "Capybara", ...(place(id).food || []), (seriesOf(id) || ANIME.test(id)) && "Anime", !place(id).food && KINDS.place(id).word].filter(Boolean);
+  const typesOf = (id) => [CAPY.test(id) && "Capybara", place(id).food ? KINDS.place(id).word : (seriesOf(id) || ANIME.test(id)) && "Anime", !place(id).food && KINDS.place(id).word].filter(Boolean);
   const listOf = (town, food) => listPages.find((p) => p.city.name === town && !!p.view.food === !!food);
   // A chain is one entry with its shops near the plan, so it is in the area of each of them.
   const shopsOf = (id) => (place(id).branches || []).map(([name, at, hours, near, area]) => ({ name, at, hours: hours || place(id).hours, near, area: area || place(id).area }));
@@ -289,6 +290,15 @@
   }
   // An area to wander: its places come in any order, so it has no lines, only a soft tint, dots and names.
   const loose = (s) => { if (!s) return false; if (s.free) return true; if (trailOf(s).length) return false; return parts(s).reduce((g, t) => (g.some((x) => meters(x, t.id) < 25) ? g : [...g, t.id]), []).length >= 3; };
+  // What an area to wander shows on the map: its own places first, then the rest of the area, must do before the others. b: one location of a chain.
+  const wider = new Map();
+  function spots(s) {
+    if (!loose(s)) return parts(s); if (wider.has(s)) return wider.get(s);
+    const own = parts(s), town = owner[s.place].name, areas = [...new Set([s.place, ...own.map((t) => t.id)].map((id) => place(id).area))], seen = new Set(own.map((t) => t.id)), out = own.map((t) => ({ ...t, at: spotAt(t.id) }));
+    const rest = areas.flatMap((a) => inArea(town, a).flatMap((it) => it.parts || [it]).filter((it) => it.areas.includes(a)).map((it) => ({ it, a }))).sort((x, y) => y.it.top - x.it.top || !!y.it.days.length - !!x.it.days.length);
+    rest.forEach(({ it, a }) => { const id = it.place; if (seen.has(id)) return; const shops = shopsOf(id); if (!shops.length) { seen.add(id); return out.push({ id, at: spotAt(id), text: it.text || place(id).about }); } shops.filter((b) => b.area === a).forEach((b) => out.push({ id, at: b.at, text: "", b: { ...b, href: branchSpot(id, b) } })); });
+    wider.set(s, out); return out;
+  }
   const textOf = (s, id) => [...lettered(s), ...parts(s), ...(s.extra || []).map(([x, , text]) => ({ id: x, text }))].find((x) => x.id === id)?.text || place(id).about;
   const core = (s) => parts(s).filter((x) => !x.more || meters(x.id, s.place) < 700); // A place farther off does not widen the view.
   const spot = (id) => `https://www.google.com/maps/search/?api=1&query=${place(id).at.join(",")}`;
@@ -464,7 +474,15 @@
       el.style.setProperty("--accent", owner[s.place].color); el.setAttribute("aria-label", group.map((x) => place(x.id).name).join(", ")); el.dataset.places = group.map((x) => x.id).join(" "); el.firstChild.dataset.of = i;
     };
     const shared = (all) => all.reduce((g, t) => { const same = g.find((x) => meters(x[0].id, t.id) < DOT); if (same) same.push(t); else g.push([t]); return g; }, []);
-    list.forEach((s, i) => shared(parts(s)).forEach((g) => dot(g, i)));
+    // An area to wander has an icon for each place instead, the same as on its card. The one under the number is the number.
+    const sign = (group, i) => {
+      const [t] = group, s = list[i], names = group.map((x) => (x.b ? `${place(x.id).name}, ${x.b.name}` : place(x.id).name)), k = KINDS.place(t.id);
+      const m = L.marker(t.at, { riseOnHover: true, title: "", alt: names[0], zIndexOffset: 600, icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="pin todo kindpin">${k.icon}${group.length > 1 ? `<em>${group.length}</em>` : ""}<span><b>${esc(names[0])}${group.length > 1 ? ` +${group.length - 1}` : ""}</b></span></div>` }) })
+        .on("click", () => (group.length > 1 ? listPopup(group.map((x) => x.id), i, t.at) : (openPopup(t.id, t.text, true, t.b), t.b || mark(t.id, true)))).addTo(pins), el = m.getElement();
+      el.style.setProperty("--accent", owner[s.place].color); el.setAttribute("aria-label", `${k.word}: ${names.join(", ")}`); el.dataset.places = group.map((x) => x.id).join(" "); el.firstChild.dataset.of = i;
+    };
+    const near = (all) => all.reduce((g, t) => { const same = g.find((x) => map.distance(x[0].at, t.at) < DOT); if (same) same.push(t); else g.push([t]); return g; }, []);
+    list.forEach((s, i) => { if (loose(s)) near(spots(s).filter((t) => areaStop(s) || map.distance(t.at, homeOf(s)) >= DOT)).forEach((g) => sign(g, i)); else shared(parts(s)).forEach((g) => dot(g, i)); });
     // The path inside a stop, from step to step. "free": its places can come in any order, so it has none.
     list.forEach((s, i) => { if (!loose(s)) trailOf(s).forEach((x, n) => { const p = !x.back && stepWay(s, n); if (p) trace(p, owner[s.place].color, "walk", sideLine, 6, `in${i}`); }); });
     paintPins();
@@ -522,7 +540,7 @@
   // Options show only at their own stop, close in. Far out, pins that would cover each other become one, such as "2, 3".
   const HOUSE = `<svg class="house" viewBox="0 0 24 24" role="img" aria-label="Hotel"><path d="M12 3 2.500 11.500h2.700V20a1 1 0 0 0 1 1H10v-6h4v6h3.800a1 1 0 0 0 1-1v-8.500h2.700z"/></svg>`;
   function tidy() {
-    const open = isDay() && selected !== null && at === "part" && parts(items()[selected]).length > 0 && map.getZoom() >= 13;
+    const open = isDay() && selected !== null && at === "part" && spots(items()[selected]).length > 0; // Never by zoom or drag: the places stay until another stop or "All stops" is chosen.
     ownPins(open ? selected : -1); drawTint();
     $("map").classList.toggle("opts", open); $("map").classList.toggle("far", map.getZoom() < 13);
     sideLine.addTo(map);
@@ -549,7 +567,7 @@
     tidy();
     const box = $("map").getBoundingClientRect(), fixed = rects(`#map .pin.spot:not(.gone), #map .ends span, ${CONTROLS}`), blocks = [...fixed];
     if ($("map").classList.contains("opts")) {
-      const SIDES = ["", "low", "east", "west"], dotsOf = [...document.querySelectorAll("#map .pin.todo:not(.gone):not(.alt)")], paths = drawn();
+      const SIDES = ["", "low", "east", "west"], dotsOf = [...document.querySelectorAll("#map .pin.todo:not(.gone):not(.alt):not(.kindpin)")], paths = drawn();
       const onLine = (r) => { const q = { left: r.left - box.left, right: r.right - box.left, top: r.top - box.top, bottom: r.bottom - box.top }; return paths.some((path) => path.some((b, i) => i && cuts(path[i - 1], b, q))); };
       const put = (e, c, dx = 0) => { e.classList.remove("low", "east", "west"); if (c) e.classList.add(c); e.style.setProperty("--dx", `${dx}px`); };
       dotsOf.forEach((e) => { e.classList.remove("mute"); put(e, ""); });
@@ -574,7 +592,18 @@
         put(e, SIDES[best.sides[n]], boxes[n][best.sides[n]].dx); e.classList.toggle("mute", hit); if (!hit) blocks.push(r);
       });
     }
+    if (calm()) placeSigns(box, fixed);
     placeStations(box, blocks); placeTags(box, blocks);
+  }
+  // The icons of an area never touch: each has 44 px to itself, so a finger hits the right one. The most important come first, more as the map zooms in.
+  const APART = 44;
+  function placeSigns(box, fixed) {
+    const taken = [], most = Math.round((box.width < 480 ? 9 : 14) * 2 ** Math.max(0, 1.5 * (map.getZoom() - viewAt(selected).z)));
+    document.querySelectorAll("#map .pin.kindpin:not(.gone)").forEach((e) => {
+      const p = e.parentElement.getBoundingClientRect(), x = p.left, y = p.top, off = x < box.left + 17 || x > box.right - 17 || y < box.top + 17 || y > box.bottom - 17;
+      const hit = taken.length >= most || taken.some((q) => Math.abs(q.x - x) < APART && Math.abs(q.y - y) < APART) || fixed.some((r) => x > r.left - 17 && x < r.right + 17 && y > r.top - 17 && y < r.bottom + 17);
+      e.classList.toggle("mute", !off && hit); if (!off && !hit) taken.push({ x, y });
+    });
   }
   // A station name stands on the side with room. Without room only its circle shows, and under a pin nothing.
   function placeStations(box, blocks) {
@@ -624,9 +653,9 @@
   }
   map.on("popupclose", () => mark(null));
   // Several places at one spot, such as the stores of one floor: a list to choose from. stop: the stop they belong to on a day page.
-  function listPopup(ids, stop) {
+  function listPopup(ids, stop, spot = spotAt(ids[0])) {
     const small = phone.matches;
-    L.popup({ offset: [0, -8], minWidth: 240, maxWidth: 260, autoPanPaddingTopLeft: [12, small ? 92 : 98], autoPanPaddingBottomRight: [12, small ? covered() + 10 : 72] }).setLatLng(spotAt(ids[0]))
+    L.popup({ offset: [0, -8], minWidth: 240, maxWidth: 260, autoPanPaddingTopLeft: [12, small ? 92 : 98], autoPanPaddingBottomRight: [12, small ? covered() + 10 : 72] }).setLatLng(spot)
       .setContent(`<b>${ids.length} places here</b><ul class="same">${ids.map((id) => `<li><button type="button" data-same="${id}" ${stop === undefined ? "" : `data-stop="${stop}"`}>${KINDS.place(id).icon}<span>${esc(place(id).name)}</span></button></li>`).join("")}</ul>`).openOn(map);
   }
   document.addEventListener("click", (e) => {
@@ -726,7 +755,7 @@
   function viewAt(i) {
     const s = items()[i];
     // The number of the stop is in the middle. Its places set how close; one that is only an option never pushes the map far out.
-    if (loose(s)) { const v = fit([homeOf(s), ...core(s).map((t) => spotAt(t.id))], 17); return { ...v, z: v.z - .25 }; } // All of the area, clear of the buttons at the edges.
+    if (loose(s)) { const v = fit([homeOf(s), ...core(s).map((t) => spotAt(t.id))], 18.5); return { ...v, z: v.z - .25 }; } // All of the area, clear of the buttons at the edges.
     if (areaStop(s)) return centered(homeOf(s), six(s).map((t) => spotAt(t.id)), 16.5);
     if (core(s).length) { const all = centered(spotAt(s.place), core(s).map((t) => spotAt(t.id))), must = core(s).filter((t) => !t.more), z = must.length ? centered(spotAt(s.place), must.map((t) => spotAt(t.id))).z : 17; return { c: all.c, z: Math.max(all.z, Math.min(z, 15.4)) }; }
     // Stops a few minutes apart need a closer look than stops across town.
@@ -828,7 +857,6 @@
   const zoomTo = (which) => see(which === "whole" ? wide() : items()[selected] ? viewAt(selected) : fit(around(focusOf(view))), which);
   // A hand on the map takes over until the plan moves again.
   ["pointerdown", "wheel"].forEach((k) => $("map").addEventListener(k, () => { if (ride) stopCam(); riding = false; }, { passive: true }));
-  map.on("dragstart", () => { at = ""; zoomButtons(); });
   $("whole").addEventListener("click", () => zoomTo("whole")); $("part").addEventListener("click", () => zoomTo("part"));
   // The overview map: one pin per stay.
   function drawTripMap(move) {
@@ -945,7 +973,7 @@
   // The cards of a stop: six at most, four on a narrow plan, must do always among them. Then the way to all of the area, as a tile where a row has a gap, else as a bar.
   function cardsHtml(s, i) {
     const all = six(s); if (!all.length) return "";
-    const list = all.slice(0, Math.max(slim ? 4 : 6, all.filter((t) => !t.more).length)), n = list.length, two = !slim && (n === 1 || n === 4), cols = slim || two ? 2 : 3, a = place(s.place).area, more = moreIn(s, list), gap = n % cols === cols - 1;
+    const list = all.slice(0, Math.max(6, all.filter((t) => !t.more).length)), n = list.length, two = !slim && (n === 1 || n === 4), cols = slim || two || $("content").classList.contains("pair") ? 2 : 3, a = place(s.place).area, more = moreIn(s, list), gap = n % cols === cols - 1;
     const seen = new Set([s.place, ...trailOf(s).map((x) => x.id), ...list.map((t) => t.id)]), rest = inArea(owner[s.place].name, a).filter((it) => !seenIn(seen, it)).map((it) => it.place).sort((x, y) => !!shots(y).length - !!shots(x).length).filter((id, k, l) => !shots(id).length || l.findIndex((x) => shots(x)[0]?.src === shots(id)[0].src) === k).slice(0, 4);
     const button = `<button type="button" aria-haspopup="dialog" data-alts="${owner[s.place].name}" data-area="${slug(a)}" data-from="${i}"><span class="pict few${rest.length}">${rest.map((id) => `<span>${face(id)}</span>`).join("")}</span><b>See all in ${esc(a)}</b><span>${more} more ${more > 1 ? "places" : "place"}</span></button>`;
     return `<ul class="tiles ${two ? "two" : ""}">${list.map((t) => tile(t, i, baseOf(s, t.id))).join("")}${more && gap ? `<li class="alltile">${button}</li>` : ""}</ul>${more && !gap ? `<div class="allbar">${button}</div>` : ""}`;
@@ -977,30 +1005,34 @@
     const top = `${chore || s.out ? "" : hoursOf(s.place)}${s.today ? `<p class="today">${KINDS.svg("confirmation_number")}<span>${esc(s.today)}</span></p>` : ""}${slim ? facts([glue(whenOf(s, next)), glue(lasts(s, next)), esc(where)], (home ? site(home, p.name) : "") + pill(spot(s.place), "Google Maps", "place") + mapPill(`data-onmap="${i}"`)) : deep && where ? facts([esc(where)]) : ""}`;
     const inside = top || deep ? top + (solo ? fig : "") + deep + more(s.more ? `<p>${esc(s.more)}</p>` : "") : "";
     return `<section class="stop ${on ? "on" : ""} ${n ? n.mode : "last"}" data-i="${i}" style="--accent:${owner[s.place].color}">${eatHtml(s)}<div class="box2">
-      <div class="head">${badge(i)}<div class="row" role="button" tabindex="0" ${expands(`b${i}`, inside)}>${rowHtml(slim ? s.time : whenOf(s, next), lasts(s, next), `<span class="name">${slim ? "" : KINDS.stop(s)}<span>${fitting(s.title)}</span>${bookMark(book, s.set)}</span>`)}${inside ? chevron : ""}</div>${slim ? "" : `<span class="links">${web(home, p.name)}${maps(s.place)}</span>`}</div>
+      <div class="head">${badge(i)}<div class="row" role="button" tabindex="0" ${expands(`b${i}`, inside)}>${rowHtml(slim ? s.time : whenOf(s, next), lasts(s, next), `<span class="name">${slim ? "" : KINDS.stop(s)}<span>${fitting(s.title)}</span>${bookMark(book, s.set)}</span>`)}${inside ? chevron : ""}</div>${slim ? "" : `<span class="links">${maps(s.place)}${web(home, p.name)}</span>`}</div>
       ${inside ? `<div id="b${i}" class="body" ${opened.has(`b${i}`) ? "" : "hidden"}>${inside}</div>` : ""}</div>${legHtml(s, i, next)}</section>`;
   }
-  // One line per row: the time column is as wide as the longest time, and the names have one size on every day.
+  // The table is as wide as its text: the time column as the longest time, the event column as the longest name with its marks. So the arrows stand in one column right behind it, and the buttons behind the arrows.
   const headHigh = () => $("content").querySelector(".thead")?.offsetHeight || 0;
   function fitRows() {
     const box = $("content").querySelector(".plan"); if (!box || !box.clientWidth) return;
-    box.classList.toggle("stack", !slim && box.clientWidth < 640); box.classList.remove("tight");
-    const wide = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width; };
-    box.style.setProperty("--when", "0px");
-    box.style.setProperty("--when", `${Math.ceil(Math.max(...[...box.querySelectorAll(".row .time")].map(wide)))}px`);
-    const names = [...box.querySelectorAll(".row .name")];
-    // The panel width sets the size, so every day has the same one. Smaller only if a name would still be cut.
+    const wide = (e) => { const r = document.createRange(); r.selectNodeContents(e); return Math.ceil(r.getBoundingClientRect().width); }, css = getComputedStyle(box), px = (...k) => k.reduce((t, x) => t + (parseFloat(css.getPropertyValue(x)) || 0), 0);
+    const times = [...box.querySelectorAll(".row .time")], names = [...box.querySelectorAll(".row .name")], put = (k, v) => box.style.setProperty(k, `${v}px`), frame = 2 * px("--edge") + px("--num", "--gap", "--sep", "--arrow", "--links");
+    box.classList.add("sizing"); box.classList.remove("tight", "stack"); put("--when", 0);
+    let when = Math.max(...times.map(wide)), event = 0, size = 0;
+    // A name far longer than all others goes on two lines, or it would push the arrows away on every row.
+    const fit = (to) => { size = to; put("--name", size); const w = names.map((e) => Math.ceil(e.getBoundingClientRect().width)).sort((a, b) => b - a); event = w[0] > 300 && w[0] > 1.6 * w[1] ? Math.max(w[1], Math.ceil(w[0] * .6)) : w[0]; return event <= box.clientWidth - frame - when; };
     const base = slim ? 15.5 : Math.min(17, Math.max(15, Math.floor(15 + (box.clientWidth - 660) / 50)));
-    // A time beside a ticket gives up its "PM" first.
-    const fits = (size) => { box.style.setProperty("--name", `${size}px`); return names.every((e) => e.scrollWidth <= e.clientWidth); };
-    if (!fits(base)) { box.classList.add("tight"); for (let size = base; size >= 13 && !fits(size); size -= .5); }
+    if (!slim && (box.clientWidth < 640 || !fit(base))) { box.classList.add("stack"); when = Math.max(...times.map(wide)); }
+    // Too long for the panel: a time beside a ticket gives up its "PM", then the names get smaller, then they take two lines.
+    if (!fit(base)) { box.classList.add("tight"); for (let to = base; to >= 14 && !fit(to); to -= .5); }
+    const chrome = panel.offsetWidth - box.clientWidth, start = slim ? when : 62;
+    if (size === base) least = chrome + (slim ? frame + when + event : 20 + 26 + 7 + 14 + 20 + start + Math.ceil((event - 25) * 15.5 / size));
+    put("--when", when); put("--event", Math.max(80, Math.min(event, box.clientWidth - frame - when)));
+    box.classList.remove("sizing");
   }
-  const measure = () => { const w = $("content").clientWidth; if (w) slim = w < 600; $("content").classList.toggle("slim", slim); return w; };
+  const measure = () => { const w = $("content").clientWidth; if (w) slim = w < 460; $("content").classList.toggle("pair", w < 600); $("content").classList.toggle("slim", slim); return w; };
   measure();
   // One frame later, so that new sizes set here do not set off the observer again in the same frame.
   new ResizeObserver(() => requestAnimationFrame(() => {
-    const was = slim; if (!measure()) return;
-    if (was !== slim && isDay()) { const y = panel.scrollTop; drawPanel(); panel.scrollTop = y; } else fitRows();
+    const was = slim, pair = $("content").classList.contains("pair"); if (!measure()) return;
+    if ((was !== slim || pair !== $("content").classList.contains("pair")) && isDay()) { const y = panel.scrollTop; drawPanel(); panel.scrollTop = y; } else fitRows();
   })).observe($("content"));
   // The stops of a day. With the sun switched on, sunrise and sunset sit between them at their own time.
   function planHtml() {
@@ -1236,7 +1268,8 @@
   }
   panel.addEventListener("scroll", followScroll, { passive: true });
   ["wheel", "touchmove", "pointerdown", "keydown"].forEach((k) => $("content").addEventListener(k, release, { passive: true }));
-  new ResizeObserver(() => requestAnimationFrame(() => { fitRail(); fitTitle(); followScroll(); })).observe(rail);
+  // A new width moves the rows, but it must not choose another stop.
+  new ResizeObserver(() => requestAnimationFrame(() => { if (selected !== null && isDay()) pinned ??= selected; fitRail(); fitTitle(); followScroll(); })).observe(rail);
   new ResizeObserver(() => requestAnimationFrame(() => panel.style.setProperty("--barh", `${$("bar").offsetHeight}px`))).observe($("bar"));
   // Dragging scrolls the plan along, between stops too.
   let pulled = null;
@@ -1304,7 +1337,9 @@
     $("where").textContent = s ? `Step ${k + 1} of ${s.length}: ${s[k].what}` : now ? `${selected + 1} of ${list.length}: ${now.title || nameOf(now)}` : !view ? "Start the trip" : isDay() ? "Start the day" : "Go through the list";
     const first = isDay() && !selected && !s; $("prev").disabled = s ? false : first ? at < 2 : !selected; $("prev").setAttribute("aria-label", first ? "Previous day" : "Previous stop");
     $("next").disabled = view ? (selected === list.length - 1 && !(end && nextDay) && !s?.[k + 1]) : false;
-    $("sprev").disabled = !selected && !s; $("snext").disabled = selected === list.length - 1 && !s?.[k + 1];
+    // The arrows of the timeline go on into the day before and after. Only the ends of the trip stop them.
+    $("sprev").disabled = first && at < 2; $("sprev").title = first ? "Previous day" : "Previous stop"; $("sprev").setAttribute("aria-label", $("sprev").title);
+    const over = end && !s?.[k + 1]; $("snext").disabled = over && !nextDay; $("snext").title = over ? "Next day" : "Next stop"; $("snext").setAttribute("aria-label", $("snext").title);
     $("next").setAttribute("aria-label", end ? "Next day" : "Next stop");
     drawCard(s, k);
   }
@@ -1399,7 +1434,7 @@
       (s.extra || []).forEach(([id, , note]) => add(p, i, id, place(id).name, note, time, 1));
       lettered(s).forEach((t) => add(p, i, t.id, t.name, `${t.text} ${s.title}`, time, 1));
     }));
-    listPages.forEach((p) => rawActs(p).forEach((it) => add(p, 0, it.place, place(it.place).name, `${it.types.join(" ")} ${(it.near || []).join(" ")} ${shopsOf(it.place).map((b) => `${b.name} ${b.area}`).join(" ")}`, "", 2)));
+    listPages.forEach((p) => rawActs(p).forEach((it) => add(p, 0, it.place, place(it.place).name, `${it.types.join(" ")} ${(place(it.place).food || []).join(" ")} ${(it.near || []).join(" ")} ${shopsOf(it.place).map((b) => `${b.name} ${b.area}`).join(" ")}`, "", 2)));
     return list;
   }
   function search(text) {
@@ -1478,8 +1513,8 @@
     if (t[n]) pickStep(selected, t[n].k, d < 0); else if (d < 0) byArrow(() => jump(selected)); else return false;
     return true;
   }
-  $("sprev").addEventListener("click", () => hop(-1) || byArrow(() => jump(selected - 1)));
-  $("snext").addEventListener("click", () => hop(1) || byArrow(() => jump(selected === null ? 0 : selected + 1)));
+  $("sprev").addEventListener("click", () => hop(-1) || byArrow(() => { if (selected) return jump(selected - 1); go(nearestDay(-1)); jump(items().length - 1); }));
+  $("snext").addEventListener("click", () => hop(1) || byArrow(() => { if (selected !== items().length - 1) return jump(selected === null ? 0 : selected + 1); go(nearestDay(1)); jump(0); }));
   $("prev").addEventListener("click", () => hop(-1) || byArrow(() => { if (isDay() && !selected) go(nearestDay(-1)); else jump(selected - 1); }));
   $("next").addEventListener("click", () => hop(1) || byArrow(() => {
     if (!view || selected === items().length - 1) go(nearestDay(1));

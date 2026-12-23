@@ -130,7 +130,7 @@
         { time: "10:15 AM", place: "todaiji", in: "nara-park", out: "kasuga", title: "Nara Park & Temples", where: "Nara", short: "Nara Park", photos: [], story: "",
           steps: [["10:15 AM", "11:05 AM", "Nara Park Deer", "Over a thousand deer walk free", "nara-park", { min: "8 min", how: "North through the great gate" }], ["11:15 AM", "12:20 PM", "Todai-ji Buddha", "A 15-meter bronze Buddha in a vast wooden hall", "todaiji", { min: "8 min", how: "Up the stone lane behind the hall" }], ["12:30 PM", "1:45 PM", "Nigatsu-do View", "Free temple balcony above the city", "nigatsudo", { min: "15 min", how: "South along the edge of the forest" }], ["2:00 PM", "3:00 PM", "Kasuga Shrine", "Red shrine with thousands of lanterns", "kasuga"]],
           next: { mode: "walk", min: "29 min", how: "Down through the park and past the pond", walk: "Walkable" } },
-        { time: "3:30 PM", place: "naramachi", title: "Naramachi Cafés", kind: "eat", where: "Nara", short: "Naramachi",
+        { time: "3:30 PM", place: "naramachi", title: "Naramachi Cafés", kind: "snack", where: "Nara", short: "Naramachi",
           next: { mode: "train", min: "55 min", leave: "5:00 PM", how: "Walk to Kintetsu Nara, then the same train back" } },
         { time: "7:00 PM", place: "namba", title: "Back in Namba", kind: "train", where: "Namba", short: "Namba" }
       ] },
@@ -142,7 +142,7 @@
           next: { mode: "train", min: "25 min", leave: "12:15 PM", how: "Subway from Tanimachi 4-chome to Minamimorimachi", walk: "Walkable, but 45 min" } },
         { time: "12:45 PM", place: "tenjinbashi", title: "Tenjinbashi-suji Arcade", where: "Tenma", short: "Tenjinbashi",
           next: { mode: "walk", min: "17 min", how: "North through the arcade, then west", walk: "Walkable" } },
-        { time: "3:00 PM", place: "nakazakicho", title: "Nakazakicho Cafés", kind: "eat", where: "Umeda", short: "Nakazakicho",
+        { time: "3:00 PM", place: "nakazakicho", title: "Nakazakicho Cafés", kind: "snack", where: "Umeda", short: "Nakazakicho",
           next: { mode: "walk", min: "17 min", leave: "3:50 PM", how: "West to Osaka Station", walk: "Walkable" } },
         { time: "4:10 PM", place: "lucua", title: "LUCUA South", where: "Umeda", short: "LUCUA", detail: "Floors 10 to 13, right at Osaka Station. Some days need an entry ticket for these floors.",
           todo: [

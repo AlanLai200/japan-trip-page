@@ -266,7 +266,7 @@
         { time: "6:30 PM", place: "dotonbori", out: "hozenji", title: "Dotonbori & Hozenji Alley", kind: "eat", where: "Namba", short: "Dotonbori", photos: [], story: "",
           steps: [["6:30 PM", "7:55 PM", "Dotonbori", "Canal, giant signs and street food", "dotonbori", { min: "3 min", how: "One block south, behind the neon" }], ["8:00 PM", "9:15 PM", "Hozenji Alley", "Quiet stone lane with small bars and a moss-covered statue", "hozenji"]],
           next: { mode: "walk", min: "11 min", how: "Over the canal and west", walk: "Walkable" } },
-        { time: "9:30 PM", place: "amerikamura", title: "Night Out in Amerikamura", kind: "eat", where: "Shinsaibashi", short: "Amerikamura", detail: "Bring your passport as ID." }
+        { time: "9:30 PM", place: "amerikamura", title: "Night Out in Amerikamura", kind: "bar", where: "Shinsaibashi", short: "Amerikamura", detail: "Bring your passport as ID." }
       ]
     }
   ],
