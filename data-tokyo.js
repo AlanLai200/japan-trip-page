@@ -295,9 +295,10 @@
               ["Jump Shop", "One Piece and other Shonen Jump goods.", "", true]
             ],
             next: { mode: "train", min: "50 min", leave: "2:05 PM", how: "Hanzomon line from Oshiage to Kudanshita, then the Shinjuku line to Shinjuku-sanchome" } },
-          { time: "3:00 PM", place: "one-piece-base", title: "One Piece Shop", where: "Shinjuku Marui", short: "One Piece", detail: "ONE PIECE BASE SHOP, 4th floor. Reserve entry in the ONE PIECE BASE app.",
-            next: { mode: "walk", min: "8 min", how: "North past Golden Gai", walk: "Walkable" } },
-          { time: "4:00 PM", end: "6:10 PM", place: "samurai-show", title: "Samurai Show", where: "Kabukicho", icon: "attractions", short: "Samurai", fixed: true, detail: "Timed ticket at Samurai Restaurant Time. Ages 18 and up, so bring your passport.",
+          { time: "3:00 PM", place: "shinjuku", title: "Shopping", where: "Shinjuku", short: "Shinjuku", photos: [], story: "",
+            todo: [["one-piece-base", "The One Piece flagship store, Shinjuku Marui 4th floor. Reserve entry in the ONE PIECE BASE app."]],
+            next: { mode: "walk", min: "11 min", leave: "3:45 PM", how: "North past Golden Gai", walk: "Walkable" } },
+          { time: "4:00 PM", end: "6:10 PM", place: "samurai-show", title: "Samurai Show", where: "Kabukicho", icon: "attractions", short: "Samurai", fixed: true, detail: "Doors 4:00 PM, show 4:30 to 6:10 PM at Samurai Restaurant Time. Ages 18 and up, so bring your passport.",
             next: { mode: "train", min: "35 min", start: "12 min", leaves: "Shinjuku", foot: "4 min", goal: "the main street", arrive: "6:45 PM", how: "Yellow Sobu line to Akihabara",
               ride: [["JR Chuo-Sobu Line", "#FFD400", "Shinjuku", "Akihabara and Chiba", "19 min"]], off: "Akihabara" } },
           { time: "6:45 PM", end: "9:15 PM", place: "akihabara", title: "Anime & Dinner", where: "Akihabara", icon: "shopping_bag", short: "Akihabara", detail: "Shops first: many close at 8:00 PM. Yodobashi Camera stays open until 10:00 PM, with restaurants upstairs.",

@@ -17,7 +17,7 @@ window.TRIP = {
     { id: "teamlab", when: "From February", what: "teamLab Borderless for Apr 19, 4:30 PM", note: "April sale date not announced yet." },
     { id: "fuji", when: "About Mar 18", what: "Mt Fuji for Apr 18", note: "Train or highway bus. Pick a ticket you can change, since the day depends on the weather." },
     { id: "capybara", when: "Thu Mar 18", what: "Capybara café for Apr 17, 12:00 PM", note: "Capybara Cafe Moffu on Takeshita Street. Opens 30 days ahead on TableCheck." },
-    { id: "samurai", when: "In March", what: "Samurai show for Apr 21, 4:00 PM", note: "Samurai Restaurant Time in Kabukicho. Ages 18 and up." },
+    { id: "samurai", when: "In March", what: "Samurai show for Apr 21, 4:30 PM", note: "Samurai Restaurant Time in Kabukicho, third show. Doors open 4:00 PM. Ages 18 and up." },
     { id: "kirby", when: "In March", what: "Kirby Café for Apr 21, 11:30 AM", note: "Tokyo Solamachi. The Osaka café on Apr 25 is the backup." },
     { id: "onepiece", when: "In April", what: "One Piece shop entry for Apr 21, 3:00 PM", note: "Reserve in the ONE PIECE BASE app." },
     { id: "nozomi1", when: "Sun Mar 21, 9:00 PM Eastern", what: "Bullet train to Kyoto, Apr 22", note: "Station sales open 1 month ahead, 10:00 AM Japan time. Very big bags need a seat with luggage space." },
