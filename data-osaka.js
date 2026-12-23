@@ -177,8 +177,8 @@
       ] },
     { id: "thu29", tab: "Thu 29", title: "Thursday, April 29", theme: "Retro Osaka", hero: "shinsekai",
       alert: "Golden Week starts today, so expect crowds. This day stays easy.",
-      start: { time: "10:35 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true,
-          next: { mode: "train", min: "25 min", start: "4 min", change: "4 min", foot: "9 min", goal: "the temple", arrive: "11:00 AM", how: "Midosuji subway line to Tennoji, then the Tanimachi line", ride: [["Midosuji Line", "#E5171F", "Namba", "Nakamozu", "6 min"], ["Tanimachi Line", "#522886", "Tennoji", "Dainichi", "2 min"]], off: "Shitennoji-mae Yuhigaoka" } },
+      start: { time: "10:25 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true,
+          next: { mode: "train", min: "25 min", start: "4 min", change: "4 min", foot: "9 min", goal: "the temple", arrive: "10:50 AM", how: "Midosuji subway line to Tennoji, then the Tanimachi line", ride: [["Midosuji Line", "#E5171F", "Namba", "Nakamozu", "6 min"], ["Tanimachi Line", "#522886", "Tennoji", "Dainichi", "2 min"]], off: "Shitennoji-mae Yuhigaoka" } },
       stops: [
         { time: "11:00 AM", place: "shitennoji", title: "Shitenno-ji Temple", where: "Tennoji", short: "Shitenno-ji",
           next: { mode: "walk", min: "16 min", how: "West through Tennoji Park", walk: "Walkable" } },
