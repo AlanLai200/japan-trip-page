@@ -3,7 +3,7 @@
   const cities = window.TRIP_CITIES.sort((a, b) => a.order - b.order);
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  const MODES = { walk: "Walk", train: "Train", bus: "Bus", taxi: "Taxi", plane: "Plane" };
+  const MODES = { walk: "Walk", train: "Train", bus: "Bus", taxi: "Taxi", boat: "Boat", lift: "Ropeway", plane: "Plane" };
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   // Every page in order: the trip overview, then each day and the Activities and Food pages of each stay.
   const HOME = { key: "trip" };
@@ -23,6 +23,7 @@
     train: "M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2.23l2-2H14l2 2h2v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-3.58-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm2 0V6h5v4h-5zm3.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z",
     bus: "M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z",
     taxi: "M18.92 6.01C18.72 5.42 18.16 5 17.5 5H15V3H9v2H6.5c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z",
+    boat: window.TRIP_ICONS.directions_boat, lift: window.TRIP_ICONS.gondola_lift,
     plane: "M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z",
     pin: "M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z",
     map: "M20.5 3l-.2 0L15 5.100 9 3 3.400 4.900c-.2.1-.4.3-.4.5V20.500c0 .3.2.5.5.5l.2 0L9 18.900l6 2.100 5.600-1.900c.2-.1.4-.3.4-.5V3.500c0-.3-.2-.5-.5-.5zM15 19l-6-2.100V5l6 2.100V19z"
@@ -108,7 +109,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 72); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 73); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       // Soft colors: pale water, light roads, so the pins stand out.
@@ -175,7 +176,7 @@
   const starStep = (x) => x.own && !x.back && !x.whole && isThing(x.id);
 
   // ---------- activities: every place in the plan and every extra, each once ----------
-  const isThing = (id) => !["stay", "train", "flight"].includes(KINDS.place(id).key) && !["shinjuku-night", "lunch-area"].includes(id);
+  const isThing = (id) => !["stay", "train", "flight"].includes(KINDS.place(id).key) && id !== "shinjuku-night";
   const SERIES = [["one-piece", "One Piece", /^(mugi|one-piece)/], ["shonen-jump", "Shonen Jump", /^jump-/], ["nintendo", "Nintendo", /^(nintendo|kirby)/], ["pokemon", "Pok\u00e9mon", /^pokemon/]];
   const ANIME = /^(capcom|sega|godzilla-store|jojo|parco|lucua|akihabara|denden|gbl|ghibli|ghibli-store|chiikawa|sanrio|ultraman|gashapon|rilakkuma|radio-kaikan|animate|mandarake|super-potato|gachapon|kotobukiya|gigo)$/, CAPY = /^(moffu|capyneko|cappiness|capyba)/;
   const TYPES = ["See", "Do", "Shop", "Nightlife", "Anime", "Capybara"], FOODS = ["Katsu", "Steak", "Gyoza", "Ramen", "Sushi", "Street Food", "Matcha & Sweets", "Cafés", "Food Halls", "Restaurants", "Bars", "Anime"];
@@ -259,7 +260,7 @@
   const branchSpot = (id, b) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place(id).name} ${b.at.join(",")}`)}`;
   const route = (a, leg, b) => "https://www.google.com/maps/dir/?api=1&" + new URLSearchParams({
     origin: place(a).at.join(","), destination: leg.to ? leg.to.query : place(b).at.join(","),
-    travelmode: { walk: "walking", train: "transit", bus: "transit", taxi: "driving", plane: "transit" }[leg.mode] });
+    travelmode: { walk: "walking", train: "transit", bus: "transit", taxi: "driving", boat: "transit", lift: "transit", plane: "transit" }[leg.mode] });
 
   const sets = []; // Every photo set on the page, so a tap can open the right one.
   const keep = (list, name) => sets.push({ list, name }) - 1;
@@ -353,11 +354,11 @@
     if (mode === "walk") return { mode, segs: [{ kind: mode, color, pts: [a, ...known.flatMap((k) => k.pts), b] }] };
     const segs = [], feet = window.TRIP_FEET?.[key] || {}; let from = a;
     const foot = (p, q, way = []) => { if (map.distance(p, q) > 1) segs.push({ kind: "walk", color, pts: [p, ...way, q], tiny: map.distance(p, q) < 260 }); };
-    known.forEach((k, j) => { foot(from, k.pts[0], feet[j || "from"]); segs.push({ kind: k.color ? "train" : mode, name: k.line, color: k.color || color, pts: k.pts }); from = k.pts.at(-1); });
+    known.forEach((k, j) => { foot(from, k.pts[0], feet[j || "from"]); segs.push({ kind: k.mode || (k.color ? "train" : mode), name: k.line, color: k.color || color, pts: k.pts }); from = k.pts.at(-1); });
     foot(from, b, feet.to);
     return { mode, segs };
   }
-  const DASH = { walk: "1 10", taxi: "12 9", bus: "12 9" };
+  const DASH = { walk: "1 10", taxi: "12 9", bus: "12 9", boat: "12 9", lift: "12 9" };
   // A route is a wide soft band of its color, a white edge and the line. Trains have white dashes. Nothing moves by itself.
   // way: the stop it leaves from, so that the ways of the chosen stop can stand out.
   function trace(pts, color, kind, layer, weight = 6, way) {
@@ -803,7 +804,7 @@
   const KINDS = window.TRIP_KINDS, kindChip = (id) => { const k = KINDS.place(id); return `<small class="kind">${k.icon}${k.word}</small>`; };
   // Where a stop is. Left out when the title already names it.
   const whereOf = (s) => { const a = s.where ?? place(s.place).area ?? ""; return s.title.includes(a) || / and /.test(a) ? "" : a; };
-  const TRAVEL = { walk: "directions_walk", train: "train", bus: "directions_bus", taxi: "local_taxi", plane: "flight" };
+  const TRAVEL = { walk: "directions_walk", train: "train", bus: "directions_bus", taxi: "local_taxi", boat: "directions_boat", lift: "gondola_lift", plane: "flight" };
   // Every line shows when and for how long, events and travel alike. The last stop of a day has no end: "7:30 PM -".
   const whenOf = (s, next) => { const t = tools.range(s, next); return !next && !s.once && tools.minutes(s.time) !== null && tools.end(s, next) === null ? `${t} -` : t; };
   const lasts = (s, next) => { const a = tools.minutes(s.time), b = tools.end(s, next); return a === null || b === null ? "" : tools.span(b - a); };
@@ -1165,12 +1166,13 @@
     // Two lines on every day: the date and the city, then the theme.
     const parts = !view ? [trip.title, trip.dates] : isDay() ? [dayName(view), cityText(page)] : [view.title];
     $("daytitle").innerHTML = `<span class="dated">${parts.map((x) => `<span>${coded(x)}</span>`).join("")}</span>${isDay() ? `<span class="theme">${coded(view.theme)}</span>` : ""}`; fitTitle();
-    const modes = isDay() ? ["plane", "train", "walk", "bus", "taxi"].filter((m) => [view.start, ...view.stops].some((s) => s?.next?.mode === m)) : [], both = modes.includes("bus") && modes.includes("taxi"), used = both ? modes.filter((m) => m !== "taxi") : modes; // Both have the same line.
+    const DASHED = ["bus", "taxi", "boat", "lift"], modes = isDay() ? ["plane", "train", "walk", ...DASHED].filter((m) => [view.start, ...view.stops].some((s) => s?.next?.mode === m)) : [], dashed = modes.filter((m) => DASHED.includes(m)), used = modes.filter((m) => !dashed.slice(1).includes(m)); // They all have the same line.
+    const either = dashed.map((m, k) => (k ? `${k === dashed.length - 1 ? " or " : ", "}${MODES[m].toLowerCase()}` : MODES[m])).join("");
     $("legend").hidden = !used.length;
     const named = isDay() ? [view.start || {}, ...view.stops].flatMap((s, i) => (((x) => x && routes[wayKey(s, x)])(view.stops[i] || view.finish) || []).filter((k) => k.color)) : [], trains = [...new Map(named.map((k) => [k.line, k.color]))];
     // One "Train" for every line: its mark shows the colors in use today. The line names are in the train's own steps.
     const tones = trains.map(([, c]) => c), mix = tones.length > 1 ? `linear-gradient(90deg, ${tones.map((c, k) => `${c} ${k / tones.length * 100}% ${(k + 1) / tones.length * 100}%`).join(", ")})` : tones[0];
-    $("legend").innerHTML = used.map((m) => (m === "train" && mix ? `<span class="rail" style="--c:${mix}">Train</span>` : `<span class="${m}">${both && m === "bus" ? "Bus or taxi" : MODES[m]}</span>`)).join("");
+    $("legend").innerHTML = used.map((m) => (m === "train" && mix ? `<span class="rail" style="--c:${mix}">Train</span>` : `<span class="${m}">${m === dashed[0] ? either : MODES[m]}</span>`)).join("");
     $("before").disabled = at === 0; $("after").disabled = at === dayPages.length - 1;
     $("dock").firstElementChild.textContent = view && !isDay() ? "List" : "Plan";
     const end = selected === list.length - 1 && isDay(), nextDay = dayPages[at + 1];
@@ -1401,7 +1403,7 @@
   let booker = null;
   function drawBook() {
     const done = ticks.all();
-    $("booklist").innerHTML = `${trip.book.map((b) => { const p = pages.find((q) => q.key === b.at?.[0].split("/")[0]); return `<div class="bookrow" data-row="${b.id}"><label class="tick"><input type="checkbox" data-tick="${b.id}" ${done[b.id] ? "checked" : ""}><span><span class="time">${esc(b.when)}</span><b>${esc(b.what)}${optional(b)}</b><span>${esc(b.note)}</span></span></label>${b.at?.length === 1 ? `<button type="button" class="site" data-book-day="${b.at[0]}">${KINDS.svg("event_available")}${esc(p.view.tab)}</button>` : ""}</div>`; }).join("")}<p class="small">Ticks stay after a refresh, but only in this browser on this device.</p>`;
+    $("booklist").innerHTML = `${trip.book.map((b) => { const p = pages.find((q) => q.key === b.at?.[0].split("/")[0]); return `<div class="bookrow" data-row="${b.id}"><label class="tick"><input type="checkbox" data-tick="${b.id}" ${done[b.id] ? "checked" : ""}><span><span class="time">${esc(b.when)}</span><b>${esc(b.what)}${optional(b)}</b><span>${esc(b.note)}</span></span></label>${b.at?.every((a) => a.split("/")[0] === p.key) ? `<button type="button" class="site" data-book-day="${b.at[0]}">${KINDS.svg("event_available")}${esc(p.view.tab)}</button>` : ""}</div>`; }).join("")}<p class="small">Ticks stay after a refresh, but only in this browser on this device.</p>`;
   }
   function openBook(b, id) {
     booker = b; closePicker(); closeTools(); closeFind(); drawBook(); $("book").showModal(); $("booklist").focus({ preventScroll: true }); $("booklist").scrollTop = 0;

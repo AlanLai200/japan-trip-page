@@ -825,16 +825,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "r": 1.6
     }
   ],
-  "hakone": [
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/A_view_of_Lake_Ashi_with_Peace_Torii_gate%2C_Hakone%2C_Japan1.jpg/500px-A_view_of_Lake_Ashi_with_Peace_Torii_gate%2C_Hakone%2C_Japan1.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:A_view_of_Lake_Ashi_with_Peace_Torii_gate,_Hakone,_Japan1.jpg",
-      "by": "Joli Rumi",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "r": 1.78
-    }
-  ],
   "kamakura": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Great_Buddha_of_Kamakura_%2819660381206%29.jpg/500px-Great_Buddha_of_Kamakura_%2819660381206%29.jpg",
@@ -889,6 +879,143 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "r": 1.5
+    }
+  ],
+  "hakone-shrine": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Hakone_Shrine_Haiden.jpg/500px-Hakone_Shrine_Haiden.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hakone_Shrine_Haiden.jpg",
+      "by": "RSSFSO",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.4
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Hakone_Shrine_2025.jpg/500px-Hakone_Shrine_2025.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hakone_Shrine_2025.jpg",
+      "by": "Qian2007",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 0.75
+    }
+  ],
+  "red-gate": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/HakoneTorii.jpg/500px-HakoneTorii.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:HakoneTorii.jpg",
+      "by": "Fg2 at English Wikipedia",
+      "license": "Public domain",
+      "r": 1.22
+    }
+  ],
+  "ashi-cruise": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Pirate-themed_sightseeing_Cruise_at_Lake_Ashi%2C_Hakone%2C_Japan.jpg/500px-Pirate-themed_sightseeing_Cruise_at_Lake_Ashi%2C_Hakone%2C_Japan.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Pirate-themed_sightseeing_Cruise_at_Lake_Ashi,_Hakone,_Japan.jpg",
+      "by": "Joli Rumi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.78
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Pirate-themed_sightseeing_Cruise_at_Lake_Ashi%2C_Hakone%2C_Japan3.jpg/500px-Pirate-themed_sightseeing_Cruise_at_Lake_Ashi%2C_Hakone%2C_Japan3.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Pirate-themed_sightseeing_Cruise_at_Lake_Ashi,_Hakone,_Japan3.jpg",
+      "by": "Joli Rumi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.78
+    }
+  ],
+  "hakone-ropeway": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Hakone_ropeway_%28cropped%29.jpg/500px-Hakone_ropeway_%28cropped%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hakone_ropeway_(cropped).jpg",
+      "by": "Ikusuki",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.33
+    }
+  ],
+  "owakudani": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Hakone_20221104_101003.jpg/500px-Hakone_20221104_101003.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hakone_20221104_101003.jpg",
+      "by": "Ka23 13",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "r": 1.78
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Fumaroles_in_%C5%8Cwakudani_2.jpg/500px-Fumaroles_in_%C5%8Cwakudani_2.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Fumaroles_in_%C5%8Cwakudani_2.jpg",
+      "by": "Christophe95",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.33
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Hakone_Ropeway_Owakudani_station.jpg/500px-Hakone_Ropeway_Owakudani_station.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hakone_Ropeway_Owakudani_station.jpg",
+      "by": "Lover of Romance",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "r": 1.33
+    }
+  ],
+  "gora": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Hakone_Tozan_Cable_Car_at_G%C5%8Dra_Station.jpg/500px-Hakone_Tozan_Cable_Car_at_G%C5%8Dra_Station.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hakone_Tozan_Cable_Car_at_G%C5%8Dra_Station.jpg",
+      "by": "De-Shao Liu (Terry850324)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.5
+    }
+  ],
+  "open-air": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/220622_Hakone_Open-air_Museum_Japan01s3.jpg/500px-220622_Hakone_Open-air_Museum_Japan01s3.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:220622_Hakone_Open-air_Museum_Japan01s3.jpg",
+      "by": "663highland",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.5
+    }
+  ],
+  "gora-park": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/211126_Gora_Park_Hakone_Japan01s3.jpg/500px-211126_Gora_Park_Hakone_Japan01s3.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:211126_Gora_Park_Hakone_Japan01s3.jpg",
+      "by": "663highland",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.5
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/211126_Gora_Park_Hakone_Japan02s3.jpg/500px-211126_Gora_Park_Hakone_Japan02s3.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:211126_Gora_Park_Hakone_Japan02s3.jpg",
+      "by": "663highland",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.5
+    }
+  ],
+  "hakone-yumoto": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Hakone-Yumoto_Station_square_20110831.jpg/500px-Hakone-Yumoto_Station_square_20110831.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hakone-Yumoto_Station_square_20110831.jpg",
+      "by": "Rsa",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "r": 1.33
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Hakoneyumoto_Station02.jpg/500px-Hakoneyumoto_Station02.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hakoneyumoto_Station02.jpg",
+      "by": "Kounoichi",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "r": 1.33
     }
   ],
   "zojoji": [
@@ -1106,16 +1233,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "r": 1.5
     },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Harajuku-Cat-street-05.jpg/500px-Harajuku-Cat-street-05.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Harajuku-Cat-street-05.jpg",
-      "by": "Rs1421",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "r": 1.5
-    }
-  ],
-  "omotesando": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Omotesando_Tokyo_spring_2012.JPG/500px-Omotesando_Tokyo_spring_2012.JPG",
       "page": "https://commons.wikimedia.org/wiki/File:Omotesando_Tokyo_spring_2012.JPG",

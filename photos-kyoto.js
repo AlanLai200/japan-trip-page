@@ -408,44 +408,6 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "r": 1.33
     }
   ],
-  "tea": [
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Tea_ceremony_%2852374773030%29.jpg/500px-Tea_ceremony_%2852374773030%29.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Tea_ceremony_(52374773030).jpg",
-      "by": "Sergiy Galyonkin from Raleigh, USA",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "note": "Example tea ceremonies",
-      "r": 1.05
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Matcha_and_wagashi_by_MShades_at_Daigoji%2C_Kyoto.jpg/500px-Matcha_and_wagashi_by_MShades_at_Daigoji%2C_Kyoto.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Matcha_and_wagashi_by_MShades_at_Daigoji,_Kyoto.jpg",
-      "by": "MShades from Buddhist temple Daigo-ji in Fushimi, Kyoto",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "r": 1.33
-    }
-  ],
-  "lunch": [
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Kaiseki_-_Kyoto.jpg/500px-Kaiseki_-_Kyoto.jpg",
-      "page": "https://commons.wikimedia.org/wiki/File:Kaiseki_-_Kyoto.jpg",
-      "by": "Donatingpictures",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "note": "Example lunches",
-      "r": 1.34
-    },
-    {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Kyoto-Daiichiasahi.JPG/500px-Kyoto-Daiichiasahi.JPG",
-      "page": "https://commons.wikimedia.org/wiki/File:Kyoto-Daiichiasahi.JPG",
-      "by": "Kansai explorer at Japanese Wikipedia",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "r": 1.33
-    }
-  ],
   "yotsutsuji": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Fushimi_Inari_Shrine%2C_Kyoto%2C_Panorama%2C_Kyoto_Prefecture%2C_Japan_-_panoramio.jpg/500px-Fushimi_Inari_Shrine%2C_Kyoto%2C_Panorama%2C_Kyoto_Prefecture%2C_Japan_-_panoramio.jpg",

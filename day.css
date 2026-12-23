@@ -273,3 +273,4 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .plan .steps li:has(> .links) { grid-template-columns: 138px minmax(0, 1fr) auto; } .plan .steps li > .links { align-self: center; } .plan .steps .hours { margin-top: 3px; font-size: 13px; font-weight: 400; }
 .plan .steps li.between { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 0; font-size: 13.5px; color: var(--soft); } .plan .steps .between > .glyph { width: 20px; height: 20px; fill: var(--tint, var(--soft)); flex: none; } .plan .steps .between > span { flex: 1; min-width: 0; } .plan .steps .between small { font-size: 13px; }
 .slim .plan .steps li:has(> .links) { grid-template-columns: minmax(0, 1fr) auto; } .slim .plan .steps li:has(> .links) > span:first-of-type { grid-column: 1 / -1; } .slim .plan .steps li > .links { font-size: inherit; }
+.by + .steps { margin-top: 8px; }
