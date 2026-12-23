@@ -41,7 +41,7 @@ The address keeps the filters, such as `#tokyo-activities?type=anime&series=one-
 
 GitHub Pages is public. Keep booking codes, ticket and seat numbers, hotel names, prices, points and other people's names out of every file.
 Exception: public ticket prices such as Tokyo Tower's, allowed by Alan on 2026-12-19. Never what anyone paid.
-Flight numbers and times were allowed by Alan on 2026-12-17. They show when the house is empty, so ask before publishing them.
+Flight numbers and times are allowed. Ask before adding more.
 
 ## Where the data came from (looked up 2026-12-16)
 

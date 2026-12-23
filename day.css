@@ -139,7 +139,7 @@
 /* Without this, iOS reads two quick taps as a zoom and drops the second. */
 button, a, summary, [role=button], #card { touch-action: manipulation; }
 /* The day as one table. Every row is one line: number or travel icon, time, event, length, arrow, links. fitRows() in app.js sets --when, --long and --name. */
-#content { --num: 28px; --when: 136px; --long: 60px; --name: 16px; --gap: 9px; }
+#content { --num: 28px; --when: 136px; --long: 60px; --name: 16px; --gap: 8px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .list.plan { margin-top: 14px; padding: 0; border-radius: 20px; background: var(--card); overflow: clip; box-shadow: 0 0 0 .5px var(--line); }
 .plan .stop, .plan .stop + .stop, .plan .sunline + .stop { margin: 0; } .box2 { padding: 0 14px; border-radius: 0; background: none; } .plan .stop + .stop .box2, .plan .leg, .plan .sunline, .plan .eat + .box2 { border-top: .5px solid var(--line); }
@@ -148,7 +148,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .plan .head { display: grid; grid-template-columns: var(--num) minmax(0, 1fr) 74px; gap: 0 var(--gap); align-items: center; min-height: 50px; padding: 5px 0; } .plan .num { width: 28px; height: 28px; font-size: 14px; }
 .plan .leg { display: grid; grid-template-columns: minmax(0, 1fr) 74px; gap: 0 var(--gap); align-items: center; min-height: 40px; margin: 0; padding: 3px 14px; border-radius: 0; background: color-mix(in srgb, var(--accent) 8%, var(--card)); } [data-theme=dark] .plan .leg { background: color-mix(in srgb, var(--accent) 26%, var(--card)); }
 .plan .row { display: grid; grid-template-columns: var(--when) minmax(0, 1fr) var(--long) 22px; gap: 0 var(--gap); align-items: center; min-height: 40px; margin: 0; white-space: nowrap; } .plan .way { grid-template-columns: var(--num) var(--when) minmax(0, 1fr) var(--long) 22px; min-height: 34px; } .plan .row:not([aria-expanded]):not(.way) { cursor: default; }
-.plan .row .time { font-size: 14px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; } .plan .row .name { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: var(--name); font-weight: 600; line-height: 1.3; letter-spacing: -.012em; } .plan .row .long, .thead .long { justify-self: end; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; } .plan .row .name .glyph { width: 20px; height: 20px; }
+.plan .row .time { font-size: 13.5px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; } .plan .row .name { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: var(--name); font-weight: 600; line-height: 1.3; letter-spacing: -.012em; } .plan .row .long, .thead .long { justify-self: end; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; } .plan .row .name .glyph { width: 19px; height: 19px; }
 .plan .way .time { color: var(--soft); } .plan .way .name { font-weight: 500; font-size: calc(var(--name) - 1px); letter-spacing: 0; } .by-what { justify-self: center; display: grid; } .by-what .glyph { margin: 0; width: 21px; height: 21px; fill: color-mix(in srgb, var(--accent) 70%, var(--ink)); } [data-theme=dark] .by-what .glyph { fill: color-mix(in srgb, var(--accent) 45%, #fff); }
 .chev { grid-column: -2; width: 22px; height: 22px; fill: var(--soft); transition: transform var(--quick); } .plan .leg .chev { margin: 0; width: 22px; height: 22px; fill: var(--soft); } [aria-expanded=true] > .chev { transform: rotate(180deg); } .row[aria-expanded]:hover .chev { fill: var(--key); }
 .links { display: flex; align-items: center; justify-content: flex-end; gap: 6px; } .web .glyph { width: 19px; height: 19px; } .plan .leg > .gm { justify-self: end; padding: 0; margin: 0; background: none; } .plan .leg > .gm:hover { background: var(--solid); }
@@ -259,3 +259,9 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .branches { list-style: none; margin: 12px 0 0; padding: 0; } .branches li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: .5px solid var(--line); } .branches li > span { flex: 1; min-width: 0; } .branches b, .branches li > span > span { display: block; } .branches b { font-size: 16px; font-weight: 600; } .branches li > span > span { font-size: 14.5px; line-height: 1.4; color: var(--soft); }
 /* The words that slide in must not cover the arrows. */
 #cprev, #cnext { position: relative; z-index: 1; }
+
+/* The lines between the cities on the home map. */
+.cityline { stroke: #1b2733; } [data-theme=dark] .cityline { stroke: #e8ebf5; }
+/* Dark: the chosen half of a switch and the main button of a sheet stand out. */
+[data-theme=dark] #dock::before { background: #4a5060; } [data-theme=dark] :is(#filtersdone, #altsall) { background: var(--solid); }
+.body > :has(+ figure .collage > button:only-child) { margin-bottom: 12px; }

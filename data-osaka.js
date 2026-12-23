@@ -70,7 +70,7 @@
       branches: [["Dotonbori", [34.66869, 135.50253], "11:00 AM to 10:00 PM, last order 9:30 PM", "Near Dotonbori, Sat 24, 2 min walk"], ["Namba Station", [34.66734, 135.5018], "11:00 AM to 10:00 PM", "Near Namba, Sat 24, 3 min walk"], ["Honmachi Shinsaibashi", [34.67763, 135.50128], "10:00 AM to 10:00 PM", "Near Shinsaibashi, Sun 25, 7 min walk", "Shinsaibashi"], ["LINKS Umeda", [34.70445, 135.49619], "11:00 AM to 11:00 PM", "Near LUCUA South, Tue 27, 10 min walk", "Umeda"]] },
     "ninja-house": { name: "Ninja Trick House", ja: "NINJA TRICK HOUSE", area: "Namba", at: [34.66529, 135.50168], find: "ninja edion", about: "Hidden doors, scroll hunt and throwing stars. Edion Namba, 8th floor." },
     "pokemon-dx": { photo: "daimaru-s", name: "Pokémon Center Osaka DX", ja: "ポケモンセンターオーサカDX", area: "Shinsaibashi", at: [34.67343, 135.50128], hours: "10:00 AM to 8:00 PM", about: "Pokémon store in Daimaru Shinsaibashi, 9th floor." },
-    "pokemon-cafe": { name: "Pokémon Café Osaka", ja: "ポケモンカフェ", area: "Shinsaibashi", food: ["Cafés"], at: [34.67343, 135.50128], site: "https://www.pokemon-cafe.jp/en/", card: { color: "#2b5aa5", text: "Pokémon Café", sub: "Osaka" }, about: "Pokémon-shaped food in Daimaru Shinsaibashi, 9th floor. Bookings open one month ahead." },
+    "pokemon-cafe": { name: "Pokémon Café Osaka", ja: "ポケモンカフェ", area: "Shinsaibashi", food: ["Cafés"], at: [34.67343, 135.50128], site: "https://www.pokemon-cafe.jp/en/cafe/", card: { color: "#2b5aa5", text: "Pokémon Café", sub: "Osaka" }, about: "Pokémon-shaped food in Daimaru Shinsaibashi, 9th floor. Bookings open one month ahead." },
     "kirby-osaka": { name: "Kirby Café Osaka", ja: "カービィカフェ OSAKA", area: "Shinsaibashi", food: ["Cafés"], at: [34.67343, 135.50128], find: "nintendo", site: "https://kirbycafe.jp/", card: { color: "#c23a7c", text: "Kirby Café", sub: "Osaka" }, about: "Kirby-shaped food in Daimaru Shinsaibashi, 9th floor. Book a table ahead." },
     "nintendo-osaka": { name: "Nintendo Osaka", area: "Umeda", at: [34.70188, 135.49634], card: { color: "#c4161c", text: "Nintendo", sub: "Osaka" }, hours: "10:00 AM to 8:00 PM", about: "The official Nintendo store, in LUCUA South, 13th floor." },
     "pokemon-osaka": { name: "Pokémon Center Osaka", ja: "ポケモンセンターオーサカ", area: "Umeda", at: [34.70188, 135.49634], card: { color: "#2b5aa5", text: "Pokémon Center", sub: "Osaka" }, hours: "10:00 AM to 8:00 PM", about: "Pokémon store in LUCUA South, 13th floor." },
@@ -93,7 +93,7 @@
     "sumiyoshi": { name: "Sumiyoshi Taisha", ja: "住吉大社", area: "Farther out", at: [34.613, 135.4931], about: "Old shrine with a steep red bridge.",
       story: "One of the oldest shrines in Japan, known for its steep, round red bridge. About 15 minutes by train from Namba." },
     "kaiyukan": { name: "Osaka Aquarium Kaiyukan", ja: "海遊館", area: "Farther out", at: [34.65459, 135.42897], about: "Whale sharks in a giant tank.",
-      story: "You start at the top and spiral down around one giant tank with whale sharks. Good for rain. You had this in your 2024 plan." },
+      story: "You start at the top and spiral down around one giant tank with whale sharks. Good for rain." },
     "kobe-harbor": { name: "Kobe harbor", ja: "メリケンパーク", area: "Farther out", at: [34.68331, 135.18932], about: "Harbor walk and Kobe beef, 45 min by train.",
       story: "A harbor park with the red Port Tower, plus Chinatown and Kobe beef a short walk away. About 45 minutes from Namba on the Hanshin line." }
   },
@@ -117,7 +117,7 @@
         { time: "5:30 PM", end: "7:45 PM", place: "denden", title: "Den Den Town Anime Shops", where: "Namba", short: "Den Den", detail: "Shops first: many close at 8:00 PM.",
           todo: [["ninja-house", "Hidden doors and throwing stars. Edion Namba, 8th floor.", "", true], ["doguyasuji", "Kitchen street with knives and fake food.", "", true]],
           next: { mode: "walk", min: "12 min", how: "North up Sakaisuji", walk: "Walkable" } },
-        { time: "8:00 PM", place: "round1", title: "Round1 Stadium", where: "Namba", short: "Round1", detail: "Spo-Cha, arcade or bowling. Check the hours for that night." }
+        { time: "8:00 PM", place: "round1", title: "Round1 Stadium", where: "Namba", short: "Round1", detail: "Spo-Cha, arcade or bowling." }
       ] },
     { id: "mon26", tab: "Mon 26", title: "Monday, April 26", theme: "Nara Day Trip", hero: "nara-park",
       start: { time: "9:00 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true,
@@ -184,7 +184,7 @@
           next: { mode: "walk", min: "19 min", how: "South-east past the zoo", walk: "Walkable" } },
         { time: "4:30 PM", place: "harukas", title: "Harukas City View", where: "Tennoji", short: "Harukas", detail: "Skip it if you went up in Umeda on Tuesday.",
           todo: [["mugi-abeno", "One Piece store in Q's Mall, 3rd floor.", "", true], ["jump-tennoji", "Shonen Jump goods in MIO, 6th floor.", "", true]],
-          next: { mode: "walk", min: "20 min", leave: "5:30 PM", how: "Back west past the zoo", walk: "Walkable" } },
+          next: { mode: "walk", min: "18 min", leave: "5:30 PM", how: "Back west past the zoo", walk: "Walkable" } },
         { time: "6:00 PM", place: "shinsekai", title: "Shinsekai at Night", where: "Tennoji", short: "Shinsekai", photos: [], story: "",
           todo: [["shinsekai", "Neon signs, retro arcades and fried skewers.", "", true], ["sumo-osaka", "English sumo show, about an hour. Book ahead.", "", true], ["tsutenkaku", "The tower lit up at night.", "", true]] }
       ] },
@@ -204,7 +204,7 @@
           ],
           next: { mode: "train", min: "1 h", leave: "3:00 PM", how: "Cable car down to Ikoma, then the Kintetsu line to Osaka-Namba" } },
         { time: "4:00 PM", end: "6:45 PM", place: "namba", title: "Rest & Pack at Namba Hotel", where: "Namba", short: "Hotel", photos: [], story: "", detail: "The train to Tokyo leaves at about 10:30 AM tomorrow.",
-          next: { mode: "walk", min: "4 min", walk: "Walkable" } },
+          next: { mode: "walk", min: "5 min", walk: "Walkable" } },
         { time: "7:00 PM", place: "dotonbori", title: "Last Night in Dotonbori", kind: "eat", where: "Namba", short: "Dotonbori" }
       ] }
   ],
@@ -214,7 +214,7 @@
       items: [
           { place: "mugi-umeda" },
           { place: "jump-lucua" },
-          { place: "jump-hep", near: ["Near LUCUA South, Tue 27, 8 min walk"] },
+          { place: "jump-hep", near: ["Near LUCUA South, Tue 27, 7 min walk"] },
           { place: "jump-daimaru" },
           { place: "mugi-abeno", near: ["Near Abeno Harukas, Thu 29, 3 min walk"] },
           { place: "jump-tennoji", near: ["Near Abeno Harukas, Thu 29, 5 min walk"] },
@@ -225,10 +225,10 @@
           { place: "doguyasuji", near: ["Near the Namba check-in, Sat 24, 5 min walk", "Near Kuromon Market, Sun 25, 6 min walk", "Near Den Den Town, Sun 25, 8 min walk"] },
           { place: "kofukuji", near: ["Near Kintetsu Nara Station, Mon 26, 7 min walk", "Near the deer in Nara Park, Mon 26, 14 min walk", "Near Naramachi, Mon 26, 11 min walk"] },
           { place: "shinsaibashi", near: ["Near Dotonbori, Sat 24 and Fri 30, 6 min walk"] },
-          { place: "amerikamura", near: ["Near Shinsaibashi shopping, Sun 25, 4 min walk"] },
+          { place: "amerikamura", near: ["Near Shinsaibashi shopping, Sun 25, 5 min walk"] },
           { place: "denden", near: ["Near Tsutenkaku, Thu 29, 12 min walk"] },
           { place: "grand-front", near: ["Near Nakazakicho, Tue 27, 17 min walk", "Near Umeda Sky Building, Tue 27, 7 min walk"] },
-          { place: "dotonbori", near: ["Near Round1, Sun 25, 5 min walk", "Near Namba, Tue 27, 4 min walk"] },
+          { place: "dotonbori", near: ["Near Round1, Sun 25, 5 min walk", "Near Namba, Tue 27, 5 min walk"] },
           { place: "hozenji", near: ["Near Shinsaibashi shopping, Sun 25, 8 min walk", "Near Round1, Sun 25, 3 min walk", "Near Namba, Tue 27, 5 min walk", "Near the free evening in Namba, Wed 28, 5 min walk", "Near Dotonbori, Fri 30, 3 min walk"] },
           { place: "round1", near: ["Near Hozenji Yokocho, Sat 24, 3 min walk", "Near the Saturday night out, Sat 24, 14 min walk", "Near the free evening in Namba, Wed 28, 3 min walk"] },
           { place: "sumo-osaka", near: ["Near Tsutenkaku, Thu 29, in Shinsekai"] },

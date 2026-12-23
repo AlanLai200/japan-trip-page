@@ -108,7 +108,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 68); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 69); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       // Soft colors: pale water, light roads, so the pins stand out.
@@ -130,6 +130,7 @@
         else if (l.type === "fill-extrusion") put(l, "fill-extrusion-color", "#2b3448");
         else if (id.startsWith("tr-") && l.type === "line" && id.endsWith("case")) put(l, "line-color", "#1d2433");
         else if (l.type === "line" && !id.startsWith("tr-")) put(l, "line-color", /water/.test(id) ? "#17405c" : /rail|transit/.test(id) ? "#56607a" : /casing/.test(id) ? "#1d2433" : /motorway|trunk|primary|secondary/.test(id) ? "#59607a" : "#3b455c");
+        else if (/shield/.test(id)) gl.setLayoutProperty(id, "visibility", isDark() ? "none" : "visible"); // Their white signs hide the light numbers.
         else if (l.type === "symbol") { put(l, "text-color", "#eef1f8"); put(l, "text-halo-color", "#1d2433"); }
       });
       window.TRIP_TINT = () => tint(); tint();
@@ -709,7 +710,7 @@
     const lift = (c) => cities.some((o) => o.name !== c.name && o.at[0] < c.at[0] && Math.hypot(o.at[0] - c.at[0], o.at[1] - c.at[1]) < 1);
     at.forEach((list, name) => pin(list[0].at, `${list.map((c) => c.order).join(", ")} &nbsp;${esc(name)}`, lift(list[0]) ? "up" : "", name, 0)
       .on("click", () => go(`${list[0].id}-${list[0].days[0].id}`)).addTo(pins));
-    cities.slice(1).forEach((c, i) => L.polyline([cities[i].at, c.at], { color: "#1b2733", weight: 4, opacity: .55, interactive: false }).addTo(lines));
+    cities.slice(1).forEach((c, i) => L.polyline([cities[i].at, c.at], { className: "cityline", weight: 4, opacity: .55, interactive: false }).addTo(lines));
     pins.eachLayer((m) => m.getElement()?.style.setProperty("--accent", cities.find((c) => c.at[0] === m.getLatLng().lat).color));
     if (move) frame(cities.map((c) => c.at));
   }
@@ -719,7 +720,7 @@
     const size = map.getSize(), b = L.latLngBounds(pts), small = phone.matches;
     map.options.zoomSnap = .25; // Fine zoom steps fill the map better.
     // On a phone, keep clear of the legend at the top and the stop card at the bottom.
-    const side = small || size.y < 400 ? (view?.hub && at === "part" ? 58 : 34) : view?.hub && at === "part" ? 76 : 60, top = small ? 100 : size.y < 400 ? 60 : 104, low = small ? covered() + 26 : side + 40;
+    const side = !view && small ? 66 : small || size.y < 400 ? (view?.hub && at === "part" ? 58 : 34) : view?.hub && at === "part" ? 76 : 60, top = small ? 100 : size.y < 400 ? 60 : 104, low = small ? covered() + 26 : side + 40;
     if (calm) {
       const seen = pts.every((p) => { const q = map.latLngToContainerPoint(p); return q.x > 30 && q.y > (small ? 54 : 30) && q.x < size.x - 30 && q.y < size.y - (small ? covered() + 16 : 70); });
       const want = Math.min(16, map.getBoundsZoom(b, false, L.point(side * 2, top + low)));
@@ -843,14 +844,16 @@
       <div class="head">${badge(i)}<div class="row" role="button" tabindex="0" ${expands(`b${i}`, inside)}>${rowHtml(slim ? s.time : whenOf(s, next), lasts(s, next), `<span class="name">${slim ? "" : KINDS.stop(s)}<span>${fitting(s.title)}</span>${bookMark(book)}</span>`)}${inside ? chevron : ""}</div>${slim ? "" : `<span class="links">${web(home, p.name)}${maps(s.place)}</span>`}</div>
       ${inside ? `<div id="b${i}" class="body" ${opened.has(`b${i}`) ? "" : "hidden"}>${inside}</div>` : ""}</div>${legHtml(s, i, next)}</section>`;
   }
-  // One line per row: the time column is as wide as the longest time, and a day with long names gets slightly smaller type.
+  // One line per row: the time column is as wide as the longest time, and the names have one size on every day.
   function fitRows() {
     const box = $("content").querySelector(".plan"); if (!box || !box.clientWidth) return;
     const wide = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width; };
     box.style.setProperty("--when", `${Math.ceil(Math.max(...[...box.querySelectorAll(".row .time")].map(wide)))}px`);
     if (!slim) box.style.setProperty("--long", `${Math.ceil(Math.max(44, ...[...box.querySelectorAll(".row .long")].map(wide)))}px`);
     const names = [...box.querySelectorAll(".row .name")];
-    for (const size of [17, 16.5, 16, 15.5, 15, 14.5, 14, 13.5, 13]) { box.style.setProperty("--name", `${size}px`); if (names.every((e) => e.scrollWidth <= e.clientWidth)) break; }
+    // The panel width sets the size, so every day has the same one. Smaller only if a name would still be cut.
+    const base = slim ? 15.5 : Math.min(17, Math.max(15, Math.floor(15 + (box.clientWidth - 660) / 50)));
+    for (let size = base; size >= 13; size -= .5) { box.style.setProperty("--name", `${size}px`); if (names.every((e) => e.scrollWidth <= e.clientWidth)) break; }
   }
   const measure = () => { const w = $("content").clientWidth; if (w) slim = w < 600; $("content").classList.toggle("slim", slim); return w; };
   measure();
@@ -963,13 +966,13 @@
   function actHtml(it, i) {
     const p = place(it.place), on = i === selected, set = shots(it.place);
     return `<section class="act ${on ? "on" : ""}" data-i="${i}" style="--accent:${owner[it.place].color}"><div class="row" role="button" tabindex="0" aria-expanded="${on}"><span class="pict">${face(it.place)}</span><span class="what"><b>${starred(p.name, it.top)}</b>${typeLine(it)}</span>${dayMark(it.days)}${chevron}</div>
-      ${on ? `<div class="body">${flagOf(it.place)}${hoursOf(it.place)}<p>${esc(p.about)}</p>${p.story ? `<p>${esc(p.story)}</p>` : ""}${it.text ? `<p>${esc(it.text)}</p>` : ""}${(it.near || []).map((x) => `<span class="fit">${esc(x)}</span>`).join("")}${branchHtml(it.place)}<div class="acts">${site(p.site, p.name)}${p.branches ? "" : pill(spot(it.place), "Google Maps", "place")}${phone.matches ? mapPill(`data-onmap="${i}"`) : ""}${it.days.map((d, k) => `<button type="button" class="site" data-open-day="${k}">${KINDS.svg("event_available")}Open ${esc(d.p.view.tab)}</button>`).join("")}</div>${figure(set, p.name) || signLink(it.place)}</div>` : ""}</section>`;
+      ${on ? `<div class="body">${set.length === 1 ? figure(set, p.name) : ""}${flagOf(it.place)}${hoursOf(it.place)}<p>${esc(p.about)}</p>${p.story ? `<p>${esc(p.story)}</p>` : ""}${it.text ? `<p>${esc(it.text)}</p>` : ""}${(it.near || []).map((x) => `<span class="fit">${esc(x)}</span>`).join("")}${branchHtml(it.place)}<div class="acts">${site(p.site, p.name)}${p.branches ? "" : pill(spot(it.place), "Google Maps", "place")}${phone.matches ? mapPill(`data-onmap="${i}"`) : ""}${it.days.map((d, k) => `<button type="button" class="site" data-open-day="${k}">${KINDS.svg("event_available")}Open ${esc(d.p.view.tab)}</button>`).join("")}</div>${set.length === 1 ? "" : figure(set, p.name) || signLink(it.place)}</div>` : ""}</section>`;
   }
   // Sorted by area or by day, the list gets a heading for each.
   const headOf = (it) => (filter.sort === "area" ? it.area : filter.sort === "day" ? (it.days[0] ? dayName(it.days[0].p.view) : "Not planned") : "");
   function actsHtml() {
     const list = items(), groups = []; list.forEach((it, i) => { const h = headOf(it); if (!groups.length || groups.at(-1).h !== h) groups.push({ h, html: "" }); groups.at(-1).html += actHtml(it, i); });
-    return `${barHtml()}${groups.map((g) => `${g.h ? `<h3>${esc(g.h)}</h3>` : ""}<div class="list actlist">${g.html}</div>`).join("") || '<p class="note">No place matches all of these filters.</p>'}<p class="starkey">${STAR}Must do <span class="sched">${KINDS.svg("event_available")}</span>In the schedule</p>${view.foot ? `<p class="plain">${esc(view.foot)}</p>` : ""}`;
+    return `${barHtml()}${groups.map((g) => `${g.h ? `<h3>${esc(g.h)}</h3>` : ""}<div class="list actlist">${g.html}</div>`).join("") || '<p class="note">No place matches all of these filters.</p>'}<p class="starkey">${list.some((x) => x.top) ? `${STAR}Must do ` : ""}<span class="sched">${KINDS.svg("event_available")}</span>In the schedule</p>${view.foot ? `<p class="plain">${esc(view.foot)}</p>` : ""}`;
   }
 
   // Sunrise and sunset where the day is. A travel day has the sunrise of the first city and the sunset of the second.
@@ -1111,12 +1114,12 @@
     // Two lines on every day: the date and the city, then the theme.
     const parts = !view ? [trip.title, trip.dates] : isDay() ? [dayName(view), cityText(page)] : [view.title];
     $("daytitle").innerHTML = `<span class="dated">${parts.map((x) => `<span>${coded(x)}</span>`).join("")}</span>${isDay() ? `<span class="theme">${coded(view.theme)}</span>` : ""}`; fitTitle();
-    const used = isDay() ? ["plane", "train", "walk", "bus", "taxi"].filter((m) => [view.start, ...view.stops].some((s) => s?.next?.mode === m)) : [];
+    const modes = isDay() ? ["plane", "train", "walk", "bus", "taxi"].filter((m) => [view.start, ...view.stops].some((s) => s?.next?.mode === m)) : [], both = modes.includes("bus") && modes.includes("taxi"), used = both ? modes.filter((m) => m !== "taxi") : modes; // Both have the same line.
     $("legend").hidden = !used.length;
     const named = isDay() ? [view.start || {}, ...view.stops].flatMap((s, i) => (routes[`${s.place}>${(view.stops[i] || view.finish)?.place}`] || []).filter((k) => k.color)) : [], trains = [...new Map(named.map((k) => [k.line, k.color]))];
     // One "Train" for every line: its mark shows the colors in use today. The line names are in the train's own steps.
     const tones = trains.map(([, c]) => c), mix = tones.length > 1 ? `linear-gradient(90deg, ${tones.map((c, k) => `${c} ${k / tones.length * 100}% ${(k + 1) / tones.length * 100}%`).join(", ")})` : tones[0];
-    $("legend").innerHTML = used.map((m) => (m === "train" && mix ? `<span class="rail" style="--c:${mix}">Train</span>` : `<span class="${m}">${MODES[m]}</span>`)).join("");
+    $("legend").innerHTML = used.map((m) => (m === "train" && mix ? `<span class="rail" style="--c:${mix}">Train</span>` : `<span class="${m}">${both && m === "bus" ? "Bus or taxi" : MODES[m]}</span>`)).join("");
     $("before").disabled = at === 0; $("after").disabled = at === dayPages.length - 1;
     $("dock").firstElementChild.textContent = view && !isDay() ? "List" : "Plan";
     const end = selected === list.length - 1 && isDay(), nextDay = dayPages[at + 1];

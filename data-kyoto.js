@@ -73,7 +73,7 @@
     "bal": { name: "Kyoto BAL", ja: "京都BAL", area: "Downtown", at: [35.00678, 135.76957], hours: "11:00 AM to 8:00 PM", card: { color: "#1d1d1f", text: "BAL", sub: "Kyoto" }, site: "https://www.bal-bldg.com/kyoto/", about: "Calm fashion mall with a big bookstore in the basement." },
     "opa": { name: "Kawaramachi OPA", ja: "河原町オーパ", area: "Downtown", at: [35.0045, 135.76877], hours: "11:00 AM to 9:00 PM", site: "https://www.opa-club.com/kawaramachi", about: "Fashion mall with many small shops." },
     "onitsuka-kyoto": { name: "Onitsuka Tiger Kyoto", ja: "オニツカタイガー 京都", area: "Downtown", at: [35.0045, 135.76877], find: "shoes sneakers", card: { color: "#8a6b00", text: "Onitsuka Tiger", sub: "Kyoto" }, hours: "11:00 AM to 9:00 PM", about: "Sneakers, in Kawaramachi OPA, 1st floor. No embroidery here, that is Ginza only." },
-    "gokago": { card: { color: "#2f5a3c", text: "GOKAGO", sub: "Matcha" }, name: "GOKAGO", ja: "五香 GOKAGO", area: "Higashiyama", at: [34.99575, 135.7811], food: ["Matcha & Sweets"], find: "matcha latte tea", site: "https://gokago-kyoto.com/", hours: "10:30 AM to 6:00 PM", about: "Matcha whisked by hand to order, for lattes to take along." },
+    "gokago": { card: { color: "#2f5a3c", text: "GOKAGO", sub: "Matcha" }, name: "GOKAGO", ja: "五香 GOKAGO", area: "Higashiyama", at: [34.99575, 135.7811], food: ["Matcha & Sweets"], find: "matcha latte tea", hours: "10:30 AM to 6:00 PM", about: "Matcha whisked by hand to order, for lattes to take along." },
     "sbux-ninenzaka": { card: { color: "#0b5d45", text: "Starbucks", sub: "Yasaka Chaya" }, name: "Starbucks Ninenzaka Yasaka Chaya", ja: "スターバックス 京都二寧坂ヤサカ茶屋店", area: "Higashiyama", at: [34.99828, 135.78081], food: ["Cafés"], find: "coffee", site: "https://store.starbucks.co.jp/detail-1476/", hours: "8:00 AM to 8:00 PM", about: "Coffee in an old wooden house, with tatami rooms upstairs." },
     "donguri": { name: "Donguri Republic Ninenzaka", ja: "どんぐり共和国 二寧坂店", area: "Higashiyama", at: [34.99856, 135.78044], find: "studio ghibli totoro", card: { color: "#3f7d3a", text: "Donguri Republic", sub: "Ninenzaka" }, about: "Studio Ghibli store with a big Totoro." },
     "miki-keiran": { card: { color: "#8a6410", text: "Miki Keiran", sub: "Rolled omelette" }, name: "Miki Keiran", ja: "三木鶏卵", area: "Downtown", at: [35.00505, 135.76475], food: ["Street Food"], find: "egg tamagoyaki dashimaki", site: "http://mikikeiran.com/", hours: "9:00 AM to 5:00 PM", about: "Rolled omelette with broth, made all day at the stall." },
@@ -129,7 +129,7 @@
     "nintendo": { name: "Nintendo Kyoto", area: "Downtown", at: [35.00341, 135.76804], hours: "10:00 AM to 8:00 PM", about: "At Takashimaya.",
       story: "Nintendo's own store, with Mario, Zelda, Animal Crossing and Splatoon goods, and games to try. At Takashimaya. 10:00 AM to 8:00 PM." },
     "mugi-kyoto": { name: "Mugiwara Store Kyoto", ja: "麦わらストア MINI 京都", area: "Downtown", at: [35.00531, 135.76901], find: "one piece straw hat luffy kiddy land", card: { color: "#a8431f", text: "Mugiwara Store", sub: "Kyoto" }, hours: "11:00 AM to 9:00 PM", about: "Small One Piece store in Kiddy Land, 1st floor.", site: "https://www.mugiwara-store.com/store/626/" },
-    "teramachi": { name: "Teramachi arcade", ja: "寺町通", area: "Downtown", at: [35.00616, 135.76694], about: "Covered shopping street.",
+    "teramachi": { name: "Teramachi Arcade", ja: "寺町通", area: "Downtown", at: [35.00616, 135.76694], about: "Covered shopping street.",
       story: "A long covered shopping street with clothes, tea, incense, books and snacks. It runs side by side with Shinkyogoku." },
     "shinkyogoku": { name: "Shinkyogoku arcade", ja: "新京極通", area: "Downtown", at: [35.00621, 135.76732], about: "Covered shopping street next to Teramachi.",
       story: "A covered arcade with souvenirs, game centers, cheap food and a few tiny temples squeezed between the shops." },
@@ -218,7 +218,7 @@
             ["sekihoji", "Small quiet temple with a red gate.", "", true]
           ],
           next: { mode: "train", min: "40 min", leave: "9:15 AM", how: "Keihan from Fushimi-Inari to Gion-Shijo, 9 min on the train, then walk west", walk: "Not walkable, 1 hour" } },
-        { time: "10:00 AM", place: "nishiki", title: "Nishiki Market", where: "Downtown", short: "Nishiki", detail: "Many stalls open at 9:00 to 10:00 AM.",
+        { time: "10:00 AM", place: "nishiki", title: "Nishiki Market", where: "Downtown", short: "Nishiki", detail: "Many stalls open between 9:00 AM and 10:00 AM.",
           todo: [
             ["miki-keiran", "Rolled omelette, hot from the pan.", "", true],
             ["konnamonja", "Small warm soy milk donuts.", "", true],
@@ -248,7 +248,6 @@
           ],
           next: { mode: "walk", min: "8 min", leave: "5:30 PM", how: "West along Shijo street, then south", walk: "Walkable" } },
         { time: "5:40 PM", place: "hanamikoji", title: "Hanamikoji Street", where: "Gion", short: "Hanamikoji",
-          todo: [["kenninji", "Old Zen temple at the south end of the street.", "", true]],
           next: { mode: "walk", min: "7 min", leave: "6:10 PM", how: "North across Shijo street", walk: "Walkable" } },
         { time: "6:20 PM", place: "shirakawa", title: "Shirakawa Canal", where: "Gion", short: "Shirakawa",
           next: { mode: "walk", min: "11 min", leave: "6:45 PM", how: "Over the river to Kiyamachi. No walk needed if you eat in Gion", walk: "Walkable" } },
@@ -318,7 +317,7 @@
           { place: "suirokaku", text: "Inside Nanzen-ji, 3 min from the main gate." },
           { place: "philosophers-path", text: "17 min on foot from Nanzen-ji.", near: ["Fits Sat 24 after lunch"] },
           { place: "ginkakuji", text: "At the north end of the Philosopher's Path, 11 min from the middle of it." },
-          { place: "miyako-odori", text: "April 1 to 30, at 12:30, 2:30 and 4:30 PM. 1 hour. Tickets go on sale January 6, 2027 at 10:00 AM Japan time (January 5, 8:00 PM Eastern). No refunds." },
+          { place: "miyako-odori", text: "April 1 to 30, at 12:30 PM, 2:30 PM and 4:30 PM. 1 hour. Tickets go on sale January 6, 2027 at 10:00 AM Japan time (January 5, 8:00 PM Eastern). No refunds." },
           { place: "pokemon", near: ["Near Shijo, Thu 22, 3 min walk", "Near bag pick-up at Shijo, Sat 24, 3 min walk", "Any evening before 8:00 PM, 3 min walk from Shijo Karasuma"] },
           { place: "nintendo", near: ["Near Shijo Kawaramachi, Thu 22, 1 min walk", "Near Nishiki Market, Fri 23, 5 min walk", "Near Teramachi, Sat 24, 4 min walk", "Any evening before 8:00 PM, 9 min walk from Shijo Karasuma"] },
           { place: "takashimaya", near: ["Near Shijo Kawaramachi, Thu 22, 4 min walk", "Near Teramachi, Sat 24, 4 min walk", "Any evening before 8:00 PM, 10 min walk from Shijo Karasuma"] },
@@ -340,7 +339,7 @@
           { place: "kinkakuji", near: ["About 7 km from Shijo, by taxi"] },
           { place: "nintendo-museum", text: "Entry only with a ticket from a lottery that opens three months ahead. You need a free Nintendo Account." }
       ],
-      foot: "Also possible on any evening: the hotel bath, where the hotel has one."
+      foot: "Also possible on any evening: the hotel bath."
     },
     {
       id: "food", tab: "Food", title: "Kyoto Food", hero: "nishiki", food: true,

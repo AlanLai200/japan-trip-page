@@ -12,20 +12,20 @@ window.TRIP = {
   // optional: true for something nice to have. It gets an "Optional" label and is left out of the number on the To Book button.
   // at: "page/place" of each stop that needs it. The stop gets a ticket mark and says when booking opens.
   book: [
-    { id: "hotels", when: "Now", what: "Four hotels", at: ["tokyo-fri16/shinjuku", "kyoto-thu22/shijo", "kyoto-sat24/namba", "tokyo2-sat1/shibuya"], note: "Shinjuku, Shijo (Kyoto), Namba (Osaka) and Shibuya. None are booked. Shibuya and the last Osaka nights fall in Golden Week." },
+    { id: "hotels", when: "Now", what: "Four hotels", at: ["tokyo-fri16/shinjuku", "kyoto-thu22/shijo", "kyoto-sat24/namba", "tokyo2-sat1/shibuya"], note: "Shinjuku, Shijo (Kyoto), Namba (Osaka) and Shibuya. Shibuya and the last Osaka nights fall in Golden Week." },
     { id: "odori", when: "Tue Jan 5, 8:00 PM Eastern", optional: true, what: "Miyako Odori", note: "The Gion geiko dance. No refunds." },
     { id: "driver", when: "Before Apr 15", what: "Driver to Washington Dulles", at: ["tokyo-thu15/dulles"], note: "Arrive about 9:30 AM, three hours before the 12:30 PM flight." },
     { id: "disney", when: "Sat Feb 20, 12:00 AM Eastern", what: "DisneySea for Apr 20", at: ["tokyo-tue20/disneysea"], note: "Goes on sale 2 months ahead, 2:00 PM Japan time." },
-    { id: "teamlab", when: "From February", what: "teamLab Borderless for Apr 19, 2:30 PM", at: ["tokyo-mon19/teamlab"], note: "April sale date not announced yet." },
+    { id: "teamlab", when: "From February", what: "teamLab Borderless for Apr 19, 2:30 PM", at: ["tokyo-mon19/teamlab"], note: "Tickets are for a fixed entry time." },
     { id: "fuji", when: "About Mar 18", what: "Mt Fuji for Apr 18", at: ["tokyo-sun18/shinjuku"], note: "Train or highway bus. Pick a ticket you can change, since the day depends on the weather." },
     { id: "capybara", when: "Thu Mar 18", what: "Capybara Cafe Moffu for Apr 17, 12:00 PM", at: ["tokyo-sat17/moffu"], note: "On Takeshita Street, ¥4,000. Opens 30 days ahead on TableCheck." },
     { id: "samurai", when: "In March", what: "Samurai Restaurant Time for Apr 21, 10:50 AM", at: ["tokyo-wed21/samurai-show"], note: "In Kabukicho, first show, from ¥8,000. Doors open 10:30 AM. Ages 18 and up." },
-    { id: "kirby", when: "In March", what: "Kirby Café for Apr 21, 4:00 PM", at: ["tokyo-wed21/skytree"], note: "Tokyo Solamachi. The Osaka café on Apr 25 is the backup." },
+    { id: "kirby", when: "In March", what: "Kirby Café for Apr 21, 4:00 PM", at: ["tokyo-wed21/skytree"], note: "Tokyo Solamachi. Kirby Café Osaka is near the Shinsaibashi stop on Apr 25." },
     { id: "skytree", when: "In March", optional: true, what: "Tokyo Skytree deck for Apr 21", at: ["tokyo-wed21/skytree"], note: "Lower deck from ¥1,800, both decks from ¥3,000. Buying online saves ¥500 per ticket." },
     { id: "nozomi1", when: "Sun Mar 21, 9:00 PM Eastern", what: "Bullet train to Kyoto, Apr 22", at: ["kyoto-thu22/shinagawa"], note: "Station sales open 1 month ahead, 10:00 AM Japan time. Very big bags need a seat with luggage space." },
     { id: "nozomi2", when: "Wed Mar 31, 9:00 PM Eastern", what: "Bullet train to Tokyo, May 1", at: ["tokyo2-sat1/shin-osaka"], note: "Golden Week, so book as soon as it opens." },
     { id: "ghibli", when: "Fri Apr 9, 9:00 PM Eastern", what: "Ghibli Museum for May 2", at: ["tokyo2-sun2/shibuya"], note: "May 2 can sell out fast." },
-    { id: "sky", when: "Around Apr 17 to 18", what: "Shibuya Sky for May 2", at: ["tokyo2-sun2/shibuya-sky"], note: "Most guides say 14 days ahead at midnight Japan time, some say up to 4 weeks. Sunset goes first." },
+    { id: "sky", when: "Around Apr 17 to 18", what: "Shibuya Sky for May 2", at: ["tokyo2-sun2/shibuya-sky"], note: "Tickets open 2 to 4 weeks ahead at midnight Japan time. Sunset goes first." },
     { id: "tea", when: "Any time in March", what: "Tea ceremony in Kyoto, Apr 24", at: ["kyoto-sat24/gion-area"], note: "About 10:30 AM, in or near Gion." },
     { id: "kimono", when: "Any time", what: "Kimono rental for Apr 23", at: ["kyoto-fri23/kimono"], note: "11:40 AM, near Kiyomizu-dera, from ¥3,278. Free to cancel until 1:00 PM the day before." }
   ],
