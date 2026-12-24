@@ -1732,6 +1732,66 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "r": 0.75
     }
   ],
+  "glico": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Osaka_20221026161624_%2852653639247%29.jpg/500px-Osaka_20221026161624_%2852653639247%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Osaka_20221026161624_(52653639247).jpg",
+      "by": "inunami",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.78
+    }
+  ],
+  "shop-signs": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Japanese_Kani-D%C5%8Draku_D%C5%8Dtonbori.JPG/500px-Japanese_Kani-D%C5%8Draku_D%C5%8Dtonbori.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Japanese_Kani-D%C5%8Draku_D%C5%8Dtonbori.JPG",
+      "by": "STRONGlk7",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "r": 0.75
+    }
+  ],
+  "takoyaki": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Takomasa_Doutonbori.jpg/500px-Takomasa_Doutonbori.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Takomasa_Doutonbori.jpg",
+      "by": "Mr.ちゅらさん",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 0.75
+    }
+  ],
+  "ebisu-tower": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Ebisu_Tower_Ferris_wheel_and_Don_Quijote_D%C5%8Dtonbori_store_in_Osaka%2C_Japan.jpg/500px-Ebisu_Tower_Ferris_wheel_and_Don_Quijote_D%C5%8Dtonbori_store_in_Osaka%2C_Japan.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ebisu_Tower_Ferris_wheel_and_Don_Quijote_D%C5%8Dtonbori_store_in_Osaka,_Japan.jpg",
+      "by": "Wiki.cullin",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "r": 1.78
+    }
+  ],
+  "river-cruise": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Dotonbori_-_panoramio_%285%29.jpg/500px-Dotonbori_-_panoramio_%285%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Dotonbori_-_panoramio_(5).jpg",
+      "by": "DVMG",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "r": 1.33
+    }
+  ],
+  "tenmangu": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Osaka_Tenmangu_Shrine_ao_01.jpg/500px-Osaka_Tenmangu_Shrine_ao_01.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Osaka_Tenmangu_Shrine_ao_01.jpg",
+      "by": "Sakai Yayoi",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "r": 1.5
+    }
+  ],
   "dotonbori": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Neon_sign_of_Dotonbori_daytime.JPG/500px-Neon_sign_of_Dotonbori_daytime.JPG",

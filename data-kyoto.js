@@ -164,7 +164,7 @@
 
   days: [
     {
-      id: "thu22", tab: "Thu 22", title: "Thursday, April 22", theme: "Bullet Train & Arashiyama", hero: "bamboo", travel: ["tokyo", "kyoto"],
+      id: "thu22", tab: "Thu 22", title: "Thursday, April 22", theme: "Bullet Train & Arashiyama", brief: "Arashiyama", hero: "bamboo", travel: ["tokyo", "kyoto"],
       start: { time: "7:45 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true,
           next: { mode: "train", min: "35 min", start: "15 min", arrive: "8:20 AM", how: "Yamanote line to Shinagawa",
             ride: [["JR Yamanote Line", "#9ACD32", "Shinjuku", "Shibuya and Shinagawa", "20 min"]], off: "Shinagawa" } },
@@ -210,7 +210,7 @@
       ]
     },
     {
-      id: "fri23", tab: "Fri 23", title: "Friday, April 23", theme: "Old Kyoto in Kimono", hero: "kiyomizu",
+      id: "fri23", tab: "Fri 23", title: "Friday, April 23", theme: "Old Kyoto in Kimono", brief: "Kimono, Kiyomizu", hero: "kiyomizu",
       start: { time: "9:50 AM", place: "shijo", title: "Leave Shijo Hotel", where: "Shijo", short: "Hotel", photos: [], departs: true,
           next: { mode: "walk", min: "8 min", how: "One street north, then east", walk: "Walkable" } },
       stops: [
@@ -238,7 +238,7 @@
         { time: "4:35 PM", place: "yasaka", title: "Yasaka Shrine", where: "Gion", short: "Yasaka",
           todo: [["maruyama", "Park with ponds, right behind the shrine.", "", true]],
           next: { mode: "walk", min: "13 min", leave: "5:10 PM", how: "South along Higashioji street", walk: "Walkable" } },
-        { time: "5:25 PM", place: "maikoya", title: "Return the Kimono", price: false, kind: "culture", where: "Higashiyama", short: "Kimono back", photos: [], story: "", fixed: true, note: "MAIKOYA takes it back until 6:00 PM.",
+        { time: "5:25 PM", place: "maikoya", title: "Return the Kimono", cost: false, kind: "culture", where: "Higashiyama", short: "Kimono back", photos: [], story: "", fixed: true, note: "MAIKOYA takes it back until 6:00 PM.",
           next: { mode: "walk", min: "8 min", leave: "5:40 PM", how: "North into Gion", walk: "Walkable" } },
         { time: "5:50 PM", place: "hanamikoji", title: "Hanamikoji Street", where: "Gion", short: "Hanamikoji",
           next: { mode: "walk", min: "7 min", leave: "6:10 PM", how: "North across Shijo street", walk: "Walkable" } },
@@ -252,7 +252,7 @@
       ]
     },
     {
-      id: "sat24", tab: "Sat 24", title: "Saturday, April 24", theme: "Fushimi Inari & Osaka", hero: "inari", travel: ["kyoto", "osaka"],
+      id: "sat24", tab: "Sat 24", title: "Saturday, April 24", theme: "Fushimi Inari & Osaka", brief: "Fushimi Inari, Dotonbori", hero: "inari", travel: ["kyoto", "osaka"],
       start: { time: "6:20 AM", place: "shijo", title: "Leave Shijo Hotel", where: "Shijo", short: "Hotel", photos: [], departs: true, eat: ["Before 6:20 AM", "Eat a snack, bought Friday"],
           next: { mode: "train", min: "40 min", start: "15 min", foot: "7 min", goal: "the shrine", arrive: "7:00 AM", how: "Keihan line from Gion-Shijo to Fushimi-Inari",
             ride: [["Keihan Main Line", "#5BA094", "Gion-Shijo", "Yodoyabashi", "9 min"]], off: "Fushimi-Inari", walk: "Not walkable, 1 h 10 min" } },
@@ -269,11 +269,17 @@
             ride: [["Hankyu Kyoto Line", "#21AB36", "Karasuma", "Osaka-Umeda", "41 min"], ["Midosuji Line", "#E5171F", "Umeda", "Nakamozu", "9 min"]], off: "Namba" } },
         { time: "11:30 AM", end: "6:25 PM", place: "namba", title: "Lunch & Rest in Namba", kind: "eat", where: "Namba", short: "Namba", photos: [], story: "", detail: "Drop the bags at the hotel, then lunch nearby. Check-in is at about 3:00 PM.",
           next: { mode: "walk", min: "5 min", how: "North to the canal", walk: "Walkable" } },
-        { time: "6:30 PM", place: "dotonbori", out: "hozenji", title: "Dotonbori & Hozenji Alley", kind: "eat", where: "Namba", short: "Dotonbori", photos: [], story: "",
-          steps: [["6:30 PM", "7:55 PM", "Dotonbori", "Canal, giant signs and street food", "dotonbori", { min: "3 min", how: "One block south, behind the neon" }], ["8:00 PM", "9:15 PM", "Hozenji Alley", "Quiet stone lane with small bars and a moss-covered statue", "hozenji"]],
-          todo: [["pachinko", "Noisy ball-drop game hall. Ages 18 and up, bring your passport. Pick the 1 yen machines, about 30 min.", "", true]],
-          next: { mode: "walk", min: "11 min", how: "Over the canal and west", walk: "Walkable" } },
-        { time: "9:30 PM", place: "amerikamura", title: "Night Out in Amerikamura", kind: "bar", where: "Shinsaibashi", short: "Amerikamura", note: "Bring your passport as ID." }
+        { time: "6:30 PM", place: "dotonbori", title: "Dotonbori", kind: "eat", where: "", short: "Dotonbori", photos: [], story: "", detail: "Neon signs, street food and the canal at night.",
+          todo: [
+            ["glico", "The running man over the canal, best from the bridge. New sign opening in spring 2027."],
+            ["shop-signs", "The moving crab, a dragon and more along the main street."],
+            ["takoyaki", "Hot octopus balls, made in front of you."],
+            ["ebisu-tower", "Oval wheel on the front of Don Quijote. Runs until 10:30 PM.", "", true],
+            ["river-cruise", "About 20 min past the signs. Last boat 9:00 PM.", "", true],
+            ["donki-dotonbori", "Snacks and gifts, open 24 hours.", "", true],
+            ["hozenji", "Quiet stone lane with small bars and a moss-covered statue.", "", true],
+            ["pachinko", "Noisy ball-drop game hall. Ages 18 and up, bring your passport. Pick the 1 yen machines, about 30 min.", "", true]
+          ] }
       ]
     }
   ],

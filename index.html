@@ -9,8 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h14v2H1zM2 7h12v2H2zM3 5h2v10H3zM11 5h2v10h-2z' fill='%23d6452a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=88">
-<link rel="stylesheet" href="day.css?v=88">
+<link rel="stylesheet" href="style.css?v=101">
+<link rel="stylesheet" href="day.css?v=101">
 </head>
 <body>
 <div id="app">
@@ -19,11 +19,10 @@
       <nav id="days" aria-label="Days">
         <div id="daybox">
           <button id="before" type="button" aria-label="Previous day" title="Previous day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.500 4.500 8 12l7.500 7.500"/></svg></button>
-          <h1 id="daytitle"></h1>
+          <h1><button id="pick" type="button" aria-expanded="false" aria-controls="picker" title="Open the calendar"><svg class="pcal" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V3a1 1 0 0 1 1-1zM5 10v10h14V10H5zm2 2h3v3H7v-3z"/></svg><span id="daytitle"></span><svg class="pdown" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></button></h1>
           <button id="after" type="button" aria-label="Next day" title="Next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4.500 16 12l-7.500 7.500"/></svg></button>
         </div>
         <button id="find" class="round" type="button" aria-expanded="false" aria-controls="finder" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.470 6.470 0 0 0 16 9.500 6.500 6.500 0 1 0 9.500 16c1.610 0 3.090-.59 4.230-1.570l.27.28v.79l5 4.990L20.490 19zm-6 0a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9z"/></svg><b>Search</b></button>
-        <button id="pick" class="round" type="button" aria-expanded="false" aria-controls="picker" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V3a1 1 0 0 1 1-1zM5 10v10h14V10H5zm2 2h3v3H7v-3z"/></svg><b>Calendar</b></button>
         <button id="convert" class="round" type="button" aria-expanded="false" aria-controls="convertbox" aria-label="Yen / Time" title="Yen / Time"><i data-icon="currency_exchange"></i><b>Yen / Time</b></button>
       </nav>
       <div id="convertbox" role="group" aria-label="Yen and time" hidden>
@@ -36,16 +35,19 @@
         <input id="findtext" type="search" placeholder="Search a place" aria-label="Search a place" role="combobox" aria-controls="found" aria-expanded="false" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
         <ul id="found" role="listbox" aria-label="Results"></ul>
       </div>
-      <div id="picker" hidden></div>
-      <!-- The stops of the day. The arrows at the ends go from stop to stop, like the ones on the map. -->
+      <nav id="trip" aria-label="Whole trip"></nav>
+      <!-- The stops of the day. The single arrows go through every step, the double ones from stop to stop. -->
       <div id="stops" hidden>
+        <button id="hprev" type="button" aria-label="Previous stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.500 6.500 6 12l5.500 5.500M18 6.500 12.500 12l5.500 5.500"/></svg></button>
         <button id="sprev" type="button" aria-label="Previous stop" title="Previous stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.750 6.500 9.250 12l5.500 5.500"/></svg></button>
         <div id="jump" role="slider" tabindex="0" aria-label="Stop" aria-valuemin="1" hidden></div>
         <button id="snext" type="button" aria-label="Next stop" title="Next stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.250 6.500 14.750 12l-5.500 5.500"/></svg></button>
+        <button id="hnext" type="button" aria-label="Next stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.500 11.500 12 6 17.500M12.500 6.500 18 12l-5.500 5.500"/></svg></button>
       </div>
     </div>
     <div id="content"></div>
   </main>
+  <div id="picker" role="dialog" aria-label="Calendar" hidden></div>
   <!-- The details of one stop. They slide over the table of the day. -->
   <div id="veil" hidden></div>
   <section id="detail" hidden></section>
@@ -110,25 +112,25 @@
 <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
 <!-- One plan file per city, two photo files. -->
-<script src="data-trip.js?v=88"></script>
-<script src="data-tokyo.js?v=88"></script>
-<script src="data-kyoto.js?v=88"></script>
-<script src="data-osaka.js?v=88"></script>
-<script src="photos-kyoto.js?v=88"></script>
-<script src="photos-tokyo-osaka.js?v=88"></script>
-<script src="icons.js?v=88"></script>
-<script src="kinds.js?v=88"></script>
-<script src="tools.js?v=88"></script>
-<script src="prices.js?v=88"></script>
-<script src="money.js?v=88"></script>
-<script src="transit.js?v=88"></script>
-<script src="walks.js?v=88"></script>
-<script src="maps.js?v=88"></script>
-<script src="chains.js?v=88"></script>
-<script src="routes.js?v=88"></script>
-<script src="viewer.js?v=88"></script>
-<script src="app.js?v=88"></script>
+<script src="data-trip.js?v=101"></script>
+<script src="data-tokyo.js?v=101"></script>
+<script src="data-kyoto.js?v=101"></script>
+<script src="data-osaka.js?v=101"></script>
+<script src="photos-kyoto.js?v=101"></script>
+<script src="photos-tokyo-osaka.js?v=101"></script>
+<script src="icons.js?v=101"></script>
+<script src="kinds.js?v=101"></script>
+<script src="tools.js?v=101"></script>
+<script src="prices.js?v=101"></script>
+<script src="money.js?v=101"></script>
+<script src="transit.js?v=101"></script>
+<script src="walks.js?v=101"></script>
+<script src="maps.js?v=101"></script>
+<script src="chains.js?v=101"></script>
+<script src="routes.js?v=101"></script>
+<script src="viewer.js?v=101"></script>
+<script src="app.js?v=101"></script>
 <!-- Temporary: the Icons button and its legend. -->
-<script src="iconkey.js?v=88"></script>
+<script src="iconkey.js?v=101"></script>
 </body>
 </html>

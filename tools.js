@@ -96,7 +96,7 @@ window.TRIP_TOOLS = (() => {
   zones.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); set(at + d, true); } });
   box.addEventListener("click", (e) => { const b = e.target.closest("[data-move]"); if (b) zones.scrollBy({ left: b.dataset.move * zones.clientWidth / 2, behavior: "smooth" }); });
   // The date of the day page decides. A page without a date uses the first day of the trip.
-  const tell = () => { box.querySelector(".ahead").innerHTML = `Japan is <b>${ahead} hours ahead</b> of home (Eastern time)`; };
+  const tell = () => { box.querySelector(".ahead").innerHTML = `Japan is <b>${ahead} hours ahead</b>`; };
   api.setDay = (date) => { const n = lead(date); if (n === ahead) return; ahead = n; zones.querySelectorAll(".zrow")[1].outerHTML = row(ahead); tell(); set(at); };
   tell();
   return api;
