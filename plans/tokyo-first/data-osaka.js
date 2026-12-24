@@ -1,6 +1,6 @@
 // Osaka. data-kyoto.js explains every field.
 (window.TRIP_CITIES = window.TRIP_CITIES || []).push({
-  id: "osaka", name: "Osaka", dates: "Apr 22 to May 1", nights: 9, order: 3, color: "#8944ab", at: [34.6668, 135.5005],
+  id: "osaka", name: "Osaka", dates: "Apr 21 to 30", nights: 9, order: 3, color: "#8944ab", at: [34.6668, 135.5005],
   places: {
     "namba": { name: "Namba", ja: "なんば", area: "Namba", at: [34.6657, 135.5012], about: "Home base, between the station and Dotonbori.",
       story: "The lively south side of Osaka. Food, shopping and nightlife are on foot from here, and trains go to Nara, Kobe and the airport." },
@@ -137,7 +137,7 @@
       story: "A harbor park with the red Port Tower, plus Chinatown and Kobe beef a short walk away. About 45 minutes from Namba on the Hanshin line." }
   },
   days: [
-    { id: "thu22", tab: "Thu 22", title: "Thursday, April 22", theme: "Bullet Train & Dotonbori", brief: "Dotonbori", hero: "dotonbori", travel: ["tokyo", "osaka"], skip: ["chitose"],
+    { id: "wed21", tab: "Wed 21", title: "Wednesday, April 21", theme: "Bullet Train & Dotonbori", brief: "Dotonbori", hero: "dotonbori", travel: ["tokyo", "osaka"], skip: ["joroku", "tahei", "chitose"],
       start: { time: "9:20 AM", place: "shinjuku", title: "Check Out of Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true,
           next: { mode: "train", min: "35 min", start: "15 min", arrive: "9:55 AM", how: "Yamanote line to Shinagawa",
             ride: [["JR Yamanote Line", "#9ACD32", "Shinjuku", "Shibuya and Shinagawa", "20 min"]], off: "Shinagawa" } },
@@ -154,6 +154,17 @@
             ["takoyaki", "Hot octopus balls, made in front of you."],
             ["donki-dotonbori", "Snacks and gifts, open 24 hours.", "", true],
             ["hozenji", "Quiet stone lane with small bars and a moss-covered statue.", "", true]
+          ] }
+      ] },
+    { id: "thu22", tab: "Thu 22", title: "Thursday, April 22", theme: "Free Day in Namba", brief: "Free day", hero: "doguyasuji",
+      start: { time: "10:55 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, quiet: true, next: { mode: "walk", min: "4 min", walk: "Walkable" } },
+      stops: [
+        { time: "11:00 AM", place: "ebisubashi", title: "Free Day in Namba", kind: "see", where: "Namba", short: "Namba", photos: [], story: "", note: "Most shops open about 11:00 AM.",
+          todo: [
+            ["shinsaibashi", "Covered shopping street, 11 min walk.", "", true],
+            ["kuromon", "Covered food market, 8 min walk.", "", true],
+            ["denden", "Anime, games and figures, 12 min walk.", "", true],
+            ["doguyasuji", "Osaka's kitchen street, good for knives.", "", true]
           ] }
       ] },
     { id: "fri23", tab: "Fri 23", title: "Friday, April 23", theme: "Fushimi Inari & Old Kyoto", brief: "Inari, kimono", hero: "inari", town: "kyoto",
@@ -338,7 +349,7 @@
         { time: "5:00 PM", place: "namba", title: "Free Evening in Namba", kind: "eat", where: "Namba", short: "Namba",
           todo: [["ura-namba", "Small bars and standing bars, 5 min walk.", "", true], ["zauo-namba", "Catch your own fish and they cook it, 10 min walk.", "", true], ["dotonbori", "Neon canal and street food.", "", true], ["hozenji", "Lantern alley with small bars.", "", true]] }
       ] },
-    { id: "thu29", tab: "Thu 29", title: "Thursday, April 29", theme: "Easy Day in Namba", brief: "Easy day", hero: "ebisubashi",
+    { id: "thu29", tab: "Thu 29", title: "Thursday, April 29", theme: "Easy Day & Packing", brief: "Easy day, pack", hero: "ebisubashi",
       alert: "Golden Week starts today, so expect crowds.",
       start: { time: "10:55 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, quiet: true, next: { mode: "walk", min: "4 min", walk: "Walkable" } },
       stops: [
@@ -346,24 +357,17 @@
           todo: [
             ["shinsaibashi", "Covered shopping street, 11 min walk.", "", true],
             ["doguyasuji", "Osaka's kitchen street, good for knives.", "", true],
-            ["tenjinbashi", "The longest shopping arcade in Japan, about 25 min by train.", "", true],
-            ["dotonbori", "Neon canal and street food, best after dark.", "", true],
+            ["tenjinbashi", "The longest shopping arcade in Japan, about 25 min by train.", "", true]
+          ],
+          next: { mode: "walk", min: "4 min", leave: "4:55 PM", how: "Back to the hotel", walk: "Walkable" } },
+        { time: "5:00 PM", end: "6:25 PM", place: "namba", title: "Pack at Namba Hotel", where: "Namba", short: "Hotel", photos: [], story: "", detail: "The train to Tokyo leaves at about 10:30 AM tomorrow.",
+          next: { mode: "walk", min: "5 min", how: "North to the canal", walk: "Walkable" } },
+        { time: "6:30 PM", place: "dotonbori", title: "Last Night in Dotonbori", kind: "eat", where: "", short: "Dotonbori", photos: [], story: "", detail: "Dinner and the neon signs once more.",
+          todo: [
             ["river-cruise", "About 20 min past the signs. Last boat 9:00 PM.", "", true],
+            ["hozenji", "Quiet stone lane with small bars and a moss-covered statue.", "", true],
             ["ura-namba", "Small bars and standing bars, 5 min walk.", "", true]
           ] }
-      ] },
-    { id: "fri30", tab: "Fri 30", title: "Friday, April 30", theme: "Free Day & Packing", brief: "Free day, pack", hero: "doguyasuji", focus: false, skip: ["chitose"],
-      start: { time: "10:55 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, quiet: true, next: { mode: "walk", min: "4 min", walk: "Walkable" } },
-      stops: [
-        { time: "11:00 AM", place: "ebisubashi", title: "Free Day in Namba", kind: "see", where: "Namba", short: "Namba", photos: [], story: "", note: "Most shops open about 11:00 AM.",
-          todo: [
-            ["shinsaibashi", "Covered shopping street, 11 min walk.", "", true],
-            ["kuromon", "Covered food market, 8 min walk.", "", true],
-            ["denden", "Anime, games and figures, 12 min walk.", "", true],
-            ["doguyasuji", "Osaka's kitchen street, good for knives.", "", true]
-          ],
-          next: { mode: "walk", min: "4 min", leave: "7:55 PM", how: "Back to the hotel", walk: "Walkable" } },
-        { time: "8:00 PM", place: "namba", title: "Pack at Namba Hotel", where: "Namba", short: "Hotel", photos: [], story: "", detail: "The train to Tokyo leaves at about 10:30 AM tomorrow." }
       ] }
   ],
   lists: [
@@ -392,32 +396,32 @@
           { place: "hozanji", near: ["Halfway down the cable car from Ikoma Sanjo, Sun 25"] },
           { place: "doguyasuji", near: ["Near Kuromon Market, Sat 24, 6 min walk", "Near Den Den Town, Sat 24, 8 min walk"] },
           { place: "kofukuji", near: ["Near the deer in Nara Park, Sun 25, 14 min walk", "Near Naramachi, Sun 25, 11 min walk"] },
-          { place: "shinsaibashi", near: ["Near Dotonbori, evening of Thu 22, 6 min walk"] },
+          { place: "shinsaibashi", near: ["Near Dotonbori, evening of Wed 21, 6 min walk"] },
           { place: "amerikamura" },
           { place: "denden", near: ["Near Kuromon Market, Sat 24, 8 min walk"] },
           { place: "nakazakicho", near: ["Near LUCUA South, Sat 24, 17 min walk"] },
           { place: "grand-front", near: ["Near Umeda Sky Building, Sat 24, 7 min walk"] },
           { place: "dotonbori", near: ["Near Namba, Sun 25, 5 min walk"] },
           { place: "hozenji", near: ["Near Namba, Sun 25, 5 min walk", "Near the free evening in Namba, Wed 28, 5 min walk"] },
-          { place: "round1", near: ["Near Dotonbori, evening of Thu 22, 4 min walk", "Near the free evening in Namba, Wed 28, 3 min walk"] }
+          { place: "round1", near: ["Near Dotonbori, evening of Wed 21, 4 min walk", "Near the free evening in Namba, Wed 28, 3 min walk"] }
       ] },
     { id: "food", tab: "Food", title: "Osaka Food", hero: "kuromon", food: true,
       items: [
           { place: "kuromon" },
           { place: "chado", near: ["Near Shinsaibashi, Mon 26, 9 min walk"] },
-          { place: "joroku", near: ["Near Namba, evening of Sun 25", "Near Namba, Mon 26", "Near Namba, Thu 29", "Near Namba, Fri 30"] },
-          { place: "chitose", near: ["Near Namba, late morning of Mon 26", "Near Namba, late morning of Thu 29"] },
+          { place: "joroku", near: ["Near Namba, Thu 22", "Near Namba, evening of Sun 25", "Near Namba, Mon 26", "Near Namba, Thu 29"] },
+          { place: "chitose", near: ["Near Namba, late morning of Thu 22", "Near Namba, late morning of Mon 26", "Near Namba, late morning of Thu 29"] },
           { place: "hidezo", near: ["Near Namba, evening of Sun 25", "Near Namba, evening of Tue 27", "Near Namba, evening of Thu 29"] },
-          { place: "ginya", near: ["Near Dotonbori, evening of Thu 22", "Near Namba, evening of Sun 25", "Near Namba, evening of Thu 29"] },
-          { place: "sushi-amato", near: ["Near Namba, evening of Sun 25", "Near Namba, Thu 29", "Near Namba, Fri 30"] },
-          { place: "sushi-yotsuba", near: ["Near Shinsaibashi, evening of Wed 28", "Near Shinsaibashi, evening of Thu 29", "Near Shinsaibashi, Fri 30"] },
-          { place: "tahei", near: ["Near Namba, evening of Sun 25", "Near Namba, evening of Tue 27", "Near Namba, evening of Thu 29"] },
+          { place: "ginya", near: ["Near Dotonbori, evening of Wed 21", "Near Namba, evening of Sun 25", "Near Namba, evening of Thu 29"] },
+          { place: "sushi-amato", near: ["Near Namba, Thu 22", "Near Namba, evening of Sun 25", "Near Namba, Thu 29"] },
+          { place: "sushi-yotsuba", near: ["Near Shinsaibashi, evening of Thu 22", "Near Shinsaibashi, evening of Wed 28", "Near Shinsaibashi, evening of Thu 29"] },
+          { place: "tahei", near: ["Near Namba, evening of Thu 22", "Near Namba, evening of Sun 25", "Near Namba, evening of Tue 27", "Near Namba, evening of Thu 29"] },
           { place: "horai", near: ["Near Namba, any day but Tue 27"] },
           { place: "izakaya-toyo" },
           { place: "nakamuraya" },
           { place: "issenya" },
           { place: "sushimasa" },
-          { place: "jiyuken", near: ["Near Namba, Thu 29", "Near Namba, Fri 30"] },
+          { place: "jiyuken", near: ["Near Namba, Thu 22", "Near Namba, Thu 29"] },
           { place: "toki-sushi", near: ["Near Namba, any day"] },
           { place: "motomura-osaka" },
           { place: "katsugyu-osaka" }

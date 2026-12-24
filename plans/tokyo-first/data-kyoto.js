@@ -35,7 +35,7 @@
 //   todo: [[place key, one line, optional website, true for optional], ...] things to do inside a stop, in tiles of three to a row. Give 2, 3, 5 or 6. With 2 or 5, a last tile of the same size opens the rest of the area. Only real choices, nothing to fill a row.
 //     A place more than 25 meters from the stop gets a dot on the map: blue for must do, violet for the rest.
 //   groups: [["Go up the tower", 2, "One line"], ...] splits the things to do under headings: the heading, how many of them in order, and a line if it needs one. all: true shows six things to do without the "See all" tile.
-//   extra: [[place key, "40 min", one line], ...] shown under "If there is time".
+//   extra: [[place key, "40 min", one line], ...] shown under "If there is time", or under "Pick one" with pick: true.
 //   note: what must not be missed at a stop, such as closing times. Each one is a callout. detail: everything else, in one or two sentences.
 //   cost: on a stop, its line in the card instead of the prices of its places (prices.js). false for none.
 //   vital: one line that must not be forgotten, such as the seat with the view. Shown in amber at the top.

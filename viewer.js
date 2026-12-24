@@ -85,7 +85,7 @@ window.openPhotos = (() => {
     return Math.abs(e.clientX - r.left - r.width / 2) <= big.naturalWidth * k / 2 && Math.abs(e.clientY - r.top - r.height / 2) <= big.naturalHeight * k / 2;
   }
   // Closing waits for the click itself, so a tap does not also reach the page underneath.
-  box.addEventListener("click", (e) => { if (leave || e.target === box || e.target.closest("#caption")) box.close(); leave = false; });
+  box.addEventListener("click", (e) => { if (leave || e.target === box || (e.target.closest("#caption") && getSelection().isCollapsed)) box.close(); leave = false; });
   stage.addEventListener("pointerup", lift);
   stage.addEventListener("pointercancel", lift);
 

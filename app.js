@@ -86,6 +86,17 @@
   ["pointerover", "focusin", "click"].forEach((k) => document.addEventListener(k, showTip));
   document.addEventListener("scroll", () => { tip.hidden = true; }, true);
 
+  // A click counts only if press, release and click are on the same side of a box's edge. Selecting text past the edge is no click, so it closes nothing.
+  // A dialog itself is hit only outside its sheet, so it counts as outside.
+  const boxAt = (t) => { const b = t?.closest?.("#convertbox, #finder, #picker, #detail, dialog"); return b === t && b?.matches("dialog") ? null : b || null; };
+  let pressed = null;
+  addEventListener("pointerdown", (e) => { pressed = { from: boxAt(e.target) }; }, true);
+  addEventListener("pointerup", (e) => { if (pressed) pressed.to = boxAt(e.target); }, true);
+  addEventListener("click", (e) => {
+    const p = pressed; pressed = null;
+    if (e.detail && p && (p.from !== p.to || p.from !== boxAt(e.target))) { e.stopImmediatePropagation(); e.preventDefault(); }
+  }, true);
+
   // The converters for money and time, in one box under their button.
   const closeConvert = () => { $("convertbox").hidden = true; $("convert").setAttribute("aria-expanded", false); };
   $("convert").addEventListener("click", () => { const open = $("convertbox").hidden; $("convertbox").hidden = !open; $("convert").setAttribute("aria-expanded", open); });
@@ -122,7 +133,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 118); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 119); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -1034,7 +1045,7 @@
   const warnHtml = (list) => (list.length ? `<div class="warn">${KINDS.svg("info")}<div>${list.map((x) => `<p>${nbsp(x)}</p>`).join("")}</div></div>` : "");
   function bodyHtml(s, i) {
     const steps = s.steps || s.appts ? `${s.appts ? `<h3>${s.appts.length > 1 ? "Appointments" : "Appointment"}</h3>` : ""}${stepsHtml(s, i)}` : "", key = s.detail ? `<p class="key">${coded(s.detail)}</p>` : "";
-    return `${leaveBy(s, nextOf(i))}${warnHtml(warnings(s))}${s.appts ? steps + key : key + steps}${s.extra ? extraHtml(s.extra, i) : ""}${flightOf(i)}${guideOf(s)}${s.todo?.length ? `<div class="dplaces">${placesHtml(s, i)}</div>` : ""}`;
+    return `${leaveBy(s, nextOf(i))}${warnHtml(warnings(s))}${s.appts ? steps + key : key + steps}${s.extra ? extraHtml(s.extra, i, s.pick) : ""}${flightOf(i)}${guideOf(s)}${s.todo?.length ? `<div class="dplaces">${placesHtml(s, i)}</div>` : ""}`;
   }
   const opens = (i) => { const s = items()[i]; return !!(s?.steps || s?.appts || s?.extra || s?.todo?.length); };
   // Steps in the look of the day table: time, icon, event, buttons. A click opens the card.
@@ -1046,7 +1057,7 @@
   // Between two places of one stop: how long on foot, with directions.
   const stepWalk = (x, to) => (x.walk?.min && to ? `<li class="dway"><span class="time">${glue(x.walk.min)}</span>${KINDS.svg(TRAVEL.walk)}<span>${esc(x.walk.how || "On foot")}</span><span class="links">${dirs(route(x.id, { mode: "walk" }, to.id), place(to.id).name)}</span></li>` : "");
   const stepsHtml = (s, i) => (s.appts ? `<ol class="dtable appts">${stepsOf(s).map((x) => apptRow(x, i)).join("")}</ol>` : `<ol class="dtable">${stepsOf(s).map((x, k, all) => stepRow(x.from, x.to && tools.span(tools.minutes(x.to) - tools.minutes(x.from)), x.what, x.note, x, i, starStep(x)) + stepWalk(x, all[k + 1])).join("")}</ol>`);
-  const extraHtml = (list, i) => `<h3>If there is time</h3><ol class="dtable">${list.map(([id, min, note]) => stepRow("Adds", min, place(id).name, note, { id, own: true }, i)).join("")}</ol>`;
+  const extraHtml = (list, i, pick) => `<h3>${pick ? "Pick one" : "If there is time"}</h3><ol class="dtable">${list.map(([id, min, note]) => stepRow(pick ? "Takes" : "Adds", min, place(id).name, note, { id, own: true }, i)).join("")}</ol>`;
   // A place with several shops: the one in the area of the stop.
   const shopNear = (id, s) => { const area = s && place(s.place).area, b = area && shopsOf(id).find((x) => x.area === area); return b ? { ...b, href: branchSpot(id, b) } : undefined; };
   // One list: the places of a stop and those around it, must do first. The filters use the real type of what you do there.

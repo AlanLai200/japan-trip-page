@@ -4,7 +4,7 @@ window.TRIP_PRICES = {
   // Tokyo
   gyoen: "¥500", tocho: "Free", hanazono: "Free", hamarikyu: "¥300", hongwanji: "Free", teamlab: "From ¥3,400", "teamlab-planets": "From ¥3,800", "tokyo-tower": ["¥1,500", "Main Deck"], zojoji: ["Free", "the mausoleum is paid"],
   "meiji-jingu": ["Free", "Inner Garden ¥500"], "meiji-garden": "¥500", "meiji-museum": "¥1,000", togo: "Free", moffu: "¥4,000", "cappiness-oshiage": "¥4,000", "cappiness-shinjuku": "¥4,000", capyneko: "¥3,850", "capyba-asakusa": "¥2,300", "capyba-hikifune": "¥2,300", mipig: "From ¥3,300",
-  "shibuya-sky": ["¥3,400", "online, after 3:00 PM"], mag8: "Paid entry", nezu: "From ¥1,400", yoyogi: "Free", sensoji: "Free", "asakusa-shrine": "Free", "asakusa-terrace": "Free", "kanda-myojin": "Free", skytree: ["From ¥1,800", "only for the tower, the mall is free"], "tembo-deck": "From ¥1,800", "tembo-both": "From ¥3,000", tnm: "¥1,000", ghibli: "¥1,000", inokashira: "Free",
+  "shibuya-sky": ["¥3,400", "online, after 3:00 PM"], mag8: "Paid entry", nezu: "From ¥1,400", yoyogi: "Free", sensoji: "Free", "asakusa-shrine": "Free", "asakusa-terrace": "Free", "kanda-myojin": "Free", skytree: ["From ¥1,800", "only for the tower, the mall is free"], "tembo-deck": "From ¥1,800", "tembo-both": "From ¥3,000", tnm: "¥1,000", ghibli: "¥1,000", pokepark: "From ¥4,700", inokashira: "Free",
   "samurai-show": "From ¥7,000", calligraphy: "Paid entry", "street-kart": "Paid entry", disneysea: ["¥10,900", "for Wednesday, April 28"],
   womb: "Paid entry", atom: "From ¥1,900", harlem: "Paid entry", vizel: "From ¥1,000", celavi: "From ¥2,000", warp: "From ¥1,800", zerotokyo: "Paid entry", octagon: "From ¥1,000",
   // Hakone and Mt Fuji

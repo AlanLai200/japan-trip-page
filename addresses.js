@@ -64,6 +64,7 @@ window.TRIP_ADDRESS = {
   "gashapon": "Oshiage 1-chome, Sumida, Tokyo 131-0045",
   "gbl": "Shibuya 1-chome, Shibuya, Tokyo 150-0002",
   "gentle-monster": "Ginza 3-chome, Chuo, Tokyo 104-0061",
+  "pokepark": "4015-1 Yanokuchi, Inagi, Tokyo",
   "ghibli": "Shimo Renjaku 1-chome, Mitaka, Tokyo 181-0013",
   "ghibli-store": "Oshiage 1-chome, Sumida, Tokyo 131-0045",
   "gigo": "Soto-Kanda 1-chome, Chiyoda, Tokyo",

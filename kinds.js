@@ -10,7 +10,7 @@ window.TRIP_KINDS = (() => {
     nature: ["park", "Nature", "#6b4fc9", "meiji-garden yoyogi gyoen hamarikyu inokashira sumida-park ueno-park owakudani gora-park fuji-trip oishi-park oshino bamboo okochi kameyama shoseien maruyama kamo-river philosophers-path nara-park minoh-falls hoshi-buranko", "Sightseeing"],
     museum: ["museum", "Museum", "#6b4fc9", "ghibli meiji-museum nezu tnm open-air nintendo-museum", "Sightseeing"],
     kart: ["sports_motorsports", "Go-karts", "#b8307f", "street-kart", "Do"],
-    park: ["attractions", "Theme park", "#b8307f", "disneysea fantasy-springs soaring journey toy-story tower-terror ikoma flying-tower chain-tower cycle-monorail eagle-fly splash-boat", "Do"],
+    park: ["attractions", "Theme park", "#b8307f", "disneysea pokepark fantasy-springs soaring journey toy-story tower-terror ikoma flying-tower chain-tower cycle-monorail eagle-fly splash-boat", "Do"],
     make: ["brush", "Workshop", "#b8307f", "cup-noodles", "Do"],
     culture: ["emoji_food_beverage", "Culture", "#b8307f", "maikoya calligraphy kimono kimono-inari", "Do"],
     animal: ["pets", "Animals", "#b8307f", "moffu capyba-asakusa capyba-hikifune cappiness-oshiage cappiness-shinjuku capyneko mipig monkey-park kaiyukan", "Do"],
