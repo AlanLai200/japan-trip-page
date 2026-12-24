@@ -296,7 +296,7 @@
           next: { mode: "train", min: "55 min", start: "4 min", change: "5 min", foot: "6 min", goal: "the museum", arrive: "9:10 AM", how: "Midosuji line to Umeda, then the Hankyu Takarazuka line to Ikeda", ride: [["Midosuji Line", "#E5171F", "Namba", "Minoh-Kayano", "8 min"], ["Hankyu Takarazuka Line", "#F26627", "Osaka-Umeda", "Takarazuka", "20 min"]], off: "Ikeda" } },
       stops: [
         { time: "9:10 AM", place: "cup-noodles", title: "Cup Noodles Museum Osaka Ikeda", where: "Ikeda", short: "Cup Noodles", story: "", tip: "Be in line before 9:30 AM", detail: "Design your own cup and pick the soup and four toppings. It takes about 45 minutes.", today: "Be in line before 9:30 AM. Tickets to make your own cup are handed out that day until they run out.",
-          next: { mode: "walk", min: "6 min", leave: "11:00 AM", how: "Back to the station", walk: "Walkable" } },
+          next: { mode: "walk", min: "6 min", leave: "10:55 AM", how: "Back to the station", walk: "Walkable" } },
         { time: "11:05 AM", place: "ikeda", title: "Quick Lunch in Ikeda", kind: "eat", where: "Ikeda", short: "Ikeda", photos: [], story: "", detail: "Restaurants are around the station, and the taxi leaves from there.",
           next: { mode: "taxi", min: "30 min", leave: "11:50 AM", how: "Book it in the Uber app, with a few minutes to wait for the car. The drive is about 25 min" } },
         { time: "12:20 PM", place: "katsuoji", title: "Katsuo-ji Temple", where: "Minoh", short: "Katsuo-ji", detail: "Skip the falls: bus 30 to Minoh-Kayano, then one train to Namba, about 1 h 10 min. Take it too if no car comes.",

@@ -97,7 +97,7 @@
   const mapNote = (text) => { $("nomap").textContent = text; $("nomap").hidden = !text; };
   let L = window.L, map, noMap = false;
   try {
-    map = L.map("map", { zoomControl: false, minZoom: 5, maxZoom: CLOSEST, keyboard: false, inertiaMaxSpeed: 600 }).setView(firstPlace, 7); // The vector layer needs a view before it is added.
+    map = L.map("map", { zoomControl: false, minZoom: 5, maxZoom: CLOSEST, keyboard: false, inertiaMaxSpeed: 600, scrollWheelZoom: false, zoomAnimation: false, bounceAtZoomLimits: false, zoomSnap: 0 }).setView(firstPlace, 7); // The vector layer needs a view before it is added. zoom.js does the zooming.
     if (getComputedStyle($("map").querySelector(".leaflet-pane")).position !== "absolute") throw new Error("leaflet.css is missing");
   } catch (e) { // The plan, the cards and the search work without a map.
     console.warn("Map unavailable", e); try { map?.remove(); } catch { /* It never started. */ }
@@ -122,7 +122,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 117); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 118); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -162,6 +162,7 @@
     if (english) { english._glMap ||= { remove() {} }; map.removeLayer(english); } // The layer cannot be taken off without a map of its own.
     detailed.addTo(map);
   }
+  if (!noMap) window.TRIP_ZOOM(L, map, still, () => (english && map.hasLayer(english) ? english : null));
   // The map data license needs a credit. It sits behind the small "i" button.
   // The photo licenses need a credit too: the link sits next to the map credit.
   map.attributionControl.setPrefix('<a href="credits.html">Photo credits</a>');
@@ -635,10 +636,11 @@
     });
   }
   let settle = 0;
-  const respread = tidyMap = () => { const run = !view ? () => {} : isDay() ? spread : drawClusters; run(); clearTimeout(settle); settle = setTimeout(run, 500); }; // Once more when a move or a fold has settled.
+  const respread = tidyMap = () => { const run = !view ? () => {} : isDay() ? spread : drawClusters; run(); clearTimeout(settle); settle = setTimeout(run, 500); }; // Once more when a fold has settled.
   // While the plan scrolls the map moves on every frame, so tidying up waits for a pause.
+  // One zoom ends with two events and tidies up once.
   let calmAt = 0;
-  map.on("zoomend moveend resize", () => { if (!riding) return respread(); clearTimeout(calmAt); calmAt = setTimeout(() => { riding = false; respread(); }, 140); });
+  map.on("zoomend moveend resize", () => { clearTimeout(calmAt); calmAt = setTimeout(() => { riding = false; if (view) (isDay() ? spread : drawClusters)(); }, riding ? 140 : 0); });
   // The chosen thing to do is marked on both sides. From the map, the plan moves to it.
   function mark(id, move, at = id && spotAt(id)) {
     if (view && !isDay()) return;
@@ -734,8 +736,8 @@
   const soft = (t) => { const x = Math.max(0, Math.min(1, t)); return x * x * (3 - 2 * x); };
   const pads = () => { const y = map.getSize().y, small = phone.matches; return { side: small ? 48 : 70, top: small ? 104 : y < 400 ? 60 : 104, low: small ? covered() + 24 : y < 400 ? 100 : 118 }; };
   function fit(pts, most = 16) {
-    const p = pads(), b = L.latLngBounds(pts), snap = map.options.zoomSnap; map.options.zoomSnap = 0;
-    const zoom = Math.min(most, map.getBoundsZoom(b, false, L.point(p.side * 2, p.top + p.low))); map.options.zoomSnap = snap;
+    const p = pads(), b = L.latLngBounds(pts);
+    const zoom = Math.min(most, map.getBoundsZoom(b, false, L.point(p.side * 2, p.top + p.low)));
     return { c: map.project(b.getCenter(), 0), z: Math.max(map.getMinZoom(), zoom) };
   }
   const point = (p) => map.project(L.latLng(p), 0);
@@ -781,7 +783,7 @@
   }
   function setCam(v) {
     const p = pads(), zoom = Math.max(map.getMinZoom(), v.z), c = map.unproject(v.c.multiplyBy(2 ** zoom).add([0, (p.low - p.top) / 2]), zoom);
-    map.options.zoomSnap = 0; map.setView(c, zoom, { animate: false }); map.options.zoomSnap = .25;
+    map.setView(c, zoom, { animate: false }); drawNow();
     if (!v.here) { rider?.remove(); rider = null; return; }
     const kind = v.seg.kind in ICONS ? v.seg.kind : "walk";
     if (!rider) rider = L.marker(v.here, { icon: L.divIcon({ className: "", iconSize: [0, 0], html: '<div class="rider"></div>' }), interactive: false, keyboard: false, zIndexOffset: 2000 }).addTo(map);
@@ -832,7 +834,8 @@
     cancelAnimationFrame(ride); $("map").classList.add("moving"); if (stepAt === null) aimWays(); step(t0);
   }
   const camRaw = () => ({ c: map.project(map.getCenter(), 0), z: map.getZoom() });
-  const setRaw = (v) => { map.options.zoomSnap = 0; map.setView(map.unproject(v.c.multiplyBy(2 ** v.z), v.z), v.z, { animate: false }); map.options.zoomSnap = .25; };
+  const setRaw = (v) => { map.setView(map.unproject(v.c.multiplyBy(2 ** v.z), v.z), v.z, { animate: false }); drawNow(); };
+  const drawNow = () => { if (ride) english?.getMaplibreMap()?.redraw(); }; // In a flight the background is drawn in the same frame as the pins.
   // Out, across and in again, on the smoothest path between two views (van Wijk and Nuij, the one Leaflet uses too).
   function fly(a, b, midway) {
     const size = map.getSize(), full = Math.max(size.x, size.y), za = Math.max(map.getMinZoom(), a.z), far = b.c.distanceTo(a.c), w0 = full / 2 ** za, w1 = full / 2 ** b.z;
@@ -849,7 +852,7 @@
     };
     cancelAnimationFrame(ride); $("map").classList.add("moving"); step(t0);
   }
-  // Every other jump on the map is instant: numbered pins, the plan and the two zoom buttons.
+  // Every other jump on the map is instant: numbered pins and the plan.
   function see(view, name) { map.closePopup(); onWay = null; if (stepAt !== null) leaveStep(); stopCam(); map.invalidateSize(false); at = name; setCam(view); respread(); zoomButtons(); }
   const travel = (i) => { if (mapSeen()) see(viewAt(i), "part"); };
   // A click on a way between two stops shows all of it. The traveler goes along it once; that is the only animation of the map.
@@ -859,9 +862,11 @@
     if (leg) glide(all, leg.mode === "walk" ? 1300 : 1700, (t) => ({ ...all, here: along(pts, t), seg: segAt(leg, t) }));
   }
   const zoomTo = (which) => see(which === "whole" ? wide() : items()[selected] ? viewAt(selected) : fit(around(focusOf(view))), which);
+  // The two zoom buttons glide.
+  function glideTo(which) { const seen = mapSeen() && !quiet(), from = seen && camRaw(), midway = ride > 0; zoomTo(which); if (seen) { const to = camRaw(); setRaw(from); fly(from, to, midway); } }
   // A hand on the map takes over until the plan moves again.
   ["pointerdown", "wheel"].forEach((k) => $("map").addEventListener(k, () => { if (ride) stopCam(); riding = false; }, { passive: true }));
-  $("whole").addEventListener("click", () => zoomTo("whole")); $("part").addEventListener("click", () => zoomTo("part"));
+  $("whole").addEventListener("click", () => glideTo("whole")); $("part").addEventListener("click", () => glideTo("part"));
   // The overview map: one pin per stay.
   function drawTripMap(move) {
     // Two stays in one city share a pin with both numbers. Two cities close together: the northern label moves up on phones, so neither is covered.
@@ -877,7 +882,6 @@
   function frame(pts, calm, slow) {
     map.invalidateSize(false);
     const size = map.getSize(), b = L.latLngBounds(pts), small = phone.matches;
-    map.options.zoomSnap = .25; // Fine zoom steps fill the map better.
     // On a phone, keep clear of the legend at the top and the stop card at the bottom.
     const side = !view && small ? 66 : small || size.y < 400 ? (view?.hub && at === "part" ? 58 : 34) : view?.hub && at === "part" ? 76 : 60, top = small ? 100 : size.y < 400 ? 60 : 104, low = small ? covered() + 26 : side + 40;
     if (calm) {
