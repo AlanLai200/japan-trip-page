@@ -114,11 +114,11 @@
       start: { time: "10:20 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true,
           next: { mode: "walk", min: "8 min", how: "East to the market", walk: "Walkable" } },
       stops: [
-        { time: "10:30 AM", place: "kuromon", title: "Kuromon Market & Dotonbori", where: "Namba", short: "Kuromon", photos: [], story: "", detail: "Some stalls at the market close on Sundays. Friday, April 30 is free, so save a certain shop for then.",
+        { time: "10:30 AM", place: "kuromon", title: "Kuromon Market & Dotonbori", where: "Namba", short: "Kuromon", photos: [], story: "", detail: "Friday, April 30 is free, so save a certain shop for then.", note: "Some stalls at the market close on Sundays.",
           appts: [["10:30 AM", null, "Head massage near Dotonbori", "For two people", "dotonbori", null, false]],
           todo: [["kuromon", "Covered market with seafood, fruit and snacks.", "", true], ["hozenji", "Quiet stone lane with a moss-covered statue.", "", true], ["doguyasuji", "Kitchen street with knives and fake food.", "", true], ["knot-namba", "Choose your watch, strap and buckle. Opens at 11:00 AM.", "", true]],
           next: { mode: "walk", min: "18 min", how: "Southwest, under the train tracks", walk: "Walkable" } },
-        { time: "12:20 PM", place: "namba-yasaka", title: "Yasaka Lion Shrine", where: "Namba", short: "Yasaka", detail: "Closes at about 5:00 PM.",
+        { time: "12:20 PM", place: "namba-yasaka", title: "Yasaka Lion Shrine", where: "Namba", short: "Yasaka", note: "Closes at about 5:00 PM.",
           next: { mode: "walk", min: "20 min", how: "North through Namba", walk: "Walkable" } },
         { time: "1:00 PM", place: "shinsaibashi", title: "Shinsaibashi Shops & Cafés", where: "Shinsaibashi", photos: ["shinsaibashi", "daimaru-s"], short: "Shinsaibashi", detail: "Rest at the hotel after this.",
           todo: [
@@ -130,7 +130,7 @@
             ["dotonbori", "The canal and its giant signs, on the way back.", "", true]
           ],
           next: { mode: "walk", min: "23 min", how: "Back south, past the canal", walk: "Walkable" } },
-        { time: "5:30 PM", place: "denden", title: "Den Den Town Anime Shops", where: "Namba", short: "Den Den", detail: "Shops first: many close at 8:00 PM.",
+        { time: "5:30 PM", place: "denden", title: "Den Den Town Anime Shops", where: "Namba", short: "Den Den", note: "Shops first: many close at 8:00 PM.",
           todo: [["ninja-house", "Hidden doors and throwing stars. Edion Namba, 8th floor.", "", true], ["doguyasuji", "Kitchen street with knives and fake food.", "", true], ["round1", "Sports, arcade or bowling, 12 min walk. Good after the shops close.", "", true]] }
       ] },
     { id: "mon26", tab: "Mon 26", title: "Monday, April 26", theme: "Nara & Ikoma Sanjo", hero: "nara-park",
@@ -144,7 +144,7 @@
         { time: "1:05 PM", place: "naramachi", title: "Lunch in Naramachi", kind: "eat", where: "Nara", short: "Naramachi",
           next: { mode: "train", min: "1 h 20 min", leave: "2:00 PM", start: "16 min", leaves: "Naramachi", change: "28 min", foot: "4 min", goal: "the park", arrive: "3:20 PM", how: "Kintetsu line to Ikoma, then the Ikoma Cable car up the mountain, with a change at Hozanji",
             ride: [["Kintetsu Nara Line", "#C8102E", "Kintetsu Nara", "Kobe-Sannomiya", "16 min"], ["Ikoma Cable", "#2b8344", "Toriimae (next to Ikoma)", "Ikoma-Sanjo", "16 min"]], off: "Ikoma-Sanjo" } },
-        { time: "3:20 PM", end: "5:05 PM", place: "ikoma", title: "Ikoma Sanjo", where: "Mt Ikoma", photos: ["ikoma", "ikoma:1", "ikoma-cable"], short: "Ikoma Sanjo", detail: "Flying Tower first. The park closes at 5:00 PM.",
+        { time: "3:20 PM", end: "5:05 PM", place: "ikoma", title: "Ikoma Sanjo", where: "Mt Ikoma", photos: ["ikoma", "ikoma:1", "ikoma-cable"], short: "Ikoma Sanjo", note: "Flying Tower first. The park closes at 5:00 PM.",
           todo: [
             ["flying-tower", "The ride with the view, from 1929."],
             ["ikoma-view", "The whole city from 640 meters up.", "", true],
@@ -169,7 +169,7 @@
           next: { mode: "walk", min: "17 min", how: "North through the arcade, then west", walk: "Walkable" } },
         { time: "3:00 PM", place: "nakazakicho", title: "Nakazakicho Cafés", kind: "dessert", where: "Umeda", short: "Nakazakicho",
           next: { mode: "walk", min: "17 min", leave: "3:50 PM", how: "West to Osaka Station", walk: "Walkable" } },
-        { time: "4:10 PM", place: "lucua", title: "LUCUA South", where: "Umeda", short: "LUCUA", detail: "Floors 10 to 13, right at Osaka Station. Some days need an entry ticket for these floors.",
+        { time: "4:10 PM", place: "lucua", title: "LUCUA South", where: "Umeda", short: "LUCUA", detail: "Floors 10 to 13, right at Osaka Station.", note: "Some days need an entry ticket for these floors.",
           todo: [
             ["mugi-umeda", "The One Piece store, 13th floor.", "", true],
             ["nintendo-osaka", "13th floor."],
@@ -194,7 +194,7 @@
         { time: "12:20 PM", place: "katsuoji", title: "Katsuo-ji Temple", where: "Minoh", short: "Katsuo-ji", detail: "Skip the falls: bus 30 to Minoh-Kayano, then one train to Namba, about 1 h 10 min. Take it too if no car comes.",
           steps: [["12:20 PM", "1:30 PM", "Stamp Rally", "Six stamps around the grounds, in order, build one daruma picture on the postcard you get with your ticket"], ["1:30 PM", "2:20 PM", "Small Daruma Dolls", "They sit on walls, steps and tree roots. Buy one, paint one eye and make a wish"]],
           next: { mode: "taxi", min: "20 min", leave: "2:20 PM", how: "Book it in the Uber app. About 6 min to the Dainichi parking lot, then 10 min down on foot" } },
-        { time: "2:40 PM", place: "minoh-falls", out: "minoh-station", title: "Minoh Falls & Forest Path", where: "Minoh", short: "Minoh Falls", photos: [], story: "", detail: "Heavy rain can close the path.",
+        { time: "2:40 PM", place: "minoh-falls", out: "minoh-station", title: "Minoh Falls & Forest Path", where: "Minoh", short: "Minoh Falls", photos: [], story: "", note: "Heavy rain can close the path.",
           steps: [["2:40 PM", "3:10 PM", "Minoh Falls", "A 33-meter waterfall. Watch your food around the monkeys", "minoh-falls"], ["3:10 PM", "4:05 PM", "Forest Path Down", "About 40 min to Minoh Station, past old snack shops with fried maple leaves", "minoh-station"]],
           next: { mode: "train", min: "55 min", leave: "4:05 PM", start: "2 min", leaves: "the path", change: "5 min", foot: "4 min", arrive: "5:00 PM", how: "Hankyu Minoh line, then the Takarazuka line to Umeda and the Midosuji line to Namba", ride: [["Hankyu Minoh Line", "#F26627", "Minoh", "Ishibashi Handai-mae", "7 min"], ["Hankyu Takarazuka Line", "#F26627", "Ishibashi Handai-mae", "Osaka-Umeda", "17 min"], ["Midosuji Line", "#E5171F", "Umeda", "Nakamozu", "8 min"]], off: "Namba" } },
         { time: "5:00 PM", place: "namba", title: "Free Evening in Namba", kind: "eat", where: "Namba", short: "Namba",
@@ -203,7 +203,7 @@
     { id: "thu29", tab: "Thu 29", title: "Thursday, April 29", theme: "Free Morning & Shinsekai", hero: "shinsekai", focus: false,
       alert: "Golden Week starts today, so expect crowds. This day stays easy.",
       stops: [
-        { time: "11:00 AM", place: "namba", title: "Free Morning in Namba", kind: "see", where: "Namba", short: "Namba", photos: [], story: "", detail: "Most shops open about 11:00 AM.",
+        { time: "11:00 AM", place: "namba", title: "Free Morning in Namba", kind: "see", where: "Namba", short: "Namba", photos: [], story: "", note: "Most shops open about 11:00 AM.",
           todo: [
             ["shinsaibashi", "Covered shopping street, 11 min walk.", "", true],
             ["kuromon", "Covered food market, 8 min walk.", "", true],
@@ -214,7 +214,7 @@
           steps: [["3:15 PM", "4:25 PM", "Tsutenkaku Tower & Slide", "The slide first, ¥1,100 more. Its tickets are sold on the day only, last entry 8:00 PM", "tsutenkaku", { min: "5 min" }], ["4:30 PM", "5:40 PM", "Jan Jan Yokocho & Retro Games", "Old arcade street, then shooting galleries and old pinball around it", "janjan"]],
           todo: [["billiken", "Rub his feet for luck. On the 5th floor of the tower.", "", true], ["shateki", "Shoot corks at toys and win what falls.", "", true], ["new-star", "Old pinball-style game. Ages 18 and up.", "", true]],
           next: { mode: "walk", min: "6 min", leave: "5:40 PM", how: "West to the hall", walk: "Walkable" } },
-        { time: "6:00 PM", end: "7:00 PM", place: "sumo-osaka", title: "Osaka Sumo Shinsekai", where: "Shinsekai", short: "Sumo Show", fixed: true, detail: "Be there by 5:45 PM. A real match in English, then step into the ring yourself. One drink is included.",
+        { time: "6:00 PM", end: "7:00 PM", place: "sumo-osaka", title: "Osaka Sumo Shinsekai", where: "Shinsekai", short: "Sumo Show", fixed: true, detail: "A real match in English, then step into the ring yourself. One drink is included.", note: "Be there by 5:45 PM.",
           next: { mode: "walk", min: "10 min", how: "East into the neon streets", walk: "Walkable" } },
         { time: "7:15 PM", place: "shinsekai", title: "Shinsekai at Night", kind: "eat", where: "Tennoji", short: "Shinsekai Night", photos: [], story: "", detail: "Neon signs and fried skewers for dinner.",
           todo: [["kushikatsu-daruma", "Fried skewers, here since 1929.", "", true], ["janjan", "Narrow arcade with skewer counters and game clubs.", "", true], ["shateki", "Shoot corks at toys and win what falls.", "", true], ["new-star", "Old pinball-style game. Ages 18 and up.", "", true], ["tsutenkaku", "The tower lit up at night.", "", true], ["spa-world", "Big bathhouse with baths from around the world. No tattoos.", "", true]] }

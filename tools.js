@@ -3,8 +3,8 @@ window.TRIP_TOOLS = (() => {
   // "3:55 PM" to minutes after midnight, and back. Words such as "Evening" give null.
   const minutes = (t) => { const m = /(\d+):(\d+) (AM|PM)/.exec(t || ""); return m ? (+m[1] % 12 + (m[3] === "PM" ? 12 : 0)) * 60 + +m[2] : null; };
   const clock = (n) => `${Math.floor(n / 60) % 12 || 12}:${String(Math.floor(n % 60)).padStart(2, "0")} ${n % 1440 < 720 ? "AM" : "PM"}`;
-  // "15 to 20 min" counts as 20, "1 h 45 min" as 105.
-  const travel = (t) => { const h = /(\d+) h/.exec(t || ""), m = /(\d+) min/.exec(t || ""); return h || m ? (h ? h[1] * 60 : 0) + (m ? +m[1] : 0) : null; };
+  // "15 to 20m" counts as 20, "1h 45m" as 105.
+  const travel = (t) => { const h = /(\d+) ?h/.exec(t || ""), m = /(\d+) ?m/.exec(t || ""); return h || m ? (h ? h[1] * 60 : 0) + (m ? +m[1] : 0) : null; };
   // When a stop ends: its set end, else when to leave, else the next time minus the trip there, rounded down to 5 minutes.
   function end(s, next) {
     if (s.departs) return null;
@@ -23,8 +23,15 @@ window.TRIP_TOOLS = (() => {
     return `${a < 720 === b < 720 ? s.time.replace(/ (AM|PM)$/, "") : s.time} - ${clock(b)}${z}`;
   }
 
-  // 75 to "1 h 15 min".
-  const span = (n) => [n >= 60 ? `${Math.floor(n / 60)} h` : "", n % 60 ? `${n % 60} min` : ""].filter(Boolean).join(" ");
+  // 75 to "1h 15m".
+  const span = (n) => [n >= 60 ? `${Math.floor(n / 60)}h` : "", n % 60 ? `${n % 60}m` : ""].filter(Boolean).join(" ");
+
+  // Every length of time on the page is short: "1h 20m", "15 to 20m". A sentence with the full word "minutes" stays as it is.
+  function shorten(v) {
+    if (typeof v === "string") return v.replace(/(\d) h (\d+) min\b/g, "$1h $2m").replace(/(\d) h\b/g, "$1h").replace(/(\d) min\b/g, "$1m");
+    if (v && typeof v === "object") Object.keys(v).forEach((k) => { v[k] = shorten(v[k]); });
+    return v;
+  }
 
   // Sunrise and sunset, the NOAA solar equations. Two passes, so the sun's position is right for the moment itself.
   function sun(date, [lat, lon], zone) {
@@ -59,17 +66,18 @@ window.TRIP_TOOLS = (() => {
     return t;
   }
 
-  // Two rows of hours, lined up. During the whole trip Japan is 13 hours ahead of Eastern, so no dates are needed.
-  const AHEAD = 13, box = document.getElementById("clock");
-  const api = { minutes, clock, end, range, travel, span, sun, wall, instant, setDay: () => {} };
+  // Two rows of hours, lined up. How far Japan is ahead comes from the zone data: 13 hours in summer, 14 in winter.
+  const lead = ([y, m, d]) => { const noon = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}T12:00`; return Math.round((instant(noon, "America/New_York") - instant(noon, "Asia/Tokyo")) / 36e5); };
+  let ahead = lead([2027, 4, 15]); const box = document.getElementById("clock");
+  const api = { minutes, clock, end, range, travel, span, shorten, sun, wall, instant, setDay: () => {} };
   if (!box) return api;
   const hour = (h) => [h % 12 || 12, h < 12 ? "am" : "pm"], part = (h) => (h < 6 || h > 21 ? "n" : h < 8 || h > 17 ? "e" : "d");
   let at = 20; // Eastern hour shown.
   const cell = (h, k) => { const [n, m] = hour(h); return `<button type="button" class="${part(h)}" title="${n} ${m}" data-h="${k}" tabindex="-1"><b>${n}</b>${m}</button>`; };
   const row = (add) => `<div class="zrow">${Array.from({ length: 24 }, (_, k) => cell((k + add) % 24, k)).join("")}</div>`;
   // The names stand still; only the hours scroll. The width of an hour is a whole part of the box, so no hour is ever cut.
-  box.innerHTML = `<div class="zhead"><button type="button" data-move="-1" aria-label="Earlier hours">&#8249;</button><p aria-live="polite"></p><button type="button" data-move="1" aria-label="Later hours">&#8250;</button></div><div class="zbox"><div class="znames"><span>Eastern</span><span>Japan</span></div><div class="zones" tabindex="0" role="slider" aria-label="Hour, Eastern" aria-valuemin="0" aria-valuemax="23">${row(0)}${row(AHEAD)}<div class="zmark"></div></div></div>`;
-  const zones = box.querySelector(".zones"), line = box.querySelector("p"), mark = box.querySelector(".zmark");
+  box.innerHTML = `<p class="ahead"></p><div class="zhead"><button type="button" data-move="-1" aria-label="Earlier hours">&#8249;</button><p aria-live="polite"></p><button type="button" data-move="1" aria-label="Later hours">&#8250;</button></div><div class="zbox"><div class="znames"><span>Eastern</span><span>Japan</span></div><div class="zones" tabindex="0" role="slider" aria-label="Hour, Eastern" aria-valuemin="0" aria-valuemax="23">${row(0)}${row(ahead)}<div class="zmark"></div></div></div>`;
+  const zones = box.querySelector(".zones"), line = box.querySelector(".zhead p"), mark = box.querySelector(".zmark");
   function sized() {
     const wide = zones.clientWidth, n = wide >= 480 ? 24 : 12; if (!wide) return;
     zones.style.setProperty("--hour", `${wide / n}px`); box.classList.toggle("part", n < 24); set(at, true);
@@ -78,7 +86,7 @@ window.TRIP_TOOLS = (() => {
   function set(k, center) {
     at = Math.max(0, Math.min(23, k));
     const say = (h) => hour(h % 24).join(" ").toUpperCase(), cells = zones.querySelectorAll(`[data-h="${at}"]`);
-    line.innerHTML = `<b>${say(at)}</b> Eastern <i>=</i> <b>${say(at + AHEAD)}</b> Japan${at + AHEAD > 23 ? " <small>next day</small>" : ""}`;
+    line.innerHTML = `<b>${say(at)}</b> Eastern <i>=</i> <b>${say(at + ahead)}</b> Japan${at + ahead > 23 ? " <small>next day</small>" : ""}`;
     zones.setAttribute("aria-valuenow", at); zones.setAttribute("aria-valuetext", line.textContent);
     mark.style.left = `${cells[0].offsetLeft}px`; mark.style.width = `${cells[0].offsetWidth}px`;
     if (center) { const w = cells[0].offsetWidth, n = Math.round(zones.clientWidth / w); zones.scrollLeft = Math.max(0, Math.min(24 - n, at - Math.floor(n / 2))) * zones.scrollWidth / 24; }
@@ -87,5 +95,9 @@ window.TRIP_TOOLS = (() => {
   zones.addEventListener("click", pickHour); zones.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") pickHour(e); });
   zones.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); set(at + d, true); } });
   box.addEventListener("click", (e) => { const b = e.target.closest("[data-move]"); if (b) zones.scrollBy({ left: b.dataset.move * zones.clientWidth / 2, behavior: "smooth" }); });
+  // The date of the day page decides. A page without a date uses the first day of the trip.
+  const tell = () => { box.querySelector(".ahead").innerHTML = `Japan is <b>${ahead} hours ahead</b> of home (Eastern time)`; };
+  api.setDay = (date) => { const n = lead(date); if (n === ahead) return; ahead = n; zones.querySelectorAll(".zrow")[1].outerHTML = row(ahead); tell(); set(at); };
+  tell();
   return api;
 })();

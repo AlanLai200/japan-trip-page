@@ -10,7 +10,7 @@
   const plain = (n, digits) => n.toLocaleString("en-US", { maximumFractionDigits: digits });
   const number = (text) => { const n = parseFloat(text.replace(/[^\d.]/g, "")); return Number.isFinite(n) ? n : null; };
 
-  box.innerHTML = `<div class="swap"><label><span>Yen</span><b>¥</b><input id="yen" type="text" inputmode="decimal" autocomplete="off" value="1,000"></label><i>=</i><label><span>US dollars</span><b>$</b><input id="usd" type="text" inputmode="decimal" autocomplete="off"></label></div><div class="sums">${[500, 1000, 3000, 5000, 10000, 30000].map((n) => `<button type="button" data-yen="${n}"><b>¥${plain(n)}</b><span></span></button>`).join("")}</div><div class="sums">${[10, 20, 50, 100, 200, 500].map((n) => `<button type="button" data-usd="${n}"><b>$${n}</b><span></span></button>`).join("")}</div>`;
+  box.innerHTML = `<div class="swap"><label><span>Yen</span><b>¥</b><input id="yen" type="text" inputmode="decimal" autocomplete="off" value="1,000"></label><i>=</i><label><span>US dollars</span><b>$</b><input id="usd" type="text" inputmode="decimal" autocomplete="off"></label></div><div class="sums">${[100, 500, 1000, 5000, 10000].map((n) => `<button type="button" data-yen="${n}"><b>¥${plain(n)}</b><span></span></button>`).join("")}</div><div class="sums">${[1, 5, 10, 50, 100].map((n) => `<button type="button" data-usd="${n}"><b>$${n}</b><span></span></button>`).join("")}</div>`;
   const yen = box.querySelector("#yen"), dollars = box.querySelector("#usd");
   const fromYen = () => { const n = number(yen.value); dollars.value = n === null ? "" : usd(n); };
   const fromUsd = () => { const n = number(dollars.value); yen.value = n === null ? "" : plain(n * rate.jpy, 0); };

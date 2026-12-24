@@ -9,6 +9,7 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 - `data-trip.js`: flights, booking list (`at` puts a ticket mark on the stops), open questions, tips.
 - `data-tokyo.js`, `data-kyoto.js`, `data-osaka.js`: the days, stops and extra activities. Tokyo holds both Tokyo stays. Each city's Activities page gathers every place of its days plus these extras.
 - `photos-kyoto.js`, `photos-tokyo-osaka.js`: pictures for each place, with their credits.
+- `logos/brands/`: logos of well-known shops, shown on the map and in lists instead of the bag. `BRANDS` in `kinds.js` says which places use one and where it comes from.
 - `logos/`: logos of cafés and stores, from their official sites or Commons. A place without a free photo or logo gets a name card in its own color (`card` in the data file).
 - `walks.js`: walking distance and minutes from a stop to the things to do in it, from OpenStreetMap routing.
 - `maps.js`: short names for the map, the stations of each train, and the walking paths to the places on the cards.
@@ -19,7 +20,7 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 - `routes.js`: the real train and walking routes between stops, from OpenStreetMap. A new pair of stops without one gets a straight line.
 - `viewer.js`: the large photo view.
 - `prices.js`: what it costs one adult to enter each place, checked 2026-12-23.
-- `tools.js`: end times of stops, sunrise and sunset, the Eastern and Japan time converter (behind the Convert button, with `money.js`).
+- `tools.js`: end times of stops, sunrise and sunset, the Eastern and Japan time converter (behind the "Yen / Time" button, with `money.js`).
 - `guides.js`: our own drawings inside a stop. Not loaded at the moment.
 - `transit.js` and `transit/`: train and subway lines on the map, one file per city.
 - `credits.html`: the photo credits page.

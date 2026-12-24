@@ -9,6 +9,7 @@ window.TRIP_KINDS = (() => {
     view: ["binoculars", "View from above", "#6b4fc9", "shibuya-sky mag8 miya-roof tocho tokyo-tower skytree tembo-deck tembo-both asakusa-terrace chureito kyoto-tower yotsutsuji umeda-sky tsutenkaku harukas ikoma-view", "Sightseeing"],
     nature: ["park", "Nature", "#6b4fc9", "meiji-garden yoyogi gyoen hamarikyu inokashira sumida-park ueno-park owakudani gora-park fuji-trip oishi-park oshino bamboo okochi kameyama shoseien maruyama kamo-river philosophers-path nara-park minoh-falls hoshi-buranko", "Sightseeing"],
     museum: ["museum", "Museum", "#6b4fc9", "ghibli meiji-museum nezu tnm open-air nintendo-museum", "Sightseeing"],
+    kart: ["sports_motorsports", "Go-karts", "#b8307f", "street-kart", "Do"],
     park: ["attractions", "Theme park", "#b8307f", "disneysea fantasy-springs soaring journey toy-story tower-terror ikoma flying-tower chain-tower cycle-monorail eagle-fly splash-boat", "Do"],
     make: ["brush", "Workshop", "#b8307f", "cup-noodles", "Do"],
     culture: ["emoji_food_beverage", "Culture", "#b8307f", "maikoya calligraphy kimono kimono-inari", "Do"],
@@ -32,9 +33,45 @@ window.TRIP_KINDS = (() => {
     bus: ["bus_side", "Bus", "#5b6577", ""],
     flight: ["plane_side", "Flight", "#5b6577", "haneda dulles"]
   };
-  const of = {}, color = {};
+  // Shops everyone knows show their own logo instead of the bag: file in logos/brands: [name, where the logo comes from, places].
+  const BRANDS = {
+    nintendo: ["Nintendo", "https://www.nintendo.com/jp/", "nintendo-tokyo nintendo nintendo-osaka"],
+    pokemon: ["Pokémon Center", "https://shop.pokemon.co.jp/", "pokemon pokemon-dx pokemon-osaka pokemon-tokyo-dx pokemon-mega pokemon-tokyo-station pokemon-skytree pokemon-shibuya"],
+    "one-piece": ["One Piece", "https://www.mugiwara-store.com/", "one-piece-base mugi-shibuya mugi-harajuku mugi-tokyo mugi-ikebukuro mugi-odaiba mugi-kyoto mugi-umeda mugi-abeno"],
+    "jump-shop": ["Jump Shop", "https://jumpshop-benelic.com/", "jump-parco jump-solamachi jump-tokyo jump-dome jump-ikebukuro jump-yokohama jump-lucua jump-hep jump-daimaru jump-tennoji"],
+    uniqlo: ["Uniqlo", "https://commons.wikimedia.org/wiki/File:UNIQLO_logo.svg", "uniqlo"],
+    onitsuka: ["Onitsuka Tiger", "https://www.onitsukatiger.com/jp/", "onitsuka onitsuka-kyoto"],
+    donki: ["Don Quijote", "https://www.donki.com/", "donki"],
+    daiso: ["Daiso", "https://jp.daisonet.com/", "daiso"],
+    muji: ["Muji", "https://www.muji.com/jp/", "muji"],
+    loft: ["Loft", "https://www.loft.co.jp/", "loft"],
+    sega: ["SEGA", "https://www.sega.jp/", "sega"],
+    disney: ["Disney Store", "https://store.disney.co.jp/", "disney-store"],
+    sanrio: ["Sanrio", "https://www.sanrio.co.jp/", "sanrio"],
+    chiikawa: ["Chiikawa", "https://chiikawamarket.jp/", "chiikawa"],
+    gashapon: ["Gashapon", "https://gashapon.jp/", "gashapon"],
+    tomica: ["Takara Tomy", "https://www.takaratomy.co.jp/", "tomica"],
+    "pop-mart": ["POP MART", "https://www.popmart.com/", "pop-mart"],
+    snoopy: ["Snoopy Town", "https://town.snoopy.co.jp/", "snoopy"],
+    kirby: ["Kirby Café", "https://kirbycafe.jp/", "kirby-shop"],
+    "tower-records": ["Tower Records", "https://towershibuya.jp/", "tower"],
+    "gentle-monster": ["Gentle Monster", "https://www.gentlemonster.com/", "gentle-monster"],
+    kith: ["Kith", "https://kith.com/", "kith"],
+    itoya: ["Itoya", "https://www.ito-ya.co.jp/", "itoya"],
+    dover: ["Dover Street Market", "https://ginza.doverstreetmarket.com/", "dover"],
+    knot: ["Knot", "https://en.knot-designs.com/", "knot-shibuya knot-omotesando knot-namba"],
+    animate: ["Animate", "https://www.animate.co.jp/", "animate"],
+    mandarake: ["Mandarake", "https://www.mandarake.co.jp/", "mandarake"],
+    "super-potato": ["Super Potato", "https://www.superpotato.com/", "super-potato"],
+    yodobashi: ["Yodobashi Camera", "https://www.yodobashi.com/", "yodobashi"],
+    "radio-kaikan": ["Akihabara Radio Kaikan", "https://akihabara-radiokaikan.co.jp/", "radio-kaikan"],
+    evangelion: ["Evangelion Store", "https://www.evastore.jp/", "eva-yumoto"]
+  };
+  const of = {}, color = {}, brand = {};
+  Object.entries(BRANDS).forEach(([file, [, , ids]]) => ids.split(" ").forEach((id) => { brand[id] = `<img class="glyph logo" src="logos/brands/${file}.png" alt="">`; }));
   Object.entries(KINDS).forEach(([key, [name, , tint, ids]]) => { if (!["boat", "lift", "rail"].includes(key)) color[name] = tint; ids.split(" ").forEach((id) => { of[id] = key; }); });
   const svg = (name, tint = color[name]) => `<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" style="--tint:${tint || "currentColor"}"><path d="${ICONS[name]}"/></svg>`;
   const kind = (key) => { const [name, what, tint, , word = what] = KINDS[key] || ["place", "Place"]; return { key, icon: svg(name, tint), word, what }; }; // word: for the filters. what: shown beside the icon.
-  return { svg, place: (id) => kind(of[id]), stop: (s) => { const k = kind(s.kind || of[s.place]); return `<span class="does" title="${k.what}">${k.icon}</span>`; }, stopKind: (s) => kind(s.kind || of[s.place]), all: Object.keys(KINDS).map(kind) };
+  const at = (id) => { const k = kind(of[id]); return brand[id] ? { ...k, icon: brand[id] } : k; };
+  return { svg, brands: BRANDS, place: at, stop: (s) => { const k = s.kind ? kind(s.kind) : at(s.place); return `<span class="does" title="${k.what}">${k.icon}</span>`; }, stopKind: (s) => kind(s.kind || of[s.place]), all: Object.keys(KINDS).map(kind) };
 })();

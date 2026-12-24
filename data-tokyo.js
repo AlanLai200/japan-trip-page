@@ -11,11 +11,11 @@
     "golden-gai": { name: "Golden Gai", ja: "新宿ゴールデン街", area: "Shinjuku", food: ["Bars"], at: [35.69399, 139.7047], about: "About 200 tiny bars in six alleys.",
       story: "Six little alleys packed with about 200 bars, many with only five or six seats. Some charge a cover, so check the sign at the door." },
     "shinjuku-night": { name: "Shinjuku", area: "Shinjuku", at: [35.6943, 139.7025], photos: ["godzilla", "kabukicho", "omoide"], about: "Food alleys, neon streets and tiny bars, all close together." },
-    "mugi-shibuya": { name: "Mugiwara Store Shibuya", ja: "麦わらストア 渋谷本店", area: "Shibuya", at: [35.65977, 139.70078], find: "one piece straw hat luffy", card: { color: "#a8431f", text: "Mugiwara Store", sub: "Shibuya" }, hours: "10:00 AM to 9:00 PM", about: "The main One Piece store, in MAGNET on the 6th floor.", site: "https://www.mugiwara-store.com/store/shibuya/" },
+    "mugi-shibuya": { name: "Mugiwara Store Shibuya", ja: "麦わらストア 渋谷本店", area: "Shibuya", at: [35.65966, 139.70084], find: "one piece straw hat luffy", card: { color: "#a8431f", text: "Mugiwara Store", sub: "Shibuya" }, hours: "10:00 AM to 9:00 PM", about: "The main One Piece store, in MAGNET on the 6th floor.", site: "https://www.mugiwara-store.com/store/shibuya/" },
     "mugi-harajuku": { name: "Mugiwara Store Harajuku", ja: "麦わらストア 原宿", area: "Harajuku", at: [35.66852, 139.70497], find: "one piece straw hat luffy harakado", hours: "11:00 AM to 9:00 PM", about: "One Piece store in the Harakado building.", site: "https://www.mugiwara-store.com/store/harajuku/" },
     "mugi-tokyo": { name: "Mugiwara Store Tokyo Station", ja: "麦わらストア 東京駅店", area: "Tokyo Station", at: [35.68125, 139.76760], find: "one piece straw hat luffy character street", hours: "10:00 AM to 8:30 PM", about: "One Piece store on Tokyo Character Street, underground at Tokyo Station.", site: "https://www.mugiwara-store.com/store/tokyo/" },
     "mugi-ikebukuro": { name: "Mugiwara Store Ikebukuro", ja: "麦わらストア 池袋店", area: "Ikebukuro", at: [35.72900, 139.71950], find: "one piece straw hat luffy sunshine city", card: { color: "#a8431f", text: "Mugiwara Store", sub: "Ikebukuro" }, hours: "10:00 AM to 8:00 PM", about: "One Piece store in Sunshine City, Alpa 2nd floor.", site: "https://www.mugiwara-store.com/store/ikebukuro/" },
-    "mugi-odaiba": { name: "Mugiwara Store Odaiba", ja: "麦わらストア お台場店", area: "Odaiba", at: [35.62508, 139.77560], find: "one piece straw hat luffy divercity gundam", card: { color: "#a8431f", text: "Mugiwara Store", sub: "Odaiba" }, hours: "11:00 AM to 8:00 PM, weekends 10:00 AM to 9:00 PM", about: "One Piece store in DiverCity, 2nd floor.", site: "https://www.mugiwara-store.com/store/odaiba/" },
+    "mugi-odaiba": { name: "Mugiwara Store Odaiba", ja: "麦わらストア お台場店", area: "Odaiba", at: [35.62511, 139.7755], find: "one piece straw hat luffy divercity gundam", card: { color: "#a8431f", text: "Mugiwara Store", sub: "Odaiba" }, hours: "11:00 AM to 8:00 PM, weekends 10:00 AM to 9:00 PM", about: "One Piece store in DiverCity, 2nd floor.", site: "https://www.mugiwara-store.com/store/odaiba/" },
     "jump-parco": { name: "Jump Shop Shibuya", ja: "ジャンプショップ 渋谷店", area: "Shibuya", at: [35.66193, 139.69875], find: "one piece shonen jump parco", card: { color: "#c4161c", text: "JUMP SHOP", sub: "Shibuya" }, hours: "10:00 AM to 9:00 PM", about: "Shonen Jump store in PARCO, 6th floor.", site: "https://jumpshop-benelic.com/pages/shop" },
     "jump-solamachi": { name: "Jump Shop Skytree", ja: "ジャンプショップ ソラマチ店", area: "Skytree", at: [35.71020, 139.81240], find: "one piece shonen jump solamachi", hours: "10:00 AM to 9:00 PM", about: "Shonen Jump store in Solamachi, 4th floor.", site: "https://jumpshop-benelic.com/pages/shop" },
     "jump-tokyo": { name: "Jump Shop Tokyo Station", ja: "ジャンプショップ 東京駅店", area: "Tokyo Station", at: [35.68105, 139.76775], find: "one piece shonen jump character street", card: { color: "#c4161c", text: "JUMP SHOP", sub: "Tokyo Station" }, hours: "10:00 AM to 8:30 PM", about: "Shonen Jump store on Tokyo Character Street, underground at Tokyo Station.", site: "https://jumpshop-benelic.com/pages/shop" },
@@ -173,6 +173,7 @@
     "knot-shibuya": { name: "Knot Shibuya", ja: "Knot 渋谷スクランブルスクエア", area: "Shibuya", at: [35.65838, 139.70222], find: "watch maker custom strap scramble square", card: { color: "#27384a", text: "Knot", sub: "Shibuya" }, hours: "10:00 AM to 9:00 PM", about: "Choose your watch, strap and buckle. In Shibuya Scramble Square, 11th floor.", site: "https://en.knot-designs.com/pages/shibuya-scramble-square-stores" },
     "knot-omotesando": { name: "Knot Omotesando", ja: "東京都渋谷区神宮前4-21-7", area: "Harajuku", at: [35.66806, 139.70821], find: "watch maker custom strap", card: { color: "#27384a", text: "Knot", sub: "Omotesando" }, hours: "11:00 AM to 7:00 PM", about: "Choose your watch, strap and buckle. The brand's main store.", site: "https://en.knot-designs.com/pages/stores-omotesando" },
     "kuoe-omotesando": { name: "Kuoe Omotesando", ja: "東京都渋谷区神宮前4-3-17", area: "Harajuku", at: [35.66713, 139.71025], find: "watch kyoto", card: { color: "#3d3a35", text: "KUOE", sub: "Omotesando" }, hours: "11:00 AM to 5:30 PM, closed Tuesdays", about: "Classic watches from a small Kyoto brand.", site: "https://kuoe-en.com/retailers" },
+    "street-kart": { name: "Street Kart Shibuya", ja: "ストリートカート 渋谷", area: "Shibuya", at: [35.65775, 139.69437], find: "go kart go-kart mario driving", site: "https://kart.st/en/", hours: "10:00 AM to 10:00 PM", card: { color: "#d6272e", text: "Street Kart", sub: "Shibuya" }, about: "Drive a go-kart through the streets with a guide. Needs an International Driving Permit from home." },
     "tower": { name: "Tower Records", ja: "タワーレコード渋谷店", area: "Shibuya", at: [35.66191, 139.7011], hours: "11:00 AM to 10:00 PM", about: "A whole building of music." },
     "mag8": { name: "Crossing View MAG8", ja: "MAGNET by SHIBUYA109 MAG8", area: "Shibuya", at: [35.65966, 139.70084], hours: "10:00 AM to 10:00 PM, last entry 9:30 PM", about: "Rooftop view of the crossing.", site: "https://magnetbyshibuya109.jp/MAG8" },
     "hachiko": { name: "Hachiko Statue", ja: "忠犬ハチ公像", area: "Shibuya", at: [35.65906, 139.70063], about: "The dog who waited here for his owner every day." },
@@ -208,7 +209,7 @@
     "asakusa-shrine": { name: "Asakusa Shrine", ja: "浅草神社", area: "Asakusa", at: [35.7148, 139.79749], site: "https://asakusajinja.jp/english/", about: "Shinto shrine next to the main hall of Senso-ji." },
     "tembo-deck": { name: "Tembo Deck", ja: "天望デッキ", area: "Skytree", at: [35.71005, 139.81071], find: "skytree 350 observation", site: "https://en.tokyo-skytree.jp/ticket/", hours: "10:00 AM to 10:00 PM, last entry 9:00 PM", about: "The lower deck of Tokyo Skytree, 350 m up. From ¥1,800." },
     "tembo-both": { name: "Tembo Deck and Galleria", ja: "天望デッキ・天望回廊", area: "Skytree", at: [35.71005, 139.81071], find: "skytree 450 observation", site: "https://en.tokyo-skytree.jp/ticket/", hours: "10:00 AM to 10:00 PM, last entry 9:00 PM", about: "Both decks of Tokyo Skytree, 350 m and 450 m up. From ¥3,000." },
-    "chiikawa": { name: "Chiikawa Land", ja: "ちいかわらんど", area: "Skytree", at: [35.7103, 139.8127], card: { color: "#c2577a", text: "Chiikawa", sub: "Land" }, hours: "10:00 AM to 9:00 PM", about: "Chiikawa goods in Solamachi, East Yard, 3rd floor." },
+    "chiikawa": { name: "Chiikawa Land", ja: "ちいかわらんど", area: "Skytree", at: [35.7102, 139.8124], card: { color: "#c2577a", text: "Chiikawa", sub: "Land" }, hours: "10:00 AM to 9:00 PM", about: "Chiikawa goods in Solamachi, East Yard, 3rd floor." },
     "ghibli-store": { name: "Donguri Republic", ja: "どんぐり共和国", area: "Skytree", at: [35.71081, 139.81286], find: "studio ghibli totoro store", card: { color: "#3f7a3a", text: "Donguri", sub: "Republic" }, hours: "10:00 AM to 9:00 PM", about: "Studio Ghibli goods in Solamachi, East Yard, 2nd floor." },
     "sanrio": { name: "Sanrio Solamachi", area: "Skytree", at: [35.7102, 139.8124], find: "hello kitty", card: { color: "#d6336c", text: "Sanrio", sub: "Solamachi" }, hours: "10:00 AM to 9:00 PM", about: "Hello Kitty and friends in Solamachi, East Yard, 4th floor." },
     "ultraman": { name: "Ultraman World M78", ja: "ウルトラマンワールドM78", area: "Skytree", at: [35.7102, 139.8124], card: { color: "#b3202a", text: "Ultraman World", sub: "M78" }, hours: "10:00 AM to 9:00 PM", about: "Ultraman toys and goods in Solamachi, East Yard, 4th floor." },
@@ -222,9 +223,9 @@
     "radio-kaikan": { name: "Akihabara Radio Kaikan", ja: "秋葉原ラジオ会館", area: "Akihabara", at: [35.69773, 139.77185], site: "https://akihabara-radiokaikan.co.jp/", hours: "10:00 AM to 8:00 PM", about: "Figures and trading cards in many small shops." },
     "animate": { name: "Animate Akihabara", ja: "アニメイト秋葉原", area: "Akihabara", at: [35.70041, 139.77167], site: "https://www.animate.co.jp/shop/akihabara/", hours: "10:00 AM to 9:00 PM", about: "Anime goods in buildings 1 and 2, side by side." },
     "mandarake": { name: "Mandarake Complex", ja: "まんだらけコンプレックス", area: "Akihabara", at: [35.70031, 139.7706], site: "https://www.mandarake.co.jp/dir/cmp/", hours: "12:00 PM to 8:00 PM", about: "Used figures and manga, floor after floor." },
-    "super-potato": { name: "Super Potato", ja: "スーパーポテト秋葉原店", area: "Akihabara", at: [35.69939, 139.77065], find: "nintendo sega retro games", site: "https://www.superpotato.com/shop/akihabara/", hours: "11:00 AM to 8:00 PM", about: "Retro games and consoles, with an arcade on the 5th floor." },
+    "super-potato": { name: "Super Potato", ja: "スーパーポテト秋葉原店", area: "Akihabara", at: [35.69937, 139.77074], find: "nintendo sega retro games", site: "https://www.superpotato.com/shop/akihabara/", hours: "11:00 AM to 8:00 PM", about: "Retro games and consoles, with an arcade on the 5th floor." },
     "gachapon": { name: "Akihabara Gachapon Kaikan", ja: "秋葉原ガチャポン会館", area: "Akihabara", at: [35.70185, 139.77125], find: "capsule toys gashapon", site: "https://www.akibagacha.com/", card: { color: "#b0471b", text: "Gachapon Kaikan", sub: "Capsule toys" }, hours: "11:00 AM to 8:00 PM on weekdays", about: "Rows of capsule toy machines." },
-    "kotobukiya": { name: "Kotobukiya Akihabara", ja: "コトブキヤ秋葉原館", area: "Akihabara", at: [35.69926, 139.77055], site: "https://www.kotobukiya.co.jp/kotobukiya-shop/detail/akiba/", hours: "11:00 AM to 8:00 PM", about: "Figures and model kits." },
+    "kotobukiya": { name: "Kotobukiya Akihabara", ja: "コトブキヤ秋葉原館", area: "Akihabara", at: [35.69921, 139.7705], site: "https://www.kotobukiya.co.jp/kotobukiya-shop/detail/akiba/", hours: "11:00 AM to 8:00 PM", about: "Figures and model kits." },
     "yodobashi": { name: "Yodobashi Akiba", ja: "ヨドバシカメラ マルチメディアAkiba", area: "Akihabara", at: [35.69878, 139.77472], find: "yodobashi camera electronics", site: "https://www.yodobashi-akiba.com/", hours: "9:30 AM to 10:00 PM", about: "Electronics and toys, with restaurants on the 8th floor." },
     "gigo": { name: "GiGO Akihabara", ja: "GiGO 秋葉原3号館", area: "Akihabara", at: [35.69919, 139.77089], find: "arcade sega ufo catcher claw", site: "https://www.gigo.co.jp/shops/akihabara3", hours: "10:00 AM to 11:30 PM", about: "Arcades in buildings 2, 3 and 5. The pin is at building 3." },
     "pokemon-tokyo-dx": { name: "Pokémon Center Tokyo DX", ja: "ポケモンセンタートウキョーDX", area: "Tokyo Station", at: [35.68068, 139.77461], find: "pokemon cafe tokyo nihombashi takashimaya", site: "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-tokyodx/", card: { color: "#2b5aa5", text: "Pokémon Center", sub: "Tokyo DX and Café" }, hours: "10:30 AM to 9:00 PM", about: "Large Pokémon store with the Pokémon Café, in Nihombashi, Takashimaya east building, 5th floor. The café needs a booking." },
@@ -318,7 +319,7 @@
             extra: [["meiji-garden", "40 min", "Pond and Kiyomasa's Well"]],
             next: { mode: "walk", min: "7 min", way: "Meiji Shrine → Takeshita Street", how: "Past Harajuku Station", walk: "Walkable" } },
           { time: "10:30 AM", end: "11:50 AM", set: "10:30 AM", place: "takeshita", in: "moffu", out: "takeshita", title: "Takeshita Street", where: "Harajuku", short: "Takeshita Street",
-            appts: [["10:30 AM", "11:00 AM", "Capybara Cafe Moffu", "Timed ticket. Line up outside 5 minutes before", "moffu"]], detail: "Most shops open around 11:00 AM.",
+            appts: [["10:30 AM", "11:00 AM", "Capybara Cafe Moffu", "Timed ticket. Line up outside 5 minutes before", "moffu"]], note: "Most shops open around 11:00 AM.",
             todo: [
               ["marion", "The classic Harajuku crepe."],
               ["totti", "Giant rainbow cotton candy, upstairs.", "", true],
@@ -355,16 +356,16 @@
         start: { time: "6:40 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true, eat: ["Before 6:40 AM", "Eat a snack, bought Saturday"],
             next: { mode: "walk", min: "15 min", how: "To the west side of the station", walk: "Walkable" } },
         stops: [
-          { time: "7:00 AM", place: "odakyu-shinjuku", title: "Romancecar from Shinjuku", kind: "train", where: "Shinjuku", short: "Shinjuku", photos: [], departs: true, fixed: true, detail: "Hakone No. 1, reserved seats. Buy the Hakone Freepass before you board.",
+          { time: "7:00 AM", place: "odakyu-shinjuku", title: "Romancecar from Shinjuku", kind: "train", where: "Shinjuku", short: "Shinjuku", photos: [], departs: true, fixed: true, detail: "Hakone No. 1, reserved seats.", note: "Buy the Hakone Freepass before you board.",
             next: { mode: "train", min: "1 h 26 min", how: "Romancecar to Hakone-Yumoto, reserved seats",
               ride: [["Romancecar, Hakone No. 1", "#0D6FB8", "Shinjuku", "Hakone-Yumoto", "1 h 26 min"]], off: "Hakone-Yumoto", arrive: "8:26 AM" } },
-          { time: "8:26 AM", end: "8:55 AM", place: "hakone-yumoto", title: "Hakone-Yumoto Breakfast & Souvenirs", kind: "eat", where: "Hakone", short: "Yumoto", photos: ["yumoto-street"], story: "", detail: "Coffee and toast at Renoir, 1 min from the station, open from 8:00 AM. Most souvenir shops open at 9:00 AM or later. The bus to the lake leaves at 8:58 AM from the stops in front of the station.",
+          { time: "8:26 AM", end: "8:55 AM", place: "hakone-yumoto", title: "Hakone-Yumoto Breakfast & Souvenirs", kind: "eat", where: "Hakone", short: "Yumoto", photos: ["yumoto-street"], story: "", detail: "Coffee and toast at Renoir, 1 min from the station, open from 8:00 AM. Most souvenir shops open at 9:00 AM or later.", note: "The bus to the lake leaves at 8:58 AM from the stops in front of the station.",
             todo: [
               ["marushima", "Warm hot spring manju, open from 8:30 AM.", "", true]
             ],
             next: { mode: "bus", min: "50 min", leave: "8:55 AM", foot: "11 min", goal: "the red gate", arrive: "About 9:45 AM", how: "Hakone Tozan bus to Motohakone-ko, then on foot along the lake",
               ride: [["Hakone Tozan Bus", "#5b6577", "Hakone-Yumoto", "Motohakone-ko", "32 min"]], off: "Motohakone-ko" } },
-          { time: "9:50 AM", end: "11:10 AM", place: "hakone-shrine", in: "red-gate", out: "hakone-shrine", title: "Red Gate & Hakone Shrine", where: "Lake Ashi", short: "Hakone Shrine", detail: "Take the gate photo first. The line gets long.", photos: ["red-gate", "hakone-shrine", "red-gate:1"],
+          { time: "9:50 AM", end: "11:10 AM", place: "hakone-shrine", in: "red-gate", out: "hakone-shrine", title: "Red Gate & Hakone Shrine", where: "Lake Ashi", short: "Hakone Shrine", note: "Take the gate photo first. The line gets long.", photos: ["red-gate", "hakone-shrine", "red-gate:1"],
             steps: [["9:50 AM", "10:30 AM", "Red Gate in the Lake", "Line up for a photo under the gate", "red-gate", { min: "2 min", how: "Up the stone steps" }], ["10:35 AM", "11:10 AM", "Hakone Shrine", "Red halls among giant cedars", "hakone-shrine"]],
             next: { mode: "walk", min: "12 min", leave: "11:10 AM", how: "Along the lake to Motohakone Port", walk: "Walkable" } },
           { time: "11:30 AM", place: "ashi-cruise", title: "Pirate Ship on Lake Ashi", price: "In the Freepass", where: "Motohakone", short: "Ship", departs: true, fixed: true, detail: "On a clear day you can see Mt Fuji from the deck.",
@@ -376,7 +377,7 @@
               ride: [["Hakone Ropeway", "#5b6577", "Owakudani", "Sounzan", "15 min"], ["Hakone Tozan Cable Car", "#D9480F", "Sounzan", "Gora", "11 min"], ["Hakone Tozan Line", "#D9480F", "Gora", "Hakone-Yumoto", "36 min"], ["Free Shuttle Bus", "#5b6577", "Hakone-Yumoto", "Hakone Yuryo", "3 min"]], off: "Hakone Yuryo" } },
           { time: "3:15 PM", end: "5:15 PM", place: "hakone-yuryo", title: "Private Bath at Yuryo", where: "Hakone", short: "Hot Spring", fixed: true, detail: "Two hours in your own room with an open-air bath, 3:15 to 5:15 PM.",
             next: { mode: "bus", min: "5 min", leave: "5:25 PM", how: "Free shuttle bus to Hakone-Yumoto Station", ride: [["Free Shuttle Bus", "#5b6577", "Hakone Yuryo", "Hakone-Yumoto", "3 min"]], off: "Hakone-Yumoto", foot: "2 min", goal: "the street", arrive: "5:30 PM" } },
-          { time: "5:30 PM", end: "6:35 PM", place: "yumoto-street", title: "Yumoto Souvenir Street", where: "Hakone", short: "Souvenirs", photos: ["yumoto-street", "yumoto-street:1"], show: true, detail: "Right across from the station. Many shops close around 6:00 PM, so go to your favorites first. Backup: the last Romancecar leaves at 7:52 PM.",
+          { time: "5:30 PM", end: "6:35 PM", place: "yumoto-street", title: "Yumoto Souvenir Street", where: "Hakone", short: "Souvenirs", photos: ["yumoto-street", "yumoto-street:1"], show: true, note: ["Many shops close around 6:00 PM, so go to your favorites first.", "The last Romancecar leaves at 7:52 PM."],
             todo: [
               ["eva-yumoto", "Evangelion goods, inside the station building.", "", true],
               ["marushima", "Hot spring manju, small steamed buns with bean paste.", "", true]
@@ -389,11 +390,11 @@
         start: { time: "7:50 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true,
             next: { mode: "train", min: "40 min", start: "15 min", foot: "3 min", goal: "the market", arrive: "8:30 AM", how: "Oedo subway line to Tsukijishijo", ride: [["Oedo Line", "#B6007A", "Shinjuku", "Roppongi and Daimon", "22 min"]], off: "Tsukijishijo" } },
         stops: [
-          { time: "8:30 AM", place: "tsukiji", title: "Tsukiji Outer Market", where: "Tsukiji", short: "Tsukiji", detail: "Bring cash. Monday is a good day: many shops close on Sundays and Wednesdays, and most by 2:00 PM.",
+          { time: "8:30 AM", place: "tsukiji", title: "Tsukiji Outer Market", where: "Tsukiji", short: "Tsukiji", detail: "Monday is a good day: many shops close on Sundays and Wednesdays.", note: "Bring cash. Most shops close by 2:00 PM.",
             next: { mode: "walk", min: "15 min", leave: "9:45 AM", how: "Northwest, past the main crossing of Ginza", walk: "Walkable" } },
-          { time: "10:00 AM", place: "onitsuka", title: "Onitsuka Tiger Ginza", where: "Ginza", short: "Onitsuka", detail: "Get a queue ticket and order the embroidered shoes. Tickets go out from about 10:00 AM to 10:30 AM, and the store opens at 11:00 AM. This is the Orange Concept Store, 6-5-6 Ginza.",
+          { time: "10:00 AM", place: "onitsuka", title: "Onitsuka Tiger Ginza", where: "Ginza", short: "Onitsuka", detail: "Get a queue ticket and order the embroidered shoes. This is the Orange Concept Store, 6-5-6 Ginza.", note: "Queue tickets go out from about 10:00 AM to 10:30 AM. The store opens at 11:00 AM.",
             next: { mode: "train", min: "31 min", start: "13 min", leaves: "the store", foot: "12 min", goal: "teamLab", leave: "10:45 AM", arrive: "11:16 AM", how: "Yurakucho subway line to Toyosu, then on foot", ride: [["Yurakucho Line", "#C1A470", "Ginza-itchome", "Shin-Kiba", "6 min"]], off: "Toyosu" } },
-          { time: "11:30 AM", end: "1:45 PM", set: "11:30 AM", place: "teamlab-planets", title: "teamLab Planets", where: "Toyosu", short: "teamLab", fixed: true, detail: "Timed ticket. You walk barefoot, and part of it is in water, so wear shorts or trousers that roll up.",
+          { time: "11:30 AM", end: "1:45 PM", set: "11:30 AM", place: "teamlab-planets", title: "teamLab Planets", where: "Toyosu", short: "teamLab", fixed: true, detail: "Timed ticket. You walk barefoot, and part of it is in water.", note: "Wear shorts or trousers that roll up.",
             extra: [["senkyaku-banrai", "45 min", "Food street, 10 min walk. The free foot bath is on the 8th floor."], ["toyosu-market", "45 min", "The fish market, 15 min walk. Open on this Monday."], ["lalaport-toyosu", "1 h", "Big mall by the water, 13 min walk."], ["gundam-base", "2 h", "The farther one: in Odaiba, 16 min by the Yurikamome line from Shin-Toyosu."]],
             next: { mode: "train", min: "50 min", start: "18 min", leaves: "teamLab", change: "11 min", foot: "8 min", goal: "the temple", arrive: "2:35 PM", how: "Yurakucho subway line to Yurakucho, then the Mita line from Hibiya to Onarimon", ride: [["Yurakucho Line", "#C1A470", "Toyosu", "Wakoshi", "10 min"], ["Mita Line", "#0079C2", "Hibiya", "Meguro and Hiyoshi", "3 min"]], off: "Onarimon" } },
           { time: "2:35 PM", place: "zojoji", title: "Zojo-ji Temple", where: "Shiba Park", short: "Zojo-ji", detail: "The old temple with Tokyo Tower right behind it.",
@@ -402,7 +403,7 @@
             next: { mode: "walk", min: "14 min", how: "Downhill to the southwest", walk: "Walkable" } },
           { time: "4:35 PM", place: "azabujuban", title: "Azabu-Juban", where: "Azabu", short: "Azabu-Juban", detail: "Food and small old shops along one main street.",
             next: { mode: "train", min: "23 min", start: "6 min", leaves: "Azabu-Juban", change: "5 min", foot: "3 min", goal: "the main street", leave: "5:45 PM", arrive: "6:08 PM", how: "Namboku subway line to Tameike-Sanno, then the Ginza line to Ginza", ride: [["Namboku Line", "#00AC9B", "Azabu-juban", "Urawa-Misono", "4 min"], ["Ginza Line", "#FF9500", "Tameike-sanno", "Asakusa", "5 min"]], off: "Ginza" } },
-          { time: "6:10 PM", end: "9:00 PM", place: "ginza", title: "Explore Ginza", kind: "shop", where: "Ginza", short: "Ginza", detail: "Pick up the shoes first. Onitsuka Tiger, Gentle Monster and Mitsukoshi close at 8:00 PM, GINZA SIX at 8:30 PM, Uniqlo and Muji at 9:00 PM.",
+          { time: "6:10 PM", end: "9:00 PM", place: "ginza", title: "Explore Ginza", kind: "shop", where: "Ginza", short: "Ginza", note: "Pick up the shoes first. Onitsuka Tiger, Gentle Monster and Mitsukoshi close at 8:00 PM, GINZA SIX at 8:30 PM, Uniqlo and Muji at 9:00 PM.",
             todo: [
               ["onitsuka", "Pick up the shoes with the embroidery.", "", true],
               ["gentle-monster", "Eyewear in a store like an art gallery.", "", true],
@@ -427,7 +428,7 @@
             next: { mode: "train", min: "1 h 10 min", start: "15 min", change: ["8 min", "4 min"], foot: "9 min", goal: "the gate", arrive: "8:00 AM", how: "Chuo line to Tokyo Station, Keiyo line to Maihama, then the resort monorail",
               ride: [["JR Chuo Line Rapid", "#F15A22", "Shinjuku", "Tokyo", "14 min"], ["JR Keiyo Line", "#C9242F", "Tokyo", "Maihama and Soga", "16 min"], ["Disney Resort Line", "#5B7FB5", "Resort Gateway", "Tokyo DisneySea", "9 min"]], off: "Tokyo DisneySea" } },
         stops: [
-          { time: "8:00 AM", place: "disneysea", title: "Tokyo DisneySea", where: "Tokyo Disney Resort", short: "DisneySea", today: "Only on the day: get Fantasy Springs passes in the Disney app as soon as you are in the park.", detail: "Be at the gate by 8:00 AM. It can open early. After the passes, go to one big ride. The harbor show is after dark. Some big rides close their lines hours before the park closes, so ride them first.",
+          { time: "8:00 AM", place: "disneysea", title: "Tokyo DisneySea", where: "Tokyo Disney Resort", short: "DisneySea", today: "Only on the day: get Fantasy Springs passes in the Disney app as soon as you are in the park.", detail: "After the passes, go to one big ride. The harbor show is after dark. Some big rides close their lines hours before the park closes, so ride them first.", note: "Be at the gate by 8:00 AM. It can open early.",
             todo: [
               ["fantasy-springs", "Frozen, Tangled and Peter Pan rides. Get the pass in the app first."],
               ["soaring", "The longest line in the park. Go early."],
@@ -463,7 +464,7 @@
               ["asakusa-shrine", "A quieter shrine next to the main hall.", "", true]
             ],
             next: { mode: "walk", min: "23 min", how: "Over the river on the Sumida River Walk, beside the train tracks", walk: "Walkable" } },
-          { time: "11:30 AM", end: "3:30 PM", set: "12:00 PM", place: "skytree", title: "Explore Skytree", price: "", where: "Solamachi", photos: ["skytree", "kirby"], short: "Skytree", detail: "Solamachi is the mall at the foot of the tower. Go up the tower only if the sky is clear.",
+          { time: "11:30 AM", end: "3:30 PM", set: "12:00 PM", place: "skytree", title: "Explore Skytree", price: "", where: "Solamachi", photos: ["skytree", "kirby"], short: "Skytree", detail: "Solamachi is the mall at the foot of the tower.", note: "Go up the tower only if the sky is clear.",
             appts: [["12:00 PM", "1:25 PM", "Kirby Café", "Timed table for lunch. East Yard, 4th floor", "kirby-cafe"]],
             groups: [["Go up the tower", 2, "Prices change by date. At the counter each ticket costs ¥500 more. Adding the upper deck once you are up costs ¥1,400."], ["Shops in Solamachi", 4, "The mall is open 10:00 AM to 9:00 PM."]],
             todo: [
@@ -476,7 +477,7 @@
             ],
             next: { mode: "train", min: "30 min", start: "8 min", leaves: "Oshiage", change: "8 min", foot: "4 min", goal: "the main street", leave: "3:30 PM", arrive: "4:00 PM", how: "Asakusa line to Asakusabashi, then one stop on the yellow Sobu line",
               ride: [["Asakusa Line", "#E85298", "Oshiage", "Nihombashi and Shimbashi", "8 min"], ["JR Chuo-Sobu Line", "#FFD400", "Asakusabashi", "Shinjuku and Nakano", "2 min"]], off: "Akihabara" } },
-          { time: "4:00 PM", end: "8:30 PM", place: "akihabara", title: "Akihabara Anime Shops", where: "Akihabara", short: "Akihabara", detail: "Shops first: many close at 8:00 PM. Yodobashi Akiba stays open until 10:00 PM, with restaurants upstairs. Pack tonight. The train to Kyoto leaves at about 8:30 AM tomorrow.",
+          { time: "4:00 PM", end: "8:30 PM", place: "akihabara", title: "Akihabara Anime Shops", where: "Akihabara", short: "Akihabara", detail: "Yodobashi Akiba stays open until 10:00 PM, with restaurants upstairs.", note: ["Shops first: many close at 8:00 PM.", "Pack tonight. The train to Kyoto leaves at about 8:30 AM tomorrow."],
             todo: [
               ["radio-kaikan", "Figures and cards in many small shops.", "", true],
               ["mandarake", "Used figures and manga.", "", true],
@@ -519,6 +520,7 @@
             { place: "disney-store", near: ["In the mall at Skytree, Wed 21"] },
             { place: "tomica", near: ["In the mall at Skytree, Wed 21"] },
             { place: "pop-mart", near: ["In the mall at Skytree, Wed 21"] },
+            { place: "street-kart", near: ["Near Shibuya Crossing, Sat 17, 9 min walk"] },
             { place: "kotobukiya", near: ["Near Akihabara, Wed 21, 4 min walk"] },
             { place: "gachapon", near: ["Near Akihabara, Wed 21, 6 min walk"] },
             { place: "gigo", near: ["Near Akihabara, Wed 21, 3 min walk"] },
@@ -606,7 +608,7 @@
             next: { mode: "train", min: "25 min", start: "4 min", arrive: "About 9:55 AM", how: "Midosuji subway line to Shin-Osaka",
               ride: [["Midosuji Line", "#E5171F", "Namba", "Minoh-Kayano", "15 min"]], off: "Shin-Osaka" } },
         stops: [
-          { time: "10:30 AM", place: "shin-osaka", title: "Bullet Train at Shin-Osaka", where: "Shin-Osaka", short: "Shin-Osaka", departs: true, fixed: true, set: "Seat E", vital: "Sit on the left side for Mt Fuji, seat E.", detail: "Get off at Shinagawa, not Tokyo Station.",
+          { time: "10:30 AM", place: "shin-osaka", title: "Bullet Train at Shin-Osaka", where: "Shin-Osaka", short: "Shin-Osaka", departs: true, fixed: true, set: "Seat E", vital: "Mt. Fuji side: sit on the left, seat E.", note: "Get off at Shinagawa, not Tokyo Station.",
             next: { mode: "train", min: "2 h 40 min", change: "8 min", arrive: "About 1:10 PM", how: "Nozomi to Shinagawa, then the Yamanote line to Shibuya",
               ride: [["Nozomi Bullet Train", "#6B7480", "Shin-Osaka", "Tokyo", "2 h 19 min"], ["JR Yamanote Line", "#9ACD32", "Shinagawa", "Shibuya and Shinjuku", "12 min"]], off: "Shibuya" } },
           { time: "1:15 PM", place: "shibuya", title: "Drop Bags in Shibuya", where: "Shibuya", short: "Shibuya", photos: [],
@@ -634,7 +636,7 @@
             next: { mode: "walk", min: "6 min", leave: "6:50 PM", how: "Under the tracks, then west", walk: "Walkable" } },
           { time: "7:00 PM", place: "center-gai", title: "Dinner in Shibuya", kind: "eat", where: "Shibuya", short: "Dinner",
             next: { mode: "walk", min: "4 min", how: "Back past the crossing and under the tracks", walk: "Walkable" } },
-          { time: "9:00 PM", place: "nonbei", title: "Night Out in Shibuya", where: "Shibuya", short: "Night Out", photos: [], story: "", detail: "Nonbei Yokocho is between the train tracks and Miyashita Park. The clubs are 5 to 11 min away on foot. They need a passport: ages 20 and up. No train needed afterward: the hotel is in Shibuya too.",
+          { time: "9:00 PM", place: "nonbei", title: "Night Out in Shibuya", where: "Shibuya", short: "Night Out", photos: [], story: "", detail: "Nonbei Yokocho is between the train tracks and Miyashita Park. The clubs are 5 to 11 min away on foot. No train needed afterward: the hotel is in Shibuya too.", note: "The clubs need a passport: ages 20 and up.",
             todo: [
               ["nonbei", "Start here: tiny old bars, a few seats each.", "", true],
               ["womb", "House and techno on four floors, from 11:00 PM.", "", true],
@@ -663,10 +665,10 @@
         ] },
       { id: "mon3", tab: "Mon 3", title: "Monday, May 3", theme: "Fly Home", hero: "haneda", route: "Tokyo → IAD", cal: ["tokyo2", "DC"], flight: 1,
         stops: [
-          { time: "9:00 AM", place: "shibuya", title: "Breakfast & Last Shopping", kind: "eat", where: "Shibuya", short: "Shibuya", photos: [], story: "", detail: "All near the hotel. Check out before 11:15 AM.",
+          { time: "9:00 AM", place: "shibuya", title: "Breakfast & Last Shopping", kind: "eat", where: "Shibuya", short: "Shibuya", photos: [], story: "", detail: "All near the hotel.", note: "Check out before 11:15 AM.",
             next: { mode: "train", min: "45 min", leave: "11:15 AM", change: "8 min", arrive: "12:00 PM", how: "Yamanote line to Shinagawa, then the Keikyu line to Terminal 3",
               ride: [["JR Yamanote Line", "#9ACD32", "Shibuya", "Shinagawa and Tokyo", "12 min"], ["Keikyu Line", "#00A7DB", "Shinagawa", "Haneda Airport", "19 min"]], off: "Haneda Airport Terminal 3" } },
-          { time: "12:00 PM", place: "haneda", title: "Arrive at HND", where: "Terminal 3", short: "HND", fixed: true, end: "3:45 PM", detail: "Tax refund first, then check in your bags. UA804 leaves at 3:45 PM and lands at IAD at 3:40 PM the same day." }
+          { time: "12:00 PM", place: "haneda", title: "Arrive at HND", where: "Terminal 3", short: "HND", fixed: true, end: "3:45 PM", detail: "UA804 leaves at 3:45 PM and lands at IAD at 3:40 PM the same day.", note: "Tax refund first, then check in your bags." }
         ] }
     ],
     lists: []

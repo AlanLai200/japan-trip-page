@@ -9,8 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h14v2H1zM2 7h12v2H2zM3 5h2v10H3zM11 5h2v10h-2z' fill='%23d6452a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=85">
-<link rel="stylesheet" href="day.css?v=85">
+<link rel="stylesheet" href="style.css?v=88">
+<link rel="stylesheet" href="day.css?v=88">
 </head>
 <body>
 <div id="app">
@@ -24,9 +24,9 @@
         </div>
         <button id="find" class="round" type="button" aria-expanded="false" aria-controls="finder" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.470 6.470 0 0 0 16 9.500 6.500 6.500 0 1 0 9.500 16c1.610 0 3.090-.59 4.230-1.570l.27.28v.79l5 4.990L20.490 19zm-6 0a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9z"/></svg><b>Search</b></button>
         <button id="pick" class="round" type="button" aria-expanded="false" aria-controls="picker" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V3a1 1 0 0 1 1-1zM5 10v10h14V10H5zm2 2h3v3H7v-3z"/></svg><b>Calendar</b></button>
-        <button id="convert" class="round" type="button" aria-expanded="false" aria-controls="convertbox" aria-label="Convert money and time" title="Convert money and time"><i data-icon="currency_exchange"></i><b>Convert</b></button>
+        <button id="convert" class="round" type="button" aria-expanded="false" aria-controls="convertbox" aria-label="Yen / Time" title="Yen / Time"><i data-icon="currency_exchange"></i><b>Yen / Time</b></button>
       </nav>
-      <div id="convertbox" role="group" aria-label="Convert money and time" hidden>
+      <div id="convertbox" role="group" aria-label="Yen and time" hidden>
         <h2>Money</h2>
         <div id="money" role="group" aria-label="Yen and US dollars"></div>
         <h2>Time</h2>
@@ -47,6 +47,7 @@
     <div id="content"></div>
   </main>
   <!-- The details of one stop. They slide over the table of the day. -->
+  <div id="veil" hidden></div>
   <section id="detail" hidden></section>
   <div id="split" role="separator" tabindex="0" aria-label="Resize the list and the map" aria-valuemin="18" aria-valuemax="75"></div>
   <section id="mapwrap" aria-label="Map">
@@ -57,6 +58,7 @@
       <button id="part" type="button" aria-pressed="false"></button>
     </div>
     <button id="sunbtn" type="button" aria-pressed="false" aria-label="Sunrise and sunset" hidden><i data-icon="wb_twilight"></i><span id="sunnow"></span></button>
+    <button id="tall" type="button" aria-pressed="false" aria-label="3D buildings" title="3D buildings" hidden>3D</button>
     <button id="ridebtn" type="button" aria-label="Animation" aria-pressed="true"><i data-icon="pause"></i><i data-icon="play_arrow"></i><b>Animation</b></button>
     <div id="step">
       <button id="prev" type="button" aria-label="Previous stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.750 6.500 9.250 12l5.500 5.500"/></svg></button>
@@ -108,25 +110,25 @@
 <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
 <!-- One plan file per city, two photo files. -->
-<script src="data-trip.js?v=85"></script>
-<script src="data-tokyo.js?v=85"></script>
-<script src="data-kyoto.js?v=85"></script>
-<script src="data-osaka.js?v=85"></script>
-<script src="photos-kyoto.js?v=85"></script>
-<script src="photos-tokyo-osaka.js?v=85"></script>
-<script src="icons.js?v=85"></script>
-<script src="kinds.js?v=85"></script>
-<script src="tools.js?v=85"></script>
-<script src="prices.js?v=85"></script>
-<script src="money.js?v=85"></script>
-<script src="transit.js?v=85"></script>
-<script src="walks.js?v=85"></script>
-<script src="maps.js?v=85"></script>
-<script src="chains.js?v=85"></script>
-<script src="routes.js?v=85"></script>
-<script src="viewer.js?v=85"></script>
-<script src="app.js?v=85"></script>
+<script src="data-trip.js?v=88"></script>
+<script src="data-tokyo.js?v=88"></script>
+<script src="data-kyoto.js?v=88"></script>
+<script src="data-osaka.js?v=88"></script>
+<script src="photos-kyoto.js?v=88"></script>
+<script src="photos-tokyo-osaka.js?v=88"></script>
+<script src="icons.js?v=88"></script>
+<script src="kinds.js?v=88"></script>
+<script src="tools.js?v=88"></script>
+<script src="prices.js?v=88"></script>
+<script src="money.js?v=88"></script>
+<script src="transit.js?v=88"></script>
+<script src="walks.js?v=88"></script>
+<script src="maps.js?v=88"></script>
+<script src="chains.js?v=88"></script>
+<script src="routes.js?v=88"></script>
+<script src="viewer.js?v=88"></script>
+<script src="app.js?v=88"></script>
 <!-- Temporary: the Icons button and its legend. -->
-<script src="iconkey.js?v=85"></script>
+<script src="iconkey.js?v=88"></script>
 </body>
 </html>

@@ -34,6 +34,7 @@
 //     A place more than 25 meters from the stop gets a dot on the map: blue for must do, violet for the rest.
 //   groups: [["Go up the tower", 2, "One line"], ...] splits the things to do under headings: the heading, how many of them in order, and a line if it needs one. all: true shows six things to do without the "See all" tile.
 //   extra: [[place key, "40 min", one line], ...] shown under "If there is time".
+//   note: what must not be missed at a stop, such as closing times. Each one is a callout. detail: everything else, in one or two sentences.
 //   price: on a stop, what its row shows instead of the price of its place (prices.js). "" for none, false hides it in the panel too.
 //   vital: one line that must not be forgotten, such as the seat with the view. Shown in amber at the top.
 // lists: one Activities page and one Food page per city. They gather every place of the days by themselves; items adds the places that are in no day.
@@ -168,7 +169,7 @@
           next: { mode: "train", min: "35 min", start: "15 min", arrive: "8:20 AM", how: "Yamanote line to Shinagawa",
             ride: [["JR Yamanote Line", "#9ACD32", "Shinjuku", "Shibuya and Shinagawa", "20 min"]], off: "Shinagawa" } },
       stops: [
-        { time: "8:30 AM", place: "shinagawa", title: "Bullet Train at Shinagawa", where: "Shinagawa", short: "Shinagawa", departs: true, fixed: true, set: "Seat E", vital: "Sit on the right side for Mt Fuji, seat E.",
+        { time: "8:30 AM", place: "shinagawa", title: "Bullet Train at Shinagawa", where: "Shinagawa", short: "Shinagawa", departs: true, fixed: true, set: "Seat E", vital: "Mt. Fuji side: sit on the right, seat E.",
           next: { mode: "train", min: "2 h 15 min", how: "Nozomi to Kyoto",
             ride: [["Nozomi Bullet Train", "#6B7480", "Shinagawa", "Hakata", "About 2 h 5 min"]], off: "Kyoto", arrive: "10:45 AM" } },
         { time: "10:45 AM", place: "kyoto-station", title: "Arrive in Kyoto", where: "Kyoto Station", short: "Kyoto", photos: [], story: "",
@@ -190,7 +191,7 @@
           ],
           next: { mode: "train", min: "35 min", leave: "5:00 PM", start: "9 min", leaves: "the bridge", change: "7 min", arrive: "About 5:35 PM", how: "Hankyu from Arashiyama, change at Katsura, then to the last stop, Kyoto-Kawaramachi",
             ride: [["Hankyu Arashiyama Line", "#21AB36", "Arashiyama", "Katsura", "7 min"], ["Hankyu Kyoto Line", "#21AB36", "Katsura", "Kyoto-Kawaramachi", "11 min"]], off: "Kyoto-Kawaramachi", walk: "Not walkable, over 2 hours" } },
-        { time: "5:40 PM", place: "kawaramachi", title: "Shijo Kawaramachi & Pontocho", kind: "shop", where: "Downtown", short: "Kawaramachi", detail: "Most shops close at 8:00 PM. Onitsuka Tiger Kyoto and OPA close at 9:00 PM.",
+        { time: "5:40 PM", place: "kawaramachi", title: "Shijo Kawaramachi & Pontocho", kind: "shop", where: "Downtown", short: "Kawaramachi", note: "Most shops close at 8:00 PM. Onitsuka Tiger Kyoto and OPA close at 9:00 PM.",
           todo: [
             ["pontocho", "Narrow lantern alley, good for dinner.", "", true],
             ["kamo-river", "Sit by the water in the evening.", "", true],
@@ -213,7 +214,7 @@
       start: { time: "9:50 AM", place: "shijo", title: "Leave Shijo Hotel", where: "Shijo", short: "Hotel", photos: [], departs: true,
           next: { mode: "walk", min: "8 min", how: "One street north, then east", walk: "Walkable" } },
       stops: [
-        { time: "10:00 AM", place: "nishiki", title: "Nishiki Market", where: "Downtown", short: "Nishiki", detail: "Many stalls open between 9:00 AM and 10:00 AM.",
+        { time: "10:00 AM", place: "nishiki", title: "Nishiki Market", where: "Downtown", short: "Nishiki", note: "Many stalls open between 9:00 AM and 10:00 AM.",
           todo: [
             ["miki-keiran", "Rolled omelette, hot from the pan.", "", true],
             ["konnamonja", "Small warm soy milk donuts.", "", true],
@@ -237,7 +238,7 @@
         { time: "4:35 PM", place: "yasaka", title: "Yasaka Shrine", where: "Gion", short: "Yasaka",
           todo: [["maruyama", "Park with ponds, right behind the shrine.", "", true]],
           next: { mode: "walk", min: "13 min", leave: "5:10 PM", how: "South along Higashioji street", walk: "Walkable" } },
-        { time: "5:25 PM", place: "maikoya", title: "Return the Kimono", price: false, kind: "culture", where: "Higashiyama", short: "Kimono back", photos: [], story: "", fixed: true, detail: "MAIKOYA takes it back until 6:00 PM.",
+        { time: "5:25 PM", place: "maikoya", title: "Return the Kimono", price: false, kind: "culture", where: "Higashiyama", short: "Kimono back", photos: [], story: "", fixed: true, note: "MAIKOYA takes it back until 6:00 PM.",
           next: { mode: "walk", min: "8 min", leave: "5:40 PM", how: "North into Gion", walk: "Walkable" } },
         { time: "5:50 PM", place: "hanamikoji", title: "Hanamikoji Street", where: "Gion", short: "Hanamikoji",
           next: { mode: "walk", min: "7 min", leave: "6:10 PM", how: "North across Shijo street", walk: "Walkable" } },
@@ -272,7 +273,7 @@
           steps: [["6:30 PM", "7:55 PM", "Dotonbori", "Canal, giant signs and street food", "dotonbori", { min: "3 min", how: "One block south, behind the neon" }], ["8:00 PM", "9:15 PM", "Hozenji Alley", "Quiet stone lane with small bars and a moss-covered statue", "hozenji"]],
           todo: [["pachinko", "Noisy ball-drop game hall. Ages 18 and up, bring your passport. Pick the 1 yen machines, about 30 min.", "", true]],
           next: { mode: "walk", min: "11 min", how: "Over the canal and west", walk: "Walkable" } },
-        { time: "9:30 PM", place: "amerikamura", title: "Night Out in Amerikamura", kind: "bar", where: "Shinsaibashi", short: "Amerikamura", detail: "Bring your passport as ID." }
+        { time: "9:30 PM", place: "amerikamura", title: "Night Out in Amerikamura", kind: "bar", where: "Shinsaibashi", short: "Amerikamura", note: "Bring your passport as ID." }
       ]
     }
   ],

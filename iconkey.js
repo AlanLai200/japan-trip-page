@@ -12,6 +12,7 @@
       ["photo_camera", SEE, "Sightseeing", "Look around and take photos", "Shibuya Crossing, Osaka Castle"]]],
     ["Do", [
       ["attractions", DO, "Theme park", "Go on rides", "Tokyo DisneySea, Ikoma Sanjo"],
+      ["sports_motorsports", DO, "Go-karts", "Drive a kart on the street", "Street Kart"],
       ["brush", DO, "Workshop", "Make something yourself", "Cup Noodles Museum"],
       ["emoji_food_beverage", DO, "Culture", "Try an old Japanese custom", "Tea ceremony, kimono, calligraphy"],
       ["pets", DO, "Animals", "Meet or watch animals", "Moffu, Osaka Aquarium Kaiyukan"],
@@ -28,12 +29,12 @@
       ["icecream", "#c2417c", "Dessert", "Sweets, matcha and coffee", "Naruto Taiyaki, Marion Crepes"],
       ["sports_bar", "#9b2c4a", "Bar", "Have a drink", "Golden Gai, Kiyamachi"]]],
     ["Shops, nights and hotels", [
-      ["shopping_bag", "#0f7f86", "Shop", "Go shopping", "Onitsuka Tiger, Den Den Town"],
+      ["shopping_bag", "#0f7f86", "Shop", "Go shopping", "Den Den Town, GINZA SIX. Well-known shops show their own logo"],
       ["music_note", "#8a6400", "Nightlife", "Go to a club", "WOMB, WARP Shinjuku"],
       ["hotel", "#3560c4", "Stay", "The area of your hotel", "Shinjuku, Namba"]]]
   ];
   const RIDES = [["directions_walk", "Walk", "Go on foot"], ["train", "Train", "Train, subway or bullet train"], ["bus_side", "Bus", "City bus or highway bus"], ["taxi_side", "Taxi", "Booked in the Uber app"], ["sail_boat", "Boat", "Lake Ashi Pirate Ship"], ["gondola_lift", "Cable car", "Hanging cabin over the mountain"], ["plane_side", "Plane", "Flights to and from Japan"]];
-  const SIGNS = [["star", "Star", "Must do"], ["confirmation_number", "Ticket", "Needs a booking"], ["event_available", "In the schedule", "This place is already on a day"], ["currency_yen", "Yen", "What it costs to enter"], ["schedule", "Clock", "Opening hours"], ["language", "Website", "Opens the official site"], ["place", "Map pin", "Opens Google Maps"], ["directions", "Directions", "Opens the way there in Google Maps"], ["route", "Route", "Shows it on the map of this page"], ["landscape", "Mountain", "Best side to see Mt Fuji"], ["wb_twilight", "Sun", "Sunrise and sunset"]];
+  const SIGNS = [["star", "Star", "Must do"], ["confirmation_number", "Ticket", "Needs a booking"], ["event_available", "In the schedule", "This place is already on a day"], ["currency_yen", "Yen", "What it costs to enter"], ["schedule", "Clock", "Opening hours"], ["language", "Website", "Opens the official site"], ["place", "Map pin", "Opens Google Maps"], ["route", "Route", "Opens the way there in Google Maps"], ["map", "Map", "Shows it on the map of this page"], ["info", "Note", "Something to know, such as closing times"], ["landscape", "Mt. Fuji side", "The side of the train with the view, always with these words"], ["wb_twilight", "Sun", "Sunrise and sunset"]];
   const style = document.createElement("style");
   style.textContent = `
     #iconbtn { position: fixed; z-index: 16; left: calc(66px + env(safe-area-inset-left)); bottom: max(18px, calc(env(safe-area-inset-bottom) + 6px)); height: 44px; padding: 0 15px; border-radius: 22px; background: var(--solid); color: #fff; font-size: 15px; font-weight: 600; box-shadow: 0 4px 16px rgb(0 0 0 / .22); }
