@@ -6,6 +6,7 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 
 ## Files
 
+- Two plans: Osaka first is the four `data-*.js` files in this folder, Tokyo first is the four in `plans/tokyo-first/` (version 44, not edited any more). Everything else is shared. `index.html` picks the plan: `?plan=tokyo-first` or `?plan=osaka-first` in the address, then the choice saved in the browser, then Osaka first. Each plan has its own booking ticks. A fix to a place goes in the main files only.
 - `data-trip.js`: flights, booking list (`at` puts a ticket mark on the stops), open questions, tips.
 - `data-tokyo.js`, `data-kyoto.js`, `data-osaka.js`: the days, stops and extra activities. Tokyo holds both Tokyo stays. Each city's Activities page gathers every place of its days plus these extras.
 - `photos-kyoto.js`, `photos-tokyo-osaka.js`: pictures for each place, with their credits.
@@ -39,7 +40,7 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 3. Reload the page.
 
 A travel day has `travel: ["osaka", "tokyo"]`, which colors it for both cities. A day trip has `town: "kyoto"`, which colors it for that city; the day itself is filed under the city of the hotel. `flight: 0` shows that flight on the day. A stop may use a place from any city.
-The `order` and dates of each stay are in its data file. Booking ticks are saved in the browser of each device, not shared.
+`route` on a `next` names a line of `routes.js` when two plans ride differently between the same stops. The `order` and dates of each stay are in its data file, and `part` tells two stays in one city apart. Booking ticks are saved in the browser of each device, not shared.
 
 ## Credits
 

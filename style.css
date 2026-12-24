@@ -60,7 +60,7 @@ button.hero { display: block; width: calc(100% + 2 * var(--pad)); margin: 0 calc
 .sign { position: relative; margin: -48px 0 14px; padding: 16px 18px 14px; border-radius: 22px; background: var(--card); box-shadow: 0 8px 30px rgb(0 0 0 / .1); } #content > .sign:first-child { margin-top: 16px; }
 h1 { font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.022em; text-wrap: balance; } .sign p { color: var(--soft); margin-top: 3px; }
 .sign .city { font-size: 15px; font-weight: 600; color: transparent; background: linear-gradient(90deg, var(--from), var(--to)); -webkit-background-clip: text; background-clip: text; width: max-content; margin: 0 0 2px; }
-.band { height: 5px; border-radius: 3px; margin-top: 13px; background: linear-gradient(90deg, var(--from) 42%, var(--to) 58%); } .band[style] { background: linear-gradient(90deg, var(--c0) 51%, var(--c1) 55%); }
+.band { height: 5px; border-radius: 3px; margin-top: 13px; background: linear-gradient(90deg, var(--from) 42%, var(--to) 58%); }
 .sign .kind { font-size: 17px; font-weight: 600; color: var(--ink); margin-top: 4px; }
 .note { background: var(--card); border-radius: 16px; padding: 12px 16px; font-size: 15px; margin-bottom: 14px; }
 h3 { font-size: 20px; letter-spacing: -.015em; margin: 22px 4px 10px; }
@@ -85,6 +85,9 @@ h3 { font-size: 20px; letter-spacing: -.015em; margin: 22px 4px 10px; }
 .grid .fly { background: var(--ground); color: var(--ink); } .grid .off { color: #a5a5ab; font-size: 15px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; } #picker .chips { margin-bottom: 0; } .chips button { padding: 7px 13px; border-radius: 16px; font-size: 13px; font-weight: 600; background: var(--card); color: var(--accent); } #picker .chips button { background: var(--ground); } .chips [aria-pressed=true] { background: var(--accent) !important; color: #fff; }
 .chips [aria-pressed=true], #picker .chips [aria-pressed=true] { background: var(--accent); color: #fff; } .chips.areas { margin: 4px 0 16px; } .chips.nearby { margin: 14px 0 6px; }
+
+/* The two plans, side by side */
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; } .plans button { min-height: 44px; border-radius: 14px; font-weight: 600; justify-content: center; text-align: center; background: var(--card); color: var(--ink); } #picker .plans button { background: var(--fill, var(--ground)); } .plans button[aria-pressed=true], #picker .plans button[aria-pressed=true] { background: var(--solid, var(--accent)); color: #fff; }
 
 /* Overview */
 .flights, .flight { display: grid; gap: 10px; margin-bottom: 14px; } .flights button, .flight { background: var(--card); border-radius: 18px; padding: 13px 16px; } .flights button { transition: transform var(--move) var(--spring); } .flights button:active, .day:active { transform: scale(.98); } .flight { display: block; }
