@@ -16,11 +16,13 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 - `chains.js`: shops and restaurants with more than one location. Each chain is one card with one photo, and its locations are inside it.
 - `app.js`, `index.html`, `style.css`: how the page works and looks. `day.css` styles the day page on top of `style.css`.
 - `icons.js`, `kinds.js`: the icon set (Material Icons Round, Apache License 2.0; the binoculars, bus, car, boat and plane are from Material Design Icons, Apache License 2.0; the torii and the train are our own) and what we do at each place. Sightseeing and Do have one icon for each activity. A new place needs one.
-- `iconkey.js`: temporary, the "Icons" button and its legend. To remove it, delete the file and its line in `index.html`.
 - `routes.js`: the real train and walking routes between stops, from OpenStreetMap. A new pair of stops without one gets a straight line.
 - `viewer.js`: the large photo view.
-- `prices.js`: what it costs one adult to enter each place, checked 2026-12-23. The panel of a stop shows it once, in "Good to know". A stop can have its own line instead: `cost` in the data files.
+- `prices.js`: what it costs one adult to enter each place, checked 2026-12-23. Shown only in the card of a place or a stop. A stop can have its own line instead: `cost` in the data files.
 - `brief` on a day in the data files: its two or three words in the calendar. A day `start` with `quiet: true` shows the hotel on the map without a row.
+- `addresses.js`: the part of town, ward, city and postcode of each place, for its card. Never of a hotel. From OpenStreetMap, checked against the map of the Japanese government (GSI).
+- The card (`cardHtml` in `app.js`) is the one place for details: photo, text, cost, hours, address, tips, days, locations and links. A stop with steps, appointments or places opens the panel, and any other stop opens its card. The arrows go through steps only when a stop has two or more with a place.
+- `line` on a place: its one short line in the panel. Without it, the first sentence of the text is used. No prices or hours there.
 - `tools.js`: end times of stops, sunrise and sunset, the Eastern and Japan time converter (behind the "Yen / Time" button, with `money.js`).
 - `guides.js`: our own drawings inside a stop. Not loaded at the moment.
 - `transit.js` and `transit/`: train and subway lines on the map, one file per city.

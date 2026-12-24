@@ -8,7 +8,7 @@
 [data-theme=dark] .chips button:not([aria-pressed=true]), [data-theme=dark] [data-theme=dark] :is(.leg svg, #cleg svg) { fill: color-mix(in srgb, var(--accent) 55%, #fff); }
 [data-theme=dark] #home[aria-pressed=true] { background: var(--alt); }
 [data-theme=dark] #map { background: #1d2433; }
-.by, #altsall, .cur > .head .num { background: var(--solid) !important; } #zoomto [aria-pressed=true] { background: var(--solid); }
+.by, .cur > .head .num { background: var(--solid) !important; } #zoomto [aria-pressed=true] { background: var(--solid); }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--card); color: var(--ink); }
 
 
@@ -219,7 +219,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .bookall { display: flex; align-items: center; gap: 12px; width: 100%; margin: 14px 0; padding: 14px 16px; border-radius: 18px; background: var(--key-wash); } .bookall .glyph { width: 28px; height: 28px; fill: var(--key); } .bookall > span { flex: 1; } .bookall b, .bookall span span { display: block; } .bookall b { font-size: 18px; } .bookall span span { font-size: 14.5px; color: var(--soft); } .bookall:hover b { color: var(--key); }
 
 /* The hotel in the morning: a small house without a number. */
-.pin .house { width: 15px; height: 15px; fill: currentColor; flex: none; } .pin.spot { display: inline-flex; align-items: center; justify-content: center; gap: 3px; } .pin.home { min-width: 26px; width: 26px; height: 26px; padding: 0; border-radius: 50%; }
+.pin .house { width: 15px; height: 15px; fill: currentColor; flex: none; } .pin.cardbox { display: inline-flex; align-items: center; justify-content: center; gap: 3px; } .pin.home { min-width: 26px; width: 26px; height: 26px; padding: 0; border-radius: 50%; }
 /* Groups of things to do, and what is nice to have */
 .plan .grouphead { margin: 18px 0 0; font-size: 16px; line-height: 1.3; } .plan .groupnote { margin: 2px 0 0; font-size: 14px; line-height: 1.4; }
 .optional { display: inline-block; margin-left: 8px; padding: 1px 8px 2px; border-radius: 9px; background: color-mix(in srgb, var(--ink) 11%, transparent); color: var(--ink); font-size: 12px; font-style: normal; font-weight: 600; line-height: 1.4; vertical-align: 1px; }
@@ -232,8 +232,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 /* The lines between the cities on the home map. */
 .cityline { stroke: #1b2733; } [data-theme=dark] .cityline { stroke: #e8ebf5; }
 /* Dark: the chosen half of a switch and the main button of a sheet stand out. */
-[data-theme=dark] #dock::before { background: #4a5060; } [data-theme=dark] :is(#filtersdone, #altsall) { background: var(--solid); }
-.body > :has(+ figure .collage > button:only-child) { margin-bottom: 12px; }
+[data-theme=dark] #dock::before { background: #4a5060; } [data-theme=dark] #filtersdone { background: var(--solid); }
 
 /* With a stop chosen, the way there and the way on stand out, each with an arrowhead. The other ways of the day fade. */
 #map path { transition: stroke-opacity var(--quick); } #map path.dim { stroke-opacity: .16; }
@@ -247,8 +246,6 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .ticket > b i { font-style: normal; } .tight .ticket > b i { display: none; } .tight .name:has(.ticket > b) { gap: 4px; } .tight .ticket:has(> b) { gap: 1px; padding: 2px 4px 2px 2px; border-radius: 7px; } .tight .ticket > b { font-size: 11.5px; } .tight .ticket:has(> b) .glyph { width: 14px; height: 14px; }
 .plan .steps li.set { margin: 4px -10px; padding: 8px 10px !important; border-radius: 12px; background: color-mix(in srgb, var(--key) 13%, var(--card)); } .plan .steps li.set b > .glyph { width: 17px; height: 17px; margin-left: 5px; vertical-align: -3px; fill: var(--key) !important; }
 .trip { margin: 10px 0; } .trip .steps li > div { min-width: 0; } .trip .steps img { float: right; width: 74px; height: 52px; margin: 0 6px 0 10px; border-radius: 9px; object-fit: cover; } .trip .steps b { font-weight: 600; } .trip .steps small { display: block; font-size: 13px; font-weight: 400; color: var(--soft); }
-.act .body > .optional { align-self: flex-start; justify-self: start; margin: 3px 0 1px; }
-.collage + .collage { margin-top: 8px; }
 
 [data-left] { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--solid); color: #fff; font-size: 12px; font-style: normal; font-weight: 700; }
 
@@ -314,7 +311,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .zrow .n { background: #7d95c9; color: #fff !important; } .zrow .e { background: #d5ecfa; } .zrow .d { background: #fff8dc; }
 #clock.part .zhead p { font-size: 15px; white-space: nowrap; } #clock.part .zhead p small { font-size: 12px; } @container bar (min-width: 501px) { #convertbox, #picker, #finder { top: 62px; } }
 /* A sheet slides in from outside. The dialog around it must not scroll to follow the focus, which iOS did. */
-#alts, #filters, #book { overflow: clip; }
+#filters, #book { overflow: clip; }
 .alt .ptitle .star { margin-left: 5px; } @media (max-width: 559px) { .alt .acts { gap: 5px; } .alt .acts .site { padding: 0 9px 0 7px; gap: 4px; font-size: 13px; } .alt .acts .site svg { width: 17px; height: 17px; } }
 @media (max-width: 559px) { .leaflet-popup-content .strip, .leaflet-popup-content .signlink { height: 90px; } }
 /* On a phone the card of an open place takes the room of the stop card, so its pin and the way to it stay in view. */
@@ -327,9 +324,6 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .town + .town { border-top: .5px solid var(--line); } .town summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; cursor: pointer; list-style: none; } .town summary::-webkit-details-marker { display: none; }
 .town summary b { font-size: 15.5px; font-weight: 600; } .town summary span { flex: 1; font-size: 13.5px; color: var(--soft); } .town summary .chev { transition: transform var(--quick); } .town[open] summary .chev { transform: rotate(180deg); }
 .town .branches { margin: 0; padding: 0 12px 4px; } .town .branches li { align-items: flex-start; } .town .branches li > .links { flex: none; display: flex; gap: 4px; } .town .branches .sched { display: inline-flex; margin: 2px 0; } .town .branches li.now > span > b { color: var(--key); }
-.locs { color: var(--key); font-size: 13.5px; font-weight: 600; }
-details.locs { margin-top: 8px; } details.locs > summary { display: inline-flex; align-items: center; min-height: 32px; cursor: pointer; }
-.chaintop { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: center; } .chaintop img { width: 84px; height: 72px; object-fit: cover; border-radius: 11px; display: block; } .chaintop .thumb { display: block; width: 84px; overflow: hidden; } .chaintop p { font-size: 15px; margin: 0; }
 /* Brighter than the city color, or it turns the streets gray. */
 
 /* The arrows of the timeline: the control color, smaller and lighter than the arrows of the day. */
@@ -446,11 +440,6 @@ details.locs { margin-top: 8px; } details.locs > summary { display: inline-flex;
 @media (max-width: 559px) { #convertbox #money .sums > * { height: 48px; border-radius: 11px; font-size: 13px; } #convertbox #money .sums b { font-size: 13.5px; } #convertbox #money .sums span { font-size: 12.5px; } }
 #content > .today { margin: 14px 0 0 !important; border-radius: 14px; }
 
-/* "Good to know": Cost, Open and Note, always in this order. Only a note is amber. */
-.good { margin: 12px 0 0; border-radius: 18px; background: var(--card); box-shadow: 0 0 0 1px var(--line); overflow: hidden; } .good h3, .dbody .good h3 { margin: 0; padding: 10px 14px 0; font-size: 15px; font-weight: 700; } .good dl { margin: 0; padding: 5px 0 6px; }
-.good dl > div { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 8px; padding: 6px 14px; } .good dt { display: flex; align-items: flex-start; gap: 6px; font-size: 14.5px; line-height: 1.4; color: var(--soft); } .good dt .glyph { flex: none; width: 17px; height: 17px; margin-top: 1.5px; fill: currentColor; }
-.good dd { margin: 0; min-width: 0; } .good dd p { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--ink); max-width: 62ch; } .good dd p + p { margin-top: 5px; } .good .gNote { margin: 5px 6px 0; padding: 7px 8px; border-radius: 12px; background: var(--amber-wash); } .good .gNote dt, .good .gNote dd p { color: var(--amber); font-weight: 600; } .good .gNote dd p.must { font-size: 16px; font-weight: 750; }
-.dbody > .good + * { margin-top: 14px; } .dbody > .good + h3 { margin-top: 20px; } .good.small { margin: 4px 0 6px; box-shadow: none; background: none; border-radius: 0; } .good.small dl { padding: 0; } .good.small dl > div { grid-template-columns: 64px minmax(0, 1fr); padding: 1px 0; } .good.small :is(dt, dd p) { font-size: 13.5px; } .act .good { clear: both; background: var(--card); }
 
 /* The day in the header is a button: it opens the calendar. */
 #daybox h1 { flex: 0 1 auto; min-width: 0; margin: 0; } #days #pick { display: flex; align-items: center; gap: 9px; width: 100%; height: auto; min-width: 0; padding: 4px 8px 5px 12px; border-radius: 16px; background: var(--fill); color: var(--ink); text-align: left; } @media (hover: hover) { #days #pick:hover { background: color-mix(in srgb, var(--fill) 70%, var(--soft) 30%); } } #days #pick[aria-expanded=true] { box-shadow: 0 0 0 2px var(--key); }
@@ -481,3 +470,30 @@ details.locs { margin-top: 8px; } details.locs > summary { display: inline-flex;
 @container bar (max-width: 500px) { #trip { display: none; } #days #pick { gap: 6px; padding: 4px 4px 5px 9px; } #daybox #pick .pcal { width: 19px; height: 19px; } #daybox #pick .pdown { width: 21px; height: 21px; } #days :is(#before, #after) { width: 32px; } #stops { grid-template-columns: 26px 24px minmax(0, 1fr) 24px 26px; gap: 5px; } #daybox h1 { flex: 1; } #daybox #pick #daytitle { text-align: center; } #pick #daytitle .dated { justify-content: safe center; } }
 /* A low screen, such as a Duo on its side: the whole calendar fits. */
 @media (max-height: 700px) and (min-width: 640px) { #picker { padding: 10px 14px; } #picker .overview { height: 32px; margin-bottom: 6px; } #picker .week span { padding-bottom: 3px; } #picker .grid { gap: 4px; } #picker .grid > button { height: 64px; padding-top: 3px; gap: 0; } #picker .grid .when b { font-size: 19px; } #picker .grid .plan2 { font-size: 13px; line-height: 1.15; } #picker .ckey { margin-top: 6px; } #picker .chips { margin-top: 6px; } }
+
+/* The title of a stop: the same type as the day title, on a header across the whole panel. */
+#detail .dhead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-items: start; position: sticky; top: 0; z-index: 2; margin: 0 -14px; padding: 4px 14px 12px; background: var(--card); border-bottom: .5px solid var(--line); }
+#detail .dtop, #detail.slim .dtop { padding: 0 var(--in) !important; border-radius: 0; background: none; grid-column: 1 / -1; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; } #detail .dtop .num { width: 32px; height: 32px; font-size: 16px; } #detail .dtop h2, #detail.slim .dtop h2 { font-size: 22px; line-height: 1.18; font-weight: 700; } #detail .dtop p { margin-top: 3px; font-size: 15px; font-weight: 600; } #detail .dtop i { color: var(--soft); font-weight: 500; }
+#detail.slim .dwhere { display: inline; } #detail.slim .dwhere::before { content: "| "; } #detail .dhead > .links { padding-right: var(--in); }
+
+/* Rows of the panel: when, icon, name, buttons. Everything else is in the card. */
+#detail .dbody { padding-top: 2px; } #detail .warn { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; margin: 12px 0 0; padding: 10px 12px; border-radius: 14px; background: var(--amber-wash); color: var(--amber); font-size: 15px; font-weight: 600; line-height: 1.35; } .warn .glyph { width: 21px; height: 21px; fill: currentColor !important; } .warn p { margin: 0; } .warn p + p { margin-top: 5px; }
+#detail .dtable li, #detail.slim .dtable li { grid-template-columns: var(--dwhen) var(--dicon) minmax(0, 1fr) auto; } #detail .dtable .links, #detail.slim .dstep > .links { grid-column: 4; } #detail .dstep > .links { flex-direction: row; } .dstep .fixed { min-width: 0; } .dstep .fixed b { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
+#detail .dplace, #detail.slim .dplace { grid-template-columns: var(--dicon) minmax(0, 1fr) auto; padding: 9px var(--in); } #detail .dplace > .links { grid-column: 3; } .dplace small, #detail.slim .dplace button small { display: block; overflow: visible; -webkit-line-clamp: none; } .dplace .sched { margin-top: 3px; }
+#detail .appts .dstep, #detail.slim .appts .dstep { grid-template-columns: max-content var(--dicon) minmax(0, 1fr) auto; min-height: 52px; padding: 6px var(--in); } #detail .appts .time { font-size: 15px; white-space: nowrap; } #detail .appts .time i { display: inline; font-size: 14px; }
+#detail.slim .dplace .links .web, #detail.slim .dstep .links .web { display: grid; } #detail.thin .dplace .links .web, #detail.thin .dstep .links .web { display: none; }
+.act .what .type { display: flex; align-items: center; gap: 6px; } .act .type .glyph { width: 17px; height: 17px; flex: none; } .act .type .glyph.logo { width: 17px; height: 17px; } .act .type .sr + span::before { content: none; }
+
+/* The card: everything about one place, appointment or stop. The page stays in sight around it, and a click there closes it. */
+#spotcard { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); overflow: clip; } #spotcard[open] { display: grid; place-items: center; } #spotcard::backdrop { background: rgb(0 0 0 / .38); animation: fade var(--quick); }
+.cardbox { position: relative; display: flex; width: min(520px, calc(100vw - 40px)); max-height: calc(100dvh - 112px); border-radius: 24px; background: var(--card); box-shadow: 0 18px 60px rgb(0 0 0 / .35); overflow: clip; animation: spotin .26s cubic-bezier(.32, .72, 0, 1); } @keyframes spotin { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+.spotbody { flex: 1; min-width: 0; scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / .5) transparent; padding: 0 20px 20px; overflow-y: auto; overscroll-behavior: contain; outline: none; } .spotbody > .strip { height: 220px; margin: 0 -20px; } .spotbody > .strip .reel { border-radius: 0; } .spotbody > .signlink { display: block; height: 130px; margin: 0 -20px; border-radius: 0; overflow: hidden; } .spotbody > .signlink .ncard { width: 100%; height: 100%; }
+#spotclose { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 6px rgb(0 0 0 / .28); font-size: 25px; line-height: 1; padding: 0 0 3px; }
+.spothead { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 0 11px; align-items: start; margin-top: 18px; } .spotbody > .spothead:first-child { padding-right: 44px; } .spothead > .glyph { width: 26px !important; height: 26px !important; margin-top: 1px; } .spothead h2 { margin: 0; font-size: 22px; line-height: 1.22; letter-spacing: -.018em; text-wrap: balance; } .spothead .star { margin-left: 6px; }
+.spothead p { margin: 3px 0 0; font-size: 15px; font-weight: 500; color: var(--soft); } .spothead p b { font-weight: 600; color: var(--ink); } .spothead p i { font-style: normal; } .spothead p span + span::before { content: " | "; }
+.spottext > * { margin: 12px 0 0; } .spottext > p { font-size: 16px; line-height: 1.42; } .spottext h3 { margin: 20px 0 6px; font-size: 16px; } .spotbody > .acts { margin-top: 16px; }
+.know { margin: 14px 0 0; border-top: .5px solid var(--line); } .know > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: .5px solid var(--line); } .know dt { display: flex; align-items: flex-start; gap: 7px; font-size: 15px; line-height: 1.4; color: var(--soft); } .know dt .glyph { flex: none; width: 18px; height: 18px; margin-top: 1.5px; fill: currentColor !important; } .know dd { margin: 0; min-width: 0; } .know dd p { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.4; } .know dd p + p { margin-top: 5px; }
+.know .kTip { margin: 0 -10px; padding: 9px 10px; border: 0; border-radius: 12px; background: var(--amber-wash); } .know .kTip :is(dt, p) { color: var(--amber); font-weight: 600; } .know:has(.kTip) { border-top: 0; }
+.adays { display: flex; flex-wrap: wrap; gap: 6px; } .aday { min-height: 26px; padding: 2px 10px; border-radius: 13px; background: var(--fill); font-size: 14px; font-weight: 600; } button.aday { position: relative; color: var(--key); } button.aday::after { content: ""; position: absolute; inset: -6px 0; }
+@media (max-width: 559px) { #detail .dhead { margin: 0 -10px; padding: 2px 10px 10px; } #detail .dtop h2, #detail.slim .dtop h2 { font-size: 20px; } #detail .dtop p { font-size: 14px; } .cardbox { max-height: calc(100dvh - 120px); } .spotbody { padding: 0 16px 18px; } .spotbody > .strip { height: 180px; } .spotbody > .strip, .spotbody > .signlink { margin: 0 -16px; } .know > div { grid-template-columns: 88px minmax(0, 1fr); gap: 8px; } }
+@media (max-height: 640px) { .cardbox { max-height: calc(100dvh - 48px); } .spotbody > .strip { height: 150px; } }

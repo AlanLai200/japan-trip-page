@@ -14,7 +14,7 @@
 // days > stops: what happens, in order. "place" points to a key in places.
 //   start: on a day, the way out of the hotel in the morning, with place, time, departs: true and next. It has no row of its own: its way is the first line, marked "Leave", and the hotel is a small house on the map.
 //   finish: on a day, the hotel at night, with time, place, title and short. It has no row either: the way of the last stop leads to it.
-//   show: true on a stop shows its photos under its tiles. set: "5:20 PM" on a stop shows that time beside its ticket on the closed row; { set: true } on a step makes the step stand out.
+//   set: "5:20 PM" on a stop shows that time beside its ticket on the closed row.
 //   kind: what you do at a stop when it is not what its place is for: "see", "do", "shop", "eat", "stay", "train", "bus" or "flight" (kinds.js).
 //   next: how to get to the following stop. mode is "walk", "train", "bus", "taxi" or "plane".
 //   A next leg can have leave: when to go. The page shows it as the end of the stop. Without it, the end is the next time minus the travel time.
@@ -27,15 +27,14 @@
 //   A photo has r, its width divided by its height. Up to three stand side by side in their own shape, so pick ones that show the whole place.
 //   photos: ["place", "place:1", ...] other photo sets than the stop's own place. The number picks one photo, counted from 0. Places can have it too.
 //   eat: ["Before 7:15 AM", "Eat before the bus"] a line above the stop. Only for a morning that starts before breakfast places open. No meal gets a line of its own.
-//   more: text behind "More". Only with a reason, such as a second choice. site: the website, on a place; it becomes a button.
-//   story: "" on a stop hides the longer text of its place. Otherwise it shows below the detail, unless the stop has steps or things to do.
-//   undecided: true marks the stop and gives it a dashed pin.
+//   more: more text for the card of a stop. Only with a reason, such as a second choice. site: the website, on a place; it becomes a button.
+//   story: "" on a stop hides the text of its place in the card.
 //   todo: [[place key, one line, optional website, true for optional], ...] things to do inside a stop, in tiles of three to a row. Give 2, 3, 5 or 6. With 2 or 5, a last tile of the same size opens the rest of the area. Only real choices, nothing to fill a row.
 //     A place more than 25 meters from the stop gets a dot on the map: blue for must do, violet for the rest.
 //   groups: [["Go up the tower", 2, "One line"], ...] splits the things to do under headings: the heading, how many of them in order, and a line if it needs one. all: true shows six things to do without the "See all" tile.
 //   extra: [[place key, "40 min", one line], ...] shown under "If there is time".
 //   note: what must not be missed at a stop, such as closing times. Each one is a callout. detail: everything else, in one or two sentences.
-//   price: on a stop, what its row shows instead of the price of its place (prices.js). "" for none, false hides it in the panel too.
+//   cost: on a stop, its line in the card instead of the prices of its places (prices.js). false for none.
 //   vital: one line that must not be forgotten, such as the seat with the view. Shown in amber at the top.
 // lists: one Activities page and one Food page per city. They gather every place of the days by themselves; items adds the places that are in no day.
 //   A place with food: ["Katsu", ...] is on the Food page, every other one on the Activities page, never on both. The types are listed in app.js.
@@ -119,7 +118,7 @@
     "jojakkoji": { name: "Jojakko-ji", ja: "常寂光寺", area: "Arashiyama", at: [35.01969, 135.66865], site: "https://jojakko-ji.or.jp/", hours: "9:00 AM to 5:00 PM, last entry 4:30 PM", about: "Hillside temple with a pagoda and fewer people. ¥600." },
     "horinji": { name: "Horin-ji", ja: "法輪寺", area: "Arashiyama", at: [35.01, 135.67721], about: "Temple terrace above the river." },
     "kimono-forest": { name: "Kimono Forest", ja: "キモノフォレスト", area: "Arashiyama", at: [35.01529, 135.67845], about: "Pillars of kimono fabric at the tram station, lit after dark." },
-    "kameyama": { name: "Arashiyama Park, Kameyama", ja: "嵐山公園 亀山地区", area: "Arashiyama", at: [35.01487, 135.6711], about: "Free park with a view into the river gorge." },
+    "kameyama": { line: "Park with a view into the river gorge.", name: "Arashiyama Park, Kameyama", ja: "嵐山公園 亀山地区", area: "Arashiyama", at: [35.01487, 135.6711], about: "Free park with a view into the river gorge." },
     "kyoto-tower": { name: "Kyoto Tower", ja: "京都タワー", area: "Kyoto Station", at: [34.98755, 135.75933], about: "Viewing deck across from the station." },
     "higashi-honganji": { name: "Higashi Hongan-ji", ja: "東本願寺", area: "Kyoto Station", at: [34.99123, 135.75839], about: "One of the largest wooden halls in Japan." },
     "shoseien": { name: "Shosei-en garden", ja: "渉成園", area: "Kyoto Station", at: [34.99135, 135.763], about: "Quiet pond garden near the station." },
@@ -142,7 +141,7 @@
     "yasaka": { name: "Yasaka Shrine", ja: "八坂神社", area: "Gion", at: [35.0036, 135.77826], about: "Rows of lanterns. Grounds open 24 hours.",
       story: "The big red shrine at the east end of Shijo street. Rows of paper lanterns on its stage light up at night. Free, and the grounds are open 24 hours." },
     "maruyama": { name: "Maruyama Park", ja: "円山公園", area: "Gion", at: [35.00376, 135.78148], about: "Park with ponds, right behind Yasaka Shrine." },
-    "kenninji": { name: "Kennin-ji", ja: "建仁寺", area: "Gion", at: [35.00026, 135.77374], site: "https://www.kenninji.jp/", hours: "10:00 AM to 5:00 PM, last entry 4:30 PM", about: "Old Zen temple at the end of Hanamikoji. ¥1,000." },
+    "kenninji": { name: "Kennin-ji", ja: "建仁寺", area: "Gion", at: [35.00026, 135.77374], site: "https://www.kenninji.jp/", hours: "10:00 AM to 5:00 PM, last entry 4:30 PM", about: "Old Zen temple at the end of Hanamikoji." },
     "kodaiji": { name: "Kodai-ji", ja: "高台寺", area: "Higashiyama", at: [35.0003, 135.7806], site: "https://www.kodaiji.com/e_index.html", hours: "9:00 AM to 5:30 PM, last entry 5:00 PM", about: "Temple with gardens just off Ninenzaka. ¥800." },
     "yasaka-pagoda": { name: "Yasaka no To", ja: "八坂の塔", area: "Higashiyama", at: [34.99849, 135.77932], about: "The five-story pagoda from the postcards." },
     "koshindo": { name: "Yasaka Koshin-do", ja: "八坂庚申堂", area: "Higashiyama", at: [34.99837, 135.77876], about: "Little temple covered in colorful cloth balls." },
@@ -150,7 +149,7 @@
       story: "The wide river through the middle of Kyoto, with paths on both banks. In the evening people sit along the water with drinks and food." },
     "arcade": { name: "Game centers", area: "Downtown", at: [35.00716, 135.76739], about: "GiGO in Shinkyogoku is the pinned one. There are more around Kawaramachi.",
       story: "Claw machines, rhythm games and photo booths over several floors. GiGO in Shinkyogoku is the pinned one. There are more around Kawaramachi." },
-    "miyako-odori": { name: "Gion Kobu Kaburenjo", ja: "祇園甲部歌舞練場", area: "Gion", at: [35.00162, 135.77557], about: "The theater for Miyako Odori.",
+    "miyako-odori": { line: "The spring dances of Gion, all of April.", name: "Gion Kobu Kaburenjo", ja: "祇園甲部歌舞練場", area: "Gion", at: [35.00162, 135.77557], about: "The theater for Miyako Odori.",
       story: "Gion's geiko and maiko perform this spring dance show every April, with live music and bright stage sets. It has run since 1872." },
     "philosophers-path": { name: "Philosopher's Path", ja: "哲学の道", area: "Ginkaku-ji", at: [35.02158, 135.79468], about: "Canal-side walk under trees.",
       story: "A stone path of about 2 km along a small canal, lined with cherry trees. It is named after a philosopher who walked it every day. Small cafes and temples sit along the way." },

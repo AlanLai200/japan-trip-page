@@ -38,7 +38,7 @@
       story: "More than a thousand deer walk freely here. Buy deer crackers from a stall, bow, and many bow back. Keep paper and snacks in your bag." },
     "todaiji": { name: "Todai-ji", ja: "東大寺", area: "Nara", at: [34.68899, 135.83983], site: "https://www.todaiji.or.jp/en/", hours: "7:30 AM to 5:30 PM in April", about: "A 15-meter bronze Buddha in a vast wooden hall.",
       story: "One of the largest wooden buildings in the world, with a 15-meter bronze Buddha inside. One pillar has a hole as big as the Buddha's nostril. Squeeze through it for luck." },
-    "nigatsudo": { name: "Nigatsu-do", ja: "二月堂", area: "Nara", at: [34.6894, 135.8443], about: "Free temple balcony with a view over Nara.",
+    "nigatsudo": { name: "Nigatsu-do", ja: "二月堂", area: "Nara", at: [34.6894, 135.8443], about: "Temple balcony with a view over Nara.",
       story: "A wooden hall on the hillside above Todai-ji. The balcony is free, never closes and looks out over the whole city." },
     "kasuga": { name: "Kasuga Taisha", ja: "春日大社", area: "Nara", at: [34.6814, 135.8484], site: "https://www.kasugataisha.or.jp/", about: "Red shrine with thousands of lanterns.",
       story: "A bright red shrine in old forest. About 3,000 stone and bronze lanterns line the paths, and the deer wander between them." },
