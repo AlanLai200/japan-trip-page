@@ -122,7 +122,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 111); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 112); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -1181,7 +1181,9 @@
   // The whole trip in one row. The city of the page is open and shows its days; those before the open day are filled.
   function drawTrip() {
     const now = dayPages.indexOf(page), open = city || null, of = (c) => dayPages.filter((p) => p.city === c);
-    $("trip").innerHTML = cities.map((c) => `<span class="town ${c === open ? "open" : ""}" style="--c:${c.color};--n:${c.nights}"><button type="button" data-go-page="${of(c)[0].key}" ${c === open ? 'aria-current="true"' : ""} title="${esc(c.name)}, ${esc(c.dates)}">${esc(c.name)}</button>${c === open ? of(c).map((p) => `<button type="button" class="d ${now >= 0 && dayPages.indexOf(p) < now ? "past" : ""}" data-go-page="${p.key}" aria-pressed="${p === page}" aria-label="${esc(dayName(p.view))}, ${esc(p.view.theme)}" title="${esc(p.view.tab)}: ${esc(p.view.theme)}">${p.view.tab.split(" ")[1]}</button>`).join("") : ""}</span>`).join("");
+    // A day that changes cities is one chip between the two, never a number in both.
+    const chip = (p) => { const [a, b] = ends(p), split = a !== b, what = `${esc(p.view.theme)}${split ? `, ${esc(cityText(p))}` : ""}`; return `<button type="button" class="d ${split ? "split" : ""} ${now >= 0 && dayPages.indexOf(p) < now ? "past" : ""}" ${split ? `style="--from:${a.color};--to:${b.color}"` : ""} data-go-page="${p.key}" aria-pressed="${p === page}" aria-label="${esc(dayName(p.view))}, ${what}" title="${esc(p.view.tab)}: ${what}">${p.view.tab.split(" ")[1]}</button>`; };
+    $("trip").innerHTML = cities.map((c) => { const [first, ...rest] = of(c), split = first.view.travel; return `${split ? chip(first) : ""}<span class="town ${c === open ? "open" : ""}" style="--c:${c.color};--n:${c.nights}"><button type="button" data-go-page="${first.key}" ${c === open ? 'aria-current="true"' : ""} title="${esc(c.name)}, ${esc(c.dates)}">${esc(c.name)}</button>${c === open ? (split ? rest : [first, ...rest]).map(chip).join("") : ""}</span>`; }).join("");
   }
   // "Thu Apr 15, 12:30 PM" becomes the time with its day below.
   const flight = (f) => { const end = (word, at) => { const [day, time] = at.split(", "); return `<span class="fl"><small>${word}</small><b>${esc(time)}</b><small>${esc(day)}</small></span>`; };
