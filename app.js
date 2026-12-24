@@ -122,7 +122,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 110); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 111); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -1536,7 +1536,7 @@
   let finds = null;
   // Everything on the page by name: the stops, what is in them, then the activities.
   function findIndex() {
-    const list = [], add = (p, i, id, name, text, time, rank) => { const q = id && place(id); list.push({ p, i, id, name, text, time, rank, head: plain(`${name} ${q?.name || ""} ${q?.find || ""} ${q?.ja || ""}`), rest: plain(`${text} ${q?.area || ""} ${q?.about || ""}`) }); };
+    const list = [], add = (p, i, id, name, text, time, rank) => { const q = id && place(id); list.push({ p, i, id, name, text, time, rank, called: ` ${plain(`${name} ${q?.name || ""}`)}`, head: plain(`${name} ${q?.name || ""} ${q?.find || ""} ${q?.ja || ""}`), rest: plain(`${text} ${q?.area || ""} ${q?.about || ""}`) }); };
     dayPages.filter((p) => p.view?.stops).forEach((p) => p.view.stops.forEach((s, i) => {
       const time = tools.minutes(s.time) === null ? "" : s.time;
       add(p, i, s.place, place(s.place).name && !s.out && !s.departs && !/^(dinner|lunch|coffee|check|back)/i.test(s.title) ? (s.title.includes(place(s.place).name) ? s.title : `${place(s.place).name}`) : s.title, `${s.title} ${s.where || ""} ${s.short || ""} ${s.detail || ""} ${[s.note || ""].flat().join(" ")}`, time, 0);
@@ -1559,7 +1559,8 @@
     };
     const hits = finds.map((f) => {
       const each = q.map((w) => { const a = score(` ${f.head}`, w); return a < 9 ? a : 10 + score(` ${f.rest}`, w); });
-      return each.some((n) => n >= 19) ? null : { f, n: each.reduce((a, b) => a + b, 0) * 10 + f.rank };
+      const other = q.every((w) => score(f.called, w) < 9) ? 0 : 5; // A place with the word in its own name comes before one that only sells or holds it.
+      return each.some((n) => n >= 19) ? null : { f, n: each.reduce((a, b) => a + b, 0) * 10 + other + f.rank };
     }).filter(Boolean).sort((a, b) => a.n - b.n);
     // One line per place and day. Activities are left out when the place is already planned.
     const named = hits.some((h) => h.n < 100); // A name matched, so activities that only mention the word are noise.

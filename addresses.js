@@ -320,6 +320,7 @@ window.TRIP_ADDRESS = {
   "tomica": "Oshiage 1-chome, Sumida, Tokyo 131-0045",
   "totti": "Jingumae 1-chome, Shibuya, Tokyo 150-0001",
   "tower": "Jinnan 1-chome, Shibuya, Tokyo 150-0041",
+  "tower-knives": "Ebisuhigashi 1-chome, Naniwa Ward, Osaka 556-0002",
   "tower-terror": "Urayasu, Chiba",
   "toy-story": "Maihama, Urayasu, Chiba 279-0031",
   "toyosu-market": "Toyosu 6-chome, Koto, Tokyo 135-0061",
@@ -330,6 +331,7 @@ window.TRIP_ADDRESS = {
   "ultraman": "Oshiage 1-chome, Sumida, Tokyo 131-0045",
   "umeda-sky": "Kita Ward, Osaka",
   "uniqlo": "Ginza 6-chome, Chuo, Tokyo 104-0061",
+  "ura-namba": "Nanba-Sennichimae, Chuo Ward, Osaka 542-0075",
   "vizel": "Udagawacho, Shibuya, Tokyo 150-0042",
   "warp": "Kabukicho 1-chome, Shinjuku, Tokyo 160-0021",
   "womb": "Maruyamacho, Shibuya, Tokyo 150-0044",
@@ -341,6 +343,7 @@ window.TRIP_ADDRESS = {
   "yotsutsuji": "Fushimi Ward, Kyoto",
   "yoyogi": "Yoyogi Kamizono-cho, Shibuya, Tokyo 151-0052",
   "yumoto-street": "Hakone, Kanagawa",
+  "zauo-namba": "Nipponbashi 1-chome, Chuo Ward, Osaka 542-0073",
   "zerotokyo": "Kabukicho 1-chome, Shinjuku, Tokyo 160-0021",
   "zojoji": "Shibakoen 4-chome, Minato, Tokyo 105-8511"
 };
