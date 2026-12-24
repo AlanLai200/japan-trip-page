@@ -15,11 +15,11 @@ window.TRIP = {
   // vital: what must not be forgotten, shown in amber.
   // Only what can be booked before the trip. Something that is booked on the day itself is a "today" line of its stop.
   book: [
-    { id: "hotels", when: "Now", what: "Four hotels", at: ["tokyo-fri16/shinjuku", "kyoto-thu22/shijo", "kyoto-sat24/namba", "tokyo2-sat1/shibuya"], note: "Shinjuku, Shijo (Kyoto), Namba (Osaka) and Shibuya. Shibuya and the last Osaka nights fall in Golden Week." },
+    { id: "hotels", when: "Now", what: "Four hotels", at: ["tokyo-fri16/shinjuku", "kyoto-thu22/shijo", "osaka-sat24/namba", "tokyo2-sat1/shibuya"], note: "Shinjuku, Shijo (Kyoto), Namba (Osaka) and Shibuya. Shibuya and the last Osaka nights fall in Golden Week." },
     { id: "odori", when: "Tue Jan 5, 8:00 PM Eastern", optional: true, what: "Miyako Odori", note: "The Gion geiko dance. No refunds." },
     { id: "driver", when: "Before Apr 15", what: "Driver to Washington Dulles", at: ["tokyo-thu15/dulles"], note: "Arrive about 9:30 AM, three hours before the 12:30 PM flight." },
     { id: "disney", when: "Sat Feb 20, 12:00 AM Eastern", what: "DisneySea for Apr 20", at: ["tokyo-tue20/disneysea"], note: "Goes on sale 2 months ahead, 2:00 PM Japan time." },
-    { id: "teamlab", when: "From February", what: "teamLab Planets for Apr 19, 11:30 AM", at: ["tokyo-mon19/teamlab-planets"], note: "Tickets are for a fixed entry time." },
+    { id: "teamlab", when: "From February", what: "teamLab Planets for Apr 19, 12:30 PM", at: ["tokyo-mon19/teamlab-planets"], note: "Tickets are for a fixed entry time." },
     { id: "romancecar", when: "Wed Mar 17, 9:00 PM Eastern", what: "Romancecar seats for Apr 18", at: ["tokyo-sun18/odakyu-shinjuku"], note: "7:00 AM from Shinjuku (Hakone No. 1) and 6:45 PM back from Hakone-Yumoto (Hakone No. 28). ¥1,150 per seat online, on top of the Hakone Freepass, ¥7,100 for 2 days." },
     { id: "yuryo", when: "Thu Mar 18", what: "Private hot spring bath for Apr 18, 3:15 PM", at: ["tokyo-sun18/hakone-yuryo"], note: "Hakone Yuryo, room for two with an open-air bath, 2 hours, ¥11,400. Opens 1 month ahead on TableCheck." },
     { id: "capybara", when: "Thu Mar 18", what: "Capybara Cafe Moffu for Apr 17, 10:30 AM", at: ["tokyo-sat17/moffu"], note: "On Takeshita Street, ¥4,000. Opens 30 days ahead on TableCheck." },

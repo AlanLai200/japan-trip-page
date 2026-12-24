@@ -18,6 +18,8 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 - `icons.js`, `kinds.js`: the icon set (Material Icons Round, Apache License 2.0; the binoculars, bus, car, boat and plane are from Material Design Icons, Apache License 2.0; the torii and the train are our own) and what we do at each place. Sightseeing and Do have one icon for each activity. A new place needs one.
 - `routes.js`: the real train and walking routes between stops, from OpenStreetMap. A new pair of stops without one gets a straight line.
 - `viewer.js`: the large photo view.
+- `lib/`: Leaflet 1.9.4, MapLibre GL JS 5.24.2 and maplibre-gl-leaflet 0.1.4, unchanged and with their licenses, so the page needs no other server to start. Only the map tiles and photos come from outside.
+- `nomap.js`: takes over when the map cannot start. It does the math of the map and draws nothing, so the days, cards, calendar, search and converter still work. The map area then says "The map could not load".
 - `prices.js`: what it costs one adult to enter each place, checked 2026-12-23. Shown only in the card of a place or a stop. A stop can have its own line instead: `cost` in the data files.
 - `brief` on a day in the data files: its two or three words in the calendar. A day `start` with `quiet: true` shows the hotel on the map without a row.
 - `addresses.js`: the part of town, ward, city and postcode of each place, for its card. Never of a hotel. From OpenStreetMap, checked against the map of the Japanese government (GSI).

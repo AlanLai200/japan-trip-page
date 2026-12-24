@@ -94,10 +94,20 @@
 
   // ---------- map ----------
   const firstPlace = cities[0].at, CLOSEST = 20;
-  const map = L.map("map", { zoomControl: false, minZoom: 5, maxZoom: CLOSEST, keyboard: false, inertiaMaxSpeed: 600 }).setView(firstPlace, 7); // The vector layer needs a view before it is added.
+  const mapNote = (text) => { $("nomap").textContent = text; $("nomap").hidden = !text; };
+  let L = window.L, map, noMap = false;
+  try {
+    map = L.map("map", { zoomControl: false, minZoom: 5, maxZoom: CLOSEST, keyboard: false, inertiaMaxSpeed: 600 }).setView(firstPlace, 7); // The vector layer needs a view before it is added.
+    if (getComputedStyle($("map").querySelector(".leaflet-pane")).position !== "absolute") throw new Error("leaflet.css is missing");
+  } catch (e) { // The plan, the cards and the search work without a map.
+    console.warn("Map unavailable", e); try { map?.remove(); } catch { /* It never started. */ }
+    $("map").replaceChildren(); ({ L, map } = window.TRIP_NOMAP($("map"))); noMap = true; $("mapwrap").classList.add("nomap"); mapNote("The map could not load");
+  }
   L.control.zoom({ position: "topright" }).addTo(map);
   const credit = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const detailed = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: CLOSEST, maxNativeZoom: 19, attribution: credit });
+  // Pins and routes stay when only the pictures of the map are missing.
+  let painted = false; detailed.on("tileload", () => { painted = true; mapNote(""); }).on("tileerror", () => { if (!painted) mapNote("The map background could not load"); });
   // Keep the map calm: buildings, shops and small labels only appear close in. MapLibre zoom = Leaflet zoom - 1.
   const CLOSE_ONLY = { "building": [16, 24], "building-3d": [17, 24], "label_other": [16, 24], "highway-name-minor": [16, 24], "highway-name-path": [17, 24] };
   // Never shown: clinics, shops, bus stops, road numbers and one-way arrows. Our own pins are the only symbols.
@@ -112,7 +122,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 109); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 110); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -143,10 +153,13 @@
       window.TRIP_TINT = () => tint(); tint();
       transit?.start();
     });
-    gl.once("idle", () => { clearTimeout(late); english.getContainer().style.opacity = 1; map.removeLayer(detailed); });
+    // The map also turns idle when every one of its tiles failed. Then the image map has to stay.
+    let drawn = false; gl.on("sourcedata", (e) => { if (e.sourceId === "openmaptiles" && e.tile?.hasData()) drawn = true; });
+    const ready = () => { if (!drawn) return; gl.off("idle", ready); clearTimeout(late); english.getContainer().style.opacity = 1; map.removeLayer(detailed); painted = true; mapNote(""); };
+    gl.on("idle", ready);
   } catch (e) { // No WebGL: the plain image map still works.
     console.warn("Vector map unavailable", e);
-    if (english) map.removeLayer(english);
+    if (english) { english._glMap ||= { remove() {} }; map.removeLayer(english); } // The layer cannot be taken off without a map of its own.
     detailed.addTo(map);
   }
   // The map data license needs a credit. It sits behind the small "i" button.
@@ -280,7 +293,7 @@
   // Every place of an area, to do and to eat.
   const inArea = (town, a) => [listOf(town), listOf(town, true)].filter(Boolean).flatMap((p) => acts(p)).filter((it) => it.areas.includes(a)).map((it) => (it.chain ? joined(it.chain, it.parts.filter((x) => x.areas.includes(a))) : it));
   // Around a stop: up to 1 km, so a small town does not list what is across the mountain.
-  const close = (s, id) => meters(id, s.place) < 1000;
+  const close = (s, id) => meters(id, s.place) < 1000 && !view?.skip?.includes(id);
   const seenIn = (seen, it) => (it.parts || [it]).some((x) => seen.has(x.place));
   // The places of a stop with a dot of their own on the map: its steps, or without steps the places on its cards. Anything else shows only when it is chosen.
   function parts(s) {
@@ -774,7 +787,7 @@
     if (el.dataset.kind !== kind + v.seg.color) { el.dataset.kind = kind + v.seg.color; el.style.background = v.seg.color; el.innerHTML = icon(kind); }
   }
   const stopCam = () => { cancelAnimationFrame(ride); ride = 0; $("map").classList.remove("moving"); rider?.remove(); rider = null; };
-  const mapSeen = () => !phone.matches || app.dataset.show === "map";
+  const mapSeen = () => !noMap && (!phone.matches || app.dataset.show === "map");
   // Where the map belongs right now: the whole day at the top of the plan, else the stop being read.
   function camNow() {
     if (!isDay() || !legs.length) return;
@@ -782,7 +795,7 @@
     at = selected === null && !focusOf(view) ? "whole" : "part"; setCam(selected === null ? opening() : viewAt(selected)); respread(); zoomButtons();
   }
   function glide(to, ms, path) {
-    if (quiet()) return;
+    if (quiet() || noMap) return;
     const t0 = performance.now(); $("map").classList.add("moving");
     const step = (now) => { const t = Math.min(1, (now - t0) / ms); riding = true; setCam(t < 1 ? path(soft(t)) : to); if (t < 1) ride = requestAnimationFrame(step); else { ride = 0; riding = false; $("map").classList.remove("moving"); respread(); } };
     ride = requestAnimationFrame(step);
@@ -949,7 +962,7 @@
   function stopHtml(s, i) {
     const n = s.next, next = nextOf(i), has = opens(i) ? "data-opens" : hasCard(i) ? "data-info" : "";
     return `<section class="stop ${i === selected ? "on" : ""} ${n ? n.mode : "last"}" data-i="${i}" style="--accent:${owner[s.place].color}">${eatHtml(s)}<div class="box2">
-      <div class="head">${badge(i)}<div class="row" role="button" tabindex="0" ${has ? `${has} aria-haspopup="dialog"` : ""}>${rowHtml(slim ? s.time : whenOf(s, next), lasts(s, next), KINDS.stop(s), `<span class="name"><span>${fitting(s.title)}</span>${bookMark(bookFor(s, i), s.set)}</span>`)}</div>${slim ? "" : `<span class="links">${web(homeSite(s), place(s.place).name)}${maps(s.place)}</span>`}${has ? arrow("") : slim ? `<button type="button" class="gm" data-onmap="${i}" title="Show on map" aria-label="Show ${esc(s.title)} on the map">${KINDS.svg("map")}</button>` : ""}</div></div>${legHtml(s, i, next)}</section>`;
+      <div class="head">${badge(i)}<div class="row" role="button" tabindex="0" ${has ? `${has} aria-haspopup="dialog"` : ""}>${rowHtml(slim ? s.time : whenOf(s, next), lasts(s, next), KINDS.stop(s), `<span class="name"><span>${fitting(s.title)}${s.tip ? `<small>${nbsp(s.tip)}</small>` : ""}</span>${bookMark(bookFor(s, i), s.set)}</span>`)}</div>${slim ? "" : `<span class="links">${web(homeSite(s), place(s.place).name)}${maps(s.place)}</span>`}${has ? arrow("") : slim ? `<button type="button" class="gm" data-onmap="${i}" title="Show on map" aria-label="Show ${esc(s.title)} on the map">${KINDS.svg("map")}</button>` : ""}</div></div>${legHtml(s, i, next)}</section>`;
   }
 
   // ---------- the card of a place, an appointment or a stop, in the middle of the screen ----------
@@ -1477,8 +1490,8 @@
   }
   // In sight and with something inside: then an arrow opens the panel before it goes on. On the map of a phone there is no panel to see.
   const panelOf = (i) => (!phone.matches || app.dataset.show === "plan") && i !== null && i >= 0 && opens(i);
-  // Old links: the Osaka half of Sat 24, and the idea, evening and alternatives lists that became one Activities page per city.
-  const MOVED = { "osaka-sat24": "kyoto-sat24", ...Object.fromEntries(["tokyo", "kyoto", "osaka"].flatMap((c) => ["alts", "ideas", "evenings"].map((x) => [`${c}-${x}`, `${c}-activities`]))) };
+  // Old links: Sat 24, once a day of Kyoto, and the idea, evening and alternatives lists that became one Activities page per city.
+  const MOVED = { "kyoto-sat24": "osaka-sat24", ...Object.fromEntries(["tokyo", "kyoto", "osaka"].flatMap((c) => ["alts", "ideas", "evenings"].map((x) => [`${c}-${x}`, `${c}-activities`]))) };
   function go(key, push = true) {
     const was = pages.indexOf(page), [path, text] = key.split("?"), [base, old] = path.split("/");
     page = pages.find((p) => p.key === (MOVED[base] || base)) || HOME;

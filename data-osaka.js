@@ -23,7 +23,7 @@
       story: "A young, scruffy area around Triangle Park with vintage clothes and street art. At night the bars and clubs take over." },
     "shinsaibashi": { name: "Shinsaibashi-suji", ja: "心斎橋筋商店街", area: "Shinsaibashi & Dotonbori", at: [34.6728, 135.5014], about: "Covered shopping street, 600 meters long.",
       story: "A covered arcade about 600 meters long, with everything from drugstores to designer shops. It runs straight into Dotonbori." },
-    "kuromon": { name: "Kuromon Market", ja: "黒門市場", area: "Namba", food: ["Street Food"], at: [34.6652, 135.507], about: "Covered food market. Go before lunch.",
+    "kuromon": { name: "Kuromon Market", ja: "黒門市場", area: "Namba", food: ["Street Food"], at: [34.6652, 135.507], about: "Covered food market with seafood, fruit and snacks.",
       story: "A covered market with about 150 shops. Grilled scallops, wagyu skewers, fruit and fresh sea urchin, often cooked while you wait. Prices are aimed at visitors, so look around first." },
     "doguyasuji": { name: "Sennichimae Doguyasuji", ja: "千日前道具屋筋", area: "Namba", at: [34.66393, 135.50352], about: "Kitchen street: knives, takoyaki pans, signs." },
     "denden": { name: "Den Den Town", ja: "でんでんタウン", area: "Namba", at: [34.6603, 135.5058], about: "Osaka's Akihabara: anime, games, figures.",
@@ -123,14 +123,48 @@
       story: "A harbor park with the red Port Tower, plus Chinatown and Kobe beef a short walk away. About 45 minutes from Namba on the Hanshin line." }
   },
   days: [
-    { id: "sun25", tab: "Sun 25", title: "Sunday, April 25", theme: "Easy Day in Namba", brief: "Namba, Dotonbori", hero: "namba-yasaka",
-      start: { time: "10:20 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true,
-          next: { mode: "walk", min: "8 min", how: "East to the market", walk: "Walkable" } },
+    {
+      id: "sat24", tab: "Sat 24", title: "Saturday, April 24", theme: "Fushimi Inari & Osaka", brief: "Fushimi Inari, Dotonbori", hero: "inari", travel: ["kyoto", "osaka"],
+      start: { time: "6:20 AM", place: "shijo", title: "Leave Shijo Hotel", where: "Shijo", short: "Hotel", photos: [], departs: true, eat: ["Before 6:20 AM", "Eat a snack, bought Friday"],
+          next: { mode: "train", min: "40 min", start: "15 min", foot: "7 min", goal: "the shrine", arrive: "7:00 AM", how: "Keihan line from Gion-Shijo to Fushimi-Inari",
+            ride: [["Keihan Main Line", "#5BA094", "Gion-Shijo", "Yodoyabashi", "9 min"]], off: "Fushimi-Inari", walk: "Not walkable, 1 h 10 min" } },
       stops: [
-        { time: "10:30 AM", place: "kuromon", title: "Kuromon Market", where: "Namba", short: "Kuromon", photos: [], story: "", detail: "Friday, April 30 is free, so save a certain shop for then.", note: "Some stalls at the market close on Sundays.",
+        { time: "7:00 AM", place: "inari", title: "Fushimi Inari Gates", where: "Fushimi", short: "Inari", detail: "Quietest before 8:00 AM.",
+          todo: [
+            ["yotsutsuji", "City view, 30 to 40 min up through the gates.", "", true],
+            ["sekihoji", "Small quiet temple with a red gate.", "", true]
+          ],
+          next: { mode: "train", min: "40 min", leave: "8:45 AM", start: "7 min", leaves: "the shrine", foot: "15 min", arrive: "9:25 AM", how: "Keihan line from Fushimi-Inari to Gion-Shijo",
+            ride: [["Keihan Main Line", "#5BA094", "Fushimi-Inari", "Demachiyanagi", "8 min"]], off: "Gion-Shijo", walk: "Not walkable, 1 hour" } },
+        { time: "9:25 AM", place: "shijo", title: "Check Out of Shijo Hotel", where: "Shijo", short: "Shijo", photos: [], detail: "Breakfast, then pack and take the bags.",
+          next: { mode: "train", min: "1 h 10 min", leave: "10:15 AM", start: "3 min", change: "8 min", foot: "4 min", arrive: "11:25 AM", how: "Hankyu from Karasuma to Osaka-Umeda, then the Midosuji subway to Namba",
+            ride: [["Hankyu Kyoto Line", "#21AB36", "Karasuma", "Osaka-Umeda", "41 min"], ["Midosuji Line", "#E5171F", "Umeda", "Nakamozu", "9 min"]], off: "Namba" } },
+        { time: "11:30 AM", place: "namba", title: "Drop Bags at Namba Hotel", where: "Namba", short: "Hotel", photos: [], story: "",
+          next: { mode: "walk", min: "8 min", leave: "11:50 AM", how: "East to the market", walk: "Walkable" } },
+        { time: "12:00 PM", end: "1:45 PM", place: "kuromon", title: "Lunch at Kuromon Market", kind: "eat", where: "Namba", short: "Kuromon", photos: [], story: "", detail: "Covered market with seafood, fruit and snacks. Eat your way along the stalls.",
+          next: { mode: "walk", min: "8 min", how: "Back west to the hotel", walk: "Walkable" } },
+        { time: "2:00 PM", end: "6:25 PM", place: "namba", title: "Rest in Namba", where: "Namba", short: "Rest", photos: [], story: "", detail: "Check-in is at about 3:00 PM.",
+          next: { mode: "walk", min: "5 min", how: "North to the canal", walk: "Walkable" } },
+        { time: "6:30 PM", place: "dotonbori", title: "Dotonbori", kind: "eat", where: "", short: "Dotonbori", photos: [], story: "", detail: "Neon signs, street food and the canal at night.",
+          todo: [
+            ["glico", "The running man over the canal, best from the bridge. New sign opening in spring 2027."],
+            ["shop-signs", "The moving crab, a dragon and more along the main street."],
+            ["takoyaki", "Hot octopus balls, made in front of you."],
+            ["ebisu-tower", "Oval wheel on the front of Don Quijote. Runs until 10:30 PM.", "", true],
+            ["river-cruise", "About 20 min past the signs. Last boat 9:00 PM.", "", true],
+            ["donki-dotonbori", "Snacks and gifts, open 24 hours.", "", true],
+            ["hozenji", "Quiet stone lane with small bars and a moss-covered statue.", "", true],
+            ["pachinko", "Noisy ball-drop game hall. Ages 18 and up, bring your passport. Pick the 1 yen machines, about 30 min.", "", true]
+          ] }
+      ]
+    },
+    { id: "sun25", tab: "Sun 25", title: "Sunday, April 25", theme: "Easy Day in Namba", brief: "Namba, Dotonbori", hero: "namba-yasaka", skip: ["kuromon"],
+      start: { time: "10:25 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, quiet: true, next: { mode: "walk", min: "4 min", walk: "Walkable" } },
+      stops: [
+        { time: "10:30 AM", place: "ebisubashi", title: "Slow Morning in Namba", kind: "see", where: "Namba", short: "Namba", photos: [], story: "", note: "Most shops open about 11:00 AM.",
           appts: [["10:30 AM", null, "Head massage near Dotonbori", "For two people", "dotonbori", null, false]],
-          todo: [["kuromon", "Covered market with seafood, fruit and snacks.", "", true], ["doguyasuji", "Kitchen street with knives and fake food.", "", true]],
-          next: { mode: "walk", min: "8 min", how: "South along the main street", walk: "Walkable" } },
+          todo: [["doguyasuji", "Kitchen street with knives and fake food.", "", true]],
+          next: { mode: "walk", min: "15 min", how: "Southeast, past the kitchen street", walk: "Walkable" } },
         { time: "12:00 PM", place: "denden", title: "Den Den Town Anime Shops", where: "Namba", short: "Den Den",
           todo: [["round1", "Sports, arcade or bowling, 12 min walk.", "", true], ["ninja-house", "Hidden doors and throwing stars. Edion Namba, 8th floor.", "", true]],
           next: { mode: "walk", min: "7 min", how: "West to the mall", walk: "Walkable" } },
@@ -207,7 +241,7 @@
       start: { time: "8:15 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, eat: ["Before 8:15 AM", "Eat a big breakfast"],
           next: { mode: "train", min: "55 min", start: "4 min", change: "5 min", foot: "6 min", goal: "the museum", arrive: "9:10 AM", how: "Midosuji line to Umeda, then the Hankyu Takarazuka line to Ikeda", ride: [["Midosuji Line", "#E5171F", "Namba", "Minoh-Kayano", "8 min"], ["Hankyu Takarazuka Line", "#F26627", "Osaka-Umeda", "Takarazuka", "20 min"]], off: "Ikeda" } },
       stops: [
-        { time: "9:10 AM", place: "cup-noodles", title: "Cup Noodles Museum Osaka Ikeda", where: "Ikeda", short: "Cup Noodles", story: "", detail: "Design your own cup and pick the soup and four toppings. It takes about 45 minutes.", today: "Be in line before 9:30 AM. Tickets to make your own cup are handed out that day until they run out.",
+        { time: "9:10 AM", place: "cup-noodles", title: "Cup Noodles Museum Osaka Ikeda", where: "Ikeda", short: "Cup Noodles", story: "", tip: "Be in line before 9:30 AM", detail: "Design your own cup and pick the soup and four toppings. It takes about 45 minutes.", today: "Be in line before 9:30 AM. Tickets to make your own cup are handed out that day until they run out.",
           next: { mode: "walk", min: "6 min", leave: "11:00 AM", how: "Back to the station", walk: "Walkable" } },
         { time: "11:05 AM", place: "ikeda", title: "Quick Lunch in Ikeda", kind: "eat", where: "Ikeda", short: "Ikeda", photos: [], story: "", detail: "Restaurants are around the station, and the taxi leaves from there.",
           next: { mode: "taxi", min: "30 min", leave: "11:50 AM", how: "Book it in the Uber app, with a few minutes to wait for the car. The drive is about 25 min" } },
@@ -275,7 +309,7 @@
           { place: "sumiyoshi", near: ["For the free day, Fri 30. Half a day or more"] },
           { place: "chain-tower" },
           { place: "hozanji", near: ["Halfway down the cable car from Ikoma Sanjo, Mon 26"] },
-          { place: "doguyasuji", near: ["Near lunch in Namba, Sat 24, 5 min walk", "Near Kuromon Market, Sun 25, 6 min walk", "Near Den Den Town, Sun 25, 8 min walk"] },
+          { place: "doguyasuji", near: ["Near Kuromon Market, Sat 24, 6 min walk", "Near Den Den Town, Sun 25, 8 min walk"] },
           { place: "kofukuji", near: ["Near the deer in Nara Park, Mon 26, 14 min walk", "Near Naramachi, Mon 26, 11 min walk"] },
           { place: "shinsaibashi", near: ["Near Dotonbori, Sat 24, 6 min walk"] },
           { place: "amerikamura" },
@@ -287,7 +321,7 @@
       ] },
     { id: "food", tab: "Food", title: "Osaka Food", hero: "kuromon", food: true,
       items: [
-          { place: "kuromon", near: ["Near lunch in Namba, Sat 24, 8 min walk"] },
+          { place: "kuromon" },
           { place: "chado", near: ["Near Shinsaibashi, Sun 25, 9 min walk"] },
           { place: "motomura-osaka" },
           { place: "katsugyu-osaka" }

@@ -7,10 +7,10 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Japan 2027</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h14v2H1zM2 7h12v2H2zM3 5h2v10H3zM11 5h2v10h-2z' fill='%23d6452a'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=109">
-<link rel="stylesheet" href="day.css?v=109">
+<link rel="stylesheet" href="lib/leaflet-1.9.4/leaflet.css">
+<link rel="stylesheet" href="lib/maplibre-gl-5.24.2/maplibre-gl.css">
+<link rel="stylesheet" href="style.css?v=110">
+<link rel="stylesheet" href="day.css?v=110">
 </head>
 <body>
 <div id="app">
@@ -54,6 +54,7 @@
   <div id="split" role="separator" tabindex="0" aria-label="Resize the list and the map" aria-valuemin="18" aria-valuemax="75"></div>
   <section id="mapwrap" aria-label="Map">
     <div id="map"></div>
+    <p id="nomap" role="status" hidden></p>
     <div id="legend"></div>
     <div id="zoomto" role="group" aria-label="Map view" hidden>
       <button id="whole" type="button" aria-pressed="true">All stops</button>
@@ -107,28 +108,30 @@
   <button id="vnext" type="button" aria-label="Next photo">&#8250;</button>
   <button id="vclose" type="button" aria-label="Close">&times;</button>
 </dialog>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
-<script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
-<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<!-- The map comes from the folder of this site, so the page needs no other server to start. nomap.js takes over when the map cannot start. -->
+<script src="lib/leaflet-1.9.4/leaflet.js"></script>
+<script src="lib/maplibre-gl-5.24.2/maplibre-gl.js"></script>
+<script src="lib/maplibre-gl-leaflet-0.1.4/leaflet-maplibre-gl.js"></script>
 <!-- One plan file per city, two photo files. -->
-<script src="data-trip.js?v=109"></script>
-<script src="data-tokyo.js?v=109"></script>
-<script src="data-kyoto.js?v=109"></script>
-<script src="data-osaka.js?v=109"></script>
-<script src="photos-kyoto.js?v=109"></script>
-<script src="photos-tokyo-osaka.js?v=109"></script>
-<script src="icons.js?v=109"></script>
-<script src="kinds.js?v=109"></script>
-<script src="tools.js?v=109"></script>
-<script src="prices.js?v=109"></script>
-<script src="addresses.js?v=109"></script>
-<script src="money.js?v=109"></script>
-<script src="transit.js?v=109"></script>
-<script src="walks.js?v=109"></script>
-<script src="maps.js?v=109"></script>
-<script src="chains.js?v=109"></script>
-<script src="routes.js?v=109"></script>
-<script src="viewer.js?v=109"></script>
-<script src="app.js?v=109"></script>
+<script src="data-trip.js?v=110"></script>
+<script src="data-tokyo.js?v=110"></script>
+<script src="data-kyoto.js?v=110"></script>
+<script src="data-osaka.js?v=110"></script>
+<script src="photos-kyoto.js?v=110"></script>
+<script src="photos-tokyo-osaka.js?v=110"></script>
+<script src="icons.js?v=110"></script>
+<script src="kinds.js?v=110"></script>
+<script src="tools.js?v=110"></script>
+<script src="prices.js?v=110"></script>
+<script src="addresses.js?v=110"></script>
+<script src="money.js?v=110"></script>
+<script src="transit.js?v=110"></script>
+<script src="walks.js?v=110"></script>
+<script src="maps.js?v=110"></script>
+<script src="chains.js?v=110"></script>
+<script src="routes.js?v=110"></script>
+<script src="nomap.js?v=110"></script>
+<script src="viewer.js?v=110"></script>
+<script src="app.js?v=110"></script>
 </body>
 </html>
