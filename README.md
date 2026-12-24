@@ -9,6 +9,8 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 - `data-trip.js`: flights, booking list (`at` puts a ticket mark on the stops), open questions, tips.
 - `data-tokyo.js`, `data-kyoto.js`, `data-osaka.js`: the days, stops and extra activities. Tokyo holds both Tokyo stays. Each city's Activities page gathers every place of its days plus these extras.
 - `photos-kyoto.js`, `photos-tokyo-osaka.js`: pictures for each place, with their credits.
+- `photos-food.js` and `photos/`: pictures of the restaurants. These files are our own copies. `note` is the caption on the card and says "Example photo" for a dish from somewhere else.
+- `reserve` and `seats` on a restaurant: the Booking and Seats rows of its card. `reserve` can be a line, or `[line, name of the booking page, address]`.
 - `logos/brands/`: logos of well-known shops, shown on the map and in lists instead of the bag. `BRANDS` in `kinds.js` says which places use one and where it comes from.
 - `logos/`: logos of cafés and stores, from their official sites or Commons. A place without a free photo or logo gets a name card in its own color (`card` in the data file).
 - `walks.js`: walking distance and minutes from a stop to the things to do in it, from OpenStreetMap routing.

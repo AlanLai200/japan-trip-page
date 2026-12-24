@@ -7,8 +7,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Photo credits, Japan 2027</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h14v2H1zM2 7h12v2H2zM3 5h2v10H3zM11 5h2v10h-2z' fill='%23d6452a'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=112">
-<link rel="stylesheet" href="day.css?v=112">
+<link rel="stylesheet" href="style.css?v=113">
+<link rel="stylesheet" href="day.css?v=113">
 </head>
 <body class="credits">
 <script>try { if (localStorage.getItem("trip-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch { /* Light. */ }</script>
@@ -19,13 +19,14 @@
   <div id="clist"></div>
 </main>
 <!-- The same plan and photo files as the trip page, so this list never falls out of step with it. -->
-<script src="data-tokyo.js?v=112"></script>
-<script src="data-kyoto.js?v=112"></script>
-<script src="data-osaka.js?v=112"></script>
-<script src="icons.js?v=112"></script>
-<script src="kinds.js?v=112"></script>
-<script src="photos-kyoto.js?v=112"></script>
-<script src="photos-tokyo-osaka.js?v=112"></script>
+<script src="data-tokyo.js?v=113"></script>
+<script src="data-kyoto.js?v=113"></script>
+<script src="data-osaka.js?v=113"></script>
+<script src="icons.js?v=113"></script>
+<script src="kinds.js?v=113"></script>
+<script src="photos-kyoto.js?v=113"></script>
+<script src="photos-tokyo-osaka.js?v=113"></script>
+<script src="photos-food.js?v=113"></script>
 <script>
 (() => {
   // Back returns to the same day and stop when the trip page opened this one.
@@ -53,7 +54,7 @@
   const titleOf = (f) => { if (f.title) return f.title; try { return decodeURIComponent(f.page.split("File:")[1] || "").replace(/\.[a-z]+$/i, "").replace(/_/g, " "); } catch { return ""; } };
   const credit = (f) => `${titleOf(f) ? `<span class="ctitle">${esc(titleOf(f))}</span><br>` : ""}<a href="${esc(f.page)}" target="_blank" rel="noopener">${esc(f.by)}</a>, ${f.licenseUrl ? `<a href="${esc(f.licenseUrl)}" target="_blank" rel="noopener">${esc(f.license)}</a>` : esc(f.license)}`;
   document.getElementById("clist").innerHTML = [...groups].map(([city, g]) => `<section class="ccity" style="--accent:${g.color}"><h2>${esc(city)}</h2><div class="list">${g.rows.map((r) =>
-    `<div class="cplace"><b>${esc(r.name)}</b>${r.list.map((f) => `<div class="cphoto"><img src="${esc(f.src)}" alt="" loading="lazy"><span>${credit(f)}${f.note ? `<br><span class="small">${esc(f.note)}</span>` : ""}</span></div>`).join("")}</div>`).join("")}</div></section>`).join("") + (logos.length ? `<section class="ccity"><h2>Logos</h2><div class="list">${logos.map((p) =>
+    `<div class="cplace"><b>${esc(r.name)}</b>${r.list.map((f) => `<div class="cphoto"><img src="${esc(f.src)}" alt="" loading="lazy"><span>${credit(f)}${f.note ? `<br><span class="small">${esc(f.note)}</span>` : ""}${f.edit ? `<br><span class="small">${esc(f.edit)}</span>` : ""}</span></div>`).join("")}</div>`).join("")}</div></section>`).join("") + (logos.length ? `<section class="ccity"><h2>Logos</h2><div class="list">${logos.map((p) =>
     `<div class="cplace"><b>${esc(p.name)}</b><div class="cphoto"><img src="${esc(p.card.logo)}" alt="" loading="lazy" style="object-fit: contain; padding: 4px; background: ${esc(p.card.color)}"><span>Logo of <a href="${esc(p.site)}" target="_blank" rel="noopener">${esc(p.name)}</a>, used to identify the place</span></div></div>`).join("")}${brands.map(([file, [name, from]]) => `<div class="cplace"><b>${esc(name)}</b><div class="cphoto"><img src="logos/brands/${file}.png" alt="" loading="lazy" style="object-fit: contain; background: #fff"><span>Logo from <a href="${esc(from)}" target="_blank" rel="noopener">${esc(new URL(from).hostname)}</a>, a trademark of its owner, used to identify the shop</span></div></div>`).join("")}</div></section>` : "");
 })();
 </script>

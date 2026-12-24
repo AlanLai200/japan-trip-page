@@ -28,6 +28,16 @@
     "doguyasuji": { name: "Sennichimae Doguyasuji", ja: "千日前道具屋筋", area: "Namba", at: [34.66393, 135.50352], about: "Osaka's kitchen street, good for knives. Also takoyaki pans, bowls and shop signs." },
     "ura-namba": { name: "Ura-Namba", ja: "裏なんば", area: "Namba", food: ["Restaurants", "Bars"], at: [34.66475, 135.504], find: "bar hopping standing bar izakaya night", card: { color: "#5a2036", text: "Ura-Namba", sub: "Small bars" }, about: "Small bars and standing bars on the streets east of Namba Station. Go from one to the next." },
     "zauo-namba": { name: "Zauo Namba", ja: "釣船茶屋ざうお 難波本店", area: "Namba", food: ["Restaurants"], at: [34.66827, 135.50627], find: "fishing restaurant catch your own fish", card: { color: "#1d4f7c", text: "Zauo", sub: "Fishing restaurant" }, site: "https://www.zauo.com/shops/namba/", hours: "5:00 PM to 11:00 PM, weekends and holidays 11:30 AM to 3:00 PM and 4:00 PM to 11:00 PM", about: "Catch your own fish from a boat in the dining room, and they cook it. In the basement, 1 min from Nippombashi Station Exit 6. Fishing ends at 9:30 PM." },
+    "joroku": { name: "Menya Joroku", ja: "麺屋丈六 なんば店", area: "Namba", at: [34.66368, 135.50487], food: ["Ramen"], find: "noodles soy", card: { color: "#5a2f1c", text: "Menya Joroku", sub: "Ramen" }, site: "https://timeout.com/osaka/restaurants/menya-joroku-namba", hours: "11:30 AM to 3:00 PM and 6:00 PM to 9:00 PM, closed Wednesdays", about: "Small ramen counter, one of the best rated in Namba.", reserve: "None, join the line", seats: "7 at the counter. Go in pairs" },
+    "chitose": { name: "Chitose", ja: "千とせ 本店", area: "Namba", at: [34.66409, 135.50401], food: ["Udon"], find: "nikusui niku-sui beef soup", site: "https://www.chitose-nikusui.com/chitose/honten.html", hours: "10:30 AM to 2:30 PM or until sold out, closed Tuesdays and Fridays", about: "The shop that invented niku-sui, a clear beef soup with egg on rice.", reserve: "None, join the line", seats: "18, tight for four" },
+    "hidezo": { name: "Sakanaya Hidezo", ja: "魚屋ひでぞう 難波店", area: "Namba", at: [34.6638, 135.50403], food: ["Izakaya"], find: "fish sashimi seafood", site: "https://s-hidezo.jp/", hours: "2:00 PM to 10:30 PM, Fridays and Saturdays to 11:30 PM, closed on some days", about: "Fish izakaya with fresh sashimi and cooked fish. The menu follows the catch.", reserve: "Can be booked, with a 2-hour limit", seats: "28, with tables for four upstairs" },
+    "ginya": { name: "Taimeshi Ginya", ja: "鯛めし 銀家", area: "Shinsaibashi & Dotonbori", at: [34.66816, 135.50265], food: ["Seafood"], find: "sea bream rice tai fish hozenji", site: "https://houzenji-ginmaru-ginya.com/", hours: "5:00 PM to 11:00 PM", about: "Sea bream cooked with rice in a pot, by the lane of Hozenji. 2nd floor.", reserve: "By phone only, 06-6211-2326", seats: "Private room and tatami seats, fine for four" },
+    "sushi-amato": { name: "Sushi Amato Ura-Namba", ja: "鮨 あまと 裏難波", area: "Namba", at: [34.6663, 135.50578], food: ["Sushi"], find: "omakase", site: "https://www.hotpepper.jp/strJ004089844/", hours: "12:00 PM to 2:00 PM and 4:00 PM to 11:00 PM", about: "Omakase sushi: 15 pieces, chosen by the chef. English menu. 2nd floor.", reserve: ["Book ahead, in English. Seats are for 90 minutes. Canceling late can cost the full price.", "Tabelog", "https://tabelog.com/en/osaka/A2701/A270202/27149418/"], seats: "15 at the counter, four side by side" },
+    "tahei": { name: "Yakiniku Tahei", ja: "多平", area: "Namba", at: [34.66414, 135.49999], food: ["Yakiniku"], find: "grilled beef bbq tongue skirt steak", site: "https://tabelog.com/en/osaka/A2701/A270202/27005087/", hours: "5:00 PM to 9:00 PM, closed Wednesdays", about: "Beef you grill at the table, in a Namba grill house open since 1957.", reserve: "Weekdays only, for 3 people or more", seats: "23, with four tables for four" },
+    "horai": { name: "551 Horai", ja: "551蓬莱 本店", area: "Namba", at: [34.66641, 135.50135], food: ["Street Food"], find: "pork buns butaman steamed dumplings", site: "https://www.551horai.co.jp/", hours: "10:00 AM to 9:30 PM, closed Tuesdays", about: "Osaka's famous steamed pork buns, at the main shop. Takeout on the 1st floor.", reserve: "Not needed", seats: "120 inside, or take away" },
+    "izakaya-toyo": { name: "Izakaya Toyo", ja: "居酒屋とよ", area: "Kyobashi", at: [34.69721, 135.53513], food: ["Bars"], find: "standing bar tuna cheek seafood", card: { color: "#7a2f1a", text: "Izakaya Toyo", sub: "Standing bar" }, site: "https://explore.osaka/food/izakaya-toyo-osaka-kyobashi/", hours: "Opens at 1:00 PM on Tuesdays, closed Sundays, Mondays, Thursdays and holidays", about: "Standing seafood bar known for its grilled tuna cheek.", reserve: "None, line up before it opens", seats: "Standing only, fine for four" },
+    "jiyuken": { name: "Jiyuken", ja: "自由軒 難波本店", area: "Namba", at: [34.66634, 135.50241], food: ["Curry"], find: "curry rice egg", site: "https://www.jiyuken.co.jp/international/english.html", hours: "11:00 AM to 7:35 PM, closed Mondays", about: "Osaka's famous curry since 1910, mixed with the rice and topped with a raw egg.", reserve: "None, walk in", seats: "38, fine for four" },
+    "toki-sushi": { name: "Toki Sushi", ja: "ときすし 本店", area: "Namba", at: [34.66442, 135.50408], food: ["Sushi"], find: "cheap budget sushi", site: "http://www.tokisushi.jp/", hours: "11:00 AM to 3:00 PM and 5:00 PM to 10:00 PM", about: "Cheap, filling sushi in the middle of Namba, with an English menu.", reserve: ["Online, or walk in.", "Tabelog", "https://tabelog.com/en/osaka/A2701/A270202/27015959/"], seats: "39, easy for four" },
     "denden": { name: "Den Den Town", ja: "でんでんタウン", area: "Namba", at: [34.6603, 135.5058], about: "Osaka's Akihabara: anime, games, figures.",
       story: "Osaka's version of Akihabara, but calmer. Figures, cards, retro games and arcades line one long street." },
     "namba-yasaka": { name: "Lion Shrine", ja: "難波八阪神社", find: "namba yasaka", area: "Namba", at: [34.66148, 135.49673], about: "A stage shaped like a giant lion head.",
@@ -189,7 +199,7 @@
             ["hozenji", "Quiet stone lane with a moss-covered statue.", "", true]
           ] }
       ] },
-    { id: "mon26", tab: "Mon 26", title: "Monday, April 26", theme: "Nara & Ikoma Sanjo", brief: "Nara, Ikoma", hero: "nara-park",
+    { id: "mon26", tab: "Mon 26", title: "Monday, April 26", theme: "Nara & Ikoma Sanjo", brief: "Nara, Ikoma", hero: "nara-park", skip: ["jiyuken", "chitose"],
       start: { time: "8:30 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true,
           next: { mode: "train", min: "1 h", start: "5 min", foot: "16 min", goal: "the park", arrive: "9:30 AM", how: "Kintetsu line from Osaka-Namba to Kintetsu Nara", ride: [["Kintetsu Nara Line", "#C8102E", "Osaka-Namba", "Kintetsu Nara", "39 min"]], off: "Kintetsu Nara" } },
       stops: [
@@ -213,7 +223,7 @@
             ride: [["Ikoma Cable", "#2b8344", "Ikoma-Sanjo", "Toriimae (next to Ikoma)", "16 min"], ["Kintetsu Nara Line", "#C8102E", "Ikoma", "Osaka-Namba", "23 min"]], off: "Osaka-Namba" } },
         { time: "6:10 PM", place: "namba", title: "Back in Namba", kind: "train", where: "Namba", short: "Namba", photos: [], story: "" }
       ] },
-    { id: "tue27", tab: "Tue 27", title: "Tuesday, April 27", theme: "Osaka Castle & Umeda", brief: "Castle, Umeda", hero: "osaka-castle",
+    { id: "tue27", tab: "Tue 27", title: "Tuesday, April 27", theme: "Osaka Castle & Umeda", brief: "Castle, Umeda", hero: "osaka-castle", skip: ["horai", "chitose"],
       start: { time: "9:25 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true,
           next: { mode: "train", min: "35 min", start: "4 min", change: "4 min", foot: "21 min", goal: "the castle", arrive: "10:00 AM", how: "Midosuji line to Hommachi, then the Chuo line to Tanimachi 4-chome",
             ride: [["Midosuji Line", "#E5171F", "Namba", "Minoh-Kayano", "3 min"], ["Chuo Line", "#019A66", "Hommachi", "Morinomiya and Nagata", "3 min"]], off: "Tanimachi 4-chome" } },
@@ -239,7 +249,7 @@
             ride: [["Midosuji Line", "#E5171F", "Umeda", "Nakamozu", "9 min"]], off: "Namba" } },
         { time: "8:00 PM", place: "namba", title: "Back in Namba", kind: "train", where: "Namba", short: "Namba" }
       ] },
-    { id: "wed28", tab: "Wed 28", title: "Wednesday, April 28", theme: "Cup Noodles, Katsuo-ji & Minoh", brief: "Cup Noodles, Minoh", hero: "katsuoji", focus: 3,
+    { id: "wed28", tab: "Wed 28", title: "Wednesday, April 28", theme: "Cup Noodles, Katsuo-ji & Minoh", brief: "Cup Noodles, Minoh", hero: "katsuoji", skip: ["joroku", "tahei", "chitose"], focus: 3,
       start: { time: "8:15 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, eat: ["Before 8:15 AM", "Eat a big breakfast"],
           next: { mode: "train", min: "55 min", start: "4 min", change: "5 min", foot: "6 min", goal: "the museum", arrive: "9:10 AM", how: "Midosuji line to Umeda, then the Hankyu Takarazuka line to Ikeda", ride: [["Midosuji Line", "#E5171F", "Namba", "Minoh-Kayano", "8 min"], ["Hankyu Takarazuka Line", "#F26627", "Osaka-Umeda", "Takarazuka", "20 min"]], off: "Ikeda" } },
       stops: [
@@ -276,7 +286,7 @@
         { time: "7:15 PM", place: "shinsekai", title: "Shinsekai at Night", kind: "eat", where: "Tennoji", short: "Shinsekai Night", photos: [], story: "", detail: "Neon signs and fried skewers for dinner.",
           todo: [["kushikatsu-daruma", "Fried skewers, here since 1929.", "", true], ["janjan", "Narrow arcade with skewer counters and game clubs.", "", true], ["shateki", "Shoot corks at toys and win what falls.", "", true], ["new-star", "Old pinball-style game. Ages 18 and up.", "", true], ["tsutenkaku", "The tower lit up at night.", "", true], ["spa-world", "Big bathhouse with baths from around the world. No tattoos.", "", true]] }
       ] },
-    { id: "fri30", tab: "Fri 30", title: "Friday, April 30", theme: "Free Day in Osaka", brief: "Free day", hero: "kaiyukan",
+    { id: "fri30", tab: "Fri 30", title: "Friday, April 30", theme: "Free Day in Osaka", brief: "Free day", hero: "kaiyukan", skip: ["chitose"],
       start: { time: "9:55 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, quiet: true, next: { mode: "walk", min: "4 min", walk: "Walkable" } },
       stops: [
         { time: "10:00 AM", end: "3:55 PM", place: "ebisubashi", title: "Free Day in Osaka", kind: "see", where: "Osaka", short: "Free Day", photos: [], story: "",
@@ -295,7 +305,7 @@
   ],
   lists: [
     { id: "activities", tab: "Activities", title: "Osaka Activities", hero: "kobe-harbor",
-      areas: ["Namba", "Shinsaibashi & Dotonbori", "Umeda", "Tenma", "Osaka Castle", "Tennoji", "Shinsekai", "Minoh", "Nara", "Mt Ikoma", "Farther out"],
+      areas: ["Namba", "Shinsaibashi & Dotonbori", "Umeda", "Tenma", "Osaka Castle", "Kyobashi", "Tennoji", "Shinsekai", "Minoh", "Nara", "Mt Ikoma", "Farther out"],
       items: [
           { place: "mugi-umeda" },
           { place: "jump-lucua" },
@@ -326,6 +336,16 @@
       items: [
           { place: "kuromon" },
           { place: "chado", near: ["Near Shinsaibashi, Sun 25, 9 min walk"] },
+          { place: "joroku", near: ["Near Namba, Sun 25", "Near Namba, evening of Mon 26", "Near Namba, Fri 30"] },
+          { place: "chitose", near: ["Near Namba, late morning of Sun 25", "Near Namba, late morning of Thu 29"] },
+          { place: "hidezo", near: ["Near Namba, evening of Sun 25", "Near Namba, evening of Mon 26"] },
+          { place: "ginya", near: ["Near Dotonbori, evening of Sat 24", "Near Dotonbori, evening of Sun 25", "Near Dotonbori, evening of Fri 30"] },
+          { place: "sushi-amato", near: ["Near Namba, Sun 25", "Near Namba, evening of Mon 26", "Near Namba, Fri 30"] },
+          { place: "tahei", near: ["Near Namba, evening of Mon 26", "Near Namba, evening of Fri 30"] },
+          { place: "horai", near: ["Near Namba, any day but Tue 27"] },
+          { place: "izakaya-toyo" },
+          { place: "jiyuken", near: ["Near Namba, Sun 25", "Near Namba, Thu 29"] },
+          { place: "toki-sushi", near: ["Near Namba, any day"] },
           { place: "motomura-osaka" },
           { place: "katsugyu-osaka" }
       ] }

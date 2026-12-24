@@ -122,7 +122,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 112); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 113); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -336,6 +336,8 @@
   const nbsp = (t) => esc(t).replace(/(\d) (AM|PM)/g, "$1&nbsp;$2").replace(/(¥[\d,]+) \(/g, "$1&nbsp;(");
   // The rows of a card, only those that apply. Each value is one line or a list of lines of HTML-safe text.
   const factRows = (rows) => { const list = rows.map(([k, icon, x, html]) => [k, icon, [x || []].flat().filter(Boolean), html]).filter(([, , x]) => x.length); return !list.length ? "" : `<dl class="know">${list.map(([k, icon, x, html]) => `<div class="k${k}"><dt>${KINDS.svg(icon)}${k}</dt><dd>${html ? x.join("") : x.map((y) => `<p>${nbsp(y)}</p>`).join("")}</dd></div>`).join("")}</dl>`; };
+  // How to book a restaurant: a line, or [line, name of the booking page, its address].
+  const bookLine = (r) => { const [text, name, url] = [r].flat(); return `<p>${nbsp(text)}${url ? ` ${link(url, name, "out")}` : ""}</p>`; };
   // One cost line for a whole stop, from the prices of its places. A stop's own "cost" wins, and false means none.
   function costLine(s) {
     if (s.cost !== undefined) return s.cost || "";
@@ -354,9 +356,9 @@
   const thumb = (id) => { const list = shots(id); return list.length ? `<button type="button" class="enlarge" data-set="${keep(list, place(id).name)}" data-n="0" aria-label="Enlarge photo of ${esc(place(id).name)}">${pic(list[0])}</button>` : face(id); };
   const flagOf = (id) => (place(id).flagship ? '<em class="flag">Flagship</em>' : place(id).optional ? '<em class="optional">Optional</em>' : "");
   // One photo at a time: swipe, or use the arrows.
-  function reel(list, name) {
+  function reel(list, name, told) {
     const n = keep(list, name);
-    return `<div class="strip"><div class="reel">${list.map((f, i) => `<button type="button" data-set="${n}" data-n="${i}" aria-label="Enlarge photo ${i + 1} of ${list.length}, ${esc(name)}">${pic(f)}</button>`).join("")}</div>${list.length < 2 ? "" : `<button type="button" class="turn" data-turn="-1" aria-label="Previous photo" disabled>&#8249;</button><button type="button" class="turn" data-turn="1" aria-label="Next photo">&#8250;</button><span class="at">1 / ${list.length}</span>`}</div>`;
+    return `<div class="strip"><div class="reel">${list.map((f, i) => `<button type="button" data-set="${n}" data-n="${i}" aria-label="Enlarge photo ${i + 1} of ${list.length}, ${esc(name)}">${pic(f)}${told && f.note ? `<span class="told">${esc(f.note)}</span>` : ""}</button>`).join("")}</div>${list.length < 2 ? "" : `<button type="button" class="turn" data-turn="-1" aria-label="Previous photo" disabled>&#8249;</button><button type="button" class="turn" data-turn="1" aria-label="Next photo">&#8250;</button><span class="at">1 / ${list.length}</span>`}</div>`;
   }
   // Phone: space at the bottom of the map taken by the stop card and the Plan/Map switch.
   const covered = () => $("mapwrap").clientHeight - $("card").offsetTop;
@@ -988,9 +990,9 @@
     cardSee = phone.matches && !(isDay() && i === undefined) ? { id, i, k: o.k, whole } : null;
     const place2 = o.b && p.branches ? o.b.name : "", area = whole ? whereOf(s) : near || all ? "" : o.b?.area || p.area || "", sub = [when && `<b>${glue(when)}</b>${long ? ` <i>(${glue(long)})</i>` : ""}`, place2 && esc(place2), area && area !== place2 && area !== title && esc(area)].filter(Boolean);
     const head = `<div class="spothead">${kind}<div><h2 id="spottitle">${starred(title, top)}</h2>${sub.length ? `<p>${sub.map((y) => `<span>${y}</span>`).join("")}</p>` : ""}</div></div>`;
-    const inner = `${!whole && !bare ? flagOf(id) : ""}${whole ? leaveBy(s, nextOf(i)) : ""}${uniq(text).map((y) => `<p>${coded(y)}</p>`).join("")}${factRows([["Tip", "info", tips], ["Cost", "currency_yen", cost], ["Open", "schedule", open], ["Address", "place", where], ["Days", "event_available", days.length ? [`<div class="adays">${days.join("")}</div>`] : "", true]])}${whole ? flightOf(i) + guideOf(s) : ""}${!whole && !near ? (o.list && raw?.near || []).map((y) => `<span class="fit">${esc(y)}</span>`).join("") + tripHtml(p) : ""}`, chain = c ? `<h3>${all ? "Locations" : `All ${countOf(c)} locations`}</h3>${chainHtml(c, owner[id].name, all ? null : id)}` : "";
+    const inner = `${!whole && !bare ? flagOf(id) : ""}${whole ? leaveBy(s, nextOf(i)) : ""}${uniq(text).map((y) => `<p>${coded(y)}</p>`).join("")}${factRows([["Tip", "info", tips], ["Cost", "currency_yen", cost], ["Open", "schedule", open], ["Booking", "confirmation_number", whole || near || !p.reserve ? "" : bookLine(p.reserve), true], ["Seats", "group", whole || near ? "" : p.seats], ["Address", "place", where], ["Days", "event_available", days.length ? [`<div class="adays">${days.join("")}</div>`] : "", true]])}${whole ? flightOf(i) + guideOf(s) : ""}${!whole && !near ? (o.list && raw?.near || []).map((y) => `<span class="fit">${esc(y)}</span>`).join("") + tripHtml(p) : ""}`, chain = c ? `<h3>${all ? "Locations" : `All ${countOf(c)} locations`}</h3>${chainHtml(c, owner[id].name, all ? null : id)}` : "";
     const href = near || !o.b?.href ? spot(id) : o.b.href, buttons = `${near || (whole && !homeSite(s)) ? "" : site(all ? "" : p.site, p.name)}${all ? "" : pill(href, "Google Maps", "place")}${cardSee ? mapPill("data-see") : ""}`;
-    return { full: !!(photos.length || sign || inner || chain), html: `${photos.length ? reel(photos, title) : sign}${head}<div class="spottext">${inner}</div>${buttons ? `<div class="acts">${buttons}</div>` : ""}${chain ? `<div class="spottext">${chain}</div>` : ""}` };
+    return { full: !!(photos.length || sign || inner || chain), html: `${photos.length ? reel(photos, title, !!p.reserve) : sign}${head}<div class="spottext">${inner}</div>${buttons ? `<div class="acts">${buttons}</div>` : ""}${chain ? `<div class="spottext">${chain}</div>` : ""}` };
   }
   const hasCard = (i) => cardHtml({ stop: i }).full;
   function openCard(o) {

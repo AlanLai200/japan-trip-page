@@ -506,3 +506,5 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 #mapwrap.nomap #nomap { bottom: auto; top: 42%; background: none; color: var(--soft); font-size: 16px; } #nomap[hidden], #mapwrap.nomap :is(#legend, #zoomto, #ridebtn, #tall) { display: none !important; }
 #mapwrap.nomap .leaflet-control-attribution { position: absolute; z-index: 860; right: 0; bottom: 0; margin: 0 52px calc(var(--low) + 58px) 0; padding: 4px 9px; border-radius: 9px; background: var(--glass); font-size: 12px; } #mapwrap.nomap .leaflet-control-attribution[hidden] { display: none; }
 @media (max-width: 559px) { #nomap { bottom: auto; top: 108px; } #mapwrap.nomap .leaflet-control-attribution { bottom: auto; top: 56px; margin: 0 12px 0 0; } }
+/* What a photo on the card of a restaurant shows, since many are a photo of the dish from somewhere else. */
+.reel button { position: relative; } .reel .told { position: absolute; left: 10px; bottom: 9px; max-width: calc(100% - 76px); padding: 2px 9px; border-radius: 10px; background: rgb(0 0 0 / .62); color: #fff; font-size: 13px; line-height: 1.35; text-align: left; }

@@ -40,6 +40,7 @@
 //   vital: one line that must not be forgotten, such as the seat with the view. Shown in amber at the top.
 // lists: one Activities page and one Food page per city. They gather every place of the days by themselves; items adds the places that are in no day.
 //   A place with food: ["Katsu", ...] is on the Food page, every other one on the Activities page, never on both. The types are listed in app.js.
+//   reserve and seats: on a restaurant, the Booking and Seats rows of its card. reserve is a line, or [line, name of the booking page, its address]. With reserve, the card shows the note of each photo as a caption.
 //   branches: [[name, [latitude, longitude], hours, near], ...] on a place that is a chain: one entry per city, only the shops near the plan.
 //   An item has place, optional text, near (lines saying which day it fits, with the walk or ride from there) and top: true for a must do.
 //   areas: the order of the areas. Every place's area must be in it.
@@ -88,6 +89,11 @@
     "nishiki-kai": { card: { color: "#8e2f2a", text: "Kai", sub: "Tako tamago" }, name: "Kai", ja: "櫂 錦市場", area: "Downtown", at: [35.00489, 135.76605], food: ["Street Food"], find: "tako tamago octopus seafood", about: "Tako tamago: a small glazed octopus with a quail egg in its head." },
     "uchida": { card: { color: "#4d6b2c", text: "Uchida", sub: "Kyoto pickles" }, name: "Uchida Tsukemono", ja: "打田漬物 錦小路店", area: "Downtown", at: [35.00505, 135.7638], food: ["Street Food"], find: "pickles", site: "https://www.kyoto-uchida.ne.jp/", hours: "9:30 AM to 6:00 PM", about: "Kyoto pickles, with barrels full of them at the front." },
     "inari-stalls": { card: { color: "#a8381c", text: "Inari stalls", sub: "Street food" }, name: "Food stalls at Fushimi Inari", ja: "伏見稲荷 参道", area: "Fushimi Inari", at: [34.96727, 135.77215], food: ["Street Food"], find: "yatai", about: "Skewers, inari sushi and sweets on the path to the shrine. Most open by about 9:30 AM." },
+    "inoichi": { name: "Menya Inoichi", ja: "麺屋 猪一", area: "Downtown", at: [35.00132, 135.76695], food: ["Ramen"], find: "noodles wagyu", card: { color: "#4a3a2c", text: "Menya Inoichi", sub: "Ramen" }, site: "https://tabelog.com/en/kyoto/A2601/A260201/26032368/", hours: "11:00 AM to 2:30 PM and 5:30 PM to 9:00 PM last order, closed on some days", about: "Popular ramen close to Shijo, also with wagyu beef. English menu.", reserve: "None. Take a numbered ticket at the shop", seats: "16, so four may sit apart" },
+    "izuu": { name: "Izuu", ja: "いづう", area: "Gion", at: [35.00485, 135.77451], food: ["Sushi"], find: "mackerel sabazushi pressed sushi", site: "https://www.izuu.jp/", hours: "11:00 AM to 10:00 PM, Sundays to 9:00 PM, closed Tuesdays", about: "Pressed mackerel sushi, a Kyoto specialty, from a shop open since 1781.", reserve: "None, join the line. Takeout is quick", seats: "16, so four can fit when it is quiet" },
+    "hirokawa": { name: "Unagiya Hirokawa", ja: "うなぎ屋 廣川", area: "Arashiyama", at: [35.01697, 135.67725], food: ["Unagi"], find: "eel rice", site: "https://unagi-hirokawa.jp/en/", hours: "11:00 AM to 3:00 PM, last order 2:30 PM, and 5:00 PM to 9:00 PM, last order 8:00 PM. Closed Mondays", about: "Grilled eel over rice, in Arashiyama. English menu.", reserve: ["Reservation only. It opens Mon Mar 22, 2027 for Apr 22. Canceling late costs ¥3,000 per person.", "Hirokawa's booking page", "https://unagi-hirokawa.jp/reservation.html"], seats: "Tables for up to five" },
+    "mishimatei": { name: "Mishima-tei", ja: "三嶋亭 本店", area: "Downtown", at: [35.00855, 135.76706], food: ["Sukiyaki"], find: "mishimatei beef hot pot wagyu", site: "https://www.mishima-tei.co.jp/", hours: "11:00 AM to 9:00 PM, closed Wednesdays", about: "Sukiyaki beef cooked at your table, on Teramachi close to Nishiki Market. English menu. The stairs are steep.", reserve: "Call 075-221-0003 for lunch. The website takes dinner only", seats: "Fine for four" },
+    "onikai": { name: "Onikai", ja: "煮野菜 おにかい", area: "Downtown", at: [35.0042, 135.76976], food: ["Izakaya"], find: "vegetables obanzai small plates", site: "https://isozumi.jp/en/onikai/", hours: "5:00 PM to 11:00 PM, last order 10:30 PM", about: "Simmered Kyoto vegetables and small plates to share, by Kiyamachi. 2nd floor.", reserve: ["Online or by phone, 075-223-5052. Tables are for 2.5 hours.", "Onikai's booking page", "https://yoyaku.toreta.in/onikai0615/"], seats: "55, easy for four" },
     "motomura-kyoto": { name: "Gyukatsu Motomura", ja: "牛かつもと村 京都", area: "Downtown", at: [35.00799, 135.7672], food: ["Katsu"], find: "beef cutlet", card: { color: "#7a1f1c", text: "Motomura", sub: "Gyukatsu" }, site: "https://www.gyukatsu-motomura.com/store", hours: "11:00 AM to 10:00 PM, last order 9:30 PM", about: "Beef cutlet, crisp outside and rare inside. You finish each slice on a small hot stone.",
       branches: [["Kyoto Shinkyogoku", [35.00799, 135.7672], "", "Near Shijo Kawaramachi, Thu 22, 8 min walk"], ["Sanjo Kawaramachi", [35.00885, 135.77086], "", "Near Kiyamachi, Fri 23, 4 min walk"]] },
     "katsugyu-kyoto": { name: "Gyukatsu Kyoto Katsugyu", ja: "牛カツ京都勝牛 京都", area: "Downtown", at: [35.00699, 135.771], food: ["Katsu"], find: "beef cutlet", photo: "katsugyu", site: "https://gyukatsu-kyotokatsugyu.com/store", about: "Beef cutlet with rice, soup and several dips.",
@@ -322,6 +328,11 @@
           { place: "gokago", near: ["Near Kiyomizu-dera, Fri 23, 9 min walk"] },
           { place: "sbux-ninenzaka", near: ["Near Sannenzaka, Fri 23, 3 min walk"] },
           { place: "inari-stalls", near: ["Beside Fushimi Inari, Sat 24"] },
+          { place: "inoichi", near: ["Near Shijo, Thu 22", "Near Kiyamachi, evening of Fri 23"] },
+          { place: "izuu", near: ["Near Shirakawa Canal, Fri 23"] },
+          { place: "hirokawa", near: ["Near Togetsukyo Bridge, afternoon of Thu 22"] },
+          { place: "mishimatei", near: ["Near Nishiki Market, Fri 23"] },
+          { place: "onikai", near: ["Near Pontocho, evening of Thu 22", "Near Kiyamachi, evening of Fri 23"] },
           { place: "motomura-kyoto" },
           { place: "katsugyu-kyoto" }
       ]
