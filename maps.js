@@ -1,6 +1,6 @@
 // Short names for the map: one or two words, three at most. The full name stays in the list. A place without one here is short enough already.
 window.TRIP_SHORT = {
-  dulles: "Washington Dulles", haneda: "Haneda Airport", "keikyu-haneda": "Haneda Station", "odakyu-shinjuku": "Odakyu Shinjuku", kawaguchiko: "Kawaguchiko", shinagawa: "Shinagawa", "shin-osaka": "Shin-Osaka", "hakone-yumoto": "Hakone-Yumoto", "nara-station": "Nara Station",
+  dulles: "Washington Dulles", kix: "Kansai Airport", "kix-station": "Airport Station", haneda: "Haneda Airport", "keikyu-haneda": "Haneda Station", "odakyu-shinjuku": "Odakyu Shinjuku", kawaguchiko: "Kawaguchiko", shinagawa: "Shinagawa", "shin-osaka": "Shin-Osaka", "hakone-yumoto": "Hakone-Yumoto", "nara-station": "Nara Station",
   "mugi-shibuya": "Mugiwara Store", "mugi-harajuku": "Mugiwara Store", "mugi-tokyo": "Mugiwara Store", "mugi-ikebukuro": "Mugiwara Store", "mugi-odaiba": "Mugiwara Store", "mugi-kyoto": "Mugiwara Store", "mugi-umeda": "Mugiwara Store", "mugi-abeno": "Mugiwara Store", "one-piece-base": "One Piece Base",
   pachinko: "Pachinko", "knot-shibuya": "Knot", "knot-omotesando": "Knot", "knot-namba": "Knot", "kuoe-omotesando": "Kuoe", "kuoe-kyoto": "Kuoe", "kuoe-sanjo": "Kuoe", knis: "KNIS",
   "jump-parco": "Jump Shop", "jump-solamachi": "Jump Shop", "jump-tokyo": "Jump Shop", "jump-dome": "Jump Shop", "jump-ikebukuro": "Jump Shop", "jump-yokohama": "Jump Shop", "jump-lucua": "Jump Shop", "jump-hep": "Jump Shop", "jump-daimaru": "Jump Shop", "jump-tennoji": "Jump Shop",

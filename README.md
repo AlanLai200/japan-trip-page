@@ -38,7 +38,7 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 2. Raise the `?v=` number everywhere in `index.html` and `credits.html`, and the same number in the `TRIP_TRANSIT` line of `app.js`, so phones do not keep the old copy.
 3. Reload the page.
 
-A travel day has `travel: ["tokyo", "kyoto"]`, which colors it for both cities. `flight: 0` shows that flight on the day. A stop may use a place from any city.
+A travel day has `travel: ["osaka", "tokyo"]`, which colors it for both cities. A day trip has `town: "kyoto"`, which colors it for that city; the day itself is filed under the city of the hotel. `flight: 0` shows that flight on the day. A stop may use a place from any city.
 The `order` and dates of each stay are in its data file. Booking ticks are saved in the browser of each device, not shared.
 
 ## Credits

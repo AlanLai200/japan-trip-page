@@ -2,7 +2,7 @@
 // Stations are not drawn here: app.js marks the ones where we get on, change or get off.
 // A file holds lines: [name, color, [[lat, lng, step, step, ...], ...]] in 1/100000 degrees, and stations: [lat, lng, name, [line numbers]].
 window.TRIP_TRANSIT = (map, gl, version) => {
-  const CITY = { tokyo: "tokyo", tokyo2: "tokyo", kyoto: "kyoto", osaka: "osaka" };
+  const CITY = { tokyo: "tokyo", kyoto: "kyoto", osaka: "osaka" };
   const data = {}; // City to a promise of its file.
   let on = true, ready = false, wanted = [];
   const unpack = (f) => { let a = 0, b = 0; const out = []; for (let i = 0; i < f.length; i += 2) { a += f[i]; b += f[i + 1]; out.push([b / 1e5, a / 1e5]); } return out; };
