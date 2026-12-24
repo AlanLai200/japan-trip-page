@@ -284,6 +284,17 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "focus": "50% 90%"
     }
   ],
+  "sushi-yotsuba": [
+    {
+      "src": "photos/500px-yotsuba.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Omakase_1_2021-08-07.jpeg",
+      "by": "Fastily",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.33,
+      "note": "Example photo: omakase sushi"
+    }
+  ],
   "toki-sushi": [
     {
       "src": "photos/500px-toki.jpg",

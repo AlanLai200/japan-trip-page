@@ -318,6 +318,7 @@ window.TRIP_ADDRESS = {
   "sushi-amato": "2nd floor, 1-19-6 Nipponbashi, Chuo Ward, Osaka 542-0073",
   "sushi-midori": "Ginza, Chuo, Tokyo 104-0061",
   "sushi-ten": "Shibuya Stream, 3-21-3 Shibuya, Tokyo 150-0002",
+  "sushi-yotsuba": "1-15-9 Kitahorie, Nishi Ward, Osaka 550-0014",
   "sushimasa": "Tenjinbashi 5-chome, Kita Ward, Osaka 530-0033",
   "tahei": "1-15-3 Nambanaka, Naniwa Ward, Osaka 556-0011",
   "takashimaya": "Shimogyo Ward, Kyoto",
