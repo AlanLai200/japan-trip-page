@@ -8,12 +8,12 @@
   const usd = (n) => `$${n.toLocaleString("en-US")}`, sqft = (sqm) => Math.round(sqm * 10.7639), feet = (sqm) => (sqm ? `${sqft(sqm).toLocaleString("en-US")} sq ft` : "");
   const HOUSE = "M12 3 2.500 11.500h2.700V20a1 1 0 0 0 1 1H10v-6h4v6h3.800a1 1 0 0 0 1-1v-8.500h2.700z", BLOCK = "M5 3h14v18h-5.500v-4h-3v4H5zM8 6v2.200h2.200V6zm5.800 0v2.200H16V6zM8 10.500v2.200h2.200v-2.200zm5.800 0v2.200H16v-2.200z", STAR = "m12 2.500 2.900 6.200 6.800.8-5 4.700 1.300 6.700L12 17.600l-6 3.300 1.300-6.700-5-4.700 6.800-.8z";
   const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  const icon = (type) => svg(type === "home" ? HOUSE : type === "flat" || type === "single" ? BLOCK : window.TRIP_ICONS[type === "spa" ? "hot_tub" : "hotel"]), glyph = (p) => icon(p.type);
+  const icon = (type) => svg(type === "home" ? HOUSE : type === "flat" ? BLOCK : window.TRIP_ICONS[type === "spa" ? "hot_tub" : "hotel"]), glyph = (p) => icon(p.type);
   const NO = "Not listed", GAP = city.gap || NO, MOST = 4;
   // How a place is booked. The words, the color and the icon are the same in the filter, the rows and on the map.
-  const KINDS = { hotel: ["Hotel room for\u00a02", "Book 2 rooms", "room"], flat: ["Whole apartment for\u00a02", "Book 2 apartments", "apartment"], single: ["Whole apartment for\u00a02", "The other couple needs another place", "apartment"], home: ["Whole home for all\u00a04", "Book 1", "home"] };
+  const KINDS = { hotel: ["Hotel room for\u00a02", "Book 2 rooms", "room"], flat: ["Whole apartment for\u00a02", "Book 2 apartments", "apartment"], home: ["Whole home for all\u00a04", "Book 1", "home"] };
   // Whether the two couples share the place. Never about strangers: no place here is shared with them.
-  const OWN = "Each couple has its own", SHARE = { hotel: OWN, flat: OWN, single: "Only 1, fits one couple", home: "All 4 share one" };
+  const OWN = "Each couple has its own", SHARE = { hotel: OWN, flat: OWN, home: "All 4 share one" };
   const types = Object.keys(KINDS).filter((t) => places.some((p) => p.type === t));
   // Where only one kind has two to book, the filter is one button for each kind, without the "Each couple has its own" box.
   const lone = types.filter((t) => SHARE[t] === OWN).length < 2;
@@ -78,8 +78,8 @@
   const SORTS = { price: ["Price, low to high", (p) => p.person], ...Object.fromEntries(walkSorts.map((i) => [`walk${i}`, [`Walk to ${keys[i][0]}`, (p) => p.walk[i]]])), rating: ["Rating, site by site", bySite] };
   // open: every row that is open. chosen: the last one that was opened, the large pin on the map.
   // type: "all", one kind of place, or "own" for hotel rooms and apartments together. It is in the address, so the other city opens with the same choice.
-  const other = { flat: "single", single: "flat" }, said = new URLSearchParams(location.search).get("show"), asks = !types.includes(said) && types.includes(other[said]) ? other[said] : said, ofType = (p, id) => id === "all" || p.type === id || (id === "own" && SHARE[p.type] === OWN);
-  let type = asks === "own" || types.includes(asks) ? asks : asks === "flat" || asks === "hotel" ? "own" : "all", max = HIGH, sort = "price", chosen = null, picked = []; const open = new Set();
+  const asks = new URLSearchParams(location.search).get("show"), ofType = (p, id) => id === "all" || p.type === id || (id === "own" && SHARE[p.type] === OWN);
+  let type = asks === "own" || types.includes(asks) ? asks : "all", max = HIGH, sort = "price", chosen = null, picked = []; const open = new Set();
   const cheap = (p) => p.person <= max, fits = (p) => cheap(p) && ofType(p, type), shown = () => places.filter(fits);
   const sorted = () => [...places].sort((a, b) => SORTS[sort][1](a) - SORTS[sort][1](b) || a.person - b.person);
 
@@ -129,7 +129,7 @@
   const actsHtml = (p) => { const full = picked.length >= MOST && !picked.includes(p.id);
     return `<a class="photos" href="${esc(urlOf(p))}" target="_blank" rel="noopener">${priceLink(p)}</a>${p.photos ? `<a class="photos" href="${esc(p.photos)}" target="_blank" rel="noopener">Photos on Booking.com</a>` : ""}${p.url && p.airbnb ? `<a class="photos" href="${airbnbUrl(p)}" target="_blank" rel="noopener">Photos on Airbnb</a>` : ""}
         <button type="button" class="vs" data-vs="${p.id}" aria-pressed="${picked.includes(p.id)}" ${full ? `disabled title="Up to ${MOST} places"` : ""}>Compare</button>`; };
-  const bookOf = (p) => (p.type === "home" ? "1 booking for all four. Nobody else stays in it." : p.type === "single" ? `Only 1 apartment, fits one couple. ${KINDS.single[1]}. Nobody else stays in it.` : `2 ${KINDS[p.type][2]}s, one for each couple. Nobody else stays in ${p.type === "flat" ? "them" : "the rooms"}.${p.second ? `<small>${esc(p.second)}</small>` : ""}`);
+  const bookOf = (p) => (p.type === "home" ? "1 booking for all four. Nobody else stays in it." : `2 ${KINDS[p.type][2]}s, one for each couple. Nobody else stays in ${p.type === "flat" ? "them" : "the rooms"}.${p.second ? `<small>${esc(p.second)}</small>` : ""}`);
   const drawing = (p) => (p.sqm ? `<figure class="size1">${plan(p, SCALE)}<figcaption>To scale, not the real floor plan</figcaption></figure>` : "");
   const bodyHtml = (p) => `<div class="lead"><div><p class="pro"><b>Good</b><span>${esc(p.good)}</span></p><p class="con"><b>Catch</b><span>${esc(p.bad)}</span></p></div>${p.video ? "" : drawing(p)}</div>
       ${p.video ? `<div class="media"><figure class="tour"><div data-video="${p.id}"></div><figcaption>${esc(p.video[2])}</figcaption></figure>${drawing(p)}</div>` : ""}
@@ -137,7 +137,7 @@
       <dl class="walks">${walks(p).map(([n, m, at]) => `<div><dt>${esc(n)}${at ? `: ${esc(at)}` : ""}</dt><dd>${m} min</dd></div>`).join("")}</dl>
       <dl class="rows">
       ${row("Booking", bookOf(p))}
-      ${row("Price", `<b>${usd(p.person)}</b> per person, <b>${usd(p.couple)}</b> per couple${p.note ? `, ${esc(p.note)}` : ""}<small>Price from ${sellerOf(p)}</small><small>One night: ${night(p.person)} per person, ${night(p.couple)} per couple</small>${p.type === "single" ? "" : `<small>All four: ${p.all || usd(p.total || p.couple * 2)}${p.type === "home" ? "" : ` for both ${KINDS[p.type][2]}s`}</small>`}`)}
+      ${row("Price", `<b>${usd(p.person)}</b> per person, <b>${usd(p.couple)}</b> per couple${p.note ? `, ${esc(p.note)}` : ""}<small>Price from ${sellerOf(p)}</small><small>One night: ${night(p.person)} per person, ${night(p.couple)} per couple</small><small>All four: ${p.all || usd(p.total || p.couple * 2)}${p.type === "home" ? "" : ` for both ${KINDS[p.type][2]}s`}</small>`)}
       ${row("Cancellation", esc(cancelOf(p)))}
       ${row("Beds", `<b>${esc(p.beds)}</b><small>${esc(p.room || p.rooms)}</small>${p.queen ? `<small>${queen(p)}</small>` : ""}`)}
       ${row("Size", p.sqm ? `<b>${feet(p.sqm)}</b> ${sizeWord(p)}<small>${sizeText(p).join(". ")}</small>` : GAP)}
@@ -183,7 +183,7 @@
   function draw() {
     const list = sorted(); waiting.forEach((late) => clearTimeout(late)); waiting.clear();
     $("list").innerHTML = `<div class="shead" aria-hidden="true"><span>Place</span><span>Booking</span><span>Bed</span><span class="cwalks">${cols.map((i) => `<span>${esc(colName(i)).replace("-", "-<wbr>").replace(/bashi$/, "&shy;bashi")}</span>`).join("")}</span><span class="cprice">Per person</span></div>
-      ${types.map((t) => `<section class="sgroup ${t}" data-group="${t}"><h2><i>${icon(t)}</i><b>${KINDS[t][0]}</b><span>${t === "single" ? "Only 1 of each, so it fits one couple" : `${SHARE[t]}. ${KINDS[t][1]}`}</span><em></em></h2><div class="slist">${list.filter((p) => p.type === t).map(placeHtml).join("")}</div></section>`).join("")}`;
+      ${types.map((t) => `<section class="sgroup ${t}" data-group="${t}"><h2><i>${icon(t)}</i><b>${KINDS[t][0]}</b><span>${SHARE[t]}. ${KINDS[t][1]}</span><em></em></h2><div class="slist">${list.filter((p) => p.type === t).map(placeHtml).join("")}</div></section>`).join("")}`;
     open.forEach(face); filter();
   }
   // Type and price only hide rows, so what is loaded stays loaded. List, map and counts use the same test.
@@ -192,7 +192,7 @@
     $("types").classList.toggle("lone", lone);
     $("types").innerHTML = `<button ${press("all")} class="all"><b>All</b><small>${count("all")}</small></button>
       <button ${press("home")} class="home one"><b>${SHARE.home}</b><span><i>${icon("home")}</i>Whole home, book 1 <u>(${count("home")})</u></span></button>
-      ${lone ? types.filter((t) => t !== "home").map((t) => `<button ${press(t)} class="${t} one"><b>${t === "single" ? "Fits one couple" : SHARE[t]}</b><span><i>${icon(t)}</i><span>${t === "single" ? "Apartments, only 1 each" : `${t === "flat" ? "Apartments" : "Hotel rooms"}, book 2`} <u>(${count(t)})</u></span></span></button>`).join("") : `<div class="own" role="group" aria-label="${SHARE.hotel}"><button ${press("own")}><b>${SHARE.hotel}</b><span>Book 2 <u>(${count("own")})</u></span></button>
+      ${lone ? types.filter((t) => t !== "home").map((t) => `<button ${press(t)} class="${t} one"><b>${SHARE[t]}</b><span><i>${icon(t)}</i><span>${t === "flat" ? "Apartments" : "Hotel rooms"}, book 2 <u>(${count(t)})</u></span></span></button>`).join("") : `<div class="own" role="group" aria-label="${SHARE.hotel}"><button ${press("own")}><b>${SHARE.hotel}</b><span>Book 2 <u>(${count("own")})</u></span></button>
         <div>${types.filter((t) => t !== "home").map((t) => `<button ${press(t)} class="${t}"><i>${icon(t)}</i>${t === "flat" ? "Apartments" : "Hotel rooms"} <u>(${count(t)})</u></button>`).join("")}</div></div>`}`;
     $("cities").innerHTML = Object.entries(CITIES).map(([id, c]) => `<a href="${pageOf(id)}" ${id === here ? "aria-current=\"page\"" : ""}>${esc(c.city.name)}</a>`).join("");
     $("maxtext").textContent = max >= HIGH ? "Any price" : `Up to ${usd(max)} per person`; $("max").setAttribute("aria-valuetext", $("maxtext").textContent);
@@ -232,7 +232,7 @@
       ${line("Beds", (p) => `<b>${esc(p.beds)}</b>${p.queen ? `<small>${queen(p)}</small>` : ""}`)}
       ${line("Size", (p) => p.sqm && `<b>${feet(p.sqm)}</b> ${sizeWord(p)}${sizeText(p).map((t) => `<small>${t}</small>`).join("")}`, GAP)}
       ${line("Drawing, all to the same scale<small>Not the real floor plan</small>", (p) => p.sqm && plan(p, k))}
-      ${line("Rooms", (p) => esc(p.rooms || p.type === "single" ? p.room : `One ${KINDS[p.type][2]} per couple: ${p.room}`))}
+      ${line("Rooms", (p) => esc(p.rooms || `One ${KINDS[p.type][2]} per couple: ${p.room}`))}
       ${line("Rating", (p) => ratings(p).join("<br>") || (p.type === "home" ? noRating(p) : ""))}
       ${line("Baths and washer", (p) => esc(p.baths), GAP)}${line("Stairs", (p) => esc(p.stairs), GAP)}${line("Front desk", (p) => esc(p.desk), GAP)}
       ${line("Cancellation", (p) => esc(cancelOf(p)))}
@@ -267,7 +267,7 @@
       const gl = vector.getMaplibreMap(), late = setTimeout(() => plain.addTo(map), 8000), dark = document.documentElement.dataset.theme === "dark";
       vector.getContainer().style.opacity = 0;
       map.on("resize", () => { vector._resizeContainer(); gl.resize(); vector._update(); });
-      const lines = window.TRIP_TRANSIT(map, gl, 133); // The same number as ?v= in stays.html.
+      const lines = window.TRIP_TRANSIT(map, gl, 134); // The same number as ?v= in stays.html.
       gl.once("style.load", () => { // The calm map of the trip page: no shops, English names, pale water.
         const latin = (f) => ["case", ["<", ["to-string", ["get", f]], "\u2e80"], ["to-string", ["get", f]], ""];
         gl.getStyle().layers.forEach((l) => {
@@ -346,10 +346,10 @@
   $("stars").innerHTML = `<b>Recommended</b>${places.filter((p) => p.star).map((p) => `<button type="button" data-go="${p.id}">${svg(STAR)}${esc(p.name)}</button>`).join("")}`;
   // The onsen are on the map, in its key and in its buttons only while their section is open. It is closed at the start of each visit.
   const drawKey = () => { const spas = $("spas").open;
-  $("keybox").innerHTML = `${[...types, ...(spas ? ["spa"] : [])].map((id) => `<span class="${id}"><i>${icon(id)}</i>${id === "spa" ? "Private onsen" : id === "single" ? "Apartment, fits one couple" : KINDS[id][0]}</span>`).join("")}<small>Airbnb pins are approximate.</small>`;
+  $("keybox").innerHTML = `${[...types, ...(spas ? ["spa"] : [])].map((id) => `<span class="${id}"><i>${icon(id)}</i>${id === "spa" ? "Private onsen" : KINDS[id][0]}</span>`).join("")}<small>Airbnb pins are approximate.</small>`;
   $("jump").innerHTML = `<button type="button" data-area="city">${esc(city.name)}</button>${spas ? `<button type="button" data-area="onsen">All ${onsen.length} onsen</button>` : ""}`; };
   $("spas").hidden = !onsen.length; $("spasum").textContent = `Private onsen in the room (${onsen.length})`;
-  $("how").innerHTML = `<b>${OWN}:</b> ${lone ? "a hotel room for 2" : "a hotel room or a whole apartment for 2"}, two bookings. ${types.includes("single") ? "<b>Fits one couple:</b> an apartment for 2 with only 1 to book. " : ""}<b>All 4 share one:</b> a whole home, one booking. No place here is shared with strangers.`;
+  $("how").innerHTML = `<b>${OWN}:</b> ${lone ? "a hotel room for 2" : "a hotel room or a whole apartment for 2"}, two bookings. <b>All 4 share one:</b> a whole home, one booking. No place here is shared with strangers.`;
   $("help").innerHTML = [...city.help, city.beds].map((t) => `<p>${t}</p>`).join("");
   document.title = `${city.name} Stays, Japan 2027`;
 
