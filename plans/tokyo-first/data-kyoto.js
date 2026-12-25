@@ -2,7 +2,7 @@
 // Keep out of every file: booking codes, ticket and seat numbers, hotel names, prices, points, and other people's names.
 //
 // order: position in the trip. color: the color of this stay. hero: the place whose photo tops the day.
-// theme: the title of a day, short, with "&" before the last name. brief: the same in two or three words, for the calendar and phones. route: replaces the city names of a day, in the browser tab and for screen readers. cell: replaces the city name in the calendar. sun: [{ name, at, zone }] replaces the city for sunrise and sunset.
+// theme: the title of a day, short, with " | " between two or three things. brief: the same in two or three words, for the calendar. route: replaces the city names of a day, in the browser tab and for screen readers. cell: replaces the city name in the calendar. sun: [{ name, at, zone }] replaces the city for sunrise and sunset.
 // focus: false keeps the map on the whole day. Without it, a day with a long trip zooms in to the part around its hero place. focus: 3 zooms in to its first three stops.
 // town: the city id of a day trip. The day is in the file of the city with the hotel, but has the color and the name of the town.
 // alert: one line shown at the top of a day. travel: [from, to] city ids on a day with two cities. A day can use places from any city.

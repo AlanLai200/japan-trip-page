@@ -288,7 +288,7 @@
             next: { mode: "plane", min: "14 h 25 min", leave: "12:30 PM", land: "Fri 3:55 PM", name: "Flight UA803" } }
         ],
         finish: { time: "Fri 3:55 PM", place: "haneda", title: "Arrive at HND", short: "HND", air: true } },
-      { id: "fri16", tab: "Fri 16", title: "Friday, April 16", theme: "Arrive & Shinjuku", brief: "Arrive & Shinjuku", hero: "shinjuku", flight: 0,
+      { id: "fri16", tab: "Fri 16", title: "Friday, April 16", theme: "Arrive in Tokyo | Shinjuku", brief: "Arrive | Shinjuku", hero: "shinjuku", flight: 0,
         // hub: where walking times start. walk: [meters, minutes] on foot, routed on OpenStreetMap.
         // The station stands in for the hotel: once it is booked, change at, name and walk here, and foot in the train below.
         hub: { name: "Shinjuku Station", at: [35.6901, 139.7006], walk: { omoide: [441, 6], "cat-display": [348, 5], godzilla: [735, 10], kabukicho: [818, 11], "golden-gai": [760, 10], hanazono: [855, 11], tocho: [1037, 14], "one-piece-base": [463, 6] } },
@@ -310,7 +310,7 @@
               ["hanazono", "A quiet red shrine right beside Golden Gai.", "", true]
             ] }
         ] },
-      { id: "sat17", tab: "Sat 17", title: "Saturday, April 17", theme: "Senso-ji, Skytree & Shibuya", brief: "Asakusa & Shibuya", hero: "shibuya-sky",
+      { id: "sat17", tab: "Sat 17", title: "Saturday, April 17", theme: "Senso-ji Temple | Skytree | Shibuya Sky", brief: "Senso-ji | Shibuya Sky", hero: "shibuya-sky",
         start: { time: "8:10 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true, story: "",
             next: { mode: "train", min: "50 min", start: "15 min", change: "8 min", foot: "5 min", goal: "Kaminarimon", arrive: "9:00 AM", how: "Chuo line to Kanda, then the Ginza line to Asakusa",
               ride: [["JR Chuo Line Rapid", "#F15A22", "Shinjuku", "Tokyo", "11 min"], ["Ginza Line", "#FF9500", "Kanda", "Asakusa", "11 min"]], off: "Asakusa" } },
@@ -399,7 +399,7 @@
               ride: [["Romancecar, Hakone No. 28", "#0D6FB8", "Hakone-Yumoto", "Shinjuku", "1 h 25 min"]], off: "Shinjuku", arrive: "8:10 PM" } },
           { time: "8:10 PM", place: "shinjuku", title: "Back in Shinjuku", kind: "train", where: "Shinjuku", short: "Shinjuku" }
         ] },
-      { id: "mon19", tab: "Mon 19", title: "Monday, April 19", theme: "teamLab, Tokyo Tower & Ginza", brief: "teamLab & Ginza", hero: "tokyo-tower", skip: ["fuunji", "funabashiya"],
+      { id: "mon19", tab: "Mon 19", title: "Monday, April 19", theme: "Tsukiji Market | teamLab | Tokyo Tower", brief: "Tsukiji | teamLab", hero: "tokyo-tower", skip: ["fuunji", "funabashiya"],
         start: { time: "8:20 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true,
             next: { mode: "train", min: "40 min", start: "15 min", foot: "3 min", goal: "the market", arrive: "9:00 AM", how: "Oedo subway line to Tsukijishijo", ride: [["Oedo Line", "#B6007A", "Shinjuku", "Roppongi and Daimon", "22 min"]], off: "Tsukijishijo" } },
         stops: [
@@ -580,7 +580,7 @@
   cities.push({
     id: "tokyo2", name: "Tokyo", dates: "Apr 30 to May 3", nights: 3, order: 4, color: "#0a62c4", at: [35.6595, 139.7005], places,
     days: [
-      { id: "fri30", tab: "Fri 30", title: "Friday, April 30", theme: "Bullet Train & Shibuya", brief: "Shibuya", hero: "shibuya-crossing", travel: ["osaka", "tokyo2"],
+      { id: "fri30", tab: "Fri 30", title: "Friday, April 30", theme: "Train to Tokyo | Shibuya Shopping", brief: "Train | Shibuya", hero: "shibuya-crossing", travel: ["osaka", "tokyo2"],
         alert: "Golden Week, so trains and stations are crowded.",
         start: { time: "9:30 AM", place: "namba", title: "Check Out of Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true,
             next: { mode: "train", min: "25 min", start: "4 min", arrive: "About 9:55 AM", how: "Midosuji subway line to Shin-Osaka",
@@ -611,7 +611,7 @@
             next: { mode: "walk", min: "4 min", how: "Back past the crossing and under the tracks", walk: "Walkable" } },
           { time: "9:00 PM", place: "nonbei", title: "Bars at Nonbei Yokocho", kind: "eat", where: "Shibuya", short: "Bars", story: "", detail: "Tiny old bars with a few seats each, between the train tracks and Miyashita Park. No train needed afterward: the hotel is in Shibuya too." }
         ] },
-      { id: "sat1", tab: "Sat 1", title: "Saturday, May 1", theme: "Harajuku & Akihabara", brief: "Harajuku & Akihabara", hero: "meiji-jingu",
+      { id: "sat1", tab: "Sat 1", title: "Saturday, May 1", theme: "Meiji Shrine | Harajuku | Akihabara", brief: "Harajuku | Akihabara", hero: "meiji-jingu",
         alert: "Golden Week, so expect crowds.",
         start: { time: "8:40 AM", place: "shibuya", title: "Leave Shibuya Hotel", where: "Shibuya", short: "Hotel", photos: [], departs: true, story: "",
             next: { mode: "train", min: "17 min", start: "9 min", foot: "5 min", goal: "the South Gate", arrive: "About 9:00 AM", how: "Yamanote line, one stop to Harajuku",
@@ -666,7 +666,7 @@
               ride: [["Ginza Line", "#FF9500", "Suehirocho", "Shibuya", "24 min"]], off: "Shibuya" } }
         ],
         finish: { time: "9:10 PM", place: "shibuya", title: "Shibuya Hotel", short: "Hotel" } },
-      { id: "sun2", tab: "Sun 2", title: "Sunday, May 2", theme: "Free Day", brief: "Free Day", hero: "miyashita",
+      { id: "sun2", tab: "Sun 2", title: "Sunday, May 2", theme: "Free Day in Tokyo", brief: "Free Day", hero: "miyashita",
         start: { time: "9:50 AM", place: "shibuya", title: "Leave Shibuya Hotel", where: "Shibuya", short: "Hotel", photos: [], departs: true, quiet: true,
             next: { mode: "walk", min: "8 min", walk: "Walkable" } },
         stops: [

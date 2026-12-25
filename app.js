@@ -58,12 +58,12 @@
   document.querySelectorAll("[data-icon]").forEach((e) => { e.innerHTML = window.TRIP_KINDS.svg(e.dataset.icon); });
 
   // ---------- switches on the map, remembered in this browser ----------
+  // The page is always light for now: nothing sets data-theme="dark", and the dark colors stay in the styles.
   const isDark = () => document.documentElement.dataset.theme === "dark";
   let tint = () => {}, tidyMap = () => {}, sunOn = false, rides = true;
   const nearOn = new Set(); // The kinds of places shown around the stops of a day.
   // Each switch: its box, the saved name, the saved words for off and on, and what it does.
   const SWITCHES = [
-    ["theme", "trip-theme", ["light", "dark"], false, (on) => { document.documentElement.dataset.theme = on ? "dark" : "light"; tint(); }], // Light first, whatever the device uses.
     ["ridebtn", "trip-ride", ["off", "on"], true, (on) => { rides = on; $("map").classList.toggle("rides", on); $("ridebtn").title = on ? "Pause animation" : "Play animation"; }],
     ["sunbtn", "trip-sun", ["off", "on"], false, (on, tap) => { sunOn = on; if (tap && isDay()) { const y = panel.scrollTop; drawPanel(); panel.scrollTop = y; } }],
     ...["activities", "food", "shops"].map((k) => [`near-${k}`, `trip-near-${k}`, ["off", "on"], false, (on, tap) => { if (on) nearOn.add(k); else nearOn.delete(k); if (tap) { map.closePopup(); drawNear(); } }])
@@ -136,7 +136,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 143); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 144); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -595,7 +595,7 @@
     paintPins(); aimWays();
   }
   const over = (p, q, gap = 4) => Math.max(0, Math.min(p.right, q.right) - Math.max(p.left, q.left) + gap) * Math.max(0, Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) + gap);
-  const CONTROLS = "#dock, #ridebtn, #tall:not([hidden]), #sunbtn:not([hidden]), #theme, #zoomto:not([hidden]), #legend:not([hidden]), #near:not([hidden]), #here, .leaflet-control-zoom, #step, #card, #info";
+  const CONTROLS = "#dock, #ridebtn, #tall:not([hidden]), #sunbtn:not([hidden]), #convert, #zoomto:not([hidden]), #legend:not([hidden]), #near:not([hidden]), #here, .leaflet-control-zoom, #step, #card, #info";
   const rects = (what) => [...document.querySelectorAll(what)].map((e) => e.getBoundingClientRect()).filter((r) => r.width);
   // Does the line from a to b touch the box? Liang-Barsky clipping.
   const cuts = (a, b, r) => { let lo = 0, hi = 1; const dx = b.x - a.x, dy = b.y - a.y; for (const [p, q] of [[-dx, a.x - r.left], [dx, r.right - a.x], [-dy, a.y - r.top], [dy, r.bottom - a.y]]) { if (!p) { if (q < 0) return false; } else { const t = q / p; if (p < 0) lo = Math.max(lo, t); else hi = Math.min(hi, t); if (lo > hi) return false; } } return true; };
@@ -1299,7 +1299,8 @@
   const ends = (p) => (p.view?.travel ? p.view.travel.map(cityOf) : [home(p), home(p)]);
   const stayOf = (c) => (!c || c.days.length ? c : stays.find((x) => x.days.some((v) => v.town === c.id)));
   const stayName = (c) => [c.name, c.part].filter(Boolean).join(", "); // "Tokyo, Shinjuku": part tells two stays in one city apart.
-  const named = (p) => !!p.view.route || p.view.theme === p.view.trip; // The title already says where.
+  const said = (x) => esc(x).replaceAll(" | ", ", "); // A bar is read out as a comma.
+  const named = (p) => !!p.view.route || !!p.view.trip?.split(" | ").every((x) => p.view.theme.includes(x)); // The title already says where.
   const cityText = (p) => { if (p.view?.route) return p.view.route; const [a, b] = ends(p); return a === b ? a.name : `${a.name} \u2192 ${b.name}`; };
   // The two colors of a day in the timeline, the calendar and the trip list. A travel day is half and half, a day trip a third hotel city and two thirds trip. A flight day can have DC.
   const DC = { name: "DC", color: "#96590a" }, halves = (p) => (p.view?.cal ? p.view.cal.map((x) => (x === "DC" ? DC : cityOf(x))) : p.view?.town || p.view?.trip ? [p.city, home(p)] : ends(p));
@@ -1318,11 +1319,11 @@
       else {
         const [a, b] = halves(p);
         if (town !== p.city) { town = p.city; cells.push(`<h3 class="town" style="--from:${town.color}">${esc(stayName(town))}</h3>`); }
-        cells.push(`<button type="button" class="${a === b ? "" : "split"}" style="${colors(p)}" data-go-page="${p.key}" aria-pressed="${p === page}" aria-label="${dayNo(p)}, ${esc(p.view.title)}, ${p.view.theme === cityText(p) ? "" : `${esc(cityText(p))}, `}${esc(p.view.theme)}${sleeps(p)}"><span class="when"><em>${esc(p.view.tab.split(" ")[0])}</em><b>${n}</b><i>${dayNo(p)}${p.view.town ? `<u>, ${esc(cityOf(p.view.town).name)}</u>` : ""}</i></span><span class="plan2">${esc(p.view.brief)}</span></button>`);
+        cells.push(`<button type="button" class="${a === b ? "" : "split"}" style="${colors(p)}" data-go-page="${p.key}" aria-pressed="${p === page}" aria-label="${dayNo(p)}, ${esc(p.view.title)}, ${p.view.theme === cityText(p) ? "" : `${said(cityText(p))}, `}${said(p.view.theme)}${sleeps(p)}"><span class="when"><em>${esc(p.view.tab.split(" ")[0])}</em><b>${n}</b><i>${dayNo(p)}${p.view.town ? `<u>, ${esc(cityOf(p.view.town).name)}</u>` : ""}</i></span><span class="plan2">${esc(p.view.brief).replace(" |", "&nbsp;|")}</span></button>`);
       }
     }
     const lists = pages.filter((p) => p.view && !p.view.stops);
-    return `<button type="button" class="overview" data-go-page="trip" aria-pressed="${!view}">Whole trip</button><div class="cal"><div class="week">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((x) => `<span>${x}</span>`).join("")}</div><div class="grid">${cells.join("")}</div><p class="ckey">${[...new Map([DC, ...cities, ...(dayPages.some((p) => p.view?.trip) ? [AWAY] : [])].map((c) => [c.name, c])).values()].map((c) => `<span style="--from:${c.color}">${esc(c.name)}</span>`).join("")}</p><p class="ckey two">Two colors: where the day starts, then where we go</p></div>
+    return `<div class="cal"><div class="week">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((x) => `<span>${x}</span>`).join("")}</div><div class="grid">${cells.join("")}</div><p class="ckey">${[...new Map([DC, ...cities, ...(dayPages.some((p) => p.view?.trip) ? [AWAY] : [])].map((c) => [c.name, c])).values()].map((c) => `<span style="--from:${c.color}">${esc(c.name)}</span>`).join("")}</p><p class="ckey two">Two colors: where the day starts, then where we go</p></div>
       <div class="chips">${lists.map((p) => `<button type="button" style="--accent:${p.city.color}" data-go-page="${p.key}" aria-pressed="${p === page}">${esc(p.city.name)} ${esc(p.view.tab)}</button>`).join("")}</div>`;
   }
   const choice = (name, key, now, list) => `<div class="plans" role="group" aria-label="${name}">${list.map(([id, text]) => `<button type="button" data-${key}="${id}" aria-pressed="${id === now}">${text}</button>`).join("")}</div>`;
@@ -1333,7 +1334,7 @@
   function drawTrip() {
     const now = dayPages.indexOf(page), open = stayOf(city) || null, of = (c) => dayPages.filter((p) => p.city === c);
     // A day that changes cities is one chip between the two, never a number in both.
-    const chip = (p) => { const [a, b] = halves(p), split = a !== b, what = `${esc(p.view.theme)}${split && !named(p) ? `, ${esc(cityText(p))}` : ""}`; return `<button type="button" class="d ${split ? "split" : ""} ${now >= 0 && dayPages.indexOf(p) < now ? "past" : ""}" style="${split ? colors(p) : `--c:${a.color}`}" data-go-page="${p.key}" aria-pressed="${p === page}" aria-label="${esc(dayName(p.view))}, ${what}" title="${esc(p.view.tab)}: ${what}">${p.view.tab.split(" ")[1]}</button>`; };
+    const chip = (p) => { const [a, b] = halves(p), split = a !== b, what = `${esc(p.view.theme)}${split && !named(p) ? `, ${esc(cityText(p))}` : ""}`; return `<button type="button" class="d ${split ? "split" : ""} ${now >= 0 && dayPages.indexOf(p) < now ? "past" : ""}" style="${split ? colors(p) : `--c:${a.color}`}" data-go-page="${p.key}" aria-pressed="${p === page}" aria-label="${esc(dayName(p.view))}, ${what.replaceAll(" | ", ", ")}" title="${esc(p.view.tab)}: ${what}">${p.view.tab.split(" ")[1]}</button>`; };
     $("trip").innerHTML = stays.map((c) => { const [first, ...rest] = of(c), split = first.view.travel; return `${split ? chip(first) : ""}<span class="town ${c === open ? "open" : ""}" style="--c:${c.color};--n:${c.nights}"><button type="button" data-go-page="${first.key}" ${c === open ? 'aria-current="true"' : ""} title="${esc(stayName(c))}, ${esc(c.dates)}">${esc(c.part || c.name)}</button>${c === open ? (split ? rest : [first, ...rest]).map(chip).join("") : ""}</span>`; }).join("");
   }
   // "Thu Apr 15, 12:30 PM" becomes the time with its day below.
@@ -1431,10 +1432,19 @@
 
   // Sunrise and sunset where the day is. A travel day has the sunrise of the first city and the sunset of the second.
   const dayName = (v) => `${v.tab.slice(0, 3)}, ${v.title.split(", ")[1]}`; // "Fri, April 16"
-  // The title has one size on every day. One too long for a phone gives way to the few words of the calendar, in smaller letters on a very small one.
+  // The box has one size on every day. A title too long for its line takes two smaller ones, split only at a bar.
+  const bits = (x) => x.split(" | ").map((w, i, all) => `<span class="bit">${coded(w)}${all[i + 1] ? " |" : ""}</span>`).join(" ");
   function fitTitle() {
     const box = $("daytitle"), words = box.querySelector(".theme"), full = (e) => e.scrollWidth > e.clientWidth;
-    if (words && isDay()) { words.innerHTML = coded(view.theme); if (full(words)) words.innerHTML = coded(view.brief); for (let px = 16; px > 12.5 && full(words); px -= .5) words.style.fontSize = `${px}px`; }
+    if (!words || !isDay()) return;
+    words.innerHTML = bits(view.theme); words.classList.remove("two"); words.style.fontSize = "";
+    const size = parseFloat(getComputedStyle(words).fontSize); let px = size;
+    while (px > size - 2 && full(words)) words.style.fontSize = `${px -= .5}px`;
+    if (!full(words)) return;
+    words.classList.add("two"); words.style.fontSize = ""; px = parseFloat(getComputedStyle(words).fontSize);
+    const cut = () => full(words) || words.scrollHeight > words.clientHeight + 1;
+    while (px > 12.5 && cut()) words.style.fontSize = `${px -= .5}px`;
+    if (cut()) words.innerHTML = coded(view.brief); // Only on a very small phone.
   }
   const dateOf = (v) => { const d = new Date(`${v.title.split(", ")[1]}, 2027`); return [d.getFullYear(), d.getMonth() + 1, d.getDate()]; };
   // The sun of a day trip is the sun of the place in "dusk", not of the city.
@@ -1597,7 +1607,7 @@
     const list = items(), now = list[selected], at = dayPages.indexOf(page); markRow();
     // Two lines on every day: what we do, then the date and the number of the day. The city is only for screen readers.
     const parts = !view ? [esc(trip.dates)] : isDay() ? [esc(dayName(view).replace(/(, \w{3})\w*/, "$1")), `${dayNo(page)}<span class="sr">, ${esc(cityText(page))}${sleeps(page)}</span>`] : [];
-    $("daytitle").innerHTML = `<span class="theme">${!view ? esc(trip.title) : isDay() ? coded(view.theme) : esc(listName(page, filter.kind))}</span>${parts.length ? `<span class="dated">${parts.map((x) => `<span>${x}</span>`).join("")}</span>` : ""}`; fitTitle();
+    $("daytitle").innerHTML = `<span class="theme">${!view ? esc(trip.title) : isDay() ? bits(view.theme) : esc(listName(page, filter.kind))}</span>${parts.length ? `<span class="dated">${parts.map((x) => `<span>${x}</span>`).join("")}</span>` : ""}`; fitTitle();
     const DASHED = ["bus", "taxi", "boat", "lift"], modes = isDay() ? ["plane", "train", "walk", ...DASHED].filter((m) => [view.start, ...view.stops].some((s) => s?.next?.mode === m)) : [], dashed = modes.filter((m) => DASHED.includes(m)), used = modes.filter((m) => !dashed.slice(1).includes(m)); // They all have the same line.
     const either = dashed.map((m, k) => (k ? `${k === dashed.length - 1 ? " or " : ", "}${MODES[m].toLowerCase()}` : MODES[m])).join("");
     $("legend").hidden = !used.length || calm();
@@ -1605,7 +1615,7 @@
     // One "Train" for every line: its mark shows the colors in use today. The line names are in the train's own steps.
     const tones = trains.map(([, c]) => c), mix = tones.length > 1 ? `linear-gradient(90deg, ${tones.map((c, k) => `${c} ${k / tones.length * 100}% ${(k + 1) / tones.length * 100}%`).join(", ")})` : tones[0];
     $("legend").innerHTML = used.map((m) => (m === "train" && mix ? `<span class="rail" style="--c:${mix}">Train</span>` : `<span class="${m}">${m === dashed[0] ? either : MODES[m]}</span>`)).join("");
-    $("before").disabled = at === 0; $("after").disabled = at === dayPages.length - 1;
+    $("home").setAttribute("aria-pressed", !view); $("before").disabled = at === 0; $("after").disabled = at === dayPages.length - 1;
     $("dock").firstElementChild.textContent = view && !isDay() ? "List" : "Plan";
     const end = selected === list.length - 1 && isDay(), nextDay = dayPages[at + 1];
     const steps = isDay() && now ? trailOf(now) : [], s = stepAt !== null && now ? steps : null, k = s ? s.findIndex((x) => x.k === stepAt) : -1;
@@ -1627,7 +1637,7 @@
     const face = step ? step.id : now ? now.place : view ? view.hero : "chureito";
     $("card").style.setProperty("--accent", owner[now ? now.place : face] ? tone(now ? now.place : face) : ""); // The travel icon takes the stop's city.
     const text = (time, name) => `<span><span class="time">${esc(time)}</span><span class="name">${esc(name)}</span></span>`;
-    $("cmain").innerHTML = img(face) + (step ? text(step.to ? tools.range({ time: step.from, end: step.to }) : step.from, step.what) : now ? text(isDay() ? [whenOf(now, after), lasts(now, after)].filter(Boolean).join(", ") : `${selected + 1} of ${list.length}`, now.title || nameOf(now)) : view ? text(isDay() ? view.title : listName(page, filter.kind), view.theme) : text(trip.dates, trip.title));
+    $("cmain").innerHTML = img(face) + (step ? text(step.to ? tools.range({ time: step.from, end: step.to }) : step.from, step.what) : now ? text(isDay() ? [whenOf(now, after), lasts(now, after)].filter(Boolean).join(", ") : `${selected + 1} of ${list.length}`, now.title || nameOf(now)) : view ? text(isDay() ? view.title : listName(page, filter.kind), isDay() ? view.brief : view.theme) : text(trip.dates, trip.title));
     $("cleg").innerHTML = step ? `<span>Step ${k + 1} of ${steps.length}, ${esc(shortName(now))}</span>${gmap(step.id)}` : leg ? `${icon(leg.mode)}<b>${[MODES[leg.mode], goes(now, after), lengths(leg, view.moving)[0]].filter(Boolean).map(esc).join(", ")}${lengths(leg, view.moving)[1] ? `<small>${esc(lengths(leg, view.moving)[1])}</small>` : ""}</b>${leg.mode === "plane" ? "" : dirs(route(outOf(now), leg, after && inOf(after)), "")}` : now ? `<span>${esc(place(now.place).name)}</span>${gmap(now.place)}` : view && !isDay() ? filterButton() : `<span>${esc($("where").textContent)} with the right arrow</span>`;
     $("cprev").disabled = $("prev").disabled; $("cnext").disabled = $("next").disabled;
     $("cprev").setAttribute("aria-label", $("prev").getAttribute("aria-label"));
@@ -1672,7 +1682,7 @@
     const way = Math.sign(pages.indexOf(page) - was), hash = page.key + query();
     selected = null; wayOn = null; at = "whole"; dropDetail(); if (way) opened.clear();
     document.documentElement.style.setProperty("--accent", page.view ? dayColor(page) : "#0a62c4");
-    document.title = !view ? trip.title : isDay() ? `${view.tab} | ${cityText(page)}` : listName(page, filter.kind);
+    document.title = !view ? trip.title : isDay() ? `${view.tab} | ${cityText(page).replaceAll(" | ", " & ")}` : listName(page, filter.kind);
     if (push && location.hash.slice(1) !== hash) history.pushState(null, "", `#${hash}`);
     else if (!push && location.hash && location.hash.slice(1) !== hash) history.replaceState(null, "", `#${hash}`); // An old link shows its new address.
     closePicker(); closeConvert(); dropCard(); if ($("filters").open) $("filters").close(); if ($("book").open) $("book").close();
