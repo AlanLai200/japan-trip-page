@@ -31,7 +31,7 @@ window.TRIP = {
     { id: "capybara", when: "Thu Apr 1", what: "Capybara Cafe Moffu for May 1, 10:30 AM", at: ["tokyo2-sat1/moffu"], note: "On Takeshita Street, ¥4,000. Opens 30 days ahead on TableCheck." },
     { id: "sky", when: "Fri Apr 2, 11:00 AM Eastern", what: "Shibuya Sky for Apr 17, 3:30 PM", at: ["tokyo-sat17/shibuya-sky"], note: "Tickets open 14 days ahead at midnight Japan time, from ¥3,400 after 3:00 PM." },
     { id: "ghibli", when: "Fri Apr 9, 9:00 PM Eastern", optional: true, what: "Ghibli Museum for May 2", at: ["tokyo2-sun2/miyashita"], note: "About 4 hours with the train both ways. May 2 can sell out fast." },
-    { id: "maikoya", when: "Any time in March", what: "Kimono and tea ceremony for Apr 23, 11:40 AM", at: ["osaka-fri23/maikoya"], note: "MAIKOYA Gion Kiyomizu, about 90 minutes, from ¥5,000. The kimono goes back before 6:00 PM." }
+    { id: "maikoya", when: "Any time in March", what: "Kimono & tea ceremony for Apr 23, 11:40 AM", at: ["osaka-fri23/maikoya"], note: "MAIKOYA Gion Kiyomizu, about 90 minutes, from ¥5,000. The kimono goes back before 6:00 PM." }
   ],
   know: [
     ["Before you fly", "Fill in Visit Japan Web for immigration and customs. Add a Suica card to your phone wallet. Set up an eSIM."],

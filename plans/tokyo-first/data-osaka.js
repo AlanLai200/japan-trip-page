@@ -14,7 +14,7 @@
     "donki-dotonbori": { name: "Don Quijote Dotonbori", ja: "ドン・キホーテ 道頓堀店", area: "Shinsaibashi & Dotonbori", at: [34.66942, 135.50256], find: "donki", site: "https://www.donki.com/", card: { color: "#1d1d24", text: "Don Quijote", sub: "Dotonbori" }, hours: "Open 24 hours", about: "Snacks, gifts and costumes, all night." },
     "orange-street": { name: "Orange Street", ja: "オレンジストリート 堀江", area: "Shinsaibashi & Dotonbori", at: [34.6713, 135.495], find: "horie clothes furniture", card: { color: "#c4640a", text: "Orange Street", sub: "Horie" }, about: "Calm street of clothing shops, furniture and cafes in Horie." },
     "ebisubashi": { name: "Ebisubashi-suji", ja: "戎橋筋商店街", area: "Namba", at: [34.668, 135.50132], card: { color: "#2f6f73", text: "Ebisubashi-suji", sub: "Arcade" }, about: "Covered shopping street from Namba Station to the canal." },
-    "namba-parks": { name: "Namba Parks", ja: "なんばパークス", area: "Namba", at: [34.66168, 135.50195], find: "rooftop garden mall", site: "https://nambaparks.com/", card: { color: "#3f7a4a", text: "Namba Parks", sub: "Mall and garden" }, hours: "11:00 AM to 9:00 PM", about: "Mall with a garden that climbs over its roofs, eight floors up." },
+    "namba-parks": { name: "Namba Parks", ja: "なんばパークス", area: "Namba", at: [34.66168, 135.50195], find: "rooftop garden mall", site: "https://nambaparks.com/", card: { color: "#3f7a4a", text: "Namba Parks", sub: "Mall & garden" }, hours: "11:00 AM to 9:00 PM", about: "Mall with a garden that climbs over its roofs, eight floors up." },
     "pachinko": { name: "Pachinko at Maruhan", ja: "マルハンなんば新館", area: "Namba", at: [34.66612, 135.50257], find: "pachinko slot ball maruhan namba", card: { color: "#b3261e", text: "Pachinko", sub: "Maruhan Namba" }, hours: "10:00 AM to 10:40 PM", about: "Noisy hall of ball-drop games. Ages 18 and up, so bring your passport. Balls cost 1 or 4 yen each: pick the 1 yen machines." },
     "knot-namba": { name: "Knot Namba Parks", ja: "Knot なんばパークス", area: "Namba", at: [34.66241, 135.50125], find: "watch maker custom strap", card: { color: "#27384a", text: "Knot", sub: "Namba Parks" }, hours: "11:00 AM to 9:00 PM", about: "Choose your watch, strap and buckle. In T-Terrace, 2nd floor.", site: "https://en.knot-designs.com/pages/namba-parks-stores" },
     "hozenji": { name: "Hozenji Yokocho", ja: "法善寺横丁", area: "Shinsaibashi & Dotonbori", at: [34.66785, 135.5026], about: "Quiet stone lane with a moss-covered statue.",
@@ -156,7 +156,7 @@
             ["hozenji", "Quiet stone lane with small bars and a moss-covered statue.", "", true]
           ] }
       ] },
-    { id: "thu22", tab: "Thu 22", title: "Thursday, April 22", theme: "Free Day in Namba", brief: "Free day", hero: "doguyasuji",
+    { id: "thu22", tab: "Thu 22", title: "Thursday, April 22", theme: "Free Day in Namba", brief: "Free Day", hero: "doguyasuji",
       start: { time: "10:55 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, quiet: true, next: { mode: "walk", min: "4 min", walk: "Walkable" } },
       stops: [
         { time: "11:00 AM", place: "ebisubashi", title: "Free Day in Namba", kind: "see", where: "Namba", short: "Namba", photos: [], story: "", note: "Most shops open about 11:00 AM.",
@@ -167,7 +167,7 @@
             ["doguyasuji", "Osaka's kitchen street, good for knives.", "", true]
           ] }
       ] },
-    { id: "fri23", tab: "Fri 23", title: "Friday, April 23", theme: "Fushimi Inari & Old Kyoto", brief: "Inari, kimono", hero: "inari", town: "kyoto",
+    { id: "fri23", tab: "Fri 23", title: "Friday, April 23", theme: "Fushimi Inari, Kimono & Gion", brief: "Fushimi Inari & Gion", hero: "inari", town: "kyoto",
       start: { time: "7:00 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, eat: ["Before 7:00 AM", "Eat a snack, bought Thursday"],
           next: { mode: "train", min: "1 h 21 min", start: "4 min", change: ["4 min", "2 min"], foot: "7 min", goal: "the shrine", arrive: "About 8:20 AM", how: "Midosuji line to Yodoyabashi, then the Keihan line, with a change at Tambabashi",
             ride: [["Midosuji Line", "#E5171F", "Namba", "Minoh-Kayano", "6 min"], ["Keihan Rapid Express", "#5BA094", "Yodoyabashi", "Demachiyanagi", "49 min"], ["Keihan Main Line", "#5BA094", "Tambabashi", "Demachiyanagi", "9 min"]], off: "Fushimi-Inari" } },
@@ -209,7 +209,7 @@
             ride: [["Keihan Limited Express", "#5BA094", "Gion-Shijo", "Yodoyabashi", "50 min"], ["Midosuji Line", "#E5171F", "Yodoyabashi", "Nakamozu", "5 min"]], off: "Namba" } }
       ],
       finish: { time: "10:00 PM", place: "namba", title: "Namba Hotel", short: "Hotel" } },
-    { id: "sat24", tab: "Sat 24", title: "Saturday, April 24", theme: "Kuromon Market & Umeda Sky", brief: "Kuromon, Umeda", hero: "umeda-sky", skip: ["chitose"],
+    { id: "sat24", tab: "Sat 24", title: "Saturday, April 24", theme: "Kuromon & Umeda Sky", brief: "Kuromon & Umeda", hero: "umeda-sky", skip: ["chitose"],
       start: { time: "10:50 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, quiet: true, next: { mode: "walk", min: "8 min", walk: "Walkable" } },
       stops: [
         { time: "11:00 AM", end: "12:20 PM", place: "kuromon", title: "Kuromon Market", kind: "eat", where: "Namba", short: "Kuromon", photos: [], story: "", detail: "Covered market with seafood, fruit and snacks. Eat your way along the stalls.",
@@ -235,7 +235,7 @@
             ride: [["Midosuji Line", "#E5171F", "Umeda", "Nakamozu", "9 min"]], off: "Namba" } }
       ],
       finish: { time: "9:00 PM", place: "namba", title: "Namba Hotel", short: "Hotel" } },
-    { id: "sun25", tab: "Sun 25", title: "Sunday, April 25", theme: "Nara & Ikoma Sanjo", brief: "Nara, Ikoma", trip: "Nara & Ikoma", hero: "nara-park", skip: ["chitose"],
+    { id: "sun25", tab: "Sun 25", title: "Sunday, April 25", theme: "Nara & Ikoma", brief: "Nara & Ikoma", trip: "Nara & Ikoma", hero: "nara-park", skip: ["chitose"],
       start: { time: "8:30 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true,
           next: { mode: "train", min: "1 h", start: "5 min", foot: "16 min", goal: "the park", alt: { of: "foot", why: "Past Kofuku-ji and into the deer park", from: "nara-station", to: "nara-park", mode: "bus", line: "Nara Kotsu Bus", min: "7 min", how: "3 min ride to the National Museum stop, then 3 min on foot", cost: "¥250 per person, ¥500 per couple" }, arrive: "9:30 AM", how: "Kintetsu line from Osaka-Namba to Kintetsu Nara", ride: [["Kintetsu Nara Line", "#C8102E", "Osaka-Namba", "Kintetsu Nara", "39 min"]], off: "Kintetsu Nara" } },
       stops: [
@@ -260,7 +260,7 @@
             ride: [["Ikoma Cable", "#2b8344", "Ikoma-Sanjo", "Toriimae (next to Ikoma)", "16 min"], ["Kintetsu Nara Line", "#C8102E", "Ikoma", "Osaka-Namba", "23 min"]], off: "Osaka-Namba" } },
         { time: "6:10 PM", place: "namba", title: "Back in Namba", kind: "train", where: "Namba", short: "Namba", photos: [], story: "" }
       ] },
-    { id: "mon26", tab: "Mon 26", title: "Monday, April 26", theme: "Namba, Shinsaibashi & Shinsekai", brief: "Namba, Shinsekai", hero: "shinsekai",
+    { id: "mon26", tab: "Mon 26", title: "Monday, April 26", theme: "Namba, Shinsaibashi & Shinsekai", brief: "Namba & Shinsekai", hero: "shinsekai",
       start: { time: "10:55 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, quiet: true, next: { mode: "walk", min: "4 min", walk: "Walkable" } },
       stops: [
         { time: "11:00 AM", place: "ebisubashi", title: "Slow Morning in Namba", kind: "see", where: "Namba", short: "Namba", photos: [], story: "", note: "Most shops open about 11:00 AM.",
@@ -289,7 +289,7 @@
           next: { mode: "train", min: "16 min", leave: "8:45 PM", start: "8 min", leaves: "Shinsekai", foot: "4 min", arrive: "About 9:00 PM", how: "Midosuji subway line, two stops", ride: [["Midosuji Line", "#E5171F", "Dobutsuen-mae", "Minoh-Kayano", "4 min"]], off: "Namba" } }
       ],
       finish: { time: "9:05 PM", place: "namba", title: "Namba Hotel", short: "Hotel" } },
-    { id: "tue27", tab: "Tue 27", title: "Tuesday, April 27", theme: "Arashiyama & Nishiki Market", brief: "Arashiyama", hero: "bamboo", town: "kyoto",
+    { id: "tue27", tab: "Tue 27", title: "Tuesday, April 27", theme: "Arashiyama & Nishiki", brief: "Arashiyama & Nishiki", hero: "bamboo", town: "kyoto",
       start: { time: "7:10 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, eat: ["Before 7:10 AM", "Eat a snack, bought Monday"],
           next: { mode: "train", min: "1 h 38 min", start: "7 min", change: ["9 min", "5 min"], foot: "22 min", goal: "the bamboo", alt: { of: "foot", why: "Over Togetsukyo Bridge", from: "hankyu-arashiyama", to: "bamboo", mode: "bus", line: "City Bus 28", min: "14 min", how: "5 min ride to Nonomiya, then 6 min on foot. A bus every 12 to 14 min", cost: "¥230 per person, ¥460 per couple" }, arrive: "About 8:50 AM", how: "Midosuji line to Umeda, then the Hankyu line, with a change at Katsura",
             ride: [["Midosuji Line", "#E5171F", "Namba", "Minoh-Kayano", "9 min"], ["Hankyu Kyoto Line", "#21AB36", "Osaka-Umeda", "Kyoto-Kawaramachi", "38 min"], ["Hankyu Arashiyama Line", "#21AB36", "Katsura", "Arashiyama", "8 min"]], off: "Arashiyama" } },
@@ -333,7 +333,7 @@
             ride: [["Hankyu Kyoto Line", "#21AB36", "Kyoto-Kawaramachi", "Osaka-Umeda", "48 min"], ["Midosuji Line", "#E5171F", "Umeda", "Nakamozu", "9 min"]], off: "Namba" } }
       ],
       finish: { time: "6:15 PM", place: "namba", title: "Namba Hotel", short: "Hotel" } },
-    { id: "wed28", tab: "Wed 28", title: "Wednesday, April 28", theme: "Cup Noodles, Katsuo-ji & Minoh", brief: "Cup Noodles, Minoh", trip: "Ikeda & Minoh", hero: "katsuoji", skip: ["joroku", "tahei", "chitose"], focus: 3,
+    { id: "wed28", tab: "Wed 28", title: "Wednesday, April 28", theme: "Cup Noodles, Katsuo-ji & Minoh", brief: "Cup Noodles & Minoh", trip: "Ikeda & Minoh", hero: "katsuoji", skip: ["joroku", "tahei", "chitose"], focus: 3,
       start: { time: "8:15 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, eat: ["Before 8:15 AM", "Eat a big breakfast"],
           next: { mode: "train", min: "55 min", start: "4 min", change: "5 min", foot: "6 min", goal: "the museum", arrive: "9:10 AM", how: "Midosuji line to Umeda, then the Hankyu Takarazuka line to Ikeda", ride: [["Midosuji Line", "#E5171F", "Namba", "Minoh-Kayano", "8 min"], ["Hankyu Takarazuka Line", "#F26627", "Osaka-Umeda", "Takarazuka", "20 min"]], off: "Ikeda" } },
       stops: [
@@ -350,7 +350,7 @@
         { time: "5:00 PM", place: "namba", title: "Free Evening in Namba", kind: "eat", where: "Namba", short: "Namba",
           todo: [["ura-namba", "Small bars and standing bars, 5 min walk.", "", true], ["zauo-namba", "Catch your own fish and they cook it, 10 min walk.", "", true], ["dotonbori", "Neon canal and street food.", "", true], ["hozenji", "Lantern alley with small bars.", "", true]] }
       ] },
-    { id: "thu29", tab: "Thu 29", title: "Thursday, April 29", theme: "Easy Day & Packing", brief: "Easy day, pack", hero: "ebisubashi",
+    { id: "thu29", tab: "Thu 29", title: "Thursday, April 29", theme: "Easy Day & Packing", brief: "Easy Day & Packing", hero: "ebisubashi",
       alert: "Golden Week starts today, so expect crowds.",
       start: { time: "10:55 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, quiet: true, next: { mode: "walk", min: "4 min", walk: "Walkable" } },
       stops: [

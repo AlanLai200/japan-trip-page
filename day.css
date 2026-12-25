@@ -74,9 +74,9 @@
 [data-theme=dark] .chips button:not([aria-pressed=true]) { color: color-mix(in srgb, var(--accent) 45%, #fff); } [data-theme=dark] .grid button:not([aria-pressed=true]) { color: color-mix(in srgb, var(--from) 40%, #fff); } [data-theme=dark] .grid button:not([aria-pressed=true]) span { color: inherit !important; } [data-theme=dark] .grid button:not([aria-pressed=true]).split span:last-child { color: color-mix(in srgb, var(--to) 40%, #fff) !important; }
 /* Round 5 header: title as plain text on one line, then the four buttons. */
 #days { gap: 4px; align-items: center; } #daytitle { display: block; flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
-/* Two lines on every day, so the header has one height: date and city, then the theme. --fit shrinks a line that is too long for its place. */
-#daytitle .dated { display: flex; align-items: center; height: 28px; font-size: calc(22px * var(--fit, 1)); } #daytitle .dated > span + span::before { content: ""; display: inline-block; width: 2px; height: .8em; margin: 0 10px; vertical-align: -.06em; border-radius: 1px; background: color-mix(in srgb, var(--soft) 45%, transparent); }
-#daytitle .theme { display: block; height: 21px; line-height: 21px; font-size: calc(16px * var(--fitb, 1)); font-weight: 600; letter-spacing: -.01em; color: var(--soft); }
+/* Two lines on every day, so the header has one height: what we do, then the date and the number of the day. */
+#daytitle .dated { display: flex; align-items: center; height: 21px; font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; color: var(--soft); } #daytitle .dated > span + span::before { content: ""; display: inline-block; width: 2px; height: .8em; margin: 0 8px; vertical-align: -.06em; border-radius: 1px; background: color-mix(in srgb, var(--soft) 45%, transparent); }
+#daytitle .theme { display: block; height: 28px; line-height: 28px; font-size: 21px; overflow: hidden; text-overflow: ellipsis; }
 #days .round { flex: none; width: 40px; height: 40px; margin-left: 4px; background: var(--fill); display: grid; place-items: center; overflow: visible; } #days .round svg { width: 21px; height: 21px; fill: var(--ink); } #days .round[aria-expanded=true] { background: var(--ink); } #days .round[aria-expanded=true] svg { fill: var(--card); }
 #picker { right: var(--pad); left: auto; width: min(540px, calc(100% - 2 * var(--pad))); }
 .code { border-bottom: 2px dotted color-mix(in srgb, var(--soft) 60%, transparent); cursor: help; } #tip { position: fixed; z-index: 2000; padding: 6px 11px; border-radius: 10px; background: #1d1d1f; color: #fff; font-size: 14px; font-weight: 500; white-space: nowrap; box-shadow: 0 4px 16px rgb(0 0 0 / .35); pointer-events: none; } [data-theme=dark] #tip { background: #f5f5f7; color: #1d1d1f; }
@@ -87,7 +87,6 @@
 /* Map: name and minutes in one label, and routes that move the way you go */
 .pin.todo span { display: flex; align-items: center; gap: 7px; } .pin.todo em { font-style: normal; font-size: 12px; font-weight: 600; color: #0a4fa0; padding-left: 7px; border-left: 1.5px solid rgb(0 0 0 / .16); }
 @media (max-width: 559px) {
-  #daytitle .dated { font-size: calc(20px * var(--fit, 1)); } #daytitle .dated > span + span::before { margin: 0 8px; } #daytitle .theme { font-size: calc(15px * var(--fitb, 1)); }
   #days #before, #days #after { width: 30px; } #days .round { width: 38px; height: 38px; margin-left: 2px; } #days { gap: 2px; }
   #convertbox { grid-template-columns: 1fr 1fr; } .plan .row .name { font-size: 19px; } .box2 { padding: 14px; } .plan .body { padding-left: 0; }
 }
@@ -209,7 +208,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 
 /* A narrow bar, on a phone or in half of a small screen: the day, its arrows and the two buttons share one row. */
 #bar { container: bar / inline-size; }
-@container bar (max-width: 700px) { #tobook b { display: none; } #tobook { padding: 0 10px; } #daytitle .dated { font-size: calc(19px * var(--fit, 1)); } #daytitle .theme { font-size: calc(15px * var(--fitb, 1)); } }
+@container bar (max-width: 700px) { #tobook b { display: none; } #tobook { padding: 0 10px; } #daytitle .theme { font-size: 20px; } #daytitle .dated { font-size: 15px; } }
 @container bar (max-width: 500px) {
   #picker, #convertbox, #finder { top: calc(66px + env(safe-area-inset-top)); } #picker { left: 12px; right: 12px; width: auto !important; max-height: calc(100dvh - 130px); }
 }
@@ -217,7 +216,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .bookall { display: flex; align-items: center; gap: 12px; width: 100%; margin: 14px 0; padding: 14px 16px; border-radius: 18px; background: var(--key-wash); } .bookall .glyph { width: 28px; height: 28px; fill: var(--key); } .bookall > span { flex: 1; } .bookall b, .bookall span span { display: block; } .bookall b { font-size: 18px; } .bookall span span { font-size: 14.5px; color: var(--soft); } .bookall:hover b { color: var(--key); }
 
 /* The hotel in the morning: a small house without a number. */
-.pin .house { width: 15px; height: 15px; fill: currentColor; flex: none; } .pin.cardbox { display: inline-flex; align-items: center; justify-content: center; gap: 3px; } .pin.home { min-width: 26px; width: 26px; height: 26px; padding: 0; border-radius: 50%; }
+.pin.home [data-air] { width: 16px; height: 16px; fill: currentColor; } .pin .house { width: 15px; height: 15px; fill: currentColor; flex: none; } .pin.cardbox { display: inline-flex; align-items: center; justify-content: center; gap: 3px; } .pin.home { min-width: 26px; width: 26px; height: 26px; padding: 0; border-radius: 50%; }
 /* Groups of things to do, and what is nice to have */
 .plan .grouphead { margin: 18px 0 0; font-size: 16px; line-height: 1.3; } .plan .groupnote { margin: 2px 0 0; font-size: 14px; line-height: 1.4; }
 .optional { display: inline-block; margin-left: 8px; padding: 1px 8px 2px; border-radius: 9px; background: color-mix(in srgb, var(--ink) 11%, transparent); color: var(--ink); font-size: 12px; font-style: normal; font-weight: 600; line-height: 1.4; vertical-align: 1px; }
@@ -351,7 +350,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .dtable, .dlist { list-style: none; margin: 0; padding: 0; border-radius: 20px; background: var(--card); overflow: clip; box-shadow: 0 0 0 .5px var(--line); }
 .dtable { display: grid; grid-template-columns: minmax(112px, max-content) minmax(0, 1fr) auto auto; column-gap: 14px; } .dtable li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; padding: 8px 14px; } .dtable li + li, .dlist li + li { border-top: .5px solid var(--line); }
 :is(.dstep, .dplace) { cursor: pointer; } :is(.dstep, .dplace):hover b { color: var(--key); } :is(.dstep, .dplace).pick { background: color-mix(in srgb, var(--key) 11%, var(--card)); }
-.dtable .time { font-size: 13.5px; font-weight: 500; line-height: 1.25; font-variant-numeric: tabular-nums; } .dtable .time i { display: block; font-style: normal; font-weight: 400; font-size: 12px; color: var(--soft); }
+.dtable .time { font-size: 13.5px; font-weight: 500; line-height: 1.25; font-variant-numeric: tabular-nums; } .dtable .time { white-space: nowrap; } .dtable .time i { margin-left: 5px; font-style: normal; font-weight: 400; color: var(--soft); } .dstack .dtable .time i { display: block; margin: 0; font-size: 12px; }
 .dstep button b, .dplace button b { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; letter-spacing: -.012em; } .dstep button, .dplace button { min-width: 0; min-height: 40px; } .dstep small { display: block; margin-top: 1px; font-size: 13.5px; line-height: 1.35; color: var(--soft); } .dstep .hours { margin-top: 2px; font-size: 13px; font-weight: 400; }
 .dstep .pict { width: 52px; height: 44px; border-radius: 9px; } .dplace > .pict { width: 52px; height: 44px; border-radius: 9px; } #detail .pict > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 #detail .links { gap: 6px; } .dway { font-size: 14px; color: var(--soft); background: color-mix(in srgb, var(--accent) 8%, var(--card)); } [data-theme=dark] .dway { background: color-mix(in srgb, var(--accent) 26%, var(--card)); } .dtable .dway { padding-top: 3px; padding-bottom: 3px; } .dway .time { display: flex; align-items: center; gap: 6px; } .dway .glyph { width: 20px; height: 20px; } .dway .links { grid-column: -2; }
@@ -363,7 +362,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .dwhere::before { content: "| "; } #detail.slim .dwhere { display: block; } #detail.slim .dwhere::before { content: none; } .dbody > .hours + .dtable, .dbody > p + .dtable { margin-top: 10px; }
 
 /* Header: the number of the day, the two converters. */
-#daytitle .theme b { color: var(--ink); font-weight: 700; } #daytitle .theme b::after { content: ""; display: inline-block; width: 2px; height: .8em; margin: 0 8px; vertical-align: -.06em; border-radius: 1px; background: color-mix(in srgb, var(--soft) 45%, transparent); }
+
 #days .round i { display: grid; } #days .round .glyph { fill: var(--ink); } #days .round[aria-expanded=true] .glyph { fill: var(--card); }
 #convertbox { display: block; padding: 12px 16px 14px; width: min(480px, calc(100% - 2 * var(--pad))); max-height: calc(100dvh - var(--barh, 110px) - 8px); overflow-y: auto; } #convertbox h2 { margin: 0 0 6px; font-size: 16px; } #convertbox h2 ~ h2 { margin-top: 16px; padding-top: 12px; border-top: .5px solid var(--line); } #convertbox #money { padding: 0; } #convertbox #clock { padding: 0; } #clock .zhead button { font-size: 22px; }
 .grid i { font-style: normal; font-size: 10px; font-weight: 600; opacity: .8; line-height: 1.1; } .grid > button { height: 66px; } .day .time b { color: var(--ink); font-weight: 600; margin-right: 4px; }
@@ -395,7 +394,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .plan .row:focus-visible { outline: none; } .plan :is(.box2, .leg):has(.row:focus-visible) { outline: 2px dotted var(--ink); outline-offset: -4px; }
 /* The timeline: names stand centered under their dots, on two lines at most. */
 #jump { min-width: 0; overflow: hidden; } #jump .track { position: relative; height: 100%; } .dot b { text-align: center; } #jump.far { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; touch-action: pan-x; cursor: default; mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); } #jump.far::-webkit-scrollbar { display: none; }
-#stops #jump { padding: 0 !important; } #jump.far .track { margin: 0 12px; } .grip { touch-action: none; } #jump.far .grip { cursor: grab; } #jump.far .grip::after { content: ""; position: absolute; inset: -14px; }
+.dot.end { opacity: .55; } #stops #jump { padding: 0 !important; } #jump.far .track { margin: 0 12px; } .grip { touch-action: none; } #jump.far .grip { cursor: grab; } #jump.far .grip::after { content: ""; position: absolute; inset: -14px; }
 /* What must not be forgotten, such as the seat with the view. */
 .vital { border: 1.5px solid color-mix(in srgb, var(--amber) 55%, transparent); font-weight: 700 !important; } .today.vital { font-size: 16px; } .today.vital .glyph { width: 22px; height: 22px; } .bookrow .vital { display: flex !important; align-items: center; gap: 6px; width: fit-content; margin: 3px 0; padding: 3px 9px; border-radius: 9px; background: var(--amber-wash); color: var(--amber) !important; font-size: 14px; } .bookrow .vital .glyph { width: 17px; height: 17px; flex: none; fill: currentColor; }
 /* A row without anything inside has its button where the others have the arrow. */
@@ -414,7 +413,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 
 /* The panel of a stop. It leaves a strip of the day table in sight; a click there closes it. */
 #veil { position: absolute; z-index: 3; left: 0; top: var(--barh, 110px); bottom: 0; width: var(--share); background: rgb(30 30 40 / .16); cursor: pointer; } [data-theme=dark] #veil { background: rgb(0 0 0 / .42); }
-#detail { width: calc(var(--share) * .8); padding: 0 14px 84px; border-right: .5px solid var(--line); box-shadow: 6px 0 24px rgb(0 0 0 / .16); --in: 10px; --dwhen: 66px; --dicon: 22px; --dgap: 10px; } #detail header { margin: 0 -14px; padding: 4px 14px; }
+#detail { width: calc(var(--share) * .8); padding: 0 14px 84px; border-right: .5px solid var(--line); box-shadow: 6px 0 24px rgb(0 0 0 / .16); --in: 10px; --dicon: 22px; --dgap: 10px; } #detail header { margin: 0 -14px; padding: 4px 14px; }
 .dtop { padding: 12px var(--in) !important; border-radius: 18px; background: color-mix(in srgb, var(--accent) 15%, var(--card)); } [data-theme=dark] .dtop { background: color-mix(in srgb, var(--accent) 38%, var(--card)); } .dtop i { color: color-mix(in srgb, var(--ink) 72%, transparent); }
 .dbody > :first-child { margin-top: 12px; } .dbody > .today { margin: 8px 0 0 !important; padding: 10px 12px; border-radius: 14px; } .dbody > .by + * { margin-top: 10px; }
 #detail .dtable, #detail.slim .dtable { display: block; } #detail .dtable li, #detail.slim .dtable li, #detail .dplace, #detail.slim .dplace { display: grid; grid-template-columns: var(--dwhen) var(--dicon) minmax(0, 1fr) auto auto; gap: 0 var(--dgap); align-items: center; padding: 8px var(--in); }
@@ -423,7 +422,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .appts.dtable { border-radius: 0; background: none; box-shadow: none; overflow: visible; } .appts .dstep { border-radius: 16px; border: 1.5px solid color-mix(in srgb, var(--key) 45%, transparent) !important; } .appts .dstep + .dstep { margin-top: 8px; } .appts .time { font-size: 13.5px; }
 .dbody h3 small { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--soft); } .dkinds { margin: 0 -14px 10px; padding: 0 14px; } .dkinds .star { margin: 0 !important; vertical-align: -2px; } .dkinds [aria-pressed=true] .star svg { fill: #fff; } .dplaces > .dkinds + .dlist { margin-top: 0; }
 @media (max-width: 820px) and (orientation: portrait) { #detail { width: 80%; } #veil { width: 100%; top: calc(var(--share) + 22px + var(--barh, 110px)); } }
-@media (max-width: 559px) { #detail { width: calc(100% - 44px); padding: 0 10px calc(96px + env(safe-area-inset-bottom)); --in: 8px; --dwhen: 64px; --dicon: 20px; --dgap: 8px; } #detail header { margin: 0 -10px; padding: 2px 10px; } #veil { z-index: 10; width: 100%; top: var(--barh, 110px); } #app[data-show=map] #veil { display: none; } .dkinds { margin: 0 -10px 10px; padding: 0 10px; } }
+@media (max-width: 559px) { #detail { width: calc(100% - 44px); padding: 0 10px calc(96px + env(safe-area-inset-bottom)); --in: 8px; --dicon: 20px; --dgap: 8px; } #detail header { margin: 0 -10px; padding: 2px 10px; } #veil { z-index: 10; width: 100%; top: var(--barh, 110px); } #app[data-show=map] #veil { display: none; } .dkinds { margin: 0 -10px 10px; padding: 0 10px; } }
 
 /* Logos of well-known shops, instead of the bag. In a pin the logo fills the disc, with the color of shops as its ring. */
 .glyph.logo { display: block; width: 22px; height: 22px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 .5px rgb(0 0 0 / .18); } #detail .dplace > .glyph.logo, #detail .dstep > .glyph.logo, .plan .does .glyph.logo { width: 22px !important; height: 22px !important; }
@@ -438,7 +437,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 
 
 /* The day in the header is a button: it opens the calendar. */
-.shortday { display: none; } #daybox h1 { flex: 0 1 440px; min-width: 0; margin: 0; } #days #pick { display: flex; align-items: center; gap: 9px; width: 100%; height: 58px; min-width: 0; padding: 4px 8px 5px 12px; border-radius: 16px; background: var(--fill); color: var(--ink); text-align: left; } @media (hover: hover) { #days #pick:hover { background: color-mix(in srgb, var(--fill) 70%, var(--soft) 30%); } } #days #pick[aria-expanded=true] { box-shadow: 0 0 0 2px var(--key); }
+#daybox h1 { flex: 0 1 440px; min-width: 0; margin: 0; } #days #pick { display: flex; align-items: center; gap: 9px; width: 100%; height: 58px; min-width: 0; padding: 4px 8px 5px 12px; border-radius: 16px; background: var(--fill); color: var(--ink); text-align: left; } @media (hover: hover) { #days #pick:hover { background: color-mix(in srgb, var(--fill) 70%, var(--soft) 30%); } } #days #pick[aria-expanded=true] { box-shadow: 0 0 0 2px var(--key); }
 #daybox #pick svg { flex: none; width: 22px; height: 22px; fill: var(--key); stroke: none; } #daybox #pick .pdown { width: 24px; height: 24px; fill: var(--ink); transition: rotate var(--quick); } #pick[aria-expanded=true] .pdown { rotate: 180deg; } #daybox #pick #daytitle { flex: 1 1 auto; text-align: left; } #pick #daytitle .dated { justify-content: flex-start; } #daybox { gap: 4px; }
 
 /* The calendar lies over the list and the map. Its days say what we do, the color says in which city. */
@@ -451,7 +450,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 /* Too narrow for seven columns of words: two columns, under the name of each city. */
 @container cal (max-width: 500px) {
   .week, .grid .off { display: none; } .ckey { gap: 4px 12px; font-size: 13px; } .grid u { display: inline; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; } .grid h3.town { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; grid-column: 1 / -1; height: auto; margin: 6px 2px 0; border-radius: 0; text-align: left; font-size: 14.5px; font-weight: 700; color: var(--ink); } .grid h3.town:first-child, .grid .off + h3.town { margin-top: 0; } .grid h3.town::before { content: ""; width: 12px; height: 12px; margin-right: 7px; border-radius: 4px; background: var(--from); }
-  .grid .when { flex-direction: row; align-items: baseline; } .grid > button { height: 47px; padding: 5px 10px; align-items: flex-start; justify-content: center; gap: 1px; text-align: left; border-radius: 12px; } .grid .when { gap: 4px; } .grid .when em { display: inline; font-style: normal; font-size: 13.5px; font-weight: 700; } .grid .when b { font-size: 13.5px; } .grid .when i { margin-left: 3px; font-size: 12px; } .grid .plan2 { font-size: 13.5px; letter-spacing: 0; white-space: nowrap; }
+  .grid .when { flex-direction: row; align-items: baseline; } .grid > button { height: 47px; padding: 5px 10px; align-items: flex-start; justify-content: center; gap: 1px; text-align: left; border-radius: 12px; } .grid .when { gap: 4px; } .grid .when em { display: inline; font-style: normal; font-size: 13.5px; font-weight: 700; } .grid .when b { font-size: 13.5px; } .grid .when i { margin-left: 3px; font-size: 12px; } .grid .plan2 { font-size: 13.5px; letter-spacing: -.015em; white-space: nowrap; }
 }
 
 /* The whole trip in one row: a band of cities, the open one with its days. */
@@ -465,7 +464,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 /* Double arrows: from stop to stop, without the steps inside. */
 #stops { grid-template-columns: 26px 26px minmax(0, 1fr) 26px 26px; gap: 6px; } #sprev { margin-right: 4px; } #snext { margin-left: 4px; }
 #hprev, #hnext { position: relative; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: var(--key); } #hprev::after, #hnext::after { content: ""; position: absolute; inset: -9px -3px; } :is(#hprev, #hnext) svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } @media (hover: hover) { :is(#hprev, #hnext):hover:not(:disabled) { background: var(--key-wash); } } :is(#hprev, #hnext):disabled { opacity: .3; cursor: default; }
-@container bar (max-width: 500px) { #trip { display: none; } #days { margin: 0 -7px; } #days #pick { position: relative; height: 50px; padding: 3px 7px 4px 10px; } #daybox #pick .pdown { position: absolute; right: 4px; bottom: 4px; width: 20px; height: 20px; } #daybox #pick .theme { padding-right: 16px; } .longday { display: none; } .shortday { display: inline; } #days :is(#before, #after) { width: 28px; } #daybox { gap: 1px; } #daybox svg { width: 24px; height: 24px; } #stops { grid-template-columns: 26px 24px minmax(0, 1fr) 24px 26px; gap: 5px; } #daybox h1 { flex: 1; } #daybox #pick #daytitle .dated { height: 24px; font-size: 17px; letter-spacing: -.02em; } #daybox #pick #daytitle .dated > span + span::before { margin: 0 6px; } #daybox #pick #daytitle .theme { height: 19px; line-height: 19px; font-size: 14px; letter-spacing: -.015em; } }
+@container bar (max-width: 500px) { #trip { display: none; } #days { margin: 0 -7px; } #days #pick { position: relative; height: 50px; padding: 3px 7px 4px 10px; } #daybox #pick .pdown { position: absolute; right: 4px; bottom: 4px; width: 20px; height: 20px; } #daybox #pick .dated { padding-right: 16px; } #days :is(#before, #after) { width: 28px; } #daybox { gap: 1px; } #daybox svg { width: 24px; height: 24px; } #stops { grid-template-columns: 26px 24px minmax(0, 1fr) 24px 26px; gap: 5px; } #daybox h1 { flex: 1; } #daybox #pick #daytitle .theme { height: 24px; line-height: 24px; font-size: 16.5px; letter-spacing: -.025em; } #daybox #pick #daytitle .dated > span + span::before { margin: 0 6px; } #daybox #pick #daytitle .dated { height: 19px; font-size: 14px; letter-spacing: -.015em; } }
 /* A low screen, such as a Duo on its side: the whole calendar fits. */
 @media (max-height: 700px) and (min-width: 640px) { #picker { padding: 10px 14px; } #picker .overview { height: 32px; margin-bottom: 6px; } #picker .week span { padding-bottom: 3px; } #picker .grid { gap: 4px; } #picker .grid > button { height: 64px; padding-top: 3px; gap: 0; } #picker .grid .when b { font-size: 19px; } #picker .grid .plan2 { font-size: 13px; line-height: 1.15; } #picker .ckey { margin-top: 6px; } #picker .chips { margin-top: 6px; } }
 
@@ -478,7 +477,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 #detail .dbody { padding-top: 2px; } #detail .warn { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; margin: 12px 0 0; padding: 10px 12px; border-radius: 14px; background: var(--amber-wash); color: var(--amber); font-size: 15px; font-weight: 600; line-height: 1.35; } .warn .glyph { width: 21px; height: 21px; fill: currentColor !important; } .warn p { margin: 0; } .warn p + p { margin-top: 5px; }
 #detail .dtable li, #detail.slim .dtable li { grid-template-columns: var(--dwhen) var(--dicon) minmax(0, 1fr) auto; } #detail .dtable .links, #detail.slim .dstep > .links { grid-column: 4; } #detail .dstep > .links { flex-direction: row; } .dstep .fixed { min-width: 0; } .dstep .fixed b { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
 #detail .dplace, #detail.slim .dplace { grid-template-columns: var(--dicon) minmax(0, 1fr) auto; padding: 9px var(--in); } #detail .dplace > .links { grid-column: 3; } .dplace small, #detail.slim .dplace button small { display: block; overflow: visible; -webkit-line-clamp: none; } .dplace .sched { margin-top: 3px; }
-#detail .appts .dstep, #detail.slim .appts .dstep { grid-template-columns: max-content var(--dicon) minmax(0, 1fr) auto; min-height: 52px; padding: 6px var(--in); } #detail .appts .time { font-size: 15px; white-space: nowrap; } #detail .appts .time i { display: inline; font-size: 14px; }
+#detail .appts .dstep, #detail.slim .appts .dstep { grid-template-columns: max-content var(--dicon) minmax(0, 1fr) auto; min-height: 52px; padding: 6px var(--in); } #detail .appts .time { font-size: 14px; }
 #detail.slim .dplace .links .web, #detail.slim .dstep .links .web { display: grid; } #detail.thin .dplace .links .web, #detail.thin .dstep .links .web { display: none; }
 .act .what .type { display: flex; align-items: center; gap: 6px; } .act .type .glyph { width: 17px; height: 17px; flex: none; } .act .type .glyph.logo { width: 17px; height: 17px; } .act .type .sr + span::before { content: none; }
 
@@ -509,7 +508,7 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 .plan .way .time small { display: block; font-size: 12px; font-weight: 400; line-height: 1.25; color: var(--soft); } #cleg b { line-height: 1.2; } #cleg b small { display: block; font-size: 12px; font-weight: 400; color: var(--soft); }
 .plan .way .time:has(small) i { font-weight: 600; color: var(--ink); } :is(.today, .moves) + .moves { margin-top: 8px !important; }
 
-#daytitle .dated > span { overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; } #daytitle .dated > span:first-child { flex-shrink: 0; } #daytitle .dated > span:only-child { flex-shrink: 1; } #daytitle .theme { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#daytitle .dated > span { flex: none; }
 
 /* A list of places: four groups, a search box and the filters. */
 .lcats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 3px; border-radius: 15px; background: var(--fill); } .lcats button { min-height: 46px; padding: 4px 2px; border-radius: 12px; font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center; } .lcats i { display: block; font-style: normal; font-size: 12.5px; font-weight: 500; color: var(--soft); font-variant-numeric: tabular-nums; } .lcats [aria-pressed=true] { background: var(--solid); color: #fff; } .lcats [aria-pressed=true] i { color: #fff; }

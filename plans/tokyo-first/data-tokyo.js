@@ -123,7 +123,7 @@
     "eva-yumoto": { name: "Evangelion Store Hakone-Yumoto", ja: "箱根湯本えゔぁ屋", area: "Hakone", at: [35.23319, 139.10363], card: { color: "#4b2a7b", text: "EVA store", sub: "Evangelion" }, find: "anime", site: "https://www.evastore2.jp/eva-ya/", hours: "9:00 AM to 6:00 PM", about: "Evangelion goods on the 1st floor of the station. The story is set in Hakone." },
     "marushima": { line: "Warm hot spring manju.", name: "Marushima Honten", ja: "丸嶋本店", area: "Hakone", at: [35.23281, 139.1036], food: ["Matcha & Sweets", "Street Food"], card: { color: "#7a4a1e", text: "Marushima", sub: "Manju" }, find: "onsen manju", site: "http://www.hakoneyumoto.com/sp/shopping/2", hours: "8:30 AM to 6:00 PM", about: "Hot spring manju, 2 min from the station." },
     "tiramisu": { name: "Hakone Tiramisu", ja: "箱根てゑらみす", area: "Hakone", at: [35.23272, 139.10348], food: ["Matcha & Sweets"], card: { color: "#5a3a2a", text: "Hakone Tiramisu", sub: "Sweets" }, site: "http://www.hakoneyumoto.com/sp/shopping/25", hours: "10:00 AM to 5:00 PM, closed Wednesdays", about: "Tiramisu in small jars, 2 min from the station." },
-    "nanohana": { name: "Nanohana", ja: "まんじゅう屋 菜の花", area: "Hakone", at: [35.23255, 139.10286], food: ["Matcha & Sweets", "Cafés"], card: { color: "#8a7a1c", text: "Nanohana", sub: "Manju and cafe" }, find: "manju", site: "https://nanohana.co.jp/", hours: "9:00 AM to 5:00 PM", about: "Manju and other Japanese sweets on the main street." },
+    "nanohana": { name: "Nanohana", ja: "まんじゅう屋 菜の花", area: "Hakone", at: [35.23255, 139.10286], food: ["Matcha & Sweets", "Cafés"], card: { color: "#8a7a1c", text: "Nanohana", sub: "Manju & cafe" }, find: "manju", site: "https://nanohana.co.jp/", hours: "9:00 AM to 5:00 PM", about: "Manju and other Japanese sweets on the main street." },
     "chimoto": { name: "Chimoto", ja: "ちもと 駅前通り店", area: "Hakone", at: [35.23155, 139.10073], food: ["Matcha & Sweets"], card: { color: "#3f6b4a", text: "Chimoto", sub: "Yumochi" }, find: "yumochi mochi", site: "https://www.yumochi.com/", hours: "9:00 AM to 5:00 PM", about: "Known for yumochi, a soft white mochi, 5 min from the station." },
     "fuji-trip": { name: "Mt. Fuji Day Trip", ja: "富士山 河口湖", area: "Fuji", at: [35.49853, 138.76864], photos: ["kawaguchiko", "chureito", "oishi-park"], find: "train lake kawaguchi chureito oishi lawson", about: "A full day from Shinjuku by direct train: Chureito Pagoda, Lake Kawaguchi and Oishi Park. Back at 6:46 PM." }, // Its plan comes from fuji-day.js.
     "open-air": { name: "Hakone Open-Air Museum", ja: "彫刻の森美術館", area: "Hakone", at: [35.24428, 139.05208], shots: 6, find: "sculpture art picasso", site: "https://www.hakone-oam.or.jp/en/", hours: "9:00 AM to 5:00 PM, last entry 4:30 PM", about: "About 120 sculptures on green lawns, with mountains all around. ¥2,000, about 2 hours.",
@@ -225,7 +225,7 @@
     "kotobukiya": { name: "Kotobukiya Akihabara", ja: "コトブキヤ秋葉原館", area: "Akihabara", at: [35.69921, 139.7705], site: "https://www.kotobukiya.co.jp/kotobukiya-shop/detail/akiba/", hours: "11:00 AM to 8:00 PM", about: "Figures and model kits." },
     "yodobashi": { name: "Yodobashi Akiba", ja: "ヨドバシカメラ マルチメディアAkiba", area: "Akihabara", at: [35.69878, 139.77472], find: "yodobashi camera electronics", site: "https://www.yodobashi-akiba.com/", hours: "9:30 AM to 10:00 PM", about: "Electronics and toys, with restaurants on the 8th floor." },
     "gigo": { name: "GiGO Akihabara", ja: "GiGO 秋葉原3号館", area: "Akihabara", at: [35.69919, 139.77089], find: "arcade sega ufo catcher claw", site: "https://www.gigo.co.jp/shops/akihabara3", hours: "10:00 AM to 11:30 PM", about: "Arcades in buildings 2, 3 and 5. The pin is at building 3." },
-    "pokemon-tokyo-dx": { name: "Pokémon Center Tokyo DX", ja: "ポケモンセンタートウキョーDX", area: "Tokyo Station", at: [35.68068, 139.77461], find: "pokemon cafe tokyo nihombashi takashimaya", site: "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-tokyodx/", card: { color: "#2b5aa5", text: "Pokémon Center", sub: "Tokyo DX and Café" }, hours: "10:30 AM to 9:00 PM", about: "Large Pokémon store with the Pokémon Café, in Nihombashi, Takashimaya east building, 5th floor. The café needs a booking." },
+    "pokemon-tokyo-dx": { name: "Pokémon Center Tokyo DX", ja: "ポケモンセンタートウキョーDX", area: "Tokyo Station", at: [35.68068, 139.77461], find: "pokemon cafe tokyo nihombashi takashimaya", site: "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-tokyodx/", card: { color: "#2b5aa5", text: "Pokémon Center", sub: "Tokyo DX & Café" }, hours: "10:30 AM to 9:00 PM", about: "Large Pokémon store with the Pokémon Café, in Nihombashi, Takashimaya east building, 5th floor. The café needs a booking." },
     "pokemon-mega": { name: "Pokémon Center Mega Tokyo", ja: "ポケモンセンターメガトウキョー", area: "Ikebukuro", at: [35.72889, 139.71918], find: "sunshine city", site: "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-megatokyo/", hours: "10:00 AM to 8:00 PM", about: "Pokémon store in Sunshine City, Alpa 2nd floor." },
     "pokemon-tokyo-station": { name: "Pokémon Store Tokyo Station", ja: "ポケモンストア 東京駅店", area: "Tokyo Station", at: [35.68233, 139.76838], find: "first avenue", site: "https://shop.pokemon.co.jp/ja/shop/pokemonstore-tokyo-station/", hours: "10:00 AM to 8:30 PM", about: "Small Pokémon store in First Avenue Tokyo Station, 1st floor, near the Nihombashi exit." },
     "kanda-myojin": { name: "Kanda Myojin", ja: "神田明神", area: "Akihabara", at: [35.70194, 139.76774], about: "Bright shrine that sells charms for gadgets." },
@@ -277,16 +277,18 @@
   cities.push({
     id: "tokyo", name: "Tokyo", dates: "Apr 16 to 21", nights: 5, order: 1, color: "#0a62c4", at: [35.6895, 139.7], places,
     days: [
-      { id: "thu15", tab: "Thu 15", title: "Thursday, April 15", theme: "Fly to Tokyo", brief: "Fly to Tokyo", hero: "dulles", route: "IAD → HND", cal: ["DC", "DC"], flight: 0, focus: false,
+      { id: "thu15", tab: "Thu 15", title: "Thursday, April 15", theme: "IAD → HND", brief: "IAD → HND", hero: "dulles", route: "Washington DC → Tokyo", cal: ["DC", "DC"], flight: 0, focus: false,
         sun: [{ name: "Washington", at: [38.953, -77.457], zone: "America/New_York" }],
         stops: [
           { time: "9:30 AM", place: "dulles", photos: [], title: "Arrive at IAD", where: "Washington DC", short: "IAD", story: "",
             // steps: [from, to, what, note]. to: null is one moment.
             steps: [["9:30 AM", "12:30 PM", "Check in & Bag Drop"], ["12:30 PM", null, "Depart IAD"]],
-            next: { mode: "plane", min: "14 h 25 min", leave: "12:30 PM", name: "Flight UA803" } },
-          { time: "Fri 3:55 PM", once: true, place: "haneda", photos: [], title: "Arrive at HND", where: "Tokyo", short: "HND", story: "" }
-        ] },
-      { id: "fri16", tab: "Fri 16", title: "Friday, April 16", theme: "Arrive & Explore Shinjuku", brief: "Shinjuku", hero: "shinjuku", flight: 0,
+            find: "flight fly plane HND Tokyo",
+            // land: the local time at the other end. The arrival itself is the first stop of the next day.
+            next: { mode: "plane", min: "14 h 25 min", leave: "12:30 PM", land: "Fri 3:55 PM", name: "Flight UA803" } }
+        ],
+        finish: { time: "Fri 3:55 PM", place: "haneda", title: "Arrive at HND", short: "HND", air: true } },
+      { id: "fri16", tab: "Fri 16", title: "Friday, April 16", theme: "Arrive & Shinjuku", brief: "Arrive & Shinjuku", hero: "shinjuku", flight: 0,
         // hub: where walking times start. walk: [meters, minutes] on foot, routed on OpenStreetMap.
         // The station stands in for the hotel: once it is booked, change at, name and walk here, and foot in the train below.
         hub: { name: "Shinjuku Station", at: [35.6901, 139.7006], walk: { omoide: [441, 6], "cat-display": [348, 5], godzilla: [735, 10], kabukicho: [818, 11], "golden-gai": [760, 10], hanazono: [855, 11], tocho: [1037, 14], "one-piece-base": [463, 6] } },
@@ -308,7 +310,7 @@
               ["hanazono", "A quiet red shrine right beside Golden Gai.", "", true]
             ] }
         ] },
-      { id: "sat17", tab: "Sat 17", title: "Saturday, April 17", theme: "Old Tokyo & Shibuya Sky", brief: "Asakusa, Shibuya", hero: "shibuya-sky",
+      { id: "sat17", tab: "Sat 17", title: "Saturday, April 17", theme: "Senso-ji, Skytree & Shibuya", brief: "Asakusa & Shibuya", hero: "shibuya-sky",
         start: { time: "8:10 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true, story: "",
             next: { mode: "train", min: "50 min", start: "15 min", change: "8 min", foot: "5 min", goal: "Kaminarimon", arrive: "9:00 AM", how: "Chuo line to Kanda, then the Ginza line to Asakusa",
               ride: [["JR Chuo Line Rapid", "#F15A22", "Shinjuku", "Tokyo", "11 min"], ["Ginza Line", "#FF9500", "Kanda", "Asakusa", "11 min"]], off: "Asakusa" } },
@@ -363,7 +365,7 @@
               ride: [["JR Yamanote Line", "#9ACD32", "Shibuya", "Shinjuku and Ikebukuro", "7 min"]], off: "Shinjuku" } }
         ],
         finish: { time: "8:55 PM", place: "shinjuku", title: "Shinjuku Hotel", short: "Hotel" } },
-      { id: "sun18", tab: "Sun 18", title: "Sunday, April 18", theme: "Hakone Day Trip", brief: "Hakone", trip: "Hakone", swap: "hakone", moving: true, dusk: "hakone-yumoto", hero: "red-gate",
+      { id: "sun18", tab: "Sun 18", title: "Sunday, April 18", theme: "Hakone", brief: "Hakone", trip: "Hakone", swap: "hakone", moving: true, dusk: "hakone-yumoto", hero: "red-gate",
         start: { time: "6:40 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true, eat: ["Before 6:40 AM", "Eat a snack, bought Saturday"],
             next: { mode: "walk", min: "15 min", how: "To the west side of the station", walk: "Walkable" } },
         stops: [
@@ -397,7 +399,7 @@
               ride: [["Romancecar, Hakone No. 28", "#0D6FB8", "Hakone-Yumoto", "Shinjuku", "1 h 25 min"]], off: "Shinjuku", arrive: "8:10 PM" } },
           { time: "8:10 PM", place: "shinjuku", title: "Back in Shinjuku", kind: "train", where: "Shinjuku", short: "Shinjuku" }
         ] },
-      { id: "mon19", tab: "Mon 19", title: "Monday, April 19", theme: "teamLab Planets, Tokyo Tower & Ginza", brief: "teamLab, Tokyo Tower", hero: "tokyo-tower", skip: ["fuunji", "funabashiya"],
+      { id: "mon19", tab: "Mon 19", title: "Monday, April 19", theme: "teamLab, Tokyo Tower & Ginza", brief: "teamLab & Ginza", hero: "tokyo-tower", skip: ["fuunji", "funabashiya"],
         start: { time: "8:20 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true,
             next: { mode: "train", min: "40 min", start: "15 min", foot: "3 min", goal: "the market", arrive: "9:00 AM", how: "Oedo subway line to Tsukijishijo", ride: [["Oedo Line", "#B6007A", "Shinjuku", "Roppongi and Daimon", "22 min"]], off: "Tsukijishijo" } },
         stops: [
@@ -431,7 +433,7 @@
               ["cat-display", "Giant 3D cat on a curved screen, every 15 min.", "", true]
             ] }
         ] },
-      { id: "tue20", tab: "Tue 20", title: "Tuesday, April 20", theme: "Tokyo DisneySea", brief: "DisneySea", trip: "DisneySea", hero: "disneysea",
+      { id: "tue20", tab: "Tue 20", title: "Tuesday, April 20", theme: "DisneySea", brief: "DisneySea", trip: "DisneySea", hero: "disneysea",
         start: { time: "6:50 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true,
             next: { mode: "train", min: "1 h 10 min", start: "15 min", change: ["8 min", "4 min"], foot: "9 min", goal: "the gate", arrive: "8:00 AM", how: "Chuo line to Tokyo Station, Keiyo line to Maihama, then the resort monorail",
               ride: [["JR Chuo Line Rapid", "#F15A22", "Shinjuku", "Tokyo", "14 min"], ["JR Keiyo Line", "#C9242F", "Tokyo", "Maihama and Soga", "16 min"], ["Disney Resort Line", "#5B7FB5", "Resort Gateway", "Tokyo DisneySea", "9 min"]], off: "Tokyo DisneySea" } },
@@ -578,7 +580,7 @@
   cities.push({
     id: "tokyo2", name: "Tokyo", dates: "Apr 30 to May 3", nights: 3, order: 4, color: "#0a62c4", at: [35.6595, 139.7005], places,
     days: [
-      { id: "fri30", tab: "Fri 30", title: "Friday, April 30", theme: "Bullet Train & Shibuya", brief: "Shibuya, bars", hero: "shibuya-crossing", travel: ["osaka", "tokyo2"],
+      { id: "fri30", tab: "Fri 30", title: "Friday, April 30", theme: "Bullet Train & Shibuya", brief: "Shibuya", hero: "shibuya-crossing", travel: ["osaka", "tokyo2"],
         alert: "Golden Week, so trains and stations are crowded.",
         start: { time: "9:30 AM", place: "namba", title: "Check Out of Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true,
             next: { mode: "train", min: "25 min", start: "4 min", arrive: "About 9:55 AM", how: "Midosuji subway line to Shin-Osaka",
@@ -609,7 +611,7 @@
             next: { mode: "walk", min: "4 min", how: "Back past the crossing and under the tracks", walk: "Walkable" } },
           { time: "9:00 PM", place: "nonbei", title: "Bars at Nonbei Yokocho", kind: "eat", where: "Shibuya", short: "Bars", story: "", detail: "Tiny old bars with a few seats each, between the train tracks and Miyashita Park. No train needed afterward: the hotel is in Shibuya too." }
         ] },
-      { id: "sat1", tab: "Sat 1", title: "Saturday, May 1", theme: "Harajuku & Akihabara", brief: "Harajuku, Akihabara", hero: "meiji-jingu",
+      { id: "sat1", tab: "Sat 1", title: "Saturday, May 1", theme: "Harajuku & Akihabara", brief: "Harajuku & Akihabara", hero: "meiji-jingu",
         alert: "Golden Week, so expect crowds.",
         start: { time: "8:40 AM", place: "shibuya", title: "Leave Shibuya Hotel", where: "Shibuya", short: "Hotel", photos: [], departs: true, story: "",
             next: { mode: "train", min: "17 min", start: "9 min", foot: "5 min", goal: "the South Gate", arrive: "About 9:00 AM", how: "Yamanote line, one stop to Harajuku",
@@ -664,7 +666,7 @@
               ride: [["Ginza Line", "#FF9500", "Suehirocho", "Shibuya", "24 min"]], off: "Shibuya" } }
         ],
         finish: { time: "9:10 PM", place: "shibuya", title: "Shibuya Hotel", short: "Hotel" } },
-      { id: "sun2", tab: "Sun 2", title: "Sunday, May 2", theme: "Free Day", brief: "Free day", hero: "miyashita",
+      { id: "sun2", tab: "Sun 2", title: "Sunday, May 2", theme: "Free Day", brief: "Free Day", hero: "miyashita",
         start: { time: "9:50 AM", place: "shibuya", title: "Leave Shibuya Hotel", where: "Shibuya", short: "Hotel", photos: [], departs: true, quiet: true,
             next: { mode: "walk", min: "8 min", walk: "Walkable" } },
         stops: [
@@ -683,12 +685,12 @@
             next: { mode: "walk", min: "8 min", leave: "7:20 PM", how: "South along the tracks", walk: "Walkable" } },
           { time: "7:30 PM", place: "shibuya", title: "Pack at Shibuya Hotel", where: "Shibuya", short: "Hotel", photos: [] }
         ] },
-      { id: "mon3", tab: "Mon 3", title: "Monday, May 3", theme: "Fly Home", brief: "Fly home", hero: "haneda", route: "Tokyo → IAD", cal: ["tokyo2", "DC"], flight: 1,
+      { id: "mon3", tab: "Mon 3", title: "Monday, May 3", theme: "HND → IAD", brief: "HND → IAD", hero: "haneda", route: "Tokyo → Washington DC", cal: ["tokyo2", "DC"], flight: 1,
         stops: [
           { time: "9:00 AM", place: "shibuya", title: "Breakfast & Last Shopping", kind: "eat", where: "Shibuya", short: "Shibuya", photos: [], story: "", detail: "All near the hotel.", note: "Check out before 11:15 AM.",
             next: { mode: "train", min: "45 min", leave: "11:15 AM", change: "8 min", arrive: "12:00 PM", how: "Yamanote line to Shinagawa, then the Keikyu line to Terminal 3",
               ride: [["JR Yamanote Line", "#9ACD32", "Shibuya", "Shinagawa and Tokyo", "12 min"], ["Keikyu Line", "#00A7DB", "Shinagawa", "Haneda Airport", "19 min"]], off: "Haneda Airport Terminal 3" } },
-          { time: "12:00 PM", place: "haneda", title: "Arrive at HND", where: "Terminal 3", short: "HND", fixed: true, end: "3:45 PM", detail: "UA804 leaves at 3:45 PM and lands at IAD at 3:40 PM the same day.", note: "Tax refund first, then check in your bags." }
+          { time: "12:00 PM", place: "haneda", title: "Arrive at HND", where: "Terminal 3", short: "HND", find: "flight fly plane home IAD Washington", fixed: true, end: "3:45 PM", detail: "UA804 leaves at 3:45 PM and lands at IAD at 3:40 PM the same day.", note: "Tax refund first, then check in your bags." }
         ] }
     ],
     lists: []

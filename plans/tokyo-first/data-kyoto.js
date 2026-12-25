@@ -2,7 +2,7 @@
 // Keep out of every file: booking codes, ticket and seat numbers, hotel names, prices, points, and other people's names.
 //
 // order: position in the trip. color: the color of this stay. hero: the place whose photo tops the day.
-// route: replaces the city names of a day. cell: replaces the city name in the calendar. sun: [{ name, at, zone }] replaces the city for sunrise and sunset.
+// theme: the title of a day, short, with "&" before the last name. brief: the same in two or three words, for the calendar and phones. route: replaces the city names of a day, in the browser tab and for screen readers. cell: replaces the city name in the calendar. sun: [{ name, at, zone }] replaces the city for sunrise and sunset.
 // focus: false keeps the map on the whole day. Without it, a day with a long trip zooms in to the part around its hero place. focus: 3 zooms in to its first three stops.
 // town: the city id of a day trip. The day is in the file of the city with the hotel, but has the color and the name of the town.
 // alert: one line shown at the top of a day. travel: [from, to] city ids on a day with two cities. A day can use places from any city.
@@ -14,7 +14,8 @@
 //   card: { color, logo?, text?, sub? } a logo or a name on its own color, for a place without a free photo of its own. It links to the site.
 // days > stops: what happens, in order. "place" points to a key in places.
 //   start: on a day, the way out of the hotel in the morning, with place, time, departs: true and next. It has no row of its own: its way is the first line, marked "Leave", and the hotel is a small house on the map.
-//   finish: on a day, the hotel at night, with time, place, title and short. It has no row either: the way of the last stop leads to it.
+//   finish: on a day, the hotel at night, with time, place, title and short. It has no row either: the way of the last stop leads to it. air: true is where a flight lands: a plane on the map and a pale end of the timeline.
+//   find: more words for the search.
 //   set: "5:20 PM" on a stop shows that time beside its ticket on the closed row.
 //   kind: what you do at a stop when it is not what its place is for: "see", "do", "shop", "eat", "stay", "train", "bus" or "flight" (kinds.js).
 //   next: how to get to the following stop. mode is "walk", "train", "bus", "taxi" or "plane".
@@ -116,7 +117,7 @@
       story: "A quiet canal in the north of Gion with willow trees, stone paving and old teahouses right on the water. Many people find it the prettiest corner of Gion, above all after dark." },
     "kiyamachi": { name: "Kiyamachi", ja: "木屋町", area: "Downtown", food: ["Restaurants", "Bars"], at: [35.00636, 135.77052], about: "Bars and izakaya along a small canal.",
       story: "A street along the narrow Takase canal, one block from Pontocho. It is livelier and more casual, with izakaya, bars and late-night food." },
-    "maikoya": { name: "MAIKOYA Gion Kiyomizu", ja: "京都市東山区轆轤町100", area: "Gion", at: [34.99763, 135.7741], card: { color: "#6b2f4a", text: "MAIKOYA", sub: "Kimono and tea" }, find: "tea ceremony kimono matcha", site: "https://mai-ko.com/tour/kimono-tea-ceremony-gion-kiyomizu-at-the-registered-cultural-property/", about: "Kimono and tea ceremony in a historic wooden townhouse, about 90 minutes. From ¥5,000.",
+    "maikoya": { name: "MAIKOYA Gion Kiyomizu", ja: "京都市東山区轆轤町100", area: "Gion", at: [34.99763, 135.7741], card: { color: "#6b2f4a", text: "MAIKOYA", sub: "Kimono & tea" }, find: "tea ceremony kimono matcha", site: "https://mai-ko.com/tour/kimono-tea-ceremony-gion-kiyomizu-at-the-registered-cultural-property/", about: "Kimono and tea ceremony in a historic wooden townhouse, about 90 minutes. From ¥5,000.",
       story: "Staff help you choose and put on a kimono. Then a host shows each step of the tea ceremony in English, and you whisk your own matcha and eat a small sweet. You keep the kimono on until 6:00 PM." },
     "yotsutsuji": { name: "Yotsutsuji viewpoint", ja: "四ツ辻", area: "Fushimi Inari", at: [34.96909, 135.78142], about: "City view partway up the Inari mountain." },
     "tofukuji": { name: "Tofuku-ji", ja: "東福寺", area: "Tofuku-ji", at: [34.97717, 135.77458], about: "Large Zen temple with a wooden bridge over a valley." },
