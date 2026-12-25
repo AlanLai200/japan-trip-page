@@ -431,7 +431,7 @@
               ["cat-display", "Giant 3D cat on a curved screen, every 15 min.", "", true]
             ] }
         ] },
-      { id: "tue20", tab: "Tue 20", title: "Tuesday, April 20", theme: "Tokyo DisneySea", brief: "DisneySea", hero: "disneysea",
+      { id: "tue20", tab: "Tue 20", title: "Tuesday, April 20", theme: "Tokyo DisneySea", brief: "DisneySea", trip: "DisneySea", hero: "disneysea",
         start: { time: "6:50 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true,
             next: { mode: "train", min: "1 h 10 min", start: "15 min", change: ["8 min", "4 min"], foot: "9 min", goal: "the gate", arrive: "8:00 AM", how: "Chuo line to Tokyo Station, Keiyo line to Maihama, then the resort monorail",
               ride: [["JR Chuo Line Rapid", "#F15A22", "Shinjuku", "Tokyo", "14 min"], ["JR Keiyo Line", "#C9242F", "Tokyo", "Maihama and Soga", "16 min"], ["Disney Resort Line", "#5B7FB5", "Resort Gateway", "Tokyo DisneySea", "9 min"]], off: "Tokyo DisneySea" } },
