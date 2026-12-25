@@ -133,7 +133,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 123); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 124); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -1199,7 +1199,7 @@
       <div class="chips">${lists.map((p) => `<button type="button" style="--accent:${p.city.color}" data-go-page="${p.key}" aria-pressed="${p === page}">${esc(p.city.name)} ${esc(p.view.tab)}</button>`).join("")}</div>`;
   }
   const choice = (name, key, now, list) => `<div class="plans" role="group" aria-label="${name}">${list.map(([id, text]) => `<button type="button" data-${key}="${id}" aria-pressed="${id === now}">${text}</button>`).join("")}</div>`;
-  const planSwitch = () => choice("Trip plan", "plan", plan, [["osaka-first", "Osaka first"], ["tokyo-first", "Tokyo first"]]);
+  const planSwitch = () => (window.TRIP_PLAN_SWITCH ? choice("Trip plan", "plan", plan, [["osaka-first", "Osaka first"], ["tokyo-first", "Tokyo first"]]) : ""); // Hidden while index.html has only one plan.
   // One day has two versions, see fuji-day.js.
   const daySwitch = () => (view.swap ? choice("Day trip", "day", window.TRIP_DAY, [["hakone", "Hakone"], ["fuji", "Mt. Fuji"]]) : "");
   // The whole trip in one row. The city of the page is open and shows its days; those before the open day are filled.

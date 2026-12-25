@@ -6,8 +6,8 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 
 ## Files
 
-- Two plans: Osaka first is the four `data-*.js` files in this folder, Tokyo first is the four in `plans/tokyo-first/` (it has its own day order; April 23 to 28 are the Osaka first days, seven days later, and April 23 is the same day in both). Everything else is shared. `index.html` picks the plan: `?plan=tokyo-first` or `?plan=osaka-first` in the address, then the choice saved in the browser, then Osaka first. Each plan has its own booking ticks. A fix to a place goes in the main files only.
-- `fuji-day.js`: the Mt. Fuji day that can take the place of the Hakone day, the same for both plans. The day it replaces has `swap: "hakone"` in `data-tokyo.js`. `index.html` picks the version: `?day=fuji` or `?day=hakone` in the address, then the choice saved in the browser, then Hakone. For example `?plan=tokyo-first&day=fuji#tokyo-sun18`. In the booking list, `day: "hakone"` or `day: "fuji"` shows an entry only in that version.
+- The plan is Tokyo first: the four `data-*.js` files in `plans/tokyo-first/`. Osaka first, the four `data-*.js` files in this folder, is hidden but kept: an old link or saved choice opens Tokyo first. To bring it back, set `OSAKA_FIRST` to `true` in `index.html`. Everything else is shared. Each plan has its own booking ticks (`trip-booked` is Tokyo first). Changes go in `plans/tokyo-first/` only.
+- `fuji-day.js`: the Mt. Fuji day that can take the place of the Hakone day. The day it replaces has `swap: "hakone"` in `data-tokyo.js`. `index.html` picks the version: `?day=fuji` or `?day=hakone` in the address, then the choice saved in the browser, then Hakone. For example `?day=fuji#tokyo-sun18`. In the booking list, `day: "hakone"` or `day: "fuji"` shows an entry only in that version.
 - `data-trip.js`: flights, booking list (`at` puts a ticket mark on the stops), open questions, tips.
 - `data-tokyo.js`, `data-kyoto.js`, `data-osaka.js`: the days, stops and extra activities. Tokyo holds both Tokyo stays. Each city's Activities page gathers every place of its days plus these extras.
 - `photos-kyoto.js`, `photos-tokyo-osaka.js`: pictures for each place, with their credits.
@@ -34,11 +34,11 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 - `guides.js`: our own drawings inside a stop. Not loaded at the moment.
 - `transit.js` and `transit/`: train and subway lines on the map, one file per city.
 - `credits.html`: the photo credits page.
-- `stays.html`, `stays.js`, `stays.css`, `stays-data.js`: the page that compares hotels and Airbnbs in Shinjuku, the same for both plans. The facts and prices are in `stays-data.js`. No copied photos: each place links to its listing, an Airbnb card shows the preview that Airbnb offers under Share, Embed, when it loads, and hotels have a room video in the player of YouTube. The size drawings are made in `stays.js` from the listed size.
+- `stays.html`, `stays.js`, `stays.css`, `stays-data.js`: the page that compares hotels and Airbnbs in Shinjuku. The facts and prices are in `stays-data.js`. No copied photos: each place links to its listing, an Airbnb card shows the preview that Airbnb offers under Share, Embed, when it loads, and hotels have a room video in the player of YouTube. The size drawings are made in `stays.js` from the listed size.
 
 ## Change the plan
 
-1. Open the city's data file and edit the text, times or stops. The top of `data-kyoto.js` explains each field.
+1. Open the city's data file in `plans/tokyo-first/` and edit the text, times or stops. The top of `data-kyoto.js` explains each field.
 2. Raise the `?v=` number everywhere in `index.html` and `credits.html`, and the same number in the `TRIP_TRANSIT` line of `app.js`, so phones do not keep the old copy.
 3. Reload the page.
 
