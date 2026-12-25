@@ -1,14 +1,15 @@
-// The page that compares places to stay. The facts are in stays-data.js, for one city.
+// The page that compares places to stay. The facts are in one stays-data file for each city. The address picks the city: ?city=osaka.
 (() => {
-  const { city, places, keys, loop: loopKeys, loopName, show: walkRows, sort: walkSorts, onsen } = window.STAYS, $ = (id) => document.getElementById(id);
+  const CITIES = window.STAYS, asked = new URLSearchParams(location.search).get("city"), here = Object.hasOwn(CITIES, asked) ? asked : "shinjuku";
+  const { city, types, places, keys, loop: loopKeys, loopName, show: walkRows, sort: walkSorts, onsen } = CITIES[here], $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   onsen.forEach((o) => { o.type = "spa"; });
   const byId = Object.fromEntries([...places, ...onsen].map((p) => [p.id, p])), still = matchMedia("(prefers-reduced-motion: reduce)");
-  const usd = (n) => `$${n.toLocaleString("en-US")}`, sqft = (sqm) => Math.round(sqm * 10.7639), feet = (sqm) => (sqm ? `${sqft(sqm)} sq ft` : "");
-  const HOUSE = "M12 3 2.500 11.500h2.700V20a1 1 0 0 0 1 1H10v-6h4v6h3.800a1 1 0 0 0 1-1v-8.500h2.700z", STAR = "m12 2.500 2.900 6.200 6.800.8-5 4.700 1.300 6.700L12 17.600l-6 3.300 1.300-6.700-5-4.700 6.800-.8z";
+  const usd = (n) => `$${n.toLocaleString("en-US")}`, sqft = (sqm) => Math.round(sqm * 10.7639), feet = (sqm) => (sqm ? `${sqft(sqm).toLocaleString("en-US")} sq ft` : "");
+  const HOUSE = "M12 3 2.500 11.500h2.700V20a1 1 0 0 0 1 1H10v-6h4v6h3.800a1 1 0 0 0 1-1v-8.500h2.700z", BLOCK = "M5 3h14v18h-5.500v-4h-3v4H5zM8 6v2.200h2.200V6zm5.800 0v2.200H16V6zM8 10.500v2.200h2.200v-2.200zm5.800 0v2.200H16v-2.200z", STAR = "m12 2.500 2.900 6.200 6.800.8-5 4.700 1.300 6.700L12 17.600l-6 3.300 1.300-6.700-5-4.700 6.800-.8z";
   const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  const glyph = (p) => svg(p.type === "home" ? HOUSE : window.TRIP_ICONS[p.type === "spa" ? "hot_tub" : "hotel"]);
-  const NO = "Not listed", MOST = 4;
+  const icon = (type) => svg(type === "home" ? HOUSE : type === "flat" ? BLOCK : window.TRIP_ICONS[type === "spa" ? "hot_tub" : "hotel"]), glyph = (p) => icon(p.type);
+  const NO = "Not listed", GAP = city.gap || NO, MOST = 4;
 
   // ---------- what a place says ----------
   const airbnbUrl = (p) => `https://www.airbnb.com/rooms/${p.airbnb}`, urlOf = (p) => p.url || airbnbUrl(p), siteOf = (p) => p.site || "Booking.com";
@@ -57,7 +58,7 @@
   const lot = () => `<svg class="plan" viewBox="-1.500 -1.500 146 75" width="146" height="75" role="img" aria-label="A US parking space at the same scale"><rect class="plot" width="142.700" height="71.300"/><rect class="pcar" x="9" y="12" width="125" height="48" rx="14"/><rect class="pwin" x="40" y="17" width="62" height="38" rx="8"/></svg>`;
 
   // ---------- filter and sort ----------
-  const TYPES = [["all", "All"], ["hotel", "Hotels"], ["home", "Airbnbs and homes"]], STEP = 25;
+  const TYPES = [["all", "All"], ...types], STEP = 25;
   const LOW = Math.ceil(Math.min(...places.map((p) => p.person)) / STEP) * STEP, HIGH = Math.ceil(Math.max(...places.map((p) => p.person)) / STEP) * STEP;
   const SORTS = { price: ["Price, low to high", (p) => p.person], ...Object.fromEntries(walkSorts.map((i) => [`walk${i}`, [`Walk to ${keys[i][0]}`, (p) => p.walk[i]]])), rating: ["Rating, high to low", (p) => -(p.rating[0]?.[1] || 0)] };
   // Scores of different sites use different scales, so the rating order has one group for each site.
@@ -79,13 +80,13 @@
         <button type="button" class="vs" data-vs="${p.id}" aria-pressed="${picked.includes(p.id)}" ${full ? `disabled title="Up to ${MOST} places"` : ""}>Compare</button>`; };
   const moreHtml = (p) => `<dl class="rows">
       ${p.total ? row("All four", `${usd(p.total)} in total`) : ""}${row("Cancellation", esc(cancelOf(p)))}
-      ${p.type === "home" ? row("Baths", esc(p.baths || NO)) + row("Stairs", esc(p.stairs || NO)) : ""}
+      ${p.type !== "hotel" ? row("Baths and washer", esc(p.baths || GAP)) + row("Stairs", esc(p.stairs || GAP)) : ""}${row("Front desk", esc(p.desk))}
       ${p.rating.length > 1 ? row("Ratings", ratings(p).join("<br>")) : ""}</dl>`;
   const cardHtml = (p) => `<article class="stay1 ${p.type} ${p.id === open ? "on" : ""}" data-id="${p.id}">
       <div class="top1">${faceHtml(p)}${price(p, "card", `<span class="cost"><b>${usd(p.person)}</b> per person</span><span class="cost"><b>${usd(p.couple)}</b> per couple</span>${p.note ? `<span class="cost">${esc(p.note)}</span>` : ""}`)}</div>
       <p class="pro"><b>Good</b><span>${esc(p.good)}</span></p><p class="con"><b>Catch</b><span>${esc(p.bad)}</span></p>
       <div class="big"><div><b>${esc(p.beds)}</b><span>${esc(p.room || p.rooms)}</span>${p.queen ? `<span>${queen(p)}</span>` : ""}</div>
-        <div><b>${p.sqm ? `${feet(p.sqm)} ${sizeWord(p)}` : "Size not listed"}</b>${p.sqm ? sizeText(p).map((t) => `<span>${t}</span>`).join("") : ""}</div></div>
+        <div><b>${p.sqm ? `${feet(p.sqm)} ${sizeWord(p)}` : `Size ${GAP.toLowerCase()}`}</b>${p.sqm ? sizeText(p).map((t) => `<span>${t}</span>`).join("") : ""}</div></div>
       ${p.sqm || p.video ? `<div class="media">${p.video ? `<figure class="tour"><div data-video="${p.id}"></div><figcaption>${esc(p.video[2])}</figcaption></figure>` : ""}${p.sqm ? `<figure class="size1">${plan(p, SCALE)}<figcaption>To scale, not the real floor plan</figcaption></figure>` : ""}</div>` : ""}
       ${p.airbnb ? `<div class="embed" data-embed="${p.airbnb}"></div>` : ""}
       <dl class="walks">${walks(p).map(([n, m, at]) => `<div><dt>${esc(n)}${at ? `: ${esc(at)}` : ""}</dt><dd>${m} min</dd></div>`).join("")}</dl>
@@ -159,18 +160,18 @@
   function openCompare() {
     const list = picked.map((id) => byId[id]);
     // A row that no place has a value for is left out.
-    const line = (name, of) => { const cells = list.map(of); return cells.some(Boolean) ? `<tr><th scope="row">${name}</th>${cells.map((c) => `<td>${c || `<span class="none">${NO}</span>`}</td>`).join("")}</tr>` : ""; };
+    const line = (name, of, none = NO) => { const cells = list.map(of); return cells.some(Boolean) ? `<tr><th scope="row">${name}</th>${cells.map((c) => `<td>${c || `<span class="none">${none}</span>`}</td>`).join("")}</tr>` : ""; };
     const sized = list.filter((p) => p.sqm), wide = Math.max(1, ...sized.map((p) => Math.sqrt(p.sqm * 1.55)));
     const column = (Math.min(1120, innerWidth * .94) - 150) / list.length - 34, k = Math.min(SCALE, column / wide);
     $("cmptable").innerHTML = `<table><thead><tr><td></td>${list.map((p) => `<th scope="col" class="${p.type}"><span class="labels">${label(p)}${star(p)}</span>${esc(p.name)}<button type="button" data-vs="${p.id}">Remove</button></th>`).join("")}</tr></thead><tbody>
       ${line("Per person", (p) => price(p, "one", `<span class="cost"><b>${usd(p.person)}</b></span>`) + (p.note ? `<small>${esc(p.note)}</small>` : ""))}${line("Per couple", (p) => price(p, "two", `<span class="cost"><b>${usd(p.couple)}</b></span>`))}
       ${line("Good", (p) => `<span class="protext">${esc(p.good)}</span>`)}${line("Catch", (p) => `<span class="context">${esc(p.bad)}</span>`)}
       ${line("Beds", (p) => `<b>${esc(p.beds)}</b>${p.queen ? `<small>${queen(p)}</small>` : ""}`)}
-      ${line("Size", (p) => p.sqm && `<b>${feet(p.sqm)}</b> ${sizeWord(p)}${sizeText(p).map((t) => `<small>${t}</small>`).join("")}`)}
+      ${line("Size", (p) => p.sqm && `<b>${feet(p.sqm)}</b> ${sizeWord(p)}${sizeText(p).map((t) => `<small>${t}</small>`).join("")}`, GAP)}
       ${line("Drawing, all to the same scale<small>Not the real floor plan</small>", (p) => p.sqm && plan(p, k))}
-      ${line("Rooms", (p) => esc(p.rooms || `One room per couple: ${p.room}`))}
+      ${line("Rooms", (p) => esc(p.rooms || `One ${p.type === "flat" ? "apartment" : "room"} per couple: ${p.room}`))}
       ${line("Rating", (p) => ratings(p).join("<br>") || (p.type === "home" ? noRating(p) : ""))}
-      ${line("Baths", (p) => esc(p.baths))}${line("Stairs", (p) => esc(p.stairs))}
+      ${line("Baths and washer", (p) => esc(p.baths), GAP)}${line("Stairs", (p) => esc(p.stairs), GAP)}${line("Front desk", (p) => esc(p.desk), GAP)}
       ${line("Cancellation", (p) => esc(cancelOf(p)))}
       ${walkRows.map((i, n) => line(i === "loop" ? `Nearest ${loopName} station` : esc(keys[i][0]), (p) => `${walks(p)[n][1]} min${i === "loop" ? `, ${esc(walks(p)[n][2])}` : ""}`)).join("")}
       ${line("Photos", (p) => `<a href="${esc(urlOf(p))}" target="_blank" rel="noopener">${siteOf(p)}</a>`)}</tbody></table>`;
@@ -202,7 +203,7 @@
       const gl = vector.getMaplibreMap(), late = setTimeout(() => plain.addTo(map), 8000), dark = document.documentElement.dataset.theme === "dark";
       vector.getContainer().style.opacity = 0;
       map.on("resize", () => { vector._resizeContainer(); gl.resize(); vector._update(); });
-      const lines = window.TRIP_TRANSIT(map, gl, 122); // The same number as ?v= in stays.html.
+      const lines = window.TRIP_TRANSIT(map, gl, 125); // The same number as ?v= in stays.html.
       gl.once("style.load", () => { // The calm map of the trip page: no shops, English names, pale water.
         const latin = (f) => ["case", ["<", ["to-string", ["get", f]], "\u2e80"], ["to-string", ["get", f]], ""];
         gl.getStyle().layers.forEach((l) => {
@@ -233,7 +234,7 @@
     const credits = map.attributionControl.getContainer(); map.attributionControl.setPrefix(false); credits.hidden = true;
     $("info").addEventListener("click", () => { credits.hidden = !credits.hidden; $("info").setAttribute("aria-expanded", !credits.hidden); });
   }
-  const whole = () => map && map.fitBounds(L.latLngBounds([...shown().map((p) => p.at), ...keys.map(([, at]) => at)]), { padding: [44, 44], animate: false });
+  const whole = () => map && map.fitBounds(L.latLngBounds([...shown().map((p) => p.at), ...keys.map(([, at]) => at)]), { paddingTopLeft: [44, 96], paddingBottomRight: [44, 44], animate: false });
   const rank = (id) => (id === open ? 2000 : byId[id].star ? 1000 : 0);
   function drawPins() {
     if (!map) return;
@@ -277,11 +278,14 @@
   $("sort").value = sort; // A browser may restore an older choice.
   $("max").min = LOW; $("max").max = HIGH; $("max").step = STEP; $("max").value = HIGH;
   $("onsen").innerHTML = onsen.map(spaHtml).join(""); $("lot").innerHTML = lot();
-  $("intro").innerHTML = `<b>${esc(city.dates)}, ${city.nights} nights.</b> Prices are for all ${city.nights} nights with tax, checked ${esc(city.checked)}. Point at a price to see one night. A hotel price is one room for one couple. A home is the whole place for all four, never shared with strangers.`;
+  $("intro").innerHTML = `<b>${esc(city.dates)}, ${city.nights} nights.</b> Prices are for all ${city.nights} nights with tax, checked ${esc(city.checked)}. Point at a price to see one night. ${city.intro}`;
   $("stars").innerHTML = `<b>Recommended</b>${places.filter((p) => p.star).map((p) => `<button type="button" data-go="${p.id}">${svg(STAR)}${esc(p.name)}</button>`).join("")}`;
-  $("keybox").innerHTML = `<span class="hotel"><i>${svg(window.TRIP_ICONS.hotel)}</i>Hotel</span><span class="home"><i>${svg(HOUSE)}</i>Airbnb or home</span><span class="spa"><i>${svg(window.TRIP_ICONS.hot_tub)}</i>Private onsen</span><small>Airbnb pins are approximate.</small>`;
-
-  $("jump").innerHTML = `<button type="button" data-area="city">${esc(city.name)}</button><button type="button" data-area="onsen">All ${onsen.length} onsen</button>`;
+  const KINDS = { hotel: "Hotel", flat: "Apartment", home: places.some((p) => p.type === "flat") ? "Home for four" : "Airbnb or home", spa: "Private onsen" };
+  $("keybox").innerHTML = `${[...types.map(([id]) => id), ...(onsen.length ? ["spa"] : [])].map((id) => `<span class="${id}"><i>${icon(id)}</i>${KINDS[id]}</span>`).join("")}<small>Airbnb pins are approximate.</small>`;
+  $("jump").innerHTML = `<button type="button" data-area="city">${esc(city.name)}</button>${onsen.length ? `<button type="button" data-area="onsen">All ${onsen.length} onsen</button>` : ""}`;
+  $("spas").hidden = !onsen.length; $("help").innerHTML = [...city.help, city.beds].map((t) => `<p>${t}</p>`).join("");
+  $("cities").innerHTML = Object.entries(CITIES).map(([id, c]) => `<a href="stays.html${id === "shinjuku" ? "" : `?city=${id}`}" ${id === here ? "aria-current=\"page\"" : ""}>${esc(c.city.name)}</a>`).join("");
+  document.title = `${city.name} Stays, Japan 2027`;
 
   const saved = Object.fromEntries(location.hash.slice(1).split("&").map((x) => x.split("=")));
   picked = [...new Set((saved.compare || "").split(","))].filter((id) => byId[id]).slice(0, MOST); if (byId[saved.stay]) open = saved.stay;

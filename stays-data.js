@@ -2,9 +2,13 @@
 // couple, person: price for all nights. note: a condition of the price. queen: dollars more per person for the room with a queen bed. star: recommended, and "good" says why.
 // sqm: listed size. draw: width of each bed in the drawing, in cm (140 where no width is listed). walk: minutes on foot, in the order of "keys". rating: [site, score, out of, reviews].
 // video: [YouTube number, first second, what it shows]. airbnb: the number of the Airbnb listing.
-window.STAYS = {
-  // The city of this page. Another city needs its own file like this one.
-  city: { name: "Shinjuku", dates: "Apr 16 to 21, 2027", nights: 5, checked: "Dec 24, 2026", view: [[35.696, 139.7045], 15], trains: ["tokyo"] },
+(window.STAYS = window.STAYS || {}).shinjuku = {
+  // The city, its explanations, and the kinds of place in the filter. Another city has its own file like this one.
+  city: { name: "Shinjuku", dates: "Apr 16 to 21, 2027", nights: 5, checked: "Dec 24, 2026", view: [[35.696, 139.7045], 15], trains: ["tokyo"],
+    intro: "A hotel price is one room for one couple. A home is the whole place for all four, never shared with strangers.",
+    help: ["<b>Shinjuku</b> and <b>Shin-Okubo</b> are on the Yamanote Line, the loop to Shibuya and Shinagawa. They are one stop apart.", "<b>Higashi-Shinjuku</b> is not on the Yamanote Line, but goes direct to Shibuya on the Fukutoshin Line."],
+    beds: "A <b>Full</b> bed is the name Booking.com uses, normally about 140 cm (55 in) wide. Beds without a listed width are drawn at that width, and queen beds at 160 cm (63 in). A home that gives no number of beds is drawn with one bed for each bedroom." },
+  types: [["hotel", "Hotels"], ["home", "Airbnbs and homes"]],
   // The places of the walks: name, point, side of the label on the map. loop: the ones on the loop line, called loopName. show and sort: which walks a card lists ("loop" is the nearest of those) and which ones sort.
   keys: [["Shinjuku Station", [35.692, 139.7009], "right"], ["Shin-Okubo Station", [35.7013, 139.7003], "under"], ["Higashi-Shinjuku Station", [35.699, 139.7075], "right up"], ["Golden Gai", [35.6941, 139.7047], "right"], ["Godzilla", [35.6952, 139.702], "left"]],
   loop: [0, 1], loopName: "Yamanote", show: [3, 4, 0, "loop", 2], sort: [3, 0],

@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Shinjuku Stays, Japan 2027</title>
+<title>Stays, Japan 2027</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h14v2H1zM2 7h12v2H2zM3 5h2v10H3zM11 5h2v10h-2z' fill='%23d6452a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="lib/leaflet-1.9.4/leaflet.css">
 <link rel="stylesheet" href="lib/maplibre-gl-5.24.2/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=122">
-<link rel="stylesheet" href="day.css?v=122">
-<link rel="stylesheet" href="stays.css?v=122">
+<link rel="stylesheet" href="style.css?v=125">
+<link rel="stylesheet" href="day.css?v=125">
+<link rel="stylesheet" href="stays.css?v=125">
 </head>
 <body>
 <script>try { if (localStorage.getItem("trip-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch { /* Light. */ }</script>
 <div id="app" class="stays">
   <main id="panel">
     <header id="bar">
-      <div class="top"><a id="back" href="./">&#8249; Trip</a><h1>Shinjuku Stays</h1></div>
+      <div class="top"><a id="back" href="./">&#8249; Trip</a><h1>Stays</h1><nav id="cities" class="seg" aria-label="City"></nav></div>
       <div class="tools">
         <div id="types" class="seg" role="group" aria-label="Show"></div>
         <div class="fields"><select id="sort" aria-label="Sort"></select></div>
@@ -34,13 +34,13 @@
         <p>Each <b>drawing</b> shows the listed size from above, all to the same scale: the bed, a typical bathroom and entry, open suitcases and people. It is not the real floor plan. A listed size normally includes the bathroom and the entry.</p>
         <figure class="size1"><div id="lot"></div><figcaption>One US parking space at the same scale: 9 by 18 ft, 162 sq ft</figcaption></figure>
         <p><b>Tight</b> is under 150 sq ft per couple, <b>Normal</b> is 150 to 249, <b>Roomy</b> is 250 or more. Normal is about the middle of the hotels here.</p>
-        <p><b>Shinjuku</b> and <b>Shin-Okubo</b> are on the Yamanote Line, the loop to Shibuya and Shinagawa. They are one stop apart.</p>
-        <p><b>Higashi-Shinjuku</b> is not on the Yamanote Line, but goes direct to Shibuya on the Fukutoshin Line.</p>
-        <p>A <b>Full</b> bed is the name Booking.com uses, normally about 140 cm (55 in) wide. Beds without a listed width are drawn at that width, and queen beds at 160 cm (63 in). A home that gives no number of beds is drawn with one bed for each bedroom.</p>
+        <div id="help"></div>
       </details>
-      <h2 class="part">Private onsen in the room <button type="button" data-area="onsen">See all three on the map</button></h2>
-      <p class="plain">Hot spring water in your own bath. These are outside Shinjuku, and prices are for one night. A night in Tokyo comes on top of the Shinjuku price, unless that stay is one night shorter.</p>
-      <div id="onsen"></div>
+      <section id="spas" hidden>
+        <h2 class="part">Private onsen in the room <button type="button" data-area="onsen">See all three on the map</button></h2>
+        <p class="plain">Hot spring water in your own bath. These are outside Shinjuku, and prices are for one night. A night in Tokyo comes on top of the Shinjuku price, unless that stay is one night shorter.</p>
+        <div id="onsen"></div>
+      </section>
     </div>
     <div id="tray" hidden></div>
   </main>
@@ -61,10 +61,11 @@
 <script src="lib/leaflet-1.9.4/leaflet.js"></script>
 <script src="lib/maplibre-gl-5.24.2/maplibre-gl.js"></script>
 <script src="lib/maplibre-gl-leaflet-0.1.4/leaflet-maplibre-gl.js"></script>
-<script src="icons.js?v=122"></script>
-<script src="transit.js?v=122"></script>
-<script src="zoom.js?v=122"></script>
-<script src="stays-data.js?v=122"></script>
-<script src="stays.js?v=122"></script>
+<script src="icons.js?v=125"></script>
+<script src="transit.js?v=125"></script>
+<script src="zoom.js?v=125"></script>
+<script src="stays-data.js?v=125"></script>
+<script src="stays-data-osaka.js?v=125"></script>
+<script src="stays.js?v=125"></script>
 </body>
 </html>
