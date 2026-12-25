@@ -136,7 +136,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 139); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 140); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -1270,8 +1270,7 @@
   // Where the day is spent: its city, or the place of a day trip out of the three cities. All those trips share one color.
   const AWAY = { name: "Other day trips", color: "#c9245f" }, trips = new Map();
   const home = (p) => { if (!p.view?.trip) return cityOf(p.view?.town) || p.city; if (!trips.has(p)) trips.set(p, { ...p.city, name: p.view.trip, color: AWAY.color }); return trips.get(p); };
-  // The hotel's city, named on the days spent somewhere else.
-  const sleeps = (p) => (p.view?.trip || p.view?.town ? `<span class="bed" title="We sleep in ${esc(p.city.name)}">${KINDS.svg("hotel")}<span class="sr">We sleep in </span>${esc(p.city.name)}</span>` : "");
+  const sleeps = (p) => (p.view?.trip || p.view?.town ? `, we sleep in ${esc(p.city.name)}` : ""), heard = (p) => (sleeps(p) ? `<span class="sr">${sleeps(p)}</span>` : ""); // Only for screen readers: the days already stand under the city of the hotel.
   const ends = (p) => (p.view?.travel ? p.view.travel.map(cityOf) : [home(p), home(p)]);
   const stayOf = (c) => (!c || c.days.length ? c : stays.find((x) => x.days.some((v) => v.town === c.id)));
   const stayName = (c) => [c.name, c.part].filter(Boolean).join(", "); // "Tokyo, Shinjuku": part tells two stays in one city apart.
@@ -1291,7 +1290,7 @@
       else {
         const [a, b] = halves(p);
         if (town !== p.city) { town = p.city; cells.push(`<h3 class="town" style="--from:${town.color}">${esc(stayName(town))}</h3>`); }
-        cells.push(`<button type="button" class="${a === b ? "" : "split"}" style="${colors(p)}" data-go-page="${p.key}" aria-pressed="${p === page}" aria-label="${dayNo(p)}, ${esc(p.view.title)}, ${esc(cityText(p))}, ${esc(p.view.theme)}"><span class="when"><em>${esc(p.view.tab.split(" ")[0])}</em><b>${n}</b><i>${dayNo(p)}${p.view.town ? `<u>, ${esc(cityOf(p.view.town).name)}</u>` : ""}</i></span><span class="plan2">${esc(p.view.brief)}</span>${sleeps(p)}</button>`);
+        cells.push(`<button type="button" class="${a === b ? "" : "split"}" style="${colors(p)}" data-go-page="${p.key}" aria-pressed="${p === page}" aria-label="${dayNo(p)}, ${esc(p.view.title)}, ${esc(cityText(p))}, ${esc(p.view.theme)}${sleeps(p)}"><span class="when"><em>${esc(p.view.tab.split(" ")[0])}</em><b>${n}</b><i>${dayNo(p)}${p.view.town ? `<u>, ${esc(cityOf(p.view.town).name)}</u>` : ""}</i></span><span class="plan2">${esc(p.view.brief)}</span></button>`);
       }
     }
     const lists = pages.filter((p) => p.view && !p.view.stops);
@@ -1328,7 +1327,7 @@
       <a class="bookall" href="stays.html" style="box-sizing:border-box;margin-top:-6px;color:inherit;text-decoration:none">${KINDS.svg("hotel")}<span><b>Stays</b><span>Shinjuku and Osaka: hotels and Airbnbs side by side</span></span></a>
       <details class="box"><summary>Good to know</summary>${trip.know.map(([t, x]) => `<p><b>${esc(t)}.</b> ${esc(x)}</p>`).join("")}</details>
       ${stays.map((c) => `<section class="stay" style="--accent:${c.color}"><h2>${esc(stayName(c))} <span>${esc(c.dates)}, ${c.nights} nights</span></h2>
-        ${c.days.map((v) => `<button type="button" class="day" data-go-page="${c.id}-${v.id}" style="--accent:${home(pages.find((p) => p.view === v)).color}">${thumb(c, v)}<span><span class="time"><b>${dayNo(pages.find((p) => p.view === v))}</b> ${esc(v.tab)}${v.route ? `, ${esc(v.route)}` : v.travel ? `, ${esc(v.travel.map((id) => cityOf(id).name).join(" to "))}` : v.town || v.trip ? `, <b class="away">${esc(v.trip || cityOf(v.town).name)}</b>${sleeps(pages.find((p) => p.view === v))}` : ""}</span><span class="name">${esc(v.theme)}</span></span></button>`).join("")}</section>`).join("")}`;
+        ${c.days.map((v) => `<button type="button" class="day" data-go-page="${c.id}-${v.id}" style="--accent:${home(pages.find((p) => p.view === v)).color}">${thumb(c, v)}<span><span class="time"><b>${dayNo(pages.find((p) => p.view === v))}</b> ${esc(v.tab)}${v.route ? `, ${esc(v.route)}` : v.travel ? `, ${esc(v.travel.map((id) => cityOf(id).name).join(" to "))}` : v.town || v.trip ? `, <b class="away">${esc(v.trip || cityOf(v.town).name)}</b>${heard(pages.find((p) => p.view === v))}` : ""}</span><span class="name">${esc(v.theme)}</span></span></button>`).join("")}</section>`).join("")}`;
   }
   // A day links to the places of each area its stops are in. A travel day skips its first stop, which is the place it leaves.
   function nearbyHtml() {
@@ -1406,8 +1405,7 @@
   const dayName = (v) => `${v.tab.slice(0, 3)}, ${v.title.split(", ")[1]}`; // "Fri, April 16"
   // The title has one size on every day. A theme too long for it gives way to the few words of the calendar, and what is still too long ends in dots.
   function fitTitle() {
-    const box = $("daytitle"), words = box.querySelector(".theme > span"), bed = box.querySelector(".bed"), full = (e) => e.scrollWidth > e.clientWidth;
-    if (bed) { bed.hidden = false; bed.hidden = [...box.querySelectorAll(".dated > span")].some(full); }
+    const box = $("daytitle"), words = box.querySelector(".theme > span"), full = (e) => e.scrollWidth > e.clientWidth;
     if (words && isDay()) { words.innerHTML = coded(view.theme); if (full(words.parentElement)) words.textContent = view.brief; }
   }
   const dateOf = (v) => { const d = new Date(`${v.title.split(", ")[1]}, 2027`); return [d.getFullYear(), d.getMonth() + 1, d.getDate()]; };
@@ -1571,8 +1569,8 @@
     const list = items(), now = list[selected], at = dayPages.indexOf(page); markRow();
     // Two lines on every day: the date and the city, then the theme.
     // A phone has room for "Sun 25" only, the name of the place comes first.
-    const parts = !view ? [esc(trip.title)] : isDay() ? [`<span class="longday">${esc(dayName(view).replace(/(, \w{3})\w*/, "$1"))}</span><span class="shortday">${esc(view.tab)}</span>`, coded(cityText(page))] : [esc(listName(page, filter.kind))];
-    $("daytitle").innerHTML = `<span class="dated">${parts.map((x) => `<span>${x}</span>`).join("")}${isDay() ? sleeps(page) : ""}</span>${isDay() ? `<span class="theme"><b>${dayNo(page)}</b><span>${coded(view.theme)}</span></span>` : view ? "" : `<span class="theme">${esc(trip.dates)}</span>`}`; fitTitle();
+    const parts = !view ? [esc(trip.title)] : isDay() ? [`<span class="longday">${esc(dayName(view).replace(/(, \w{3})\w*/, "$1"))}</span><span class="shortday">${esc(view.tab)}</span>`, `${coded(cityText(page))}${heard(page)}`] : [esc(listName(page, filter.kind))];
+    $("daytitle").innerHTML = `<span class="dated">${parts.map((x) => `<span>${x}</span>`).join("")}</span>${isDay() ? `<span class="theme"><b>${dayNo(page)}</b><span>${coded(view.theme)}</span></span>` : view ? "" : `<span class="theme">${esc(trip.dates)}</span>`}`; fitTitle();
     const DASHED = ["bus", "taxi", "boat", "lift"], modes = isDay() ? ["plane", "train", "walk", ...DASHED].filter((m) => [view.start, ...view.stops].some((s) => s?.next?.mode === m)) : [], dashed = modes.filter((m) => DASHED.includes(m)), used = modes.filter((m) => !dashed.slice(1).includes(m)); // They all have the same line.
     const either = dashed.map((m, k) => (k ? `${k === dashed.length - 1 ? " or " : ", "}${MODES[m].toLowerCase()}` : MODES[m])).join("");
     $("legend").hidden = !used.length || calm();
