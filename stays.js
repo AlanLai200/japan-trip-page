@@ -269,7 +269,7 @@
       const gl = vector.getMaplibreMap(), late = setTimeout(() => plain.addTo(map), 8000), dark = document.documentElement.dataset.theme === "dark";
       vector.getContainer().style.opacity = 0;
       map.on("resize", () => { vector._resizeContainer(); gl.resize(); vector._update(); });
-      const lines = window.TRIP_TRANSIT(map, gl, 137); // The same number as ?v= in stays.html.
+      const lines = window.TRIP_TRANSIT(map, gl, 138); // The same number as ?v= in stays.html.
       gl.once("style.load", () => { // The calm map of the trip page: no shops, English names, pale water.
         const latin = (f) => ["case", ["<", ["to-string", ["get", f]], "\u2e80"], ["to-string", ["get", f]], ""];
         gl.getStyle().layers.forEach((l) => {

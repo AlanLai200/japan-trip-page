@@ -44,7 +44,7 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 3. Reload the page.
 
 A travel day has `travel: ["osaka", "tokyo"]`, which colors it for both cities. A day trip has `town: "kyoto"`, which colors it for that city; the day itself is filed under the city of the hotel. `flight: 0` shows that flight on the day. A stop may use a place from any city.
-`alt` on a `next` is a second way to go, for a walk of 20 minutes or more, or of 15 when the ride is at least 5 minutes faster: `mode`, `line`, `min` (door to door), `how`, `cost`, and `why` the walk is the main way. `of: "start"` or `of: "foot"` puts it at the first or the last walk of a trip, with `from` and `to`. `via` keeps the Google directions of a walk on the way it was chosen for.
+`alt` on a `next` is a second way to go, for a walk of 20 minutes or more, or of 15 when the ride is at least 5 minutes faster: `mode`, `line`, `min` (door to door), `how`, `cost`, and `why` the walk is the main way. `of: "start"` or `of: "foot"` puts it at the first or the last walk of a trip, with `from` and `to`. `of: "first"` is for a trip whose first ride is the main way and a walk the other: `main` holds the `min` (door to door, with the wait), `how` and `cost` of the ride. `via` keeps the Google directions of a walk on the way it was chosen for.
 
 `route` on a `next` names a line of `routes.js` when two plans ride differently between the same stops. The `order` and dates of each stay are in its data file, and `part` tells two stays in one city apart. Booking ticks are saved in the browser of each device, not shared.
 
