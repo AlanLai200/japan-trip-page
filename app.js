@@ -136,7 +136,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 140); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 141); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -228,8 +228,8 @@
   const NOW_AT = { sightseeing: ["activities", "sightseeing"], "theme-park": ["activities", "theme-parks"], animals: ["activities", "animals"], nightlife: ["activities", "nightlife"], shop: ["shops"], anime: ["shops", "anime-characters"], restaurant: ["food", "", "restaurant"], bar: ["food", "", "bar"], snack: ["food", "", "snack"], dessert: ["food", "", "dessert"], capybara: ["activities", "", "capybara"], "eat-drink": ["food"], food: ["food"],
     ...Object.fromEntries(["Go-karts", "Workshop", "Culture", "Show", "Games", "Hot spring", "Digital art", "Boat ride", "Cable car", "Mountain train"].map((w) => [w.toLowerCase().replace(/ /g, "-"), ["activities", "", w.toLowerCase()]])) };
   const OLD_TYPES = { shopping: "shop", ...Object.fromEntries(["see", "sight", "shrine", "temple", "park", "view", "museum"].map((k) => [k, "sightseeing"])), ...Object.fromEntries(["katsu", "steak", "gyoza", "restaurants"].map((k) => [k, "restaurant"])), bars: "bar", ...Object.fromEntries(["sushi", "street-food", "food-halls"].map((k) => [k, "snack"])), ...Object.fromEntries(["matcha-sweets", "caf-s", "cafes"].map((k) => [k, "dessert"])) };
-  // The color of a place: that of its city, or of the day trips when it is far from the hotel on such a day.
-  const tone = (id) => (view?.trip && meters(id, view.start.place) > 10000 ? AWAY.color : owner[id].color);
+  // The color of a place: that of its city. Everything on a day trip has the color of the hotel city, and the flight to Japan that of DC.
+  const tone = (id) => (isDay() && (view.trip || view.town || flies(page)) ? dayColor(page) : owner[id].color);
   const seriesOf = (id) => SERIES.find(([, , test]) => test.test(id))?.[0];
   const listOf = (town) => listPages.find((p) => p.city.name === town);
   // The heading of a list: "Everything in Tokyo", "Tokyo Food".
@@ -1275,9 +1275,11 @@
   const stayOf = (c) => (!c || c.days.length ? c : stays.find((x) => x.days.some((v) => v.town === c.id)));
   const stayName = (c) => [c.name, c.part].filter(Boolean).join(", "); // "Tokyo, Shinjuku": part tells two stays in one city apart.
   const cityText = (p) => { if (p.view?.route) return p.view.route; const [a, b] = ends(p); return a === b ? a.name : `${a.name} \u2192 ${b.name}`; };
-  // The two halves of a day in the calendar. A flight day can have DC as one of them.
-  const DC = { name: "DC", color: "#96590a" }, halves = (p) => (p.view?.cal ? p.view.cal.map((x) => (x === "DC" ? DC : cityOf(x))) : ends(p));
-  const colors = (p) => { const [a, b] = halves(p); return `--from:${a.color};--to:${b.color}`; };
+  // The two colors of a day in the timeline, the calendar and the trip list. A travel day is half and half, a day trip a third hotel city and two thirds trip. A flight day can have DC.
+  const DC = { name: "DC", color: "#96590a" }, halves = (p) => (p.view?.cal ? p.view.cal.map((x) => (x === "DC" ? DC : cityOf(x))) : p.view?.town || p.view?.trip ? [p.city, home(p)] : ends(p));
+  // --cut is where the slanted split sits: 39% gives the first color a third of the box.
+  const colors = (p) => { const [a, b] = halves(p); return `--from:${a.color};--to:${b.color}${p.view?.town || p.view?.trip ? ";--cut:39%;--tint:30%" : ""}`; };
+  const flies = (p) => halves(p).every((x) => x === DC), dayColor = (p) => (flies(p) ? DC : p.city).color;
   // The number of a day. The first one is set by "firstDay" in data-trip.js.
   const dayNo = (p) => `Day ${trip.firstDay + dayPages.indexOf(p) - 1}`;
   // A calendar in a wide box. In a narrow one the same days are two columns under the name of each city, see .grid in day.css.
@@ -1294,7 +1296,7 @@
       }
     }
     const lists = pages.filter((p) => p.view && !p.view.stops);
-    return `<button type="button" class="overview" data-go-page="trip" aria-pressed="${!view}">Whole trip</button><div class="cal"><div class="week">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((x) => `<span>${x}</span>`).join("")}</div><div class="grid">${cells.join("")}</div><p class="ckey">${[...new Map([DC, ...cities, ...(dayPages.some((p) => p.view?.trip) ? [AWAY] : [])].map((c) => [c.name, c])).values()].map((c) => `<span style="--from:${c.color}">${esc(c.name)}</span>`).join("")}</p></div>
+    return `<button type="button" class="overview" data-go-page="trip" aria-pressed="${!view}">Whole trip</button><div class="cal"><div class="week">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((x) => `<span>${x}</span>`).join("")}</div><div class="grid">${cells.join("")}</div><p class="ckey">${[...new Map([DC, ...cities, ...(dayPages.some((p) => p.view?.trip) ? [AWAY] : [])].map((c) => [c.name, c])).values()].map((c) => `<span style="--from:${c.color}">${esc(c.name)}</span>`).join("")}</p><p class="ckey two">Two colors: where the day starts, then where we go</p></div>
       <div class="chips">${lists.map((p) => `<button type="button" style="--accent:${p.city.color}" data-go-page="${p.key}" aria-pressed="${p === page}">${esc(p.city.name)} ${esc(p.view.tab)}</button>`).join("")}</div>`;
   }
   const choice = (name, key, now, list) => `<div class="plans" role="group" aria-label="${name}">${list.map(([id, text]) => `<button type="button" data-${key}="${id}" aria-pressed="${id === now}">${text}</button>`).join("")}</div>`;
@@ -1305,7 +1307,7 @@
   function drawTrip() {
     const now = dayPages.indexOf(page), open = stayOf(city) || null, of = (c) => dayPages.filter((p) => p.city === c);
     // A day that changes cities is one chip between the two, never a number in both.
-    const chip = (p) => { const [a, b] = ends(p), split = a !== b, what = `${esc(p.view.theme)}${split || p.view.town || p.view.trip ? `, ${esc(cityText(p))}` : ""}`; return `<button type="button" class="d ${split ? "split" : ""} ${now >= 0 && dayPages.indexOf(p) < now ? "past" : ""}" style="${split ? `--from:${a.color};--to:${b.color}` : `--c:${a.color}`}" data-go-page="${p.key}" aria-pressed="${p === page}" aria-label="${esc(dayName(p.view))}, ${what}" title="${esc(p.view.tab)}: ${what}">${p.view.tab.split(" ")[1]}</button>`; };
+    const chip = (p) => { const [a, b] = halves(p), split = a !== b, what = `${esc(p.view.theme)}${split ? `, ${esc(cityText(p))}` : ""}`; return `<button type="button" class="d ${split ? "split" : ""} ${now >= 0 && dayPages.indexOf(p) < now ? "past" : ""}" style="${split ? colors(p) : `--c:${a.color}`}" data-go-page="${p.key}" aria-pressed="${p === page}" aria-label="${esc(dayName(p.view))}, ${what}" title="${esc(p.view.tab)}: ${what}">${p.view.tab.split(" ")[1]}</button>`; };
     $("trip").innerHTML = stays.map((c) => { const [first, ...rest] = of(c), split = first.view.travel; return `${split ? chip(first) : ""}<span class="town ${c === open ? "open" : ""}" style="--c:${c.color};--n:${c.nights}"><button type="button" data-go-page="${first.key}" ${c === open ? 'aria-current="true"' : ""} title="${esc(stayName(c))}, ${esc(c.dates)}">${esc(c.part || c.name)}</button>${c === open ? (split ? rest : [first, ...rest]).map(chip).join("") : ""}</span>`; }).join("");
   }
   // "Thu Apr 15, 12:30 PM" becomes the time with its day below.
@@ -1327,7 +1329,7 @@
       <a class="bookall" href="stays.html" style="box-sizing:border-box;margin-top:-6px;color:inherit;text-decoration:none">${KINDS.svg("hotel")}<span><b>Stays</b><span>Shinjuku and Osaka: hotels and Airbnbs side by side</span></span></a>
       <details class="box"><summary>Good to know</summary>${trip.know.map(([t, x]) => `<p><b>${esc(t)}.</b> ${esc(x)}</p>`).join("")}</details>
       ${stays.map((c) => `<section class="stay" style="--accent:${c.color}"><h2>${esc(stayName(c))} <span>${esc(c.dates)}, ${c.nights} nights</span></h2>
-        ${c.days.map((v) => `<button type="button" class="day" data-go-page="${c.id}-${v.id}" style="--accent:${home(pages.find((p) => p.view === v)).color}">${thumb(c, v)}<span><span class="time"><b>${dayNo(pages.find((p) => p.view === v))}</b> ${esc(v.tab)}${v.route ? `, ${esc(v.route)}` : v.travel ? `, ${esc(v.travel.map((id) => cityOf(id).name).join(" to "))}` : v.town || v.trip ? `, <b class="away">${esc(v.trip || cityOf(v.town).name)}</b>${heard(pages.find((p) => p.view === v))}` : ""}</span><span class="name">${esc(v.theme)}</span></span></button>`).join("")}</section>`).join("")}`;
+        ${c.days.map((v) => `<button type="button" class="day" data-go-page="${c.id}-${v.id}" style="--accent:${home(pages.find((p) => p.view === v)).color};${colors(pages.find((p) => p.view === v))}">${thumb(c, v)}<span><span class="time"><b>${dayNo(pages.find((p) => p.view === v))}</b> ${esc(v.tab)}${v.route ? `, ${esc(v.route)}` : v.travel ? `, ${esc(v.travel.map((id) => cityOf(id).name).join(" to "))}` : v.town || v.trip ? `, <b class="away">${esc(v.trip || cityOf(v.town).name)}</b>${heard(pages.find((p) => p.view === v))}` : ""}</span><span class="name">${esc(v.theme)}</span></span></button>`).join("")}</section>`).join("")}`;
   }
   // A day links to the places of each area its stops are in. A travel day skips its first stop, which is the place it leaves.
   function nearbyHtml() {
@@ -1644,7 +1646,7 @@
     city = page.city || null; view = page.view || null; filter = view && !isDay() ? readFilter(text, old, /-food$/.test(base) ? "food" : "") : {};
     const way = Math.sign(pages.indexOf(page) - was), hash = page.key + query();
     selected = null; wayOn = null; at = "whole"; dropDetail(); if (way) opened.clear();
-    document.documentElement.style.setProperty("--accent", page.view ? home(page).color : "#0a62c4");
+    document.documentElement.style.setProperty("--accent", page.view ? dayColor(page) : "#0a62c4");
     document.title = !view ? trip.title : isDay() ? `${view.tab} | ${cityText(page)}` : listName(page, filter.kind);
     if (push && location.hash.slice(1) !== hash) history.pushState(null, "", `#${hash}`);
     else if (!push && location.hash && location.hash.slice(1) !== hash) history.replaceState(null, "", `#${hash}`); // An old link shows its new address.
