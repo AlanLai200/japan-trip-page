@@ -9,8 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h14v2H1zM2 7h12v2H2zM3 5h2v10H3zM11 5h2v10h-2z' fill='%23d6452a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="lib/leaflet-1.9.4/leaflet.css">
 <link rel="stylesheet" href="lib/maplibre-gl-5.24.2/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=134">
-<link rel="stylesheet" href="day.css?v=134">
+<link rel="stylesheet" href="style.css?v=135">
+<link rel="stylesheet" href="day.css?v=135">
 </head>
 <body>
 <div id="app">
@@ -19,7 +19,7 @@
       <nav id="days" aria-label="Days">
         <div id="daybox">
           <button id="before" type="button" aria-label="Previous day" title="Previous day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.500 4.500 8 12l7.500 7.500"/></svg></button>
-          <h1><button id="pick" type="button" aria-expanded="false" aria-controls="picker" title="Open the calendar"><svg class="pcal" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V3a1 1 0 0 1 1-1zM5 10v10h14V10H5zm2 2h3v3H7v-3z"/></svg><span id="daytitle"></span><svg class="pdown" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></button></h1>
+          <h1><button id="pick" type="button" aria-expanded="false" aria-controls="picker" title="Open the calendar"><span id="daytitle"></span><svg class="pdown" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></button></h1>
           <button id="after" type="button" aria-label="Next day" title="Next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4.500 16 12l-7.500 7.500"/></svg></button>
         </div>
         <button id="find" class="round" type="button" aria-expanded="false" aria-controls="finder" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.470 6.470 0 0 0 16 9.500 6.500 6.500 0 1 0 9.500 16c1.610 0 3.090-.59 4.230-1.570l.27.28v.79l5 4.990L20.490 19zm-6 0a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9z"/></svg><b>Search</b></button>
@@ -60,8 +60,15 @@
       <button id="whole" type="button" aria-pressed="true">All stops</button>
       <button id="part" type="button" aria-pressed="false"></button>
     </div>
+    <div id="near" role="group" aria-label="Places around the stops" hidden>
+      <button id="near-activities" type="button"><i data-icon="photo_camera"></i>Activities</button>
+      <button id="near-food" type="button"><i data-icon="ramen_dining"></i>Food</button>
+      <button id="near-shops" type="button"><i data-icon="shopping_bag"></i>Shops</button>
+    </div>
+    <p id="heresay" role="status" hidden></p>
     <button id="sunbtn" type="button" aria-pressed="false" aria-label="Sunrise and sunset" hidden><i data-icon="wb_twilight"></i><span id="sunnow"></span></button>
     <button id="tall" type="button" aria-pressed="false" aria-label="3D buildings" title="3D buildings" hidden>3D</button>
+    <button id="here" type="button" aria-label="Show my location" title="Show my location"><i data-icon="my_location"></i></button>
     <button id="ridebtn" type="button" aria-label="Animation" aria-pressed="true"><i data-icon="pause"></i><i data-icon="play_arrow"></i><b>Animation</b></button>
     <div id="step">
       <button id="prev" type="button" aria-label="Previous stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.750 6.500 9.250 12l5.500 5.500"/></svg></button>
@@ -123,27 +130,27 @@
   // One day is Hakone or Mt. Fuji (?day=fuji), chosen the same way but on its own.
   let trip; try { trip = localStorage.getItem("trip-day"); } catch {}
   window.TRIP_DAY = [new URLSearchParams(location.search).get("day"), trip].find((d) => d === "hakone" || d === "fuji") || "hakone";
-  ["trip", "tokyo", "kyoto", "osaka"].forEach((f) => document.write(`<script src="${PLANS[plan]}data-${f}.js?v=134"><\/script>`));
+  ["trip", "tokyo", "kyoto", "osaka"].forEach((f) => document.write(`<script src="${PLANS[plan]}data-${f}.js?v=135"><\/script>`));
 })();
 </script>
-<script src="fuji-day.js?v=134"></script>
-<script src="photos-kyoto.js?v=134"></script>
-<script src="photos-tokyo-osaka.js?v=134"></script>
-<script src="photos-food.js?v=134"></script>
-<script src="icons.js?v=134"></script>
-<script src="kinds.js?v=134"></script>
-<script src="tools.js?v=134"></script>
-<script src="prices.js?v=134"></script>
-<script src="addresses.js?v=134"></script>
-<script src="money.js?v=134"></script>
-<script src="transit.js?v=134"></script>
-<script src="walks.js?v=134"></script>
-<script src="maps.js?v=134"></script>
-<script src="chains.js?v=134"></script>
-<script src="routes.js?v=134"></script>
-<script src="nomap.js?v=134"></script>
-<script src="zoom.js?v=134"></script>
-<script src="viewer.js?v=134"></script>
-<script src="app.js?v=134"></script>
+<script src="fuji-day.js?v=135"></script>
+<script src="photos-kyoto.js?v=135"></script>
+<script src="photos-tokyo-osaka.js?v=135"></script>
+<script src="photos-food.js?v=135"></script>
+<script src="icons.js?v=135"></script>
+<script src="kinds.js?v=135"></script>
+<script src="tools.js?v=135"></script>
+<script src="prices.js?v=135"></script>
+<script src="addresses.js?v=135"></script>
+<script src="money.js?v=135"></script>
+<script src="transit.js?v=135"></script>
+<script src="walks.js?v=135"></script>
+<script src="maps.js?v=135"></script>
+<script src="chains.js?v=135"></script>
+<script src="routes.js?v=135"></script>
+<script src="nomap.js?v=135"></script>
+<script src="zoom.js?v=135"></script>
+<script src="viewer.js?v=135"></script>
+<script src="app.js?v=135"></script>
 </body>
 </html>

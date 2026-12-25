@@ -7,9 +7,9 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 ## Files
 
 - The plan is Tokyo first: the four `data-*.js` files in `plans/tokyo-first/`. Osaka first, the four `data-*.js` files in this folder, is hidden but kept: an old link or saved choice opens Tokyo first. To bring it back, set `OSAKA_FIRST` to `true` in `index.html`. Everything else is shared. Each plan has its own booking ticks (`trip-booked` is Tokyo first). Changes go in `plans/tokyo-first/` only.
-- `fuji-day.js`: the Mt. Fuji day that can take the place of the Hakone day. The day it replaces has `swap: "hakone"` in `data-tokyo.js`. `index.html` picks the version: `?day=fuji` or `?day=hakone` in the address, then the choice saved in the browser, then Hakone. For example `?day=fuji#tokyo-sun18`. In the booking list, `day: "hakone"` or `day: "fuji"` shows an entry only in that version. `moving: true` on a day shows the time in rides and on foot first, the whole time after it, and a total above the table. It is worked out from `start`, `ride` and `foot`; the clock always uses `min`. `dusk: ["place id", "a few words"]` adds a line with the sunset at that place, and the sun button uses the same place.
+- `fuji-day.js`: the Mt. Fuji day that can take the place of the Hakone day. The day it replaces has `swap: "hakone"` in `data-tokyo.js`. `index.html` picks the version: `?day=fuji` or `?day=hakone` in the address, then the choice saved in the browser, then Hakone. For example `?day=fuji#tokyo-sun18`. In the booking list, `day: "hakone"` or `day: "fuji"` shows an entry only in that version. `moving: true` on a day shows the time in rides and on foot first, the whole time after it, and a total above the table. It is worked out from `start`, `ride` and `foot`; the clock always uses `min`. `fun` marks the part of a trip that is an activity in itself: a list of rides, such as `[0, 2]`, or the name of the walk. `dusk: ["place id", "a few words"]` adds a line with the sunset at that place, and the sun button uses the same place.
 - `data-trip.js`: flights, booking list (`at` puts a ticket mark on the stops), open questions, tips.
-- `data-tokyo.js`, `data-kyoto.js`, `data-osaka.js`: the days, stops and extra activities. Tokyo holds both Tokyo stays. Each city's Activities page gathers every place of its days plus these extras.
+- `data-tokyo.js`, `data-kyoto.js`, `data-osaka.js`: the days, stops and extra activities. Tokyo holds both Tokyo stays. Each city's list gathers every place of its days plus these extras. `trip: "Hakone"` on a day marks a day trip out of the three cities: it gets the shared day trip color and that name.
 - `photos-kyoto.js`, `photos-tokyo-osaka.js`: pictures for each place, with their credits.
 - `photos-food.js` and `photos/`: pictures of the restaurants. These files are our own copies. `note` is the caption on the card and says "Example photo" for a dish from somewhere else.
 - `reserve` and `seats` on a restaurant: the Booking and Seats rows of its card. `reserve` can be a line, or `[line, name of the booking page, address]`.
@@ -49,9 +49,9 @@ A travel day has `travel: ["osaka", "tokyo"]`, which colors it for both cities. 
 
 The photo and map licenses require a credit on a public page. Photo credits are on `credits.html`, built from the photo files, so a new photo is credited automatically. Logos are listed there too. The map credit and a "Photo credits" link to that page are behind the "i" button on the map. Do not remove either one.
 
-## Activities pages
+## Lists of places
 
-The address keeps the filters, such as `#tokyo-activities?type=anime&series=one-piece&sort=day`. Keys: `area`, `type`, `series`, `status` (`must`, `planned`, `open`) and `sort` (`area`, `day`, `name`). Old links such as `#tokyo-alts/shinjuku` still work.
+Each city has one list, `#tokyo-activities`. The data keeps two, places and food, and `app.js` joins them. `CATS` in `app.js` puts every place in one of three groups, Activities, Food or Shops, and gives it one type. The address keeps the filters, such as `#tokyo-activities?kind=shops&type=anime-characters&series=one-piece&sort=day`. Keys: `kind` (`activities`, `food`, `shops`), `q` (a word to search for), `area`, `type`, `series`, `status` (`must`, `planned`, `open`) and `sort` (`area`, `day`, `name`). Old links such as `#tokyo-alts/shinjuku`, `#tokyo-food` and `?type=go-karts` still work, see `NOW_AT`.
 
 ## Before publishing
 

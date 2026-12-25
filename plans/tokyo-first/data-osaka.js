@@ -235,7 +235,7 @@
             ride: [["Midosuji Line", "#E5171F", "Umeda", "Nakamozu", "9 min"]], off: "Namba" } }
       ],
       finish: { time: "9:00 PM", place: "namba", title: "Namba Hotel", short: "Hotel" } },
-    { id: "sun25", tab: "Sun 25", title: "Sunday, April 25", theme: "Nara & Ikoma Sanjo", brief: "Nara, Ikoma", hero: "nara-park", skip: ["chitose"],
+    { id: "sun25", tab: "Sun 25", title: "Sunday, April 25", theme: "Nara & Ikoma Sanjo", brief: "Nara, Ikoma", trip: "Nara & Ikoma", hero: "nara-park", skip: ["chitose"],
       start: { time: "8:30 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true,
           next: { mode: "train", min: "1 h", start: "5 min", foot: "16 min", goal: "the park", arrive: "9:30 AM", how: "Kintetsu line from Osaka-Namba to Kintetsu Nara", ride: [["Kintetsu Nara Line", "#C8102E", "Osaka-Namba", "Kintetsu Nara", "39 min"]], off: "Kintetsu Nara" } },
       stops: [
@@ -332,7 +332,7 @@
             ride: [["Hankyu Kyoto Line", "#21AB36", "Kyoto-Kawaramachi", "Osaka-Umeda", "48 min"], ["Midosuji Line", "#E5171F", "Umeda", "Nakamozu", "9 min"]], off: "Namba" } }
       ],
       finish: { time: "6:15 PM", place: "namba", title: "Namba Hotel", short: "Hotel" } },
-    { id: "wed28", tab: "Wed 28", title: "Wednesday, April 28", theme: "Cup Noodles, Katsuo-ji & Minoh", brief: "Cup Noodles, Minoh", hero: "katsuoji", skip: ["joroku", "tahei", "chitose"], focus: 3,
+    { id: "wed28", tab: "Wed 28", title: "Wednesday, April 28", theme: "Cup Noodles, Katsuo-ji & Minoh", brief: "Cup Noodles, Minoh", trip: "Ikeda & Minoh", hero: "katsuoji", skip: ["joroku", "tahei", "chitose"], focus: 3,
       start: { time: "8:15 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, eat: ["Before 8:15 AM", "Eat a big breakfast"],
           next: { mode: "train", min: "55 min", start: "4 min", change: "5 min", foot: "6 min", goal: "the museum", arrive: "9:10 AM", how: "Midosuji line to Umeda, then the Hankyu Takarazuka line to Ikeda", ride: [["Midosuji Line", "#E5171F", "Namba", "Minoh-Kayano", "8 min"], ["Hankyu Takarazuka Line", "#F26627", "Osaka-Umeda", "Takarazuka", "20 min"]], off: "Ikeda" } },
       stops: [

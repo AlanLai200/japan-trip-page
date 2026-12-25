@@ -4,15 +4,15 @@
   const home = tokyo.find((c) => c.places["fuji-trip"]).places, FUJIKYU = "#0033DD", EXCURSION = "#5B4B9E", RED_BUS = "#C9242F"; // The colors of the lines.
   home["jr-shinjuku"] = { name: "JR Shinjuku Station", ja: "JR 新宿駅", area: "Shinjuku", at: [35.68888, 139.70007], find: "fuji excursion", about: "Where the direct train to Mt. Fuji leaves, by the South Gate." };
   const day = {
-    id: old.id, tab: old.tab, title: old.title, swap: "fuji", moving: old.moving, dusk: old.dusk && ["kawaguchiko", "the train leaves at 4:48 PM"], theme: "Mt. Fuji Day Trip", brief: "Mt. Fuji", hero: "chureito", skip: old.skip, alert: "Best on a clear day. This is the north side of Mt. Fuji, the side with the better odds of a clear view.",
+    id: old.id, tab: old.tab, title: old.title, swap: "fuji", moving: old.moving, dusk: old.dusk && ["kawaguchiko", "the train leaves at 4:48 PM"], theme: "Mt. Fuji Day Trip", brief: "Mt. Fuji", trip: "Mt. Fuji", hero: "chureito", skip: old.skip, alert: "Best on a clear day. This is the north side of Mt. Fuji, the side with the better odds of a clear view.",
     start: { time: "7:10 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true, eat: ["Before 7:10 AM", old.start.eat[1]],
       next: { mode: "walk", min: "15 min", how: "To the JR gates of the station", walk: "Walkable" } },
     stops: [
       { time: "7:30 AM", place: "jr-shinjuku", title: "Fuji Excursion from Shinjuku", kind: "train", cost: "¥4,010 per person", where: "Shinjuku", short: "Shinjuku", photos: [], departs: true, fixed: true, detail: "Fuji Excursion 3, reserved seats, no change.", note: "A JR train, so use the JR gates, not Odakyu.",
-        next: { mode: "train", min: "2 h 12 min", foot: "30 min", goal: "the pagoda", arrive: "About 9:42 AM", how: "Fuji Excursion to Shimoyoshida, then on foot with the steps",
+        next: { mode: "train", min: "2 h 12 min", fun: "Climb to the pagoda", foot: "30 min", goal: "the pagoda", arrive: "About 9:42 AM", how: "Fuji Excursion to Shimoyoshida, then on foot with the steps",
           ride: [["Fuji Excursion 3", EXCURSION, "Shinjuku", "Kawaguchiko", "1 h 42 min"]], off: "Shimoyoshida" } },
       { time: "9:45 AM", end: "10:50 AM", place: "chureito", title: "Chureito Pagoda", where: "Fujiyoshida", short: "Chureito",
-        next: { mode: "walk", min: "30 min", how: "Down the steps and through the old town", walk: "Walkable" } },
+        next: { mode: "walk", min: "30 min", fun: "Walk down through the old town", how: "Down the steps and through the old town", walk: "Walkable" } },
       { time: "11:20 AM", end: "11:40 AM", place: "honcho-fuji", title: "Honcho Street", where: "Fujiyoshida", short: "Honcho", cost: "¥310 per person, for the train to Kawaguchiko", note: "Take the photo from the sidewalk at the Honcho 2 crossing. Cross on green and do not stop on the crosswalk.",
         next: { mode: "train", min: "27 min", foot: "2 min", goal: "the Lawson", leave: "11:40 AM", start: "10 min", leaves: "Honcho Street", how: "Fujikyu Line from Gekkoji",
           ride: [["Fujikyu Line", FUJIKYU, "Gekkoji", "Kawaguchiko", "11 min", "Leaves at 11:54 AM"]], off: "Kawaguchiko", arrive: "12:07 PM" } },

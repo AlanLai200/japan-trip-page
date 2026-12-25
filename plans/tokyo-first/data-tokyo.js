@@ -362,7 +362,7 @@
               ride: [["JR Yamanote Line", "#9ACD32", "Shibuya", "Shinjuku and Ikebukuro", "7 min"]], off: "Shinjuku" } }
         ],
         finish: { time: "8:55 PM", place: "shinjuku", title: "Shinjuku Hotel", short: "Hotel" } },
-      { id: "sun18", tab: "Sun 18", title: "Sunday, April 18", theme: "Hakone Day Trip", brief: "Hakone", swap: "hakone", moving: true, dusk: ["hakone-yumoto", "most shops close around 6:00 PM"], hero: "red-gate",
+      { id: "sun18", tab: "Sun 18", title: "Sunday, April 18", theme: "Hakone Day Trip", brief: "Hakone", trip: "Hakone", swap: "hakone", moving: true, dusk: ["hakone-yumoto", "most shops close around 6:00 PM"], hero: "red-gate",
         start: { time: "6:40 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true, eat: ["Before 6:40 AM", "Eat a snack, bought Saturday"],
             next: { mode: "walk", min: "15 min", how: "To the west side of the station", walk: "Walkable" } },
         stops: [
@@ -373,17 +373,17 @@
             todo: [
               ["marushima", "Warm hot spring manju, open from 8:30 AM.", "", true]
             ],
-            next: { mode: "bus", min: "46 min", leave: "8:55 AM", start: "3 min", leaves: "the café", foot: "11 min", goal: "the red gate", arrive: "About 9:41 AM", how: "Hakone Tozan bus to Motohakone-ko, then on foot along the lake",
+            next: { mode: "bus", min: "46 min", fun: "Walk along the lake", leave: "8:55 AM", start: "3 min", leaves: "the café", foot: "11 min", goal: "the red gate", arrive: "About 9:41 AM", how: "Hakone Tozan bus to Motohakone-ko, then on foot along the lake",
               ride: [["Hakone Tozan Bus", "#5b6577", "Hakone-Yumoto", "Motohakone-ko", "32 min"]], off: "Motohakone-ko" } },
           { time: "9:50 AM", end: "11:10 AM", place: "hakone-shrine", in: "red-gate", out: "hakone-shrine", title: "Red Gate & Hakone Shrine", where: "Lake Ashi", short: "Hakone Shrine", note: "Take the gate photo first. The line gets long.", photos: ["red-gate", "hakone-shrine", "red-gate:1"],
             steps: [["9:50 AM", "10:30 AM", "Red Gate in the Lake", "Line up for a photo under the gate", "red-gate", { min: "2 min", how: "Up the stone steps" }], ["10:35 AM", "11:10 AM", "Hakone Shrine", "Red halls among giant cedars", "hakone-shrine"]],
-            next: { mode: "walk", min: "12 min", leave: "11:10 AM", how: "Along the lake to Motohakone Port", walk: "Walkable" } },
+            next: { mode: "walk", min: "12 min", fun: "Walk along the lake", leave: "11:10 AM", how: "Along the lake to Motohakone Port", walk: "Walkable" } },
           { time: "11:30 AM", place: "ashi-cruise", title: "Pirate Ship on Lake Ashi", cost: "Covered by the Hakone Freepass", where: "Motohakone", short: "Ship", departs: true, fixed: true, detail: "On a clear day you can see Mt. Fuji from the deck.",
-            next: { mode: "boat", min: "25 min", how: "To Togendai, at the north end of the lake", ride: [["Pirate Ship", "#5b6577", "Motohakone Port", "Togendai", "25 min"]], off: "Togendai", arrive: "11:55 AM" } },
+            next: { mode: "boat", min: "25 min", fun: [0], how: "To Togendai, at the north end of the lake", ride: [["Pirate Ship", "#5b6577", "Motohakone Port", "Togendai", "25 min"]], off: "Togendai", arrive: "11:55 AM" } },
           { time: "11:55 AM", place: "hakone-ropeway", title: "Hakone Ropeway", cost: "Covered by the Hakone Freepass", where: "Togendai", short: "Ropeway", detail: "The ropeway starts in the building at the pier. A cabin leaves about every minute.",
-            next: { mode: "lift", min: "15 min", leave: "12:05 PM", how: "Up to Owakudani", ride: [["Hakone Ropeway", "#5b6577", "Togendai", "Owakudani", "15 min"]], off: "Owakudani", arrive: "12:20 PM" } },
+            next: { mode: "lift", min: "15 min", fun: [0], leave: "12:05 PM", how: "Up to Owakudani", ride: [["Hakone Ropeway", "#5b6577", "Togendai", "Owakudani", "15 min"]], off: "Owakudani", arrive: "12:20 PM" } },
           { time: "12:20 PM", end: "1:20 PM", place: "owakudani", title: "Owakudani & Lunch", where: "Hakone", short: "Owakudani", tip: "Leave by 1:20 PM for the 3:15 PM bath", photos: ["owakudani", "owakudani:1", "owakudani:2"], show: true, detail: "Steaming valley. Try a black egg, boiled in the hot springs. The restaurant is on the 2nd floor of the station.",
-            next: { mode: "train", min: "1 h 40 min", leave: "1:20 PM", change: ["16 min", "12 min", "11 min"], arrive: "About 3:00 PM", how: "Ropeway to Sounzan, cable car to Gora, mountain train to Hakone-Yumoto, then the free shuttle bus",
+            next: { mode: "train", min: "1 h 40 min", fun: [0, 2], leave: "1:20 PM", change: ["16 min", "12 min", "11 min"], arrive: "About 3:00 PM", how: "Ropeway to Sounzan, cable car to Gora, mountain train to Hakone-Yumoto, then the free shuttle bus",
               ride: [["Hakone Ropeway", "#5b6577", "Owakudani", "Sounzan", "10 min"], ["Hakone Tozan Cable Car", "#D9480F", "Sounzan", "Gora", "10 min", "Leaves at 1:46 PM"], ["Hakone Tozan Line", "#D9480F", "Gora", "Hakone-Yumoto", "38 min", "Leaves at 2:08 PM"], ["Free Shuttle Bus", "#5b6577", "Hakone-Yumoto", "Hakone Yuryo", "3 min", "One every 10 to 15 min"]], off: "Hakone Yuryo" } },
           { time: "3:15 PM", end: "5:15 PM", place: "hakone-yuryo", title: "Private Bath at Yuryo", cost: "¥11,400, for a private room, two hours", where: "Hakone", short: "Hot Spring", fixed: true, detail: "Two hours in your own room with an open-air bath, 3:15 to 5:15 PM.",
             next: { mode: "bus", min: "5 min", leave: "5:25 PM", how: "Free shuttle bus to Hakone-Yumoto Station", ride: [["Free Shuttle Bus", "#5b6577", "Hakone Yuryo", "Hakone-Yumoto", "3 min"]], off: "Hakone-Yumoto", foot: "2 min", goal: "the street", arrive: "5:30 PM" } },
