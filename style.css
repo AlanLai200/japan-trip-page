@@ -88,6 +88,7 @@ h3 { font-size: 20px; letter-spacing: -.015em; margin: 22px 4px 10px; }
 
 /* The two plans, side by side */
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; } .plans button { min-height: 44px; border-radius: 14px; font-weight: 600; justify-content: center; text-align: center; background: var(--card); color: var(--ink); } #picker .plans button { background: var(--fill, var(--ground)); } .plans button[aria-pressed=true], #picker .plans button[aria-pressed=true] { background: var(--solid, var(--accent)); color: #fff; }
+#content > .plans:first-child { margin: 14px 0 0; } /* On the day with two versions. */
 
 /* Overview */
 .flights, .flight { display: grid; gap: 10px; margin-bottom: 14px; } .flights button, .flight { background: var(--card); border-radius: 18px; padding: 13px 16px; } .flights button { transition: transform var(--move) var(--spring); } .flights button:active, .day:active { transform: scale(.98); } .flight { display: block; }

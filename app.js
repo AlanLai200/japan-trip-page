@@ -133,7 +133,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 122); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 123); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -927,8 +927,8 @@
     const n = s.departs ? tools.minutes(s.time) : tools.end(s, next);
     return n === null ? "" : `<span class="by">Leave by ${tools.clock(n)}</span>`;
   }
-  // Which line, where to get on, where to change.
-  const rideHtml = (n) => { const min = (t) => (t ? `<em>${esc(t)}</em>` : ""), swap = (k) => (Array.isArray(n.change) ? n.change[k - 1] : n.change); return `<ol class="ride">${n.start ? `<li class="foot"><b>Leave ${esc(n.leaves || "hotel")}</b><span>Walk to ${esc(n.ride[0][2])} Station${min(n.start)}</span></li>` : ""}${n.ride.map(([line, color, from, to, long], k) => `<li style="--line:${color}"><b>${k ? "Transfer" : "Get on"} at ${esc(from)}</b>${k && swap(k) ? `<span>${esc(swap(k))} to transfer</span>` : ""}<span><i>${esc(line)}</i>toward ${esc(to)}${min(long)}</span></li>`).join("")}${n.foot ? `<li class="foot"><b>Get off at ${esc(n.off)}</b><span>Walk to ${esc(n.goal || "the hotel")}${min(n.foot)}</span></li><li class="off"><b>${esc((n.goal || "Hotel").replace(/^the /, "The "))}</b><span>${esc(n.arrive)}</span></li>` : `<li class="off"><b>Get off at ${esc(n.off)}</b>${n.arrive ? `<span>${esc(n.arrive)}</span>` : ""}</li>`}</ol>`; };
+  // Which line, where to get on, where to change. The sixth part of a ride says when it leaves and what it costs.
+  const rideHtml = (n) => { const min = (t) => (t ? `<em>${esc(t)}</em>` : ""), swap = (k) => (Array.isArray(n.change) ? n.change[k - 1] : n.change); return `<ol class="ride">${n.start ? `<li class="foot"><b>Leave ${esc(n.leaves || "hotel")}</b><span>Walk to ${esc(n.ride[0][2])} Station${min(n.start)}</span></li>` : ""}${n.ride.map(([line, color, from, to, long, more], k) => `<li style="--line:${color}"><b>${k ? "Transfer" : "Get on"} at ${esc(from)}</b>${k && swap(k) ? `<span>${esc(swap(k))} to transfer</span>` : ""}<span><i>${esc(line)}</i>toward ${esc(to)}${min(long)}</span>${more ? `<span>${nbsp(more)}</span>` : ""}</li>`).join("")}${n.foot ? `<li class="foot"><b>Get off at ${esc(n.off)}</b><span>Walk to ${esc(n.goal || "the hotel")}${min(n.foot)}</span></li><li class="off"><b>${esc((n.goal || "Hotel").replace(/^the /, "The "))}</b><span>${esc(n.arrive)}</span></li>` : `<li class="off"><b>Get off at ${esc(n.off)}</b>${n.arrive ? `<span>${esc(n.arrive)}</span>` : ""}</li>`}</ol>`; };
   // Where a stop is. Left out when the title already names it.
   const whereOf = (s) => { const a = s.where ?? place(s.place).area ?? ""; return s.title.includes(a) || / and /.test(a) ? "" : a; };
   const TRAVEL = { walk: "directions_walk", train: "train", bus: "bus_side", taxi: "taxi_side", boat: "sail_boat", lift: "gondola_lift", plane: "plane_side" };
@@ -1057,7 +1057,7 @@
   // Between two places of one stop: how long on foot, with directions.
   const stepWalk = (x, to) => (x.walk?.min && to ? `<li class="dway"><span class="time">${glue(x.walk.min)}</span>${KINDS.svg(TRAVEL.walk)}<span>${esc(x.walk.how || "On foot")}</span><span class="links">${dirs(route(x.id, { mode: "walk" }, to.id), place(to.id).name)}</span></li>` : "");
   const stepsHtml = (s, i) => (s.appts ? `<ol class="dtable appts">${stepsOf(s).map((x) => apptRow(x, i)).join("")}</ol>` : `<ol class="dtable">${stepsOf(s).map((x, k, all) => stepRow(x.from, x.to && tools.span(tools.minutes(x.to) - tools.minutes(x.from)), x.what, x.note, x, i, starStep(x)) + stepWalk(x, all[k + 1])).join("")}</ol>`);
-  const extraHtml = (list, i, pick) => `<h3>${pick ? "Pick one" : "If there is time"}</h3><ol class="dtable">${list.map(([id, min, note]) => stepRow(pick ? "Takes" : "Adds", min, place(id).name, note, { id, own: true }, i)).join("")}</ol>`;
+  const extraHtml = (list, i, pick) => `<h3>${pick ? "Pick one" : "If there is time"}</h3><ol class="dtable">${list.map(([id, min, note]) => stepRow(pick ? "Takes" : min ? "Adds" : "", min, place(id).name, note, { id, own: true }, i)).join("")}</ol>`;
   // A place with several shops: the one in the area of the stop.
   const shopNear = (id, s) => { const area = s && place(s.place).area, b = area && shopsOf(id).find((x) => x.area === area); return b ? { ...b, href: branchSpot(id, b) } : undefined; };
   // One list: the places of a stop and those around it, must do first. The filters use the real type of what you do there.
@@ -1198,7 +1198,10 @@
     return `<button type="button" class="overview" data-go-page="trip" aria-pressed="${!view}">Whole trip</button><div class="cal"><div class="week">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((x) => `<span>${x}</span>`).join("")}</div><div class="grid">${cells.join("")}</div><p class="ckey">${[...new Map([DC, ...cities].map((c) => [c.name, c])).values()].map((c) => `<span style="--from:${c.color}">${esc(c.name)}</span>`).join("")}</p></div>
       <div class="chips">${lists.map((p) => `<button type="button" style="--accent:${p.city.color}" data-go-page="${p.key}" aria-pressed="${p === page}">${esc(p.city.name)} ${esc(p.view.tab)}</button>`).join("")}</div>`;
   }
-  const planSwitch = () => `<div class="plans" role="group" aria-label="Trip plan">${[["osaka-first", "Osaka first"], ["tokyo-first", "Tokyo first"]].map(([id, name]) => `<button type="button" data-plan="${id}" aria-pressed="${id === plan}">${name}</button>`).join("")}</div>`;
+  const choice = (name, key, now, list) => `<div class="plans" role="group" aria-label="${name}">${list.map(([id, text]) => `<button type="button" data-${key}="${id}" aria-pressed="${id === now}">${text}</button>`).join("")}</div>`;
+  const planSwitch = () => choice("Trip plan", "plan", plan, [["osaka-first", "Osaka first"], ["tokyo-first", "Tokyo first"]]);
+  // One day has two versions, see fuji-day.js.
+  const daySwitch = () => (view.swap ? choice("Day trip", "day", window.TRIP_DAY, [["hakone", "Hakone"], ["fuji", "Mt. Fuji"]]) : "");
   // The whole trip in one row. The city of the page is open and shows its days; those before the open day are filled.
   function drawTrip() {
     const now = dayPages.indexOf(page), open = stayOf(city) || null, of = (c) => dayPages.filter((p) => p.city === c);
@@ -1301,7 +1304,7 @@
     $("sunnow").innerHTML = `${glue(t.rise)} | ${glue(t.set)}`; $("sunbtn").title = `Sunrise ${t.rise}, sunset ${t.set}`;
   }
   function viewHtml() {
-    return !isDay() ? actsHtml() : `${view.alert ? `<p class="today">${KINDS.svg("info")}<span>${esc(view.alert)}</span></p>` : ""}<div class="list plan">${theadHtml()}${planHtml()}</div>${view.stops.some((s) => stepsOf(s).some(starStep) || six(s).some((t) => !t.more)) ? `<p class="starkey">${STAR}Must do</p>` : ""}${nearbyHtml()}`;
+    return !isDay() ? actsHtml() : `${daySwitch()}${view.alert ? `<p class="today">${KINDS.svg("info")}<span>${esc(view.alert)}</span></p>` : ""}<div class="list plan">${theadHtml()}${planHtml()}</div>${view.stops.some((s) => stepsOf(s).some(starStep) || six(s).some((t) => !t.more)) ? `<p class="starkey">${STAR}Must do</p>` : ""}${nearbyHtml()}`;
   }
 
   // ---------- the stop slider ----------
@@ -1682,13 +1685,14 @@
   ["sprev", "prev"].forEach((id) => $(id).addEventListener("click", () => advance(-1)));
   ["snext", "next"].forEach((id) => $(id).addEventListener("click", () => advance(1)));
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-go-page]"); if (b) go(b.dataset.goPage); });
-  // The other plan is another set of data files, so the page loads again. The # keeps the day: a day has the same date in both.
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-plan]"); if (!b || b.dataset.plan === plan) return;
-    store.set("trip-plan", b.dataset.plan);
-    const to = new URL(location.href), kept = store.get("trip-plan") === b.dataset.plan; to.searchParams.delete("plan"); if (!kept) to.searchParams.set("plan", b.dataset.plan);
+  // The other plan is another set of data files, and the other day trip changes the data before anything is drawn, so the page loads again. The # keeps the day: a day has the same date in both plans.
+  const choose = (key, now) => document.addEventListener("click", (e) => {
+    const b = e.target.closest(`button[data-${key}]`), pick = b?.dataset[key]; if (!b || pick === now) return;
+    store.set(`trip-${key}`, pick);
+    const to = new URL(location.href), kept = store.get(`trip-${key}`) === pick; to.searchParams.delete(key); if (!kept) to.searchParams.set(key, pick);
     history.replaceState(null, "", to); location.reload();
   });
+  choose("plan", plan); choose("day", window.TRIP_DAY);
   const clicked = (e) => {
     const m = e.target.closest("[data-onmap]"), w = e.target.closest("[data-way]");
     if (e.target.closest("[data-set]")) return; // A photo only opens large.

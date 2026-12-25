@@ -7,6 +7,7 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 ## Files
 
 - Two plans: Osaka first is the four `data-*.js` files in this folder, Tokyo first is the four in `plans/tokyo-first/` (it has its own day order; April 23 to 28 are the Osaka first days, seven days later, and April 23 is the same day in both). Everything else is shared. `index.html` picks the plan: `?plan=tokyo-first` or `?plan=osaka-first` in the address, then the choice saved in the browser, then Osaka first. Each plan has its own booking ticks. A fix to a place goes in the main files only.
+- `fuji-day.js`: the Mt. Fuji day that can take the place of the Hakone day, the same for both plans. The day it replaces has `swap: "hakone"` in `data-tokyo.js`. `index.html` picks the version: `?day=fuji` or `?day=hakone` in the address, then the choice saved in the browser, then Hakone. For example `?plan=tokyo-first&day=fuji#tokyo-sun18`. In the booking list, `day: "hakone"` or `day: "fuji"` shows an entry only in that version.
 - `data-trip.js`: flights, booking list (`at` puts a ticket mark on the stops), open questions, tips.
 - `data-tokyo.js`, `data-kyoto.js`, `data-osaka.js`: the days, stops and extra activities. Tokyo holds both Tokyo stays. Each city's Activities page gathers every place of its days plus these extras.
 - `photos-kyoto.js`, `photos-tokyo-osaka.js`: pictures for each place, with their credits.

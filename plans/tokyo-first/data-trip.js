@@ -12,6 +12,7 @@ window.TRIP = {
   // id: never change it, the tick marks are saved under it.
   // optional: true for something nice to have. It gets an "Optional" label and is left out of the number on the To Book button.
   // at: "page/place" of each stop that needs it, or "page/place/2" for the second visit of that day. The stop gets a ticket mark and says when booking opens.
+  // day: "hakone" or "fuji" for something only that version of the day needs, see fuji-day.js.
   // vital: what must not be forgotten, shown in amber.
   // Only what can be booked before the trip. Something that is booked on the day itself is a "today" line of its stop.
   book: [
@@ -22,8 +23,9 @@ window.TRIP = {
     { id: "disney", when: "Sat Feb 20, 12:00 AM Eastern", what: "DisneySea for Apr 20", at: ["tokyo-tue20/disneysea"], note: "Goes on sale 2 months ahead, 2:00 PM Japan time." },
     { id: "teamlab", when: "From February", what: "teamLab Planets for Apr 19, 11:30 AM", at: ["tokyo-mon19/teamlab-planets"], note: "Tickets are for a fixed entry time." },
     { id: "kirby", when: "Wed Mar 10, 4:00 AM Eastern", what: "Kirby Café for Apr 17, 12:00 PM", at: ["tokyo-sat17/skytree"], note: "Tokyo Solamachi. Opens at 6:00 PM Japan time on the 10th. Kirby Café Osaka is near the Shinsaibashi stop on Apr 26." },
-    { id: "romancecar", when: "Wed Mar 17, 9:00 PM Eastern", what: "Romancecar seats for Apr 18", at: ["tokyo-sun18/odakyu-shinjuku"], note: "7:00 AM from Shinjuku (Hakone No. 1) and 6:45 PM back from Hakone-Yumoto (Hakone No. 28). ¥1,150 per seat online, on top of the Hakone Freepass, ¥7,100 for 2 days." },
-    { id: "yuryo", when: "Thu Mar 18", what: "Private hot spring bath for Apr 18, 3:15 PM", at: ["tokyo-sun18/hakone-yuryo"], note: "Hakone Yuryo, room for two with an open-air bath, 2 hours, ¥11,400. Opens 1 month ahead on TableCheck." },
+    { id: "romancecar", day: "hakone", when: "Wed Mar 17, 9:00 PM Eastern", what: "Romancecar seats for Apr 18", at: ["tokyo-sun18/odakyu-shinjuku"], note: "7:00 AM from Shinjuku (Hakone No. 1) and 6:45 PM back from Hakone-Yumoto (Hakone No. 28). ¥1,150 per seat online, on top of the Hakone Freepass, ¥7,100 for 2 days." },
+    { id: "fuji-excursion", day: "fuji", when: "Wed Mar 17, 9:00 PM Eastern", what: "Fuji Excursion seats for Apr 18", at: ["tokyo-sun18/jr-shinjuku"], note: "7:30 AM from Shinjuku (Fuji Excursion 3) and 4:48 PM back from Kawaguchiko (Fuji Excursion 44). ¥4,010 and ¥4,200 per person." },
+    { id: "yuryo", day: "hakone", when: "Thu Mar 18", what: "Private hot spring bath for Apr 18, 3:15 PM", at: ["tokyo-sun18/hakone-yuryo"], note: "Hakone Yuryo, room for two with an open-air bath, 2 hours, ¥11,400. Opens 1 month ahead on TableCheck." },
     { id: "nozomi1", when: "Sat Mar 20, 9:00 PM Eastern", what: "Bullet train to Osaka, Apr 21", at: ["osaka-wed21/shinagawa"], vital: "Mt. Fuji side: seat E, on the right.", note: "Station sales open 1 month ahead, 10:00 AM Japan time. Very big bags need a seat with luggage space." },
     { id: "nozomi2", when: "Mon Mar 29, 9:00 PM Eastern", what: "Bullet train to Tokyo, Apr 30", at: ["tokyo2-fri30/shin-osaka"], vital: "Mt. Fuji side: seat E, on the left.", note: "Golden Week, so book as soon as it opens." },
     { id: "capybara", when: "Thu Apr 1", what: "Capybara Cafe Moffu for May 1, 10:30 AM", at: ["tokyo2-sat1/moffu"], note: "On Takeshita Street, ¥4,000. Opens 30 days ahead on TableCheck." },

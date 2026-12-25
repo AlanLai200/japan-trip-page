@@ -29,7 +29,7 @@ window.TRIP_KINDS = (() => {
     dessert: ["icecream", "Dessert", "#c2417c", "konnamonja kagetsudo kibidango naruto-taiyaki marion totti gokago sbux-ninenzaka marushima tiramisu nanohana chimoto atelier-matcha chado naniwaya"],
     night: ["music_note", "Nightlife", "#8a6400", "womb atom harlem vizel celavi warp zerotokyo octagon"],
     stay: ["hotel", "Stay", "#3560c4", "shinjuku shibuya shijo namba"],
-    train: ["train", "Train", "#5b6577", "odakyu-shinjuku hakone-yumoto kawaguchiko shinagawa kyoto-station nara-station minoh-station ikeda shin-osaka keikyu-haneda kix-station"],
+    train: ["train", "Train", "#5b6577", "jr-shinjuku odakyu-shinjuku hakone-yumoto kawaguchiko shinagawa kyoto-station nara-station minoh-station ikeda shin-osaka keikyu-haneda kix-station"],
     bus: ["bus_side", "Bus", "#5b6577", ""],
     flight: ["plane_side", "Flight", "#5b6577", "haneda dulles kix"]
   };
