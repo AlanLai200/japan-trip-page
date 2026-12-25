@@ -133,7 +133,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 119); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 120); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -1222,6 +1222,7 @@
       ${planSwitch()}${calendar()}<p class="note">${esc(trip.trying)}</p>
       <div class="flights">${trip.flights.map((f) => `<button type="button" data-go-page="${f.go}">${flight(f)}</button>`).join("")}</div>
       <button type="button" class="bookall" data-book="">${KINDS.svg("confirmation_number")}<span><b>To Book</b><span>What to reserve, and when it opens</span></span><i data-left></i></button>
+      <a class="bookall" href="stays.html">${KINDS.svg("hotel")}<span><b>Shinjuku Stays</b><span>Hotels and Airbnbs side by side, with prices and walks</span></span></a>
       <details class="box"><summary>Good to know</summary>${trip.know.map(([t, x]) => `<p><b>${esc(t)}.</b> ${esc(x)}</p>`).join("")}</details>
       ${stays.map((c) => `<section class="stay" style="--accent:${c.color}"><h2>${esc(stayName(c))} <span>${esc(c.dates)}, ${c.nights} nights</span></h2>
         ${c.days.map((v) => `<button type="button" class="day" data-go-page="${c.id}-${v.id}">${thumb(c, v)}<span><span class="time"><b>${dayNo(pages.find((p) => p.view === v))}</b> ${esc(v.tab)}${v.route ? `, ${esc(v.route)}` : v.travel ? `, ${esc(v.travel.map((id) => cityOf(id).name).join(" to "))}` : v.town ? `, ${esc(cityOf(v.town).name)}` : ""}</span><span class="name">${esc(v.theme)}</span></span></button>`).join("")}</section>`).join("")}`;
@@ -1639,7 +1640,7 @@
   function closePicker() { $("picker").hidden = true; $("pick").setAttribute("aria-expanded", false); }
   $("pick").addEventListener("click", () => {
     const open = $("picker").hidden;
-    $("picker").innerHTML = planSwitch() + calendar();
+    $("picker").innerHTML = `${planSwitch()}${calendar()}<a class="overview" href="stays.html">Shinjuku Stays</a>`;
     closeFind(); closeConvert(); $("picker").hidden = !open; $("pick").setAttribute("aria-expanded", open); placePicker();
   });
   document.addEventListener("click", (e) => { if (!e.target.closest("#picker, #pick")) closePicker(); });
