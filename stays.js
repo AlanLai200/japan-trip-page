@@ -12,9 +12,11 @@
   const NO = "Not listed", GAP = city.gap || NO, MOST = 4;
   // How a place is booked. The words, the color and the icon are the same in the filter, the rows and on the map.
   const KINDS = { hotel: ["Hotel room for\u00a02", "Book 2 rooms", "room"], flat: ["Whole apartment for\u00a02", "Book 2 apartments", "apartment"], home: ["Whole home for all\u00a04", "Book 1", "home"] };
+  // Whether the two couples share the place. Never about strangers: no place here is shared with them.
+  const OWN = "Each couple has its own", SHARE = { hotel: OWN, flat: OWN, home: "All 4 share one" };
   const types = Object.keys(KINDS).filter((t) => places.some((p) => p.type === t));
   const kindOf = (p) => (p.type === "home" ? `Whole ${p.kind || "home"} for all\u00a04` : KINDS[p.type][0]);
-  const tag = (p) => `<span class="btag ${p.type}"><i>${glyph(p)}</i><span><b>${kindOf(p)}</b><small>${KINDS[p.type][1]}</small></span></span>`;
+  const tag = (p) => `<span class="btag ${p.type}"><i>${glyph(p)}</i><span><b>${kindOf(p)}</b><small>${SHARE[p.type]}</small><small>${KINDS[p.type][1]}</small></span></span>`;
 
   // ---------- what a place says ----------
   const airbnbUrl = (p) => `https://www.airbnb.com/rooms/${p.airbnb}`, urlOf = (p) => p.url || airbnbUrl(p), siteOf = (p) => p.site || "Booking.com";
@@ -64,14 +66,16 @@
   const lot = () => `<svg class="plan" viewBox="-1.500 -1.500 146 75" width="146" height="75" role="img" aria-label="A US parking space at the same scale"><rect class="plot" width="142.700" height="71.300"/><rect class="pcar" x="9" y="12" width="125" height="48" rx="14"/><rect class="pwin" x="40" y="17" width="62" height="38" rx="8"/></svg>`;
 
   // ---------- filter and sort ----------
-  const TYPES = ["all", ...types], STEP = 25;
+  const STEP = 25;
   const LOW = Math.ceil(Math.min(...places.map((p) => p.person)) / STEP) * STEP, HIGH = Math.ceil(Math.max(...places.map((p) => p.person)) / STEP) * STEP;
   // Scores of different sites use different scales, so the rating order goes site by site.
   const SITES = ["Booking.com", "Airbnb", "Expedia"], bySite = (p) => (p.rating.length ? SITES.indexOf(p.rating[0][0]) * 100 - p.rating[0][1] : 1000);
   const SORTS = { price: ["Price, low to high", (p) => p.person], ...Object.fromEntries(walkSorts.map((i) => [`walk${i}`, [`Walk to ${keys[i][0]}`, (p) => p.walk[i]]])), rating: ["Rating, site by site", bySite] };
   // open: every row that is open. chosen: the last one that was opened, the large pin on the map.
-  let type = "all", max = HIGH, sort = "price", chosen = null, picked = []; const open = new Set();
-  const cheap = (p) => p.person <= max, fits = (p) => cheap(p) && (type === "all" || p.type === type), shown = () => places.filter(fits);
+  // type: "all", one kind of place, or "own" for hotel rooms and apartments together. It is in the address, so the other city opens with the same choice.
+  const asks = new URLSearchParams(location.search).get("show"), ofType = (p, id) => id === "all" || p.type === id || (id === "own" && p.type !== "home");
+  let type = asks === "own" || types.includes(asks) ? asks : asks === "flat" || asks === "hotel" ? "own" : "all", max = HIGH, sort = "price", chosen = null, picked = []; const open = new Set();
+  const cheap = (p) => p.person <= max, fits = (p) => cheap(p) && ofType(p, type), shown = () => places.filter(fits);
   const sorted = () => [...places].sort((a, b) => SORTS[sort][1](a) - SORTS[sort][1](b) || a.person - b.person);
 
   // ---------- rows ----------
@@ -144,13 +148,17 @@
   function draw() {
     const list = sorted(); waiting.forEach((late) => clearTimeout(late)); waiting.clear();
     $("list").innerHTML = `<div class="shead" aria-hidden="true"><span>Place</span><span>Booking</span><span>Bed</span><span class="cwalks">${cols.map((i) => `<span>${esc(colName(i)).replace("-", "-<wbr>").replace(/bashi$/, "&shy;bashi")}</span>`).join("")}</span><span class="cprice">Per person</span></div>
-      ${types.map((t) => `<section class="sgroup ${t}" data-group="${t}"><h2><i>${icon(t)}</i><b>${KINDS[t][0]}</b><span>${t === "home" ? "Book 1 for everyone" : `${KINDS[t][1]}, one for each couple`}</span><em></em></h2><div class="slist">${list.filter((p) => p.type === t).map(placeHtml).join("")}</div></section>`).join("")}`;
+      ${types.map((t) => `<section class="sgroup ${t}" data-group="${t}"><h2><i>${icon(t)}</i><b>${KINDS[t][0]}</b><span>${SHARE[t]}. ${KINDS[t][1]}</span><em></em></h2><div class="slist">${list.filter((p) => p.type === t).map(placeHtml).join("")}</div></section>`).join("")}`;
     open.forEach(face); filter();
   }
   // Type and price only hide rows, so what is loaded stays loaded. List, map and counts use the same test.
   function filter() {
-    $("types").innerHTML = TYPES.map((id) => { const n = places.filter((p) => cheap(p) && (id === "all" || p.type === id)).length;
-      return `<button type="button" class="${id}" data-type="${id}" aria-pressed="${id === type}">${id === "all" ? `<span><b>All</b><small>${n}</small></span>` : `<i>${icon(id)}</i><span><b>${KINDS[id][0]}</b><small>${KINDS[id][1]} <u>(${n})</u></small></span>`}</button>`; }).join("");
+    const count = (id) => places.filter((p) => cheap(p) && ofType(p, id)).length, press = (id) => `type="button" data-type="${id}" aria-pressed="${id === type}"`;
+    $("types").innerHTML = `<button ${press("all")} class="all"><b>All</b><small>${count("all")}</small></button>
+      <button ${press("home")} class="home one"><b>${SHARE.home}</b><span><i>${icon("home")}</i>Whole home, book 1 <u>(${count("home")})</u></span></button>
+      <div class="own" role="group" aria-label="${SHARE.hotel}"><button ${press("own")}><b>${SHARE.hotel}</b><span>Book 2 <u>(${count("own")})</u></span></button>
+        <div>${types.filter((t) => t !== "home").map((t) => `<button ${press(t)} class="${t}"><i>${icon(t)}</i>${t === "flat" ? "Apartments" : "Hotel rooms"} <u>(${count(t)})</u></button>`).join("")}</div></div>`;
+    $("cities").innerHTML = Object.entries(CITIES).map(([id, c]) => `<a href="${pageOf(id)}" ${id === here ? "aria-current=\"page\"" : ""}>${esc(c.city.name)}</a>`).join("");
     $("maxtext").textContent = max >= HIGH ? "Any price" : `Up to ${usd(max)} per person`; $("max").setAttribute("aria-valuetext", $("maxtext").textContent);
     [...open].filter((id) => !fits(byId[id])).forEach((id) => { open.delete(id); face(id); if (chosen === id) { chosen = null; address(); } });
     places.forEach((p) => { cardOf(p.id).hidden = !fits(p); });
@@ -204,8 +212,9 @@
     document.querySelectorAll("#list [data-vs]").forEach((b) => { const on = picked.includes(b.dataset.vs), full = picked.length >= MOST && !on; b.setAttribute("aria-pressed", on); b.disabled = full; b.title = full ? `Up to ${MOST} places` : ""; });
     drawTray(); address();
   }
-  // The address keeps the open place and the picked ones, so a link shows the same.
-  const address = () => { const q = [chosen && `stay=${chosen}`, picked.length && `compare=${picked.join(",")}`].filter(Boolean).join("&"); history.replaceState(null, "", q ? `#${q}` : location.pathname + location.search); };
+  const pageOf = (id) => { const q = new URLSearchParams(); if (id !== "shinjuku") q.set("city", id); if (type !== "all") q.set("show", type); return `stays.html${q.size ? `?${q}` : ""}`; };
+  // The address keeps the filter, the open place and the picked ones, so a link shows the same.
+  const address = () => { const q = [chosen && `stay=${chosen}`, picked.length && `compare=${picked.join(",")}`].filter(Boolean).join("&"); history.replaceState(null, "", pageOf(here) + (q && `#${q}`)); };
 
   // ---------- map ----------
   let map = null, markers = {}, L = window.L;
@@ -301,7 +310,6 @@
   $("keybox").innerHTML = `${[...types, ...(onsen.length ? ["spa"] : [])].map((id) => `<span class="${id}"><i>${icon(id)}</i>${id === "spa" ? "Private onsen" : KINDS[id][0]}</span>`).join("")}<small>Airbnb pins are approximate.</small>`;
   $("jump").innerHTML = `<button type="button" data-area="city">${esc(city.name)}</button>${onsen.length ? `<button type="button" data-area="onsen">All ${onsen.length} onsen</button>` : ""}`;
   $("spas").hidden = !onsen.length; $("help").innerHTML = [...city.help, city.beds].map((t) => `<p>${t}</p>`).join("");
-  $("cities").innerHTML = Object.entries(CITIES).map(([id, c]) => `<a href="stays.html${id === "shinjuku" ? "" : `?city=${id}`}" ${id === here ? "aria-current=\"page\"" : ""}>${esc(c.city.name)}</a>`).join("");
   document.title = `${city.name} Stays, Japan 2027`;
 
   const saved = Object.fromEntries(location.hash.slice(1).split("&").map((x) => x.split("=")));
@@ -318,9 +326,9 @@
   document.addEventListener("click", (e) => {
     const t = e.target.closest("[data-type], [data-open], [data-vs], [data-clear], [data-compare], [data-tip], [data-go], [data-area], [data-any]"); tips(t?.parentElement); if (!t) return;
     const d = t.dataset;
-    if (d.type) { type = d.type; filter(); whole(); $("panel").scrollTop = 0; }
+    if (d.type) { type = d.type; filter(); address(); whole(); $("panel").scrollTop = 0; }
     else if ("tip" in d) t.parentElement.classList.toggle("open");
-    else if (d.go) { if (!fits(byId[d.go])) { type = "all"; any(); } select(d.go, { scroll: true }); }
+    else if (d.go) { if (!fits(byId[d.go])) { type = "all"; any(); address(); } select(d.go, { scroll: true }); }
     else if (d.area) (d.area === "city" ? whole : allOnsen)();
     else if ("any" in d) { any(); whole(); }
     else if (d.open) { if (getSelection().isCollapsed) select(d.open); }
