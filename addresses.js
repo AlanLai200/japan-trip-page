@@ -97,6 +97,7 @@ window.TRIP_ADDRESS = {
   "higashi-honganji": "Shimogyo Ward, Kyoto",
   "hikiniku": "3rd floor, 2-28-1 Dogenzaka, Shibuya, Tokyo 150-0043",
   "hirokawa": "44-1 Saga-Tenryuji Kitatsukurimichicho, Ukyo Ward, Kyoto 616-8374",
+  "honcho-fuji": "Shimoyoshida 3-chome, Fujiyoshida, Yamanashi 403-0004",
   "hongwanji": "Tsukiji 3-chome, Chuo, Tokyo 104-8435",
   "horai": "3-6-3 Namba, Chuo Ward, Osaka 542-0076",
   "horinji": "Arashiyama-Nakaoshitacho, Nishikyo Ward, Kyoto",

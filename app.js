@@ -133,7 +133,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 127); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 128); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -942,7 +942,7 @@
   const lengths = (n, on) => (on && idle(n) > 0 ? [tools.span(moved(n)), `${n.min} with ${n.ride.length > 1 ? "transfers" : "the wait"}`] : [n.min, ""]);
   // Hotel to hotel: a day that ends at its first station also has the walk back.
   const dayMoves = () => { const { start, stops } = view, all = [start, ...stops].filter((s) => s?.next).map((s) => s.next), back = stops.at(-1).place === start?.place ? moved(start.next) : 0; return [back + all.reduce((sum, n) => sum + moved(n), 0), all.reduce((sum, n) => sum + idle(n), 0)].map(tools.span); };
-  const movesHtml = () => { if (!view.moving) return ""; const [go, wait] = dayMoves(); return `<p class="moves">${KINDS.svg(TRAVEL.train)}<span><b>${go} moving</b> ${wait} transfers and waits</span></p>`; };
+  const movesHtml = () => { if (!view.moving) return ""; const [go, wait] = dayMoves(); const dusk = view.dusk ? `<p class="moves">${KINDS.svg("wb_twilight")}<span><b>Sunset ${sunOf(view).set}</b> ${esc(view.dusk[1])}</span></p>` : ""; return `<p class="moves">${KINDS.svg(TRAVEL.train)}<span><b>${go} moving</b> ${wait} transfers and waits</span></p>${dusk}`; };
   const starts = (s, next) => { const n = s.departs ? tools.minutes(s.time) : tools.end(s, next); return n === null ? "" : tools.clock(n); };
   const glue = (t) => esc(t).replace(/ /g, "&nbsp;");
   // The time is one column with the length behind it: "3:55 - 5:50 PM (1h 55m)". A narrow plan shows the start with the length below it; the rest is inside the row. Set from the width of the list, see the observer below.
@@ -1165,7 +1165,7 @@
   function planHtml() {
     const out = view.stops.map(stopHtml); if (view.start) out[0] = startHtml(view.start) + out[0];
     if (!sunOn || view.sun) return out.join("");
-    const { rise, set } = tools.sun(dateOf(view), ends(page)[1].at, "Asia/Tokyo"), when = view.stops.map((s) => tools.minutes(s.time));
+    const { rise, set } = sunOf(view), when = view.stops.map((s) => tools.minutes(s.time));
     const put = (time, name) => { const m = tools.minutes(time), k = when.findIndex((x) => x !== null && x >= m), at = k < 0 ? out.length - 1 : k, line = `<p class="sunline">${KINDS.svg("wb_twilight")}${name} <b>${time}</b></p>`; out[at] = k < 0 ? out[at] + line : line + out[at]; };
     if (view.flight !== 1) put(set, "Sunset"); // Not while flying in or out.
     if (view.flight !== 0) put(rise, "Sunrise");
@@ -1305,9 +1305,11 @@
     if (words && isDay()) { words.innerHTML = coded(view.theme); if (fit(words.parentElement, "--fitb") < .88) { words.textContent = view.brief; fit(words.parentElement, "--fitb"); } }
   }
   const dateOf = (v) => { const d = new Date(`${v.title.split(", ")[1]}, 2027`); return [d.getFullYear(), d.getMonth() + 1, d.getDate()]; };
+  // The sun of a day trip is the sun of the place in "dusk", not of the city.
+  const sunOf = (v) => tools.sun(dateOf(v), v.dusk ? spotAt(v.dusk[0]) : ends(page)[1].at, "Asia/Tokyo");
   function drawSun() {
     $("sunbtn").hidden = !isDay() || !!view.sun; if ($("sunbtn").hidden) return;
-    const t = tools.sun(dateOf(view), ends(page)[1].at, "Asia/Tokyo");
+    const t = sunOf(view);
     $("sunnow").innerHTML = `${glue(t.rise)} | ${glue(t.set)}`; $("sunbtn").title = `Sunrise ${t.rise}, sunset ${t.set}`;
   }
   function viewHtml() {

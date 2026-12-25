@@ -58,6 +58,7 @@
       story: "The small station where the trains and buses from Tokyo stop. Mt. Fuji stands right behind it. Sightseeing buses loop around the lake from here." },
     "chureito": { name: "Chureito Pagoda", ja: "新倉山浅間公園 忠霊塔", area: "Fuji", at: [35.5014, 138.8016], about: "The famous red pagoda with Mt. Fuji behind it.",
       story: "The postcard view: a red five-story pagoda with Mt. Fuji behind it. It takes about 400 steps to get there. Go early, because clouds often build up later." },
+    "honcho-fuji": { name: "Honcho Street", ja: "本町通り 本町二丁目", area: "Fuji", at: [35.493001, 138.804059], find: "fujiyoshida retro shopping street photo", about: "An old shopping street in Fujiyoshida, with Mt. Fuji at the end of it." },
     "lawson-fuji": { name: "Lawson with Mt. Fuji", ja: "ローソン 河口湖駅前店", area: "Fuji", at: [35.498582, 138.767118], find: "convenience store konbini kawaguchiko photo", about: "The convenience store with Mt. Fuji right above its roof." },
     "oishi-park": { name: "Oishi Park", ja: "大石公園", area: "Fuji", at: [35.52329, 138.74654], about: "Flowers and the lake, with Fuji across the water.",
       story: "A flower park on the north shore, with Fuji straight across the lake. Tulips and moss phlox are out in April. There is a cafe with blueberry ice cream." },
@@ -361,7 +362,7 @@
               ride: [["JR Yamanote Line", "#9ACD32", "Shibuya", "Shinjuku and Ikebukuro", "7 min"]], off: "Shinjuku" } }
         ],
         finish: { time: "8:55 PM", place: "shinjuku", title: "Shinjuku Hotel", short: "Hotel" } },
-      { id: "sun18", tab: "Sun 18", title: "Sunday, April 18", theme: "Hakone Day Trip", brief: "Hakone", swap: "hakone", moving: true, hero: "red-gate",
+      { id: "sun18", tab: "Sun 18", title: "Sunday, April 18", theme: "Hakone Day Trip", brief: "Hakone", swap: "hakone", moving: true, dusk: ["hakone-yumoto", "most shops close around 6:00 PM"], hero: "red-gate",
         start: { time: "6:40 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true, eat: ["Before 6:40 AM", "Eat a snack, bought Saturday"],
             next: { mode: "walk", min: "15 min", how: "To the west side of the station", walk: "Walkable" } },
         stops: [
@@ -510,6 +511,7 @@
             { place: "gora", near: ["Between the cable car and the train down, Sun 18"] },
             { place: "jojo", near: ["In Shibuya PARCO, Sat 17"] },
             { place: "chureito", near: ["Day trip from Shinjuku. 45 min from Kawaguchiko Station, by train and on foot"] },
+            { place: "honcho-fuji", near: ["Day trip from Shinjuku. 10 min walk from Gekkoji Station"] },
             { place: "lawson-fuji", near: ["Day trip from Shinjuku. 2 min walk from Kawaguchiko Station"] },
             { place: "oishi-park", near: ["Day trip from Shinjuku. 30 min from Kawaguchiko Station by the red bus"] },
             { place: "fuji-ropeway", near: ["Day trip from Shinjuku. 14 min walk from Kawaguchiko Station"] },

@@ -1224,6 +1224,26 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "r": 1.5
     }
   ],
+  "honcho-fuji": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/-i---i-_%2853076134309%29.jpg/500px--i---i-_%2853076134309%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:-i---i-_(53076134309).jpg",
+      "by": "Vitor Coelho Nisida",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "r": 0.67,
+      "focus": "50% 12%"
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/-i---i-_%2853076441293%29.jpg/500px--i---i-_%2853076441293%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:-i---i-_(53076441293).jpg",
+      "by": "Vitor Coelho Nisida",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "r": 0.67,
+      "focus": "50% 12%"
+    }
+  ],
   "lawson-fuji": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97_%2854218169430%29.jpg/500px-%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97_%2854218169430%29.jpg",

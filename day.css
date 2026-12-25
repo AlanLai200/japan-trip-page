@@ -511,4 +511,4 @@ button, a, summary, [role=button], #card { touch-action: manipulation; }
 /* A day that shows the time spent moving: the total above the table, and the whole time of a trip under its length. */
 .moves { display: flex; align-items: center; gap: 8px; margin: 14px 0 0 !important; padding: 9px 12px; border-radius: 12px; background: var(--fill); color: var(--soft); font-size: 14.5px; line-height: 1.35; } .moves b { margin-right: 6px; color: var(--ink); font-weight: 600; } .moves .glyph { flex: none; width: 19px; height: 19px; fill: var(--soft) !important; }
 .plan .way .time small { display: block; font-size: 12px; font-weight: 400; line-height: 1.25; color: var(--soft); } #cleg b { line-height: 1.2; } #cleg b small { display: block; font-size: 12px; font-weight: 400; color: var(--soft); }
-.plan .way .time:has(small) i { font-weight: 600; color: var(--ink); } .today + .moves { margin-top: 8px !important; }
+.plan .way .time:has(small) i { font-weight: 600; color: var(--ink); } :is(.today, .moves) + .moves { margin-top: 8px !important; }
