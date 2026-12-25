@@ -9,8 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h14v2H1zM2 7h12v2H2zM3 5h2v10H3zM11 5h2v10h-2z' fill='%23d6452a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="lib/leaflet-1.9.4/leaflet.css">
 <link rel="stylesheet" href="lib/maplibre-gl-5.24.2/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=120">
-<link rel="stylesheet" href="day.css?v=120">
+<link rel="stylesheet" href="style.css?v=121">
+<link rel="stylesheet" href="day.css?v=121">
 </head>
 <body>
 <div id="app">
@@ -119,26 +119,26 @@
   let saved; try { saved = localStorage.getItem("trip-plan"); } catch {}
   const plan = [new URLSearchParams(location.search).get("plan"), saved].find((p) => Object.hasOwn(PLANS, p)) || "osaka-first";
   window.TRIP_PLAN = plan;
-  ["trip", "tokyo", "kyoto", "osaka"].forEach((f) => document.write(`<script src="${PLANS[plan]}data-${f}.js?v=120"><\/script>`));
+  ["trip", "tokyo", "kyoto", "osaka"].forEach((f) => document.write(`<script src="${PLANS[plan]}data-${f}.js?v=121"><\/script>`));
 })();
 </script>
-<script src="photos-kyoto.js?v=120"></script>
-<script src="photos-tokyo-osaka.js?v=120"></script>
-<script src="photos-food.js?v=120"></script>
-<script src="icons.js?v=120"></script>
-<script src="kinds.js?v=120"></script>
-<script src="tools.js?v=120"></script>
-<script src="prices.js?v=120"></script>
-<script src="addresses.js?v=120"></script>
-<script src="money.js?v=120"></script>
-<script src="transit.js?v=120"></script>
-<script src="walks.js?v=120"></script>
-<script src="maps.js?v=120"></script>
-<script src="chains.js?v=120"></script>
-<script src="routes.js?v=120"></script>
-<script src="nomap.js?v=120"></script>
-<script src="zoom.js?v=120"></script>
-<script src="viewer.js?v=120"></script>
-<script src="app.js?v=120"></script>
+<script src="photos-kyoto.js?v=121"></script>
+<script src="photos-tokyo-osaka.js?v=121"></script>
+<script src="photos-food.js?v=121"></script>
+<script src="icons.js?v=121"></script>
+<script src="kinds.js?v=121"></script>
+<script src="tools.js?v=121"></script>
+<script src="prices.js?v=121"></script>
+<script src="addresses.js?v=121"></script>
+<script src="money.js?v=121"></script>
+<script src="transit.js?v=121"></script>
+<script src="walks.js?v=121"></script>
+<script src="maps.js?v=121"></script>
+<script src="chains.js?v=121"></script>
+<script src="routes.js?v=121"></script>
+<script src="nomap.js?v=121"></script>
+<script src="zoom.js?v=121"></script>
+<script src="viewer.js?v=121"></script>
+<script src="app.js?v=121"></script>
 </body>
 </html>
