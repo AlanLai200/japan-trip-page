@@ -136,7 +136,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 135); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 136); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -1022,7 +1022,7 @@
     return `<details class="moves msplit" ${opened.has("moves") ? "open" : ""}><summary><span class="mtotal">${KINDS.svg(TRAVEL.train)}<span><b>${tools.span(go)} moving</b> ${tools.span(wait)} transfers and waits</span>${chevron}</span><span class="mbar" aria-hidden="true">${all.map(([k, , t]) => `<i class="${k}" style="flex-grow:${t}"></i>`).join("")}</span><span class="mkey">${all.slice(0, 2).map(([k, name, t]) => `<span class="${k}"><b>${glue(tools.span(t))}</b> ${name}</span>`).join("")}</span></summary><div class="mparts">${all.slice(0, 2).map(([k, name, , html]) => `<section class="${k}"><h4>${name}${k === "fun" ? `<span class="funmark">${KINDS.svg("landscape")}</span>` : ""}</h4>${html}</section>`).join("")}</div></details>`;
   }
   document.addEventListener("toggle", (e) => { if (e.target.matches?.(".msplit")) opened[e.target.open ? "add" : "delete"]("moves"); }, true);
-  const movesHtml = () => { if (!view.moving) return ""; const dusk = view.dusk ? `<p class="moves">${KINDS.svg("wb_twilight")}<span><b>Sunset ${sunOf(view).set}</b> ${esc(view.dusk[1])}</span></p>` : ""; return splitHtml() + dusk; };
+  const movesHtml = () => (view.moving ? splitHtml() : "");
   const starts = (s, next) => { const n = s.departs ? tools.minutes(s.time) : tools.end(s, next); return n === null ? "" : tools.clock(n); };
   const glue = (t) => esc(t).replace(/ /g, "&nbsp;");
   // The time is one column with the length behind it: "3:55 - 5:50 PM (1h 55m)". A narrow plan shows the start with the length below it; the rest is inside the row. Set from the width of the list, see the observer below.
@@ -1403,7 +1403,7 @@
   }
   const dateOf = (v) => { const d = new Date(`${v.title.split(", ")[1]}, 2027`); return [d.getFullYear(), d.getMonth() + 1, d.getDate()]; };
   // The sun of a day trip is the sun of the place in "dusk", not of the city.
-  const sunOf = (v) => tools.sun(dateOf(v), v.dusk ? spotAt(v.dusk[0]) : ends(page)[1].at, "Asia/Tokyo");
+  const sunOf = (v) => tools.sun(dateOf(v), v.dusk ? spotAt(v.dusk) : ends(page)[1].at, "Asia/Tokyo");
   function drawSun() {
     $("sunbtn").hidden = !isDay() || !!view.sun; if ($("sunbtn").hidden) return;
     const t = sunOf(view);

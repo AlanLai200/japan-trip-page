@@ -362,7 +362,7 @@
               ride: [["JR Yamanote Line", "#9ACD32", "Shibuya", "Shinjuku and Ikebukuro", "7 min"]], off: "Shinjuku" } }
         ],
         finish: { time: "8:55 PM", place: "shinjuku", title: "Shinjuku Hotel", short: "Hotel" } },
-      { id: "sun18", tab: "Sun 18", title: "Sunday, April 18", theme: "Hakone Day Trip", brief: "Hakone", trip: "Hakone", swap: "hakone", moving: true, dusk: ["hakone-yumoto", "most shops close around 6:00 PM"], hero: "red-gate",
+      { id: "sun18", tab: "Sun 18", title: "Sunday, April 18", theme: "Hakone Day Trip", brief: "Hakone", trip: "Hakone", swap: "hakone", moving: true, dusk: "hakone-yumoto", hero: "red-gate",
         start: { time: "6:40 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true, eat: ["Before 6:40 AM", "Eat a snack, bought Saturday"],
             next: { mode: "walk", min: "15 min", how: "To the west side of the station", walk: "Walkable" } },
         stops: [

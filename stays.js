@@ -21,10 +21,11 @@
   const tag = (p) => `<span class="btag ${p.type}"><i>${glyph(p)}</i><span><b>${kindOf(p)}</b><small>${SHARE[p.type]}</small><small>${KINDS[p.type][1]}</small></span></span>`;
 
   // ---------- what a place says ----------
-  const airbnbUrl = (p) => `https://www.airbnb.com/rooms/${p.airbnb}`, urlOf = (p) => p.url || airbnbUrl(p), siteOf = (p) => p.site || "Booking.com";
-  // The seller of the price, and the words of the link to it. A price that needs Google's list says so.
-  const sellerOf = (p) => siteOf(p).replace(/^Hotel/, "the hotel"), viaGoogle = (p) => urlOf(p).startsWith("https://www.google.com/travel/");
-  const priceLink = (p) => (viaGoogle(p) ? `${siteOf(p)} price on Google Hotels` : `${siteOf(p) === "Hotel's own site" ? "Price" : "Price and photos"} on ${sellerOf(p)}`);
+  const airbnbUrl = (p) => `https://www.airbnb.com/rooms/${p.airbnb}`, googleUrl = (p) => `https://www.google.com/travel/hotels/entity/${p.google}?hl=en&gl=us&curr=USD&ts=${city.google}&ap=ugEGcHJpY2Vz`, urlOf = (p) => (p.google ? googleUrl(p) : p.url || airbnbUrl(p)), siteOf = (p) => p.site || "Booking.com";
+  // The first link of a hotel is its page on Google Hotels, with our dates. "url" is then a second link, to a price that Google does not list.
+  const sellerOf = (p) => siteOf(p).replace(/^Hotel/, "the hotel");
+  const priceLink = (p) => (`${siteOf(p) === "Hotel's own site" ? "Price" : "Price and photos"} on ${sellerOf(p)}`);
+  const link = (url, words, more = "") => `<a class="photos${more}" href="${esc(url)}" target="_blank" rel="noopener">${words}</a>`;
   const star = (p) => (p.star ? `<span class="star1">${svg(STAR)}Recommended</span>` : "");
   const score = ([site, n, of, count]) => `${site === "Airbnb" ? n.toFixed(2).replace(/0$/, "") : n.toFixed(1)} of ${of} on ${site}${count ? ` (${count.toLocaleString("en-US")} reviews)` : ""}`;
   const ratings = (p) => p.rating.map(score), noRating = (p) => (p.type === "home" ? "No reviews" : NO);
@@ -127,7 +128,8 @@
       <span class="cprice"><b>${usd(p.person)}</b><span class="lab"> per person</span><small>${usd(p.couple)} couple</small></span>
       <svg class="sturn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.500 5.500 9 7 7.500l5 5 5-5L18.500 9z"/></svg></button></h3>`;
   const actsHtml = (p) => { const full = picked.length >= MOST && !picked.includes(p.id);
-    return `<a class="photos" href="${esc(urlOf(p))}" target="_blank" rel="noopener">${priceLink(p)}</a>${p.photos ? `<a class="photos" href="${esc(p.photos)}" target="_blank" rel="noopener">Photos on Booking.com</a>` : ""}${p.url && p.airbnb ? `<a class="photos" href="${airbnbUrl(p)}" target="_blank" rel="noopener">Photos on Airbnb</a>` : ""}
+    const more = p.google ? " more" : "";
+    return `${p.google ? link(googleUrl(p), "Prices on Google Hotels") : ""}${p.url || !p.google ? link(p.url || airbnbUrl(p), priceLink(p), more) : ""}${p.photos ? link(p.photos, "Photos on Booking.com", more) : ""}${p.url && p.airbnb ? link(airbnbUrl(p), "Photos on Airbnb") : ""}
         <button type="button" class="vs" data-vs="${p.id}" aria-pressed="${picked.includes(p.id)}" ${full ? `disabled title="Up to ${MOST} places"` : ""}>Compare</button>`; };
   const bookOf = (p) => (p.type === "home" ? "1 booking for all four. Nobody else stays in it." : `2 ${KINDS[p.type][2]}s, one for each couple. Nobody else stays in ${p.type === "flat" ? "them" : "the rooms"}.${p.second ? `<small>${esc(p.second)}</small>` : ""}`);
   const drawing = (p) => (p.sqm ? `<figure class="size1">${plan(p, SCALE)}<figcaption>To scale, not the real floor plan</figcaption></figure>` : "");
@@ -237,7 +239,7 @@
       ${line("Baths and washer", (p) => esc(p.baths), GAP)}${line("Stairs", (p) => esc(p.stairs), GAP)}${line("Front desk", (p) => esc(p.desk), GAP)}
       ${line("Cancellation", (p) => esc(cancelOf(p)))}
       ${walkRows.map((i, n) => line(i === "loop" ? `Nearest ${loopName} station` : esc(keys[i][0]), (p) => `${walks(p)[n][1]} min${i === "loop" ? `, ${esc(walks(p)[n][2])}` : ""}`)).join("")}
-      ${line("Price from", (p) => `<a href="${esc(urlOf(p))}" target="_blank" rel="noopener">${viaGoogle(p) ? `${siteOf(p)}, on Google Hotels` : siteOf(p)}</a>`)}</tbody></table>`;
+      ${line("Price from", (p) => `<a href="${esc(p.google && p.url ? p.url : urlOf(p))}" target="_blank" rel="noopener">${p.google && !p.url ? `${siteOf(p)}, on Google Hotels` : siteOf(p)}</a>`)}</tbody></table>`;
     if (!$("compare").open) $("compare").showModal();
   }
   function togglePick(id) {
@@ -267,7 +269,7 @@
       const gl = vector.getMaplibreMap(), late = setTimeout(() => plain.addTo(map), 8000), dark = document.documentElement.dataset.theme === "dark";
       vector.getContainer().style.opacity = 0;
       map.on("resize", () => { vector._resizeContainer(); gl.resize(); vector._update(); });
-      const lines = window.TRIP_TRANSIT(map, gl, 135); // The same number as ?v= in stays.html.
+      const lines = window.TRIP_TRANSIT(map, gl, 136); // The same number as ?v= in stays.html.
       gl.once("style.load", () => { // The calm map of the trip page: no shops, English names, pale water.
         const latin = (f) => ["case", ["<", ["to-string", ["get", f]], "\u2e80"], ["to-string", ["get", f]], ""];
         gl.getStyle().layers.forEach((l) => {

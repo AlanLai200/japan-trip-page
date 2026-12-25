@@ -4,7 +4,7 @@
   const home = tokyo.find((c) => c.places["fuji-trip"]).places, FUJIKYU = "#0033DD", EXCURSION = "#5B4B9E", RED_BUS = "#C9242F"; // The colors of the lines.
   home["jr-shinjuku"] = { name: "JR Shinjuku Station", ja: "JR 新宿駅", area: "Shinjuku", at: [35.68888, 139.70007], find: "fuji excursion", about: "Where the direct train to Mt. Fuji leaves, by the South Gate." };
   const day = {
-    id: old.id, tab: old.tab, title: old.title, swap: "fuji", moving: old.moving, dusk: old.dusk && ["kawaguchiko", "the train leaves at 4:48 PM"], theme: "Mt. Fuji Day Trip", brief: "Mt. Fuji", trip: "Mt. Fuji", hero: "chureito", skip: old.skip, alert: "Best on a clear day. This is the north side of Mt. Fuji, the side with the better odds of a clear view.",
+    id: old.id, tab: old.tab, title: old.title, swap: "fuji", moving: old.moving, dusk: old.dusk && "kawaguchiko", theme: "Mt. Fuji Day Trip", brief: "Mt. Fuji", trip: "Mt. Fuji", hero: "chureito", skip: old.skip, alert: "Best on a clear day. This is the north side of Mt. Fuji, the side with the better odds of a clear view.",
     start: { time: "7:10 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true, eat: ["Before 7:10 AM", old.start.eat[1]],
       next: { mode: "walk", min: "15 min", how: "To the JR gates of the station", walk: "Walkable" } },
     stops: [
