@@ -133,7 +133,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 125); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 126); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -928,7 +928,7 @@
     return n === null ? "" : `<span class="by">Leave by ${tools.clock(n)}</span>`;
   }
   // Which line, where to get on, where to change. The sixth part of a ride says when it leaves and what it costs.
-  const rideHtml = (n) => { const min = (t) => (t ? `<em>${esc(t)}</em>` : ""), swap = (k) => (Array.isArray(n.change) ? n.change[k - 1] : n.change); return `<ol class="ride">${n.start ? `<li class="foot"><b>Leave ${esc(n.leaves || "hotel")}</b><span>Walk to ${esc(n.ride[0][2])} Station${min(n.start)}</span></li>` : ""}${n.ride.map(([line, color, from, to, long, more], k) => `<li style="--line:${color}"><b>${k ? "Transfer" : "Get on"} at ${esc(from)}</b>${k && swap(k) ? `<span>${esc(swap(k))} to transfer</span>` : ""}<span><i>${esc(line)}</i>toward ${esc(to)}${min(long)}</span>${more ? `<span>${nbsp(more)}</span>` : ""}</li>`).join("")}${n.foot ? `<li class="foot"><b>Get off at ${esc(n.off)}</b><span>Walk to ${esc(n.goal || "the hotel")}${min(n.foot)}</span></li><li class="off"><b>${esc((n.goal || "Hotel").replace(/^the /, "The "))}</b><span>${esc(n.arrive)}</span></li>` : `<li class="off"><b>Get off at ${esc(n.off)}</b>${n.arrive ? `<span>${esc(n.arrive)}</span>` : ""}</li>`}</ol>`; };
+  const rideHtml = (n, calm) => { const min = (t) => (t ? `<em>${esc(t)}</em>` : ""), swap = (k) => (Array.isArray(n.change) ? n.change[k - 1] : n.change); return `<ol class="ride">${n.start ? `<li class="foot"><b>Leave ${esc(n.leaves || "hotel")}</b><span>Walk to ${esc(n.ride[0][2])} Station${min(n.start)}</span></li>` : ""}${n.ride.map(([line, color, from, to, long, more], k) => `<li style="--line:${color}"><b>${k ? "Transfer" : "Get on"} at ${esc(from)}</b>${k && swap(k) ? `<span>${esc(swap(k))} ${calm ? "between rides" : "to transfer"}</span>` : ""}<span><i>${esc(line)}</i>toward ${esc(to)}${min(long)}</span>${more ? `<span>${nbsp(more)}</span>` : ""}</li>`).join("")}${n.foot ? `<li class="foot"><b>Get off at ${esc(n.off)}</b><span>Walk to ${esc(n.goal || "the hotel")}${min(n.foot)}</span></li><li class="off"><b>${esc((n.goal || "Hotel").replace(/^the /, "The "))}</b><span>${esc(n.arrive)}</span></li>` : `<li class="off"><b>Get off at ${esc(n.off)}</b>${n.arrive ? `<span>${esc(n.arrive)}</span>` : ""}</li>`}</ol>`; };
   // Where a stop is. Left out when the title already names it.
   const whereOf = (s) => { const a = s.where ?? place(s.place).area ?? ""; return s.title.includes(a) || / and /.test(a) ? "" : a; };
   const TRAVEL = { walk: "directions_walk", train: "train", bus: "bus_side", taxi: "taxi_side", boat: "sail_boat", lift: "gondola_lift", plane: "plane_side" };
@@ -937,11 +937,17 @@
   const lasts = (s, next) => { const a = tools.minutes(s.time), b = tools.end(s, next); return a === null || b === null ? "" : tools.span(b - a); };
   // A trip starts when the stop before it ends. A flight crosses time zones, so it only shows when it leaves.
   const goes = (s, next) => { const n = s.next, a = s.departs ? tools.minutes(s.time) : tools.end(s, next), d = tools.travel(n.min); return a === null || d === null ? "" : n.mode === "plane" ? tools.clock(a) : tools.range({ time: tools.clock(a), end: tools.clock(a + d) }); };
+  // On a day with "moving", a trip shows its rides and walks first, then the whole time where that is longer. The clock always uses "min".
+  const moved = (n) => (n.ride ? [n.start, ...n.ride.map((x) => x[4]), n.foot].reduce((sum, t) => sum + (tools.travel(t) || 0), 0) : tools.travel(n.min)), idle = (n) => tools.travel(n.min) - moved(n);
+  const lengths = (n, on) => (on && idle(n) > 0 ? [tools.span(moved(n)), `${n.min} with ${n.ride.length > 1 ? "transfers" : "the wait"}`] : [n.min, ""]);
+  // Hotel to hotel: a day that ends at its first station also has the walk back.
+  const dayMoves = () => { const { start, stops } = view, all = [start, ...stops].filter((s) => s?.next).map((s) => s.next), back = stops.at(-1).place === start?.place ? moved(start.next) : 0; return [back + all.reduce((sum, n) => sum + moved(n), 0), all.reduce((sum, n) => sum + idle(n), 0)].map(tools.span); };
+  const movesHtml = () => { if (!view.moving) return ""; const [go, wait] = dayMoves(); return `<p class="moves">${KINDS.svg(TRAVEL.train)}<span><b>${go} moving</b> ${wait} transfers and waits</span></p>`; };
   const starts = (s, next) => { const n = s.departs ? tools.minutes(s.time) : tools.end(s, next); return n === null ? "" : tools.clock(n); };
   const glue = (t) => esc(t).replace(/ /g, "&nbsp;");
   // The time is one column with the length behind it: "3:55 - 5:50 PM (1h 55m)". A narrow plan shows the start with the length below it; the rest is inside the row. Set from the width of the list, see the observer below.
   let slim = false;
-  const rowHtml = (when, long, sign, name) => `<span class="time">${glue(when)}${long ? `<i>${slim ? glue(long) : `(${glue(long)})`}</i>` : ""}</span>${sign}${name}`;
+  const rowHtml = (when, long, sign, name, all = "") => `<span class="time">${glue(when)}${long ? `<i>${slim ? glue(long) : `(${glue(long)})`}</i>` : ""}${all ? `<small>${glue(all)}</small>` : ""}</span>${sign}${name}`;
   // Every ride starts closed. A click on its line opens it. opened: the ones open now, such as "h0".
   const opened = new Set(), arrow = (name) => `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="${window.TRIP_ICONS[name] || CHEVRON}"/></svg>`, CHEVRON = "M9.290 6.710a.996.996 0 0 0 0 1.410L13.170 12l-3.880 3.880a.996.996 0 1 0 1.410 1.410l4.590-4.590a.996.996 0 0 0 0-1.410L10.700 6.700c-.38-.38-1.020-.38-1.410.01z", chevron = arrow("expand_more");
   const expands = (id, has) => (has ? `aria-expanded="${opened.has(id)}" aria-controls="${id}"` : "");
@@ -965,10 +971,11 @@
   function legHtml(s, i, next) {
     const n = s.next; if (!n) return "";
     const swaps = n.ride ? n.ride.length - 1 : 0, from = shortName(s), to = next && shortName(next), way = n.way || (from === to ? to : `${from} \u2192 ${to}`), change = swaps ? `${swaps} transfer${swaps > 1 ? "s" : ""}` : "", out = i < 0;
-    const how = n.mode === "walk" ? "" : n.ride ? rideHtml(n) : n.how ? `<p>${n.to ? `To ${esc(n.to.name)}. ` : ""}${esc(n.how)}.${n.walk ? ` ${esc(n.walk)}.` : ""}</p>` : "";
+    const how = n.mode === "walk" ? "" : n.ride ? rideHtml(n, view.moving) : n.how ? `<p>${n.to ? `To ${esc(n.to.name)}. ` : ""}${esc(n.how)}.${n.walk ? ` ${esc(n.walk)}.` : ""}</p>` : "";
     const go = n.mode !== "plane" ? route(outOf(s), n, next && inOf(next)) : "", mode = n.name || MODES[n.mode], key = out && s.detail ? `<p class="key">${coded(s.detail)}</p>` : "";
     const inner = (how || key) && key + facts([change]) + how, extra = slim && inner ? key + facts([change], (go ? pill(go, "Directions", "route") : "") + mapPill(`data-way="${i}"`)) + how : inner;
-    return `<div class="leg ${n.mode}"><div class="row way" role="button" tabindex="0" ${extra ? expands(`h${i}`, true) : ""}>${rowHtml(slim ? starts(s, next) : goes(s, next), n.min, `<span class="by-what" title="${esc(mode)}">${KINDS.svg(TRAVEL[n.mode])}<span class="sr">${esc(mode)}</span></span>`, `<span class="name">${out ? '<em class="go">Leave</em>' : ""}<span>${fitting(way)}</span></span>`)}</div>${go && !(slim && extra) ? dirs(go, next ? place(next.place).name : "") : ""}${extra ? chevron : ""}
+    const [long, all] = lengths(n, view.moving);
+    return `<div class="leg ${n.mode}"><div class="row way" role="button" tabindex="0" ${extra ? expands(`h${i}`, true) : ""}>${rowHtml(slim ? starts(s, next) : goes(s, next), long, `<span class="by-what" title="${esc(mode)}">${KINDS.svg(TRAVEL[n.mode])}<span class="sr">${esc(mode)}</span></span>`, `<span class="name">${out ? '<em class="go">Leave</em>' : ""}<span>${fitting(way)}${slim && all ? `<small>${nbsp(all)}</small>` : ""}</span></span>`, slim ? "" : all)}</div>${go && !(slim && extra) ? dirs(go, next ? place(next.place).name : "") : ""}${extra ? chevron : ""}
       ${extra ? `<div id="h${i}" class="how" ${opened.has(`h${i}`) ? "" : "hidden"}>${extra}</div>` : ""}</div>`;
   }
   // "quiet": the day starts at the hotel on the map only, without a row.
@@ -1273,8 +1280,8 @@
     if (!p.trip) return "";
     const eat = p.trip[0].eat;
     return `<div class="trip"><ol class="steps">${eat ? `<li class="between">${KINDS.svg("ramen_dining")}<span>${esc(eat[0])}<small>${esc(eat[1])}</small></span></li>` : ""}${p.trip.map((s, k) => {
-      const next = p.trip[k + 1], n = s.next, f = !s.photos && next && shots(s.place)[0], q = place(s.place), text = [lasts(s, next), s.detail || (!s.photos && next && q.story) || ""].filter(Boolean).join(" | ");
-      return `<li><span>${glue(next ? whenOf(s, next) : s.time)}</span><div>${f ? pic(f) : ""}<b>${esc(s.title)}<small>${esc(text)}</small></b></div><span class="links">${maps(s.place)}</span></li>${n && next ? `<li class="between">${KINDS.svg(TRAVEL[n.mode])}<span>${esc(`${n.min}, ${goes(s, next)}`)}<small>${esc(n.how)}</small></span>${dirs(route(s.place, n, next.place), place(next.place).name)}</li>` : ""}`;
+      const next = p.trip[k + 1], n = s.next, [long, all] = n ? lengths(n, p.moving) : [], f = !s.photos && next && shots(s.place)[0], q = place(s.place), text = [lasts(s, next), s.detail || (!s.photos && next && q.story) || ""].filter(Boolean).join(" | ");
+      return `<li><span>${glue(next ? whenOf(s, next) : s.time)}</span><div>${f ? pic(f) : ""}<b>${esc(s.title)}<small>${esc(text)}</small></b></div><span class="links">${maps(s.place)}</span></li>${n && next ? `<li class="between">${KINDS.svg(TRAVEL[n.mode])}<span>${esc(`${long}, ${goes(s, next)}`)}<small>${esc([all, n.how].filter(Boolean).join(" | "))}</small></span>${dirs(route(s.place, n, next.place), place(next.place).name)}</li>` : ""}`;
     }).join("")}</ol>${p.book ? `<p>${esc(p.book)}</p>` : ""}</div>`;
   }
   function actHtml(it, i) {
@@ -1304,7 +1311,7 @@
     $("sunnow").innerHTML = `${glue(t.rise)} | ${glue(t.set)}`; $("sunbtn").title = `Sunrise ${t.rise}, sunset ${t.set}`;
   }
   function viewHtml() {
-    return !isDay() ? actsHtml() : `${daySwitch()}${view.alert ? `<p class="today">${KINDS.svg("info")}<span>${esc(view.alert)}</span></p>` : ""}<div class="list plan">${theadHtml()}${planHtml()}</div>${view.stops.some((s) => stepsOf(s).some(starStep) || six(s).some((t) => !t.more)) ? `<p class="starkey">${STAR}Must do</p>` : ""}${nearbyHtml()}`;
+    return !isDay() ? actsHtml() : `${daySwitch()}${view.alert ? `<p class="today">${KINDS.svg("info")}<span>${esc(view.alert)}</span></p>` : ""}${movesHtml()}<div class="list plan">${theadHtml()}${planHtml()}</div>${view.stops.some((s) => stepsOf(s).some(starStep) || six(s).some((t) => !t.more)) ? `<p class="starkey">${STAR}Must do</p>` : ""}${nearbyHtml()}`;
   }
 
   // ---------- the stop slider ----------
@@ -1487,7 +1494,7 @@
     $("card").style.setProperty("--accent", owner[now ? now.place : face]?.color || ""); // The travel icon takes the stop's city.
     const text = (time, name) => `<span><span class="time">${esc(time)}</span><span class="name">${esc(name)}</span></span>`;
     $("cmain").innerHTML = img(face) + (step ? text(step.to ? tools.range({ time: step.from, end: step.to }) : step.from, step.what) : now ? text(isDay() ? [whenOf(now, after), lasts(now, after)].filter(Boolean).join(", ") : `${selected + 1} of ${list.length}`, now.title || nameOf(now)) : view ? text(view.title, view.theme) : text(trip.dates, trip.title));
-    $("cleg").innerHTML = step ? `<span>Step ${k + 1} of ${steps.length}, ${esc(shortName(now))}</span>${gmap(step.id)}` : leg ? `${icon(leg.mode)}<b>${[MODES[leg.mode], goes(now, after), leg.min].filter(Boolean).map(esc).join(", ")}</b>${leg.mode === "plane" ? "" : dirs(route(outOf(now), leg, after && inOf(after)), "")}` : now ? `<span>${esc(place(now.place).name)}</span>${gmap(now.place)}` : view && !isDay() ? filterButton() : `<span>${esc($("where").textContent)} with the right arrow</span>`;
+    $("cleg").innerHTML = step ? `<span>Step ${k + 1} of ${steps.length}, ${esc(shortName(now))}</span>${gmap(step.id)}` : leg ? `${icon(leg.mode)}<b>${[MODES[leg.mode], goes(now, after), lengths(leg, view.moving)[0]].filter(Boolean).map(esc).join(", ")}${lengths(leg, view.moving)[1] ? `<small>${esc(lengths(leg, view.moving)[1])}</small>` : ""}</b>${leg.mode === "plane" ? "" : dirs(route(outOf(now), leg, after && inOf(after)), "")}` : now ? `<span>${esc(place(now.place).name)}</span>${gmap(now.place)}` : view && !isDay() ? filterButton() : `<span>${esc($("where").textContent)} with the right arrow</span>`;
     $("cprev").disabled = $("prev").disabled; $("cnext").disabled = $("next").disabled;
     $("cprev").setAttribute("aria-label", $("prev").getAttribute("aria-label"));
     $("cnext").setAttribute("aria-label", $("next").getAttribute("aria-label"));

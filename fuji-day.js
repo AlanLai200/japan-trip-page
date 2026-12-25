@@ -4,7 +4,7 @@
   const home = tokyo.find((c) => c.places["fuji-trip"]).places, FUJIKYU = "#0033DD", EXCURSION = "#5B4B9E", RED_BUS = "#C9242F"; // The colors of the lines.
   home["jr-shinjuku"] = { name: "JR Shinjuku Station", ja: "JR 新宿駅", area: "Shinjuku", at: [35.68888, 139.70007], find: "fuji excursion", about: "Where the direct train to Mt. Fuji leaves, by the South Gate." };
   const day = {
-    id: old.id, tab: old.tab, title: old.title, swap: "fuji", theme: "Mt. Fuji Day Trip", brief: "Mt. Fuji", hero: "chureito", skip: old.skip, alert: "Best on a clear day. This is the north side of Mt. Fuji, the side with the better odds of a clear view.",
+    id: old.id, tab: old.tab, title: old.title, swap: "fuji", moving: old.moving, theme: "Mt. Fuji Day Trip", brief: "Mt. Fuji", hero: "chureito", skip: old.skip, alert: "Best on a clear day. This is the north side of Mt. Fuji, the side with the better odds of a clear view.",
     start: { time: "7:10 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true, eat: ["Before 7:10 AM", old.start.eat[1]],
       next: { mode: "walk", min: "15 min", how: "To the JR gates of the station", walk: "Walkable" } },
     stops: [
@@ -28,7 +28,7 @@
     ]
   };
   window.TRIP.book = window.TRIP.book.filter((b) => !b.day || b.day === window.TRIP_DAY);
-  if (window.TRIP_DAY !== "fuji") { home["fuji-trip"].trip = JSON.parse(JSON.stringify(day.stops)); return; } // The idea in Activities shows the same day.
+  if (window.TRIP_DAY !== "fuji") { Object.assign(home["fuji-trip"], { trip: JSON.parse(JSON.stringify(day.stops)), moving: day.moving }); return; } // The idea in Activities shows the same day.
   city.days[city.days.indexOf(old)] = day;
   // The places of the Hakone day stay in Activities, now as not planned. What was a must do stays one.
   const pages = tokyo.flatMap((c) => c.lists), listed = new Set(pages.flatMap((l) => l.items.map((x) => x.place)));

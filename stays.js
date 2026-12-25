@@ -30,7 +30,7 @@
   const cars = (p) => { const n = Math.round(sqft(p.sqm) / 162 * 10) / 10; return n < 1 ? `${n} of a US parking space` : `${n} US parking space${n === 1 ? "" : "s"}`; };
   const BED = 2, BATH = [1.6, 1.8], ENTRY = 1; // Meters. A bed is 2 m long.
   const block = (p) => BATH[0] * Math.min(Math.sqrt(p.sqm / 1.55), BATH[1] + ENTRY);
-  const left = (p) => sqft(p.sqm - block(p) - p.draw.reduce((sum, w) => sum + w / 100 * BED, 0));
+  const left = (p) => sqft(p.sqm - block(p) - p.draw.reduce((sum, w) => sum + w / 100 * BED, 0) - (p.extras || []).reduce((sum, x) => sum + x[3] * x[4], 0));
   // The listed area as a rectangle seen from above, "k" pixels for each meter, with things at their real size.
   function plan(p, k) {
     const d = Math.sqrt(p.sqm / 1.55), w = d * 1.55, home = p.type === "home", people = home ? 4 : 2, r = (n) => (n * k).toFixed(1);
@@ -49,8 +49,9 @@
       let from = d - .05; p.draw.forEach((a) => { from -= a / 100; s += bed(w - BED - .05, from, a / 100); from -= .04; });
       s += bag(w - 2.08, .06) + bag(w - 1.04, .06) + man(BATH[0] + (w - BED - BATH[0]) / 2, d - .75);
     }
+    (p.extras || []).forEach(([name, x, y, a, b]) => { s += rect("pextra", x, y, a, b, 2) + text(name, x + a / 2, y + b / 2); });
     const W = Math.ceil(w * k), D = Math.ceil(d * k);
-    return `<svg class="plan" viewBox="-1.500 -1.500 ${W + 3} ${D + 3}" width="${W + 3}" height="${D + 3}" role="img" aria-label="Drawing to scale: ${feet(p.sqm)} with ${p.draw.length} bed${p.draw.length > 1 ? "s" : ""}, bathroom, entry, ${people} open suitcases and ${home ? "4 people" : "1 person"}">${s}</svg>`;
+    return `<svg class="plan" viewBox="-1.500 -1.500 ${W + 3} ${D + 3}" width="${W + 3}" height="${D + 3}" role="img" aria-label="Drawing to scale: ${feet(p.sqm)} with ${p.draw.length} bed${p.draw.length > 1 ? "s" : ""}, bathroom, entry, ${(p.extras || []).map((x) => `${x[0].toLowerCase()}, `).join("")}${people} open suitcases and ${home ? "4 people" : "1 person"}">${s}</svg>`;
   }
   const SCALE = 26;
   const sizeWord = (p) => `<i class="word ${word(p).toLowerCase()}">${word(p)}</i>`;
@@ -203,7 +204,7 @@
       const gl = vector.getMaplibreMap(), late = setTimeout(() => plain.addTo(map), 8000), dark = document.documentElement.dataset.theme === "dark";
       vector.getContainer().style.opacity = 0;
       map.on("resize", () => { vector._resizeContainer(); gl.resize(); vector._update(); });
-      const lines = window.TRIP_TRANSIT(map, gl, 125); // The same number as ?v= in stays.html.
+      const lines = window.TRIP_TRANSIT(map, gl, 126); // The same number as ?v= in stays.html.
       gl.once("style.load", () => { // The calm map of the trip page: no shops, English names, pale water.
         const latin = (f) => ["case", ["<", ["to-string", ["get", f]], "\u2e80"], ["to-string", ["get", f]], ""];
         gl.getStyle().layers.forEach((l) => {
