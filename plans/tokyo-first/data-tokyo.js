@@ -329,7 +329,8 @@
               ["pagoda", "The red tower next to the main hall.", "", true],
               ["asakusa-shrine", "A quieter shrine next to the main hall.", "", true]
             ],
-            next: { mode: "walk", min: "23 min", how: "Over the river on the Sumida River Walk, beside the train tracks", walk: "Walkable" } },
+            next: { mode: "walk", min: "23 min", how: "Over the river on the Sumida River Walk, beside the train tracks", walk: "Walkable", via: "sumida-river-walk",
+              alt: { why: "Over the river on the Sumida River Walk, with glass panels in the floor", mode: "train", line: "Tobu Skytree Line", min: "7 min", how: "One stop from Asakusa, a 4 min ride. A train every 10 to 20 min", cost: "¥160 per person, ¥320 per couple" } } },
           { time: "11:30 AM", end: "1:45 PM", set: "12:00 PM", place: "skytree", title: "Skytree Mall", cost: "The mall is free.", where: "Solamachi", photos: ["skytree", "kirby"], short: "Skytree", detail: "Solamachi is the mall at the foot of the tower, open 10:00 AM to 9:00 PM.",
             appts: [["12:00 PM", "1:25 PM", "Kirby Café", "Timed table for lunch. East Yard, 4th floor", "kirby-cafe"]],
             todo: [
@@ -404,7 +405,7 @@
             next: { mode: "train", min: "27 min", start: "11 min", leaves: "the market", foot: "12 min", goal: "teamLab", leave: "10:50 AM", arrive: "11:17 AM", how: "Yurakucho subway line to Toyosu, then on foot", ride: [["Yurakucho Line", "#C1A470", "Shintomicho", "Shin-Kiba", "4 min"]], off: "Toyosu" } },
           { time: "11:30 AM", end: "1:30 PM", set: "11:30 AM", place: "teamlab-planets", title: "teamLab Planets", where: "Toyosu", short: "teamLab", fixed: true, detail: "Timed ticket. You walk barefoot, and part of it is in water.", note: "Wear shorts or trousers that roll up.",
             extra: [["senkyaku-banrai", "45 min", "Food street, 10 min walk. The free foot bath is on the 8th floor."], ["lalaport-toyosu", "1 h", "Big mall by the water, 13 min walk."], ["gundam-base", "2 h", "The farther one: in Odaiba, 16 min by the Yurikamome line from Shin-Toyosu."]],
-            next: { mode: "train", min: "50 min", start: "18 min", leaves: "teamLab", change: "11 min", foot: "8 min", goal: "the temple", arrive: "2:20 PM", how: "Yurakucho subway line to Yurakucho, then the Mita line from Hibiya to Onarimon", ride: [["Yurakucho Line", "#C1A470", "Toyosu", "Wakoshi", "10 min"], ["Mita Line", "#0079C2", "Hibiya", "Meguro and Hiyoshi", "3 min"]], off: "Onarimon" } },
+            next: { mode: "train", min: "50 min", start: "18 min", leaves: "teamLab", alt: { of: "start", from: "teamlab-planets", to: "toyosu-station", mode: "train", line: "Yurikamome", min: "About 8 min", how: "One stop from Shin-Toyosu, next to teamLab, a 2 min ride. A train every 3 to 7 min", cost: "¥190 per person, ¥380 per couple" }, change: "11 min", foot: "8 min", goal: "the temple", arrive: "2:20 PM", how: "Yurakucho subway line to Yurakucho, then the Mita line from Hibiya to Onarimon", ride: [["Yurakucho Line", "#C1A470", "Toyosu", "Wakoshi", "10 min"], ["Mita Line", "#0079C2", "Hibiya", "Meguro and Hiyoshi", "3 min"]], off: "Onarimon" } },
           { time: "2:20 PM", place: "zojoji", title: "Zojo-ji Temple", where: "Shiba Park", short: "Zojo-ji", detail: "The old temple with Tokyo Tower right behind it.",
             next: { mode: "walk", min: "7 min", leave: "3:00 PM", how: "Up behind the temple", walk: "Walkable" } },
           { time: "3:10 PM", end: "4:10 PM", place: "tokyo-tower", title: "Tokyo Tower", where: "Shiba Park", short: "Tokyo Tower", detail: "Main Deck. Buy the ticket there.",

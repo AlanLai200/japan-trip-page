@@ -136,7 +136,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 136); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 137); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -235,7 +235,7 @@
   // The heading of a list: "Everything in Tokyo", "Tokyo Food".
   const listName = (p, kind) => (kind ? `${p.city.name} ${CATS[kind][0]}` : `Everything in ${p.city.name}`);
   // A chain is one entry with its shops near the plan, so it is in the area of each of them.
-  const shopsOf = (id) => (place(id).branches || []).map(([name, at, hours, near, area]) => ({ name, at, hours: hours || place(id).hours, near, area: area || place(id).area }));
+  const shopsOf = (id) => (place(id).branches || []).map(([name, at, hours, near, area], k) => ({ key: `${id}#${k}`, name, at, hours: hours || place(id).hours, near, area: area || place(id).area }));
   const actsOf = {}, mergedOf = {};
   // The entries of a page: a chain is one, with its locations in this city as its parts.
   function acts(p) {
@@ -349,11 +349,16 @@
   }
   const textOf = (s, id) => [...lettered(s), ...parts(s), ...(s.extra || []).map(([x, , text]) => ({ id: x, text }))].find((x) => x.id === id)?.text || place(id).about;
   const core = (s) => parts(s).filter((x) => !x.more || meters(x.id, s.place) < 700); // A place farther off does not widen the view.
-  const spot = (id) => `https://www.google.com/maps/search/?api=1&query=${place(id).at.join(",")}`;
-  const branchSpot = (id, b) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place(id).name} ${b.at.join(",")}`)}`;
-  const route = (a, leg, b) => "https://www.google.com/maps/dir/?api=1&" + new URLSearchParams({
-    origin: place(a).at.join(","), destination: leg.to ? leg.to.query : place(b).at.join(","),
-    travelmode: { walk: "walking", train: "transit", bus: "transit", taxi: "driving", boat: "transit", lift: "transit", plane: "transit" }[leg.mode] });
+  // Google opens the page of the place by its name and its number, from google-places.js. A place that is not there opens by its position.
+  const onGoogle = (key, at) => window.TRIP_GOOGLE[key] || [(at || place(key).at).join(",")];
+  const mapsLink = (path, params) => `https://www.google.com/maps/${path}/?api=1&${new URLSearchParams(Object.entries(params).filter(([, v]) => v))}`;
+  // The end of a trip can be a gate, or our own position when the place is a long street or a large area.
+  const endOf = (key) => { const [,, end] = onGoogle(key); return end === 1 ? [place(key).at.join(",")] : onGoogle(end || key); };
+  const spotLink = ([query, query_place_id]) => mapsLink("search", { query, query_place_id });
+  const spot = (id) => spotLink(onGoogle(id)), branchSpot = (id, b) => spotLink(onGoogle(b.key, b.at));
+  // "via" keeps a walk on the way it was chosen for.
+  const route = (a, leg, b) => { const [origin, origin_place_id] = endOf(a), [destination, destination_place_id] = leg.to ? [leg.to.query] : endOf(b), [waypoints, waypoint_place_ids] = leg.via ? endOf(leg.via) : [];
+    return mapsLink("dir", { origin, origin_place_id, destination, destination_place_id, waypoints, waypoint_place_ids, travelmode: { walk: "walking", train: "transit", bus: "transit", taxi: "driving", boat: "transit", lift: "transit", plane: "transit" }[leg.mode] }); };
 
   const sets = []; // Every photo set on the page, so a tap can open the right one.
   const keep = (list, name) => sets.push({ list, name }) - 1;
@@ -992,7 +997,10 @@
     return n === null ? "" : `<span class="by">Leave by ${tools.clock(n)}</span>`;
   }
   // Which line, where to get on, where to change. The sixth part of a ride says when it leaves and what it costs.
-  const rideHtml = (n, calm) => { const min = (t) => (t ? `<em>${esc(t)}</em>` : ""), swap = (k) => (Array.isArray(n.change) ? n.change[k - 1] : n.change); return `<ol class="ride">${n.start ? `<li class="foot"><b>Leave ${esc(n.leaves || "hotel")}</b><span>Walk to ${esc(n.ride[0][2])} Station${min(n.start)}</span></li>` : ""}${n.ride.map(([line, color, from, to, long, more], k) => `<li style="--line:${color}"><b>${k ? "Transfer" : "Get on"} at ${esc(from)}</b>${k && swap(k) ? `<span>${esc(swap(k))} ${calm ? "between rides" : "to transfer"}</span>` : ""}<span><i>${esc(line)}</i>toward ${esc(to)}${min(long)}${Array.isArray(n.fun) && n.fun.includes(k) ? FUN : ""}</span>${more ? `<span>${nbsp(more)}</span>` : ""}</li>`).join("")}${n.foot ? `<li class="foot"><b>Get off at ${esc(n.off)}</b><span>Walk to ${esc(n.goal || "the hotel")}${min(n.foot)}${typeof n.fun === "string" ? FUN : ""}</span></li><li class="off"><b>${esc((n.goal || "Hotel").replace(/^the /, "The "))}</b><span>${esc(n.arrive)}</span></li>` : `<li class="off"><b>Get off at ${esc(n.off)}</b>${n.arrive ? `<span>${esc(n.arrive)}</span>` : ""}</li>`}</ol>`; };
+  // A longer walk with a ride that does the same: the walk first, then a wavy line and the ride, each with its own directions. "of" in n.alt: the walk is only the start or the end of a trip.
+  const twoWays = (n, name, long, a, b) => { const x = n.alt, from = x.from || a, to = x.to || b, row = (mode, title, min, small, leg) => `<div class="wayto">${KINDS.svg(TRAVEL[mode])}<div><b>${title} <em>${esc(min)}</em></b>${small.filter(Boolean).map((t) => `<small>${nbsp(t)}</small>`).join("")}</div>${dirs(route(from, leg, to), `${onGoogle(to)[0].split(",")[0]}${mode === "walk" ? ", on foot" : `, by ${x.line}`}`)}</div>`;
+    return `<div class="ways">${row("walk", esc(name), long, [x.why], { mode: "walk", via: n.via })}<div class="orway"><span>or</span></div>${row(x.mode, esc(x.line), x.min, [x.how, x.cost], { mode: x.mode })}</div>`; };
+  const rideHtml = (n, calm) => { const min = (t) => (t ? `<em>${esc(t)}</em>` : ""), swap = (k) => (Array.isArray(n.change) ? n.change[k - 1] : n.change); return `<ol class="ride">${n.start ? `<li class="foot"><b>Leave ${esc(n.leaves || "hotel")}</b>${n.alt?.of === "start" ? twoWays(n, `Walk to ${n.ride[0][2]} Station`, n.start) : `<span>Walk to ${esc(n.ride[0][2])} Station${min(n.start)}</span>`}</li>` : ""}${n.ride.map(([line, color, from, to, long, more], k) => `<li style="--line:${color}"><b>${k ? "Transfer" : "Get on"} at ${esc(from)}</b>${k && swap(k) ? `<span>${esc(swap(k))} ${calm ? "between rides" : "to transfer"}</span>` : ""}<span><i>${esc(line)}</i>toward ${esc(to)}${min(long)}${Array.isArray(n.fun) && n.fun.includes(k) ? FUN : ""}</span>${more ? `<span>${nbsp(more)}</span>` : ""}</li>`).join("")}${n.foot ? `<li class="foot"><b>Get off at ${esc(n.off)}</b>${n.alt?.of === "foot" ? twoWays(n, `Walk to ${n.goal}`, n.foot) : `<span>Walk to ${esc(n.goal || "the hotel")}${min(n.foot)}${typeof n.fun === "string" ? FUN : ""}</span>`}</li><li class="off"><b>${esc((n.goal || "Hotel").replace(/^the /, "The "))}</b><span>${esc(n.arrive)}</span></li>` : `<li class="off"><b>Get off at ${esc(n.off)}</b>${n.arrive ? `<span>${esc(n.arrive)}</span>` : ""}</li>`}</ol>`; };
   // Where a stop is. Left out when the title already names it.
   const whereOf = (s) => { const a = s.where ?? place(s.place).area ?? ""; return s.title.includes(a) || / and /.test(a) ? "" : a; };
   const TRAVEL = { walk: "directions_walk", train: "train", bus: "bus_side", taxi: "taxi_side", boat: "sail_boat", lift: "gondola_lift", plane: "plane_side" };
@@ -1051,9 +1059,9 @@
   function legHtml(s, i, next) {
     const n = s.next; if (!n) return "";
     const swaps = n.ride ? n.ride.length - 1 : 0, from = shortName(s), to = next && shortName(next), way = n.way || (from === to ? to : `${from} \u2192 ${to}`), change = swaps ? `${swaps} transfer${swaps > 1 ? "s" : ""}` : "", out = i < 0;
-    const how = n.mode === "walk" ? "" : n.ride ? rideHtml(n, view.moving) : n.how ? `<p>${n.to ? `To ${esc(n.to.name)}. ` : ""}${esc(n.how)}.${n.walk ? ` ${esc(n.walk)}.` : ""}</p>` : "";
+    const how = n.mode === "walk" ? (n.alt ? twoWays(n, "Walk", n.min, outOf(s), inOf(next)) : "") : n.ride ? rideHtml(n, view.moving) : n.how ? `<p>${n.to ? `To ${esc(n.to.name)}. ` : ""}${esc(n.how)}.${n.walk ? ` ${esc(n.walk)}.` : ""}</p>` : "";
     const go = n.mode !== "plane" ? route(outOf(s), n, next && inOf(next)) : "", mode = n.name || MODES[n.mode], key = out && s.detail ? `<p class="key">${coded(s.detail)}</p>` : "";
-    const inner = (how || key) && key + facts([change]) + how, extra = slim && inner ? key + facts([change], (go ? pill(go, "Directions", "route") : "") + mapPill(`data-way="${i}"`)) + how : inner;
+    const inner = (how || key) && key + facts([change]) + how, extra = slim && inner ? key + facts([change], (go && !(n.alt && n.mode === "walk") ? pill(go, "Directions", "route") : "") + mapPill(`data-way="${i}"`)) + how : inner;
     const [long, all] = lengths(n, view.moving);
     return `<div class="leg ${n.mode}"><div class="row way" role="button" tabindex="0" ${extra ? expands(`h${i}`, true) : ""}>${rowHtml(slim ? starts(s, next) : goes(s, next), long, `<span class="by-what" title="${esc(mode)}">${KINDS.svg(TRAVEL[n.mode])}<span class="sr">${esc(mode)}</span></span>`, `<span class="name">${out ? '<em class="go">Leave</em>' : ""}<span>${fitting(way)}${funOf(n)}${slim && all ? `<small>${nbsp(all)}</small>` : ""}</span></span>`, slim ? "" : all)}</div>${go && !(slim && extra) ? dirs(go, next ? place(next.place).name : "") : ""}${extra ? chevron : ""}
       ${extra ? `<div id="h${i}" class="how" ${opened.has(`h${i}`) ? "" : "hidden"}>${extra}</div>` : ""}</div>`;

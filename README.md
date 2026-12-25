@@ -27,6 +27,7 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 - `zoom.js`: makes every zoom of the map one smooth motion: wheel, trackpad, buttons, double-click.
 - `prices.js`: what it costs one adult to enter each place, checked 2026-12-23. Shown only in the card of a place or a stop. A stop can have its own line instead: `cost` in the data files.
 - `brief` on a day in the data files: its two or three words in the calendar. A day `start` with `quiet: true` shows the hotel on the map without a row.
+- `google-places.js`: the Google Maps name and place ID of each place and branch, so a link opens the page of the place itself. Each was checked against our position. A place that is not in the file opens by its position. A third value is where directions go: the key of a gate, or `1` for our own position, when the place is a long street or a large area.
 - `addresses.js`: the part of town, ward, city and postcode of each place, for its card. Never of a hotel. From OpenStreetMap, checked against the map of the Japanese government (GSI).
 - The card (`cardHtml` in `app.js`) is the one place for details: photo, text, cost, hours, address, tips, days, locations and links. A stop with steps, appointments or places opens the panel, and any other stop opens its card. The arrows go through steps only when a stop has two or more with a place.
 - `line` on a place: its one short line in the panel. Without it, the first sentence of the text is used. No prices or hours there.
@@ -43,6 +44,8 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 3. Reload the page.
 
 A travel day has `travel: ["osaka", "tokyo"]`, which colors it for both cities. A day trip has `town: "kyoto"`, which colors it for that city; the day itself is filed under the city of the hotel. `flight: 0` shows that flight on the day. A stop may use a place from any city.
+`alt` on a `next` is a second way to go, for a walk of 20 minutes or more, or of 15 when the ride is at least 5 minutes faster: `mode`, `line`, `min` (door to door), `how`, `cost`, and `why` the walk is the main way. `of: "start"` or `of: "foot"` puts it at the first or the last walk of a trip, with `from` and `to`. `via` keeps the Google directions of a walk on the way it was chosen for.
+
 `route` on a `next` names a line of `routes.js` when two plans ride differently between the same stops. The `order` and dates of each stay are in its data file, and `part` tells two stays in one city apart. Booking ticks are saved in the browser of each device, not shared.
 
 ## Credits

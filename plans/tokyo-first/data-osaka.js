@@ -190,7 +190,7 @@
             ["donguri", "Studio Ghibli goods.", "", true],
             ["kodaiji", "Gardens and a bamboo grove.", "", true]
           ],
-          next: { mode: "walk", min: "14 min", leave: "4:20 PM", how: "Through Ninenzaka, then north", walk: "Walkable" } },
+          next: { mode: "walk", min: "14 min", leave: "4:20 PM", how: "Through Ninenzaka, then north", walk: "Walkable", via: "ninenzaka" } },
         { time: "4:35 PM", place: "yasaka", title: "Yasaka Shrine", where: "Gion", short: "Yasaka",
           todo: [["maruyama", "Park with ponds, right behind the shrine.", "", true]],
           next: { mode: "walk", min: "13 min", leave: "5:10 PM", how: "South along Higashioji street", walk: "Walkable" } },
@@ -237,12 +237,13 @@
       finish: { time: "9:00 PM", place: "namba", title: "Namba Hotel", short: "Hotel" } },
     { id: "sun25", tab: "Sun 25", title: "Sunday, April 25", theme: "Nara & Ikoma Sanjo", brief: "Nara, Ikoma", trip: "Nara & Ikoma", hero: "nara-park", skip: ["chitose"],
       start: { time: "8:30 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true,
-          next: { mode: "train", min: "1 h", start: "5 min", foot: "16 min", goal: "the park", arrive: "9:30 AM", how: "Kintetsu line from Osaka-Namba to Kintetsu Nara", ride: [["Kintetsu Nara Line", "#C8102E", "Osaka-Namba", "Kintetsu Nara", "39 min"]], off: "Kintetsu Nara" } },
+          next: { mode: "train", min: "1 h", start: "5 min", foot: "16 min", goal: "the park", alt: { of: "foot", why: "Past Kofuku-ji and into the deer park", from: "nara-station", to: "nara-park", mode: "bus", line: "Nara Kotsu Bus", min: "7 min", how: "3 min ride to the National Museum stop, then 3 min on foot", cost: "¥250 per person, ¥500 per couple" }, arrive: "9:30 AM", how: "Kintetsu line from Osaka-Namba to Kintetsu Nara", ride: [["Kintetsu Nara Line", "#C8102E", "Osaka-Namba", "Kintetsu Nara", "39 min"]], off: "Kintetsu Nara" } },
       stops: [
         { time: "9:30 AM", place: "todaiji", in: "nara-park", out: "nigatsudo", title: "Nara Park & Temples", where: "Nara", short: "Nara Park", photos: [], story: "",
           steps: [["9:30 AM", "10:20 AM", "Nara Park Deer", "Over a thousand deer walk free", "nara-park", { min: "8 min", how: "North through the great gate" }], ["10:30 AM", "11:35 AM", "Todai-ji Buddha", "A 15-meter bronze Buddha in a vast wooden hall", "todaiji", { min: "8 min", how: "Up the stone lane behind the hall" }], ["11:45 AM", "12:30 PM", "Nigatsu-do View", "Free temple balcony above the city", "nigatsudo"]],
           todo: [["kasuga", "Red shrine with thousands of lanterns, 15 min walk from Nigatsu-do.", "", true]],
-          next: { mode: "walk", min: "35 min", how: "Down through the park and past the pond", walk: "Walkable" } },
+          next: { mode: "walk", min: "35 min", how: "Down through the park and past the pond", walk: "Walkable", via: "sarusawa-pond",
+              alt: { why: "Down through the deer park and past Sarusawa Pond", mode: "bus", line: "Gurutto Bus", min: "26 min", how: "12 min walk to the Daibutsuden stop, then a 12 min ride to Naramachi", cost: "¥250 per person, ¥500 per couple" } } },
         { time: "1:05 PM", place: "naramachi", title: "Lunch in Naramachi", kind: "eat", where: "Nara", short: "Naramachi",
           next: { mode: "train", min: "1 h 20 min", leave: "2:00 PM", start: "16 min", leaves: "Naramachi", change: "28 min", foot: "4 min", goal: "the park", arrive: "3:20 PM", how: "Kintetsu line to Ikoma, then the Ikoma Cable car up the mountain, with a change at Hozanji",
             ride: [["Kintetsu Nara Line", "#C8102E", "Kintetsu Nara", "Kobe-Sannomiya", "16 min"], ["Ikoma Cable", "#2b8344", "Toriimae (next to Ikoma)", "Ikoma-Sanjo", "16 min"]], off: "Ikoma-Sanjo" } },
@@ -290,7 +291,7 @@
       finish: { time: "9:05 PM", place: "namba", title: "Namba Hotel", short: "Hotel" } },
     { id: "tue27", tab: "Tue 27", title: "Tuesday, April 27", theme: "Arashiyama & Nishiki Market", brief: "Arashiyama", hero: "bamboo", town: "kyoto",
       start: { time: "7:10 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, eat: ["Before 7:10 AM", "Eat a snack, bought Monday"],
-          next: { mode: "train", min: "1 h 38 min", start: "7 min", change: ["9 min", "5 min"], foot: "22 min", goal: "the bamboo", arrive: "About 8:50 AM", how: "Midosuji line to Umeda, then the Hankyu line, with a change at Katsura",
+          next: { mode: "train", min: "1 h 38 min", start: "7 min", change: ["9 min", "5 min"], foot: "22 min", goal: "the bamboo", alt: { of: "foot", why: "Over Togetsukyo Bridge", from: "hankyu-arashiyama", to: "bamboo", mode: "bus", line: "City Bus 28", min: "14 min", how: "5 min ride to Nonomiya, then 6 min on foot. A bus every 12 to 14 min", cost: "¥230 per person, ¥460 per couple" }, arrive: "About 8:50 AM", how: "Midosuji line to Umeda, then the Hankyu line, with a change at Katsura",
             ride: [["Midosuji Line", "#E5171F", "Namba", "Minoh-Kayano", "9 min"], ["Hankyu Kyoto Line", "#21AB36", "Osaka-Umeda", "Kyoto-Kawaramachi", "38 min"], ["Hankyu Arashiyama Line", "#21AB36", "Katsura", "Arashiyama", "8 min"]], off: "Arashiyama" } },
       stops: [
         { time: "8:50 AM", place: "togetsukyo", in: "bamboo", out: "togetsukyo", title: "Explore Arashiyama", where: "Arashiyama", short: "Arashiyama", photos: [], story: "",
