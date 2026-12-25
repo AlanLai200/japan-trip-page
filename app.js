@@ -136,7 +136,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 141); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 142); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -571,7 +571,7 @@
   let wasCalm = false;
   function hushTrains() {
     const on = calm(); if (on === wasCalm) return;
-    wasCalm = on; transit?.show(!on); $("legend").hidden = on || !$("legend").innerHTML; under();
+    wasCalm = on; transit?.show(!on); $("legend").hidden = on || !$("legend").innerHTML;
   }
   // Only the places of one stop are on the map, never those of the stop before.
   const ownPins = (i) => document.querySelectorAll("#map .pin.todo[data-of]").forEach((e) => e.classList.toggle("gone", +e.dataset.of !== i));
@@ -738,7 +738,7 @@
   // Several places at one spot, such as the stores of one floor: a list to choose from. stop: the stop they belong to on a day page.
   function listPopup(ids, stop, spot = spotAt(ids[0])) {
     const small = phone.matches;
-    L.popup({ offset: [0, -8], minWidth: 240, maxWidth: 260, autoPanPaddingTopLeft: [12, small ? 92 : 98], autoPanPaddingBottomRight: [12, small ? covered() + 10 : 72] }).setLatLng(spot)
+    L.popup({ offset: [0, -8], minWidth: 240, maxWidth: 260, autoPanPaddingTopLeft: [12, 62], autoPanPaddingBottomRight: [12, small ? covered() + 10 : 72] }).setLatLng(spot)
       .setContent(`<b>${ids.length} places here</b><ul class="same">${ids.map((id) => `<li><button type="button" data-same="${id}" ${stop === undefined ? "" : `data-stop="${stop}"`}>${KINDS.place(id).icon}<span>${esc(place(id).name)}</span></button></li>`).join("")}</ul>`).openOn(map);
   }
   document.addEventListener("click", (e) => {
@@ -803,18 +803,31 @@
   // A day with a long trip opens on the whole route, then moves in. One button pair switches by hand.
   let at = "whole", riding = false, rider = null, ride = 0;
   const shortName = (s) => s.short || s.title || place(s.place).name;
-  const under = () => { const l = $("legend"), z = $("zoomto"), low = (e) => `${e.offsetTop + e.offsetHeight + 8}px`; z.style.top = l.hidden ? "" : low(l); $("near").style.top = !z.hidden ? low(z) : l.hidden ? "" : low(l); };
+  // What the second button says: one stop, or the area or city of several.
+  function partName(part) {
+    const areas = Array.isArray(part) ? [...new Set(part.map((s) => place(s.place).area))] : [];
+    return areas.length === 1 ? (new Set(part.map((s) => s.place)).size > 1 && areas[0]) || shortName(part[0]) : areas.length ? view.trip || owner[view.hero].name : part ? shortName(part) : "";
+  }
+  // The row over the map: with too little room the kinds of places show only their icon. The longest name of the day decides, so the row does not change from stop to stop.
+  function fitTools() {
+    const row = $("tools"), part = $("part"), now = part.textContent, gone = part.hidden; if (!isDay() || !row.clientWidth) return;
+    row.classList.remove("icons"); let need = $("near").scrollWidth;
+    part.hidden = false; if (!$("zoomto").hidden) need += 14 + Math.max(...[focusOf(view), ...items()].map(partName).map((t) => { part.textContent = t; return $("zoomto").scrollWidth; }));
+    part.textContent = now; part.hidden = gone; const small = need > row.clientWidth; row.classList.toggle("icons", small);
+    $("near").querySelectorAll("button").forEach((b) => { b.title = small ? b.textContent : ""; });
+    $("zoomto").scrollLeft = at === "part" ? 999 : 0;
+  }
+  new ResizeObserver(fitTools).observe($("tools"));
   function zoomButtons() {
     $("zoomto").hidden = !isDay() || view.focus === false; $("near").hidden = !isDay();
-    under(); if ($("zoomto").hidden) return;
-    const part = items()[selected] || focusOf(view), areas = Array.isArray(part) ? [...new Set(part.map((s) => place(s.place).area))] : [];
-    const name = areas.length === 1 ? (new Set(part.map((s) => s.place)).size > 1 && areas[0]) || shortName(part[0]) : areas.length ? view.trip || owner[view.hero].name : part ? shortName(part) : "";
-    $("part").hidden = !part; $("part").textContent = name;
-    $("whole").setAttribute("aria-pressed", at === "whole"); $("part").setAttribute("aria-pressed", at === "part");
+    if ($("zoomto").hidden) return fitTools();
+    const part = items()[selected] || focusOf(view);
+    $("part").hidden = !part; $("part").textContent = partName(part);
+    $("whole").setAttribute("aria-pressed", at === "whole"); $("part").setAttribute("aria-pressed", at === "part"); fitTools();
   }
   // The camera is one path through the day: position 0 is the first stop, 1 the second, and between them it rides along.
   const soft = (t) => { const x = Math.max(0, Math.min(1, t)); return x * x * (3 - 2 * x); };
-  const pads = () => { const y = map.getSize().y, small = phone.matches; return { side: small ? 48 : 70, top: small ? 144 : y < 400 ? 60 : 144, low: small ? covered() + 24 : y < 400 ? 100 : 118 }; };
+  const pads = () => { const y = map.getSize().y, small = phone.matches; return { side: small ? 48 : 70, top: y < 400 ? 60 : 96, low: small ? covered() + 46 : y < 400 ? 100 : 118 }; };
   function fit(pts, most = 16) {
     const p = pads(), b = L.latLngBounds(pts);
     const zoom = Math.min(most, map.getBoundsZoom(b, false, L.point(p.side * 2, p.top + p.low)));
@@ -962,7 +975,7 @@
   function frame(pts, calm, slow) {
     map.invalidateSize(false);
     const size = map.getSize(), b = L.latLngBounds(pts), small = phone.matches;
-    // On a phone, keep clear of the legend at the top and the stop card at the bottom.
+    // On a phone, keep clear of the buttons at the top and the stop card at the bottom.
     const side = !view && small ? 66 : small || size.y < 400 ? (view?.hub && at === "part" ? 58 : 34) : view?.hub && at === "part" ? 76 : 60, top = small ? 100 : size.y < 400 ? 60 : 104, low = small ? covered() + 26 : side + 40;
     if (calm) {
       const seen = pts.every((p) => { const q = map.latLngToContainerPoint(p); return q.x > 30 && q.y > (small ? 54 : 30) && q.x < size.x - 30 && q.y < size.y - (small ? covered() + 16 : 70); });
@@ -1993,7 +2006,7 @@
     if (step) { e.preventDefault(); slideShare(share + step); }
   });
   stacked.addEventListener("change", relayout);
-  addEventListener("resize", () => { map.invalidateSize(false); under(); });
+  addEventListener("resize", () => { map.invalidateSize(false); });
   // Left and right arrow keys step through the stops.
   addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("#split, #jump, #convertbox, input, select, .strip") || $("viewer").open || spotcard.open || $("filters").open || $("book").open) return;
