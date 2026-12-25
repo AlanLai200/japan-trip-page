@@ -1224,6 +1224,24 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "r": 1.5
     }
   ],
+  "lawson-fuji": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97_%2854218169430%29.jpg/500px-%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97_%2854218169430%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97_(54218169430).jpg",
+      "by": "Jeffrey Hayes",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.5
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97_%2854217996678%29.jpg/500px-%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97_%2854217996678%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97_(54217996678).jpg",
+      "by": "Jeffrey Hayes",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.5
+    }
+  ],
   "oishi-park": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Mount_Fuji_from_Oishi_Park.jpg/500px-Mount_Fuji_from_Oishi_Park.jpg",

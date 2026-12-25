@@ -57,6 +57,7 @@
       story: "The small station where the trains and buses from Tokyo stop. Mt. Fuji stands right behind it. Sightseeing buses loop around the lake from here." },
     "chureito": { name: "Chureito Pagoda", ja: "新倉山浅間公園 忠霊塔", area: "Fuji", at: [35.5014, 138.8016], about: "The famous red pagoda with Mt. Fuji behind it.",
       story: "The postcard view: a red five-story pagoda with Mt. Fuji behind it. It takes about 400 steps to get there. Go early, because clouds often build up later." },
+    "lawson-fuji": { name: "Lawson with Mt. Fuji", ja: "ローソン 河口湖駅前店", area: "Fuji", at: [35.498582, 138.767118], find: "convenience store konbini kawaguchiko photo", about: "The convenience store with Mt. Fuji right above its roof." },
     "oishi-park": { name: "Oishi Park", ja: "大石公園", area: "Fuji", at: [35.52329, 138.74654], about: "Flowers and the lake, with Fuji across the water.",
       story: "A flower park on the north shore, with Fuji straight across the lake. Tulips and moss phlox are out in April. There is a cafe with blueberry ice cream." },
     "fuji-ropeway": { name: "Mt. Fuji Panoramic Ropeway", ja: "富士山パノラマロープウェイ", area: "Fuji", at: [35.50378, 138.77441], about: "Three minutes up to a lookout over the lake." },
@@ -122,7 +123,7 @@
     "tiramisu": { name: "Hakone Tiramisu", ja: "箱根てゑらみす", area: "Hakone", at: [35.23272, 139.10348], food: ["Matcha & Sweets"], card: { color: "#5a3a2a", text: "Hakone Tiramisu", sub: "Sweets" }, site: "http://www.hakoneyumoto.com/sp/shopping/25", hours: "10:00 AM to 5:00 PM, closed Wednesdays", about: "Tiramisu in small jars, 2 min from the station." },
     "nanohana": { name: "Nanohana", ja: "まんじゅう屋 菜の花", area: "Hakone", at: [35.23255, 139.10286], food: ["Matcha & Sweets", "Cafés"], card: { color: "#8a7a1c", text: "Nanohana", sub: "Manju and cafe" }, find: "manju", site: "https://nanohana.co.jp/", hours: "9:00 AM to 5:00 PM", about: "Manju and other Japanese sweets on the main street." },
     "chimoto": { name: "Chimoto", ja: "ちもと 駅前通り店", area: "Hakone", at: [35.23155, 139.10073], food: ["Matcha & Sweets"], card: { color: "#3f6b4a", text: "Chimoto", sub: "Yumochi" }, find: "yumochi mochi", site: "https://www.yumochi.com/", hours: "9:00 AM to 5:00 PM", about: "Known for yumochi, a soft white mochi, 5 min from the station." },
-    "fuji-trip": { name: "Mt. Fuji Day Trip", ja: "富士山 河口湖", area: "Fuji", at: [35.49853, 138.76864], photos: ["kawaguchiko", "chureito", "oishi-park"], find: "train lake kawaguchi chureito oishi", about: "A full day from Shinjuku by direct train: Chureito Pagoda, Lake Kawaguchi and Oishi Park. Back at 6:48 PM." }, // Its plan comes from fuji-day.js.
+    "fuji-trip": { name: "Mt. Fuji Day Trip", ja: "富士山 河口湖", area: "Fuji", at: [35.49853, 138.76864], photos: ["kawaguchiko", "chureito", "oishi-park"], find: "train lake kawaguchi chureito oishi lawson", about: "A full day from Shinjuku by direct train: Chureito Pagoda, Lake Kawaguchi and Oishi Park. Back at 6:48 PM." }, // Its plan comes from fuji-day.js.
     "open-air": { name: "Hakone Open-Air Museum", ja: "彫刻の森美術館", area: "Hakone", at: [35.24428, 139.05208], shots: 6, find: "sculpture art picasso", site: "https://www.hakone-oam.or.jp/en/", hours: "9:00 AM to 5:00 PM, last entry 4:30 PM", about: "About 120 sculptures on green lawns, with mountains all around. ¥2,000, about 2 hours.",
       story: "Climb the stairs inside the Symphonic Sculpture, a tower of stained glass. There is a Picasso pavilion, a wooden dome with a giant net for children, and a hot spring footbath. It is 2 min on foot from Chokoku-no-Mori Station." },
     "gora-park": { name: "Hakone Gora Park", ja: "箱根強羅公園", area: "Hakone", at: [35.25045, 139.04467], find: "garden", about: "Hillside garden around a big fountain." },
@@ -457,6 +458,7 @@
             { place: "gora", near: ["Between the cable car and the train down, Mon 26"] },
             { place: "jojo", near: ["In Shibuya PARCO, Fri 30"] },
             { place: "chureito", near: ["Day trip from Shinjuku. 45 min from Kawaguchiko Station, by train and on foot"] },
+            { place: "lawson-fuji", near: ["Day trip from Shinjuku. 2 min walk from Kawaguchiko Station"] },
             { place: "oishi-park", near: ["Day trip from Shinjuku. 30 min from Kawaguchiko Station by the red bus"] },
             { place: "fuji-ropeway", near: ["Day trip from Shinjuku. 14 min walk from Kawaguchiko Station"] },
             { place: "oshino", near: ["Day trip from Shinjuku. 20 min from Chureito Pagoda by taxi"] },

@@ -181,6 +181,7 @@ window.TRIP_ADDRESS = {
   "kushikatsu-daruma": "Ebisu-Higashi 2-chome, Naniwa Ward, Osaka 556-0002",
   "kyoto-tower": "Higashishiokojicho, Shimogyo Ward, Kyoto 600-8218",
   "lalaport-toyosu": "Toyosu 2-chome, Koto, Tokyo 135-0061",
+  "lawson-fuji": "Funatsu, Fujikawaguchiko, Yamanashi 401-0301",
   "loft": "Ginza 2-chome, Chuo, Tokyo 104-0061",
   "lucua": "Umeda 3-chome, Kita Ward, Osaka 530-8202",
   "mag8": "Jinnan 1-chome, Shibuya, Tokyo 150-0041",
