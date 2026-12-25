@@ -34,8 +34,8 @@
   const cancelOf = (p) => p.cancel || "Free cancellation not shown. Count on no refund, or only a part.";
   const queen = (p) => (p.queen ? `Room with a queen bed: ${usd(p.queen)} more per person` : "");
   const night = (n) => usd(Math.round(n / city.nights));
-  // A price for all nights. Pointing at it, focus or a tap shows the price of one night.
-  const price = (p, where, inner) => `<span class="tipbox"><button type="button" class="money1" data-tip aria-describedby="${where}-${p.id}">${inner}</button><span class="tip" role="tooltip" id="${where}-${p.id}"><b>${night(p.person)}</b> per person, per night<br><b>${night(p.couple)}</b> per couple, per night</span></span>`;
+  // The price of one night, in the same words on every closed row and in the opened place.
+  const nightly = (p) => `${night(p.person)} a night per person, ${night(p.couple)} per couple`;
 
   // ---------- size ----------
   // One rule for every place: the listed size for each couple, in sq ft.
@@ -126,6 +126,7 @@
       <span class="cbed"><b>${esc(bedOf(p))}</b><small>${spaceOf(p)}</small></span>
       <span class="cwalks">${cols.map((i) => `<span class="cwalk"><b>${colWalk(p, i)}</b> min<span class="lab"> ${esc(colName(i))}</span></span>`).join("")}</span>
       <span class="cprice"><b>${usd(p.person)}</b><span class="lab"> per person</span><small>${usd(p.couple)} couple</small></span>
+      <small class="cnight">${nightly(p)}</small>
       <svg class="sturn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.500 5.500 9 7 7.500l5 5 5-5L18.500 9z"/></svg></button></h3>`;
   const actsHtml = (p) => { const full = picked.length >= MOST && !picked.includes(p.id);
     const more = p.google ? " more" : "";
@@ -139,7 +140,7 @@
       <dl class="walks">${walks(p).map(([n, m, at]) => `<div><dt>${esc(n)}${at ? `: ${esc(at)}` : ""}</dt><dd>${m} min</dd></div>`).join("")}</dl>
       <dl class="rows">
       ${row("Booking", bookOf(p))}
-      ${row("Price", `<b>${usd(p.person)}</b> per person, <b>${usd(p.couple)}</b> per couple${p.note ? `, ${esc(p.note)}` : ""}<small>Price from ${sellerOf(p)}</small><small>One night: ${night(p.person)} per person, ${night(p.couple)} per couple</small><small>All four: ${p.all || usd(p.total || p.couple * 2)}${p.type === "home" ? "" : ` for both ${KINDS[p.type][2]}s`}</small>`)}
+      ${row("Price", `<b>${usd(p.person)}</b> per person, <b>${usd(p.couple)}</b> per couple${p.note ? `, ${esc(p.note)}` : ""}<small>Price from ${sellerOf(p)}</small><small>${nightly(p)}</small><small>All four: ${p.all || usd(p.total || p.couple * 2)}${p.type === "home" ? "" : ` for both ${KINDS[p.type][2]}s`}</small>`)}
       ${row("Cancellation", esc(cancelOf(p)))}
       ${row("Beds", `<b>${esc(p.beds)}</b><small>${esc(p.room || p.rooms)}</small>${p.queen ? `<small>${queen(p)}</small>` : ""}`)}
       ${row("Size", p.sqm ? `<b>${feet(p.sqm)}</b> ${sizeWord(p)}<small>${sizeText(p).join(". ")}</small>` : GAP)}
@@ -229,7 +230,7 @@
     const column = (Math.min(1120, innerWidth * .94) - 150) / list.length - 34, k = Math.min(SCALE, column / wide);
     $("cmptable").innerHTML = `<table><thead><tr><td></td>${list.map((p) => `<th scope="col" class="${p.type}"><span class="labels">${tag(p)}${star(p)}</span>${esc(p.name)}<button type="button" data-vs="${p.id}">Unpick</button></th>`).join("")}</tr></thead><tbody>
       ${line("Booking", bookOf)}
-      ${line("Per person", (p) => price(p, "one", `<span class="cost"><b>${usd(p.person)}</b></span>`) + (p.note ? `<small>${esc(p.note)}</small>` : ""))}${line("Per couple", (p) => price(p, "two", `<span class="cost"><b>${usd(p.couple)}</b></span>`))}
+      ${line("Per person", (p) => `<span class="cost"><b>${usd(p.person)}</b></span><small>${night(p.person)} a night</small>` + (p.note ? `<small>${esc(p.note)}</small>` : ""))}${line("Per couple", (p) => `<span class="cost"><b>${usd(p.couple)}</b></span><small>${night(p.couple)} a night</small>`)}
       ${line("Good", (p) => `<span class="protext">${esc(p.good)}</span>`)}${line("Catch", (p) => `<span class="context">${esc(p.bad)}</span>`)}
       ${line("Beds", (p) => `<b>${esc(p.beds)}</b>${p.queen ? `<small>${queen(p)}</small>` : ""}`)}
       ${line("Size", (p) => p.sqm && `<b>${feet(p.sqm)}</b> ${sizeWord(p)}${sizeText(p).map((t) => `<small>${t}</small>`).join("")}`, GAP)}
@@ -269,7 +270,7 @@
       const gl = vector.getMaplibreMap(), late = setTimeout(() => plain.addTo(map), 8000), dark = document.documentElement.dataset.theme === "dark";
       vector.getContainer().style.opacity = 0;
       map.on("resize", () => { vector._resizeContainer(); gl.resize(); vector._update(); });
-      const lines = window.TRIP_TRANSIT(map, gl, 144); // The same number as ?v= in stays.html.
+      const lines = window.TRIP_TRANSIT(map, gl, 145); // The same number as ?v= in stays.html.
       gl.once("style.load", () => { // The calm map of the trip page: no shops, English names, pale water.
         const latin = (f) => ["case", ["<", ["to-string", ["get", f]], "\u2e80"], ["to-string", ["get", f]], ""];
         gl.getStyle().layers.forEach((l) => {
@@ -361,17 +362,14 @@
   try { startMap(); } catch (e) { console.warn("Map unavailable", e); map = null; $("map").replaceChildren(); $("nomap").textContent = "The map could not load"; $("nomap").hidden = false; }
   new ResizeObserver(() => $("app").style.setProperty("--barh", `${$("bar").offsetHeight}px`)).observe($("bar"));
   readCuts(); saveCuts(); draw(); drawCuts(); whole(); if (chosen) { cardOf(chosen).classList.add("on"); bringUp(chosen); show(chosen); }
-  const tips = (keep) => document.querySelectorAll(".tipbox.open").forEach((x) => { if (x !== keep) x.classList.remove("open"); });
 
   const any = () => { max = HIGH; $("max").value = HIGH; filter(); };
   $("max").addEventListener("input", (e) => { max = +e.target.value; filter(); });
   $("max").addEventListener("change", () => { whole(); $("panel").scrollTop = 0; });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") tips(); });
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-type], [data-open], [data-vs], [data-clear], [data-compare], [data-tip], [data-go], [data-area], [data-any]"); tips(t?.parentElement); if (!t) return;
+    const t = e.target.closest("[data-type], [data-open], [data-vs], [data-clear], [data-compare], [data-go], [data-area], [data-any]"); if (!t) return;
     const d = t.dataset;
     if (d.type) { type = d.type; filter(); address(); whole(); $("panel").scrollTop = 0; }
-    else if ("tip" in d) t.parentElement.classList.toggle("open");
     else if (d.go) { if (!fits(byId[d.go])) { type = "all"; any(); address(); } select(d.go, { scroll: true }); }
     else if (d.area) (d.area === "city" ? whole : allOnsen)();
     else if ("any" in d) { any(); whole(); }
