@@ -34,7 +34,7 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 - `guides.js`: our own drawings inside a stop. Not loaded at the moment.
 - `transit.js` and `transit/`: train and subway lines on the map, one file per city.
 - `credits.html`: the photo credits page.
-- `stays.html`, `stays.js`, `stays.css`, `stays-data.js`, `stays-data-osaka.js`: the page that compares hotels and Airbnbs in Shinjuku and Osaka (`stays.html?city=osaka`). The facts and prices are in the two data files, one for each city. No copied photos: each place links to its listing, an Airbnb card shows the preview that Airbnb offers under Share, Embed, when it loads, and hotels have a room video in the player of YouTube. The size drawings are made in `stays.js` from the listed size.
+- `stays.html`, `stays.js`, `stays.css`, `stays-data.js`, `stays-data-osaka.js`: the page that compares hotels and Airbnbs in Shinjuku and Osaka (`stays.html?city=osaka`). The facts and prices are in the two data files, one for each city. Each place is one closed row; its video and Airbnb preview load when the row opens. `type` says how it is booked: `hotel` (book 2 rooms), `flat` (book 2 apartments) or `home` (book 1 for all four), with the same words, color and icon in the filter, the rows and on the map. No copied photos: each place links to its listing, an open Airbnb row shows the preview that Airbnb offers under Share, Embed, when it loads, and hotels have a room video in the player of YouTube. The size drawings are made in `stays.js` from the listed size.
 
 ## Change the plan
 

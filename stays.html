@@ -9,9 +9,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h14v2H1zM2 7h12v2H2zM3 5h2v10H3zM11 5h2v10h-2z' fill='%23d6452a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="lib/leaflet-1.9.4/leaflet.css">
 <link rel="stylesheet" href="lib/maplibre-gl-5.24.2/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=128">
-<link rel="stylesheet" href="day.css?v=128">
-<link rel="stylesheet" href="stays.css?v=128">
+<link rel="stylesheet" href="style.css?v=129">
+<link rel="stylesheet" href="day.css?v=129">
+<link rel="stylesheet" href="stays.css?v=129">
 </head>
 <body>
 <script>try { if (localStorage.getItem("trip-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch { /* Light. */ }</script>
@@ -19,15 +19,16 @@
   <main id="panel">
     <header id="bar">
       <div class="top"><a id="back" href="./">&#8249; Trip</a><h1>Stays</h1><nav id="cities" class="seg" aria-label="City"></nav></div>
+      <div id="types" role="group" aria-label="Kind of booking"></div>
       <div class="tools">
-        <div id="types" class="seg" role="group" aria-label="Show"></div>
+        <label class="max1"><span>Price</span><input id="max" type="range"><output id="maxtext" for="max"></output></label>
         <div class="fields"><select id="sort" aria-label="Sort"></select></div>
       </div>
-      <label class="max1"><span>Price</span><input id="max" type="range"><output id="maxtext" for="max"></output></label>
     </header>
     <div id="content">
+      <p id="how">A room or an apartment for 2 needs <b>two bookings</b>, one for each couple. A home for all 4 needs <b>one</b>. No place here is shared with strangers.</p>
       <p id="stars"></p>
-      <p id="intro" class="note"></p>
+      <p id="intro"></p>
       <div id="list"></div>
       <p id="none" hidden>No place fits this price. <button type="button" data-any>Show any price</button></p>
       <details class="box solo"><summary>Drawings, beds and stations</summary>
@@ -61,11 +62,11 @@
 <script src="lib/leaflet-1.9.4/leaflet.js"></script>
 <script src="lib/maplibre-gl-5.24.2/maplibre-gl.js"></script>
 <script src="lib/maplibre-gl-leaflet-0.1.4/leaflet-maplibre-gl.js"></script>
-<script src="icons.js?v=128"></script>
-<script src="transit.js?v=128"></script>
-<script src="zoom.js?v=128"></script>
-<script src="stays-data.js?v=128"></script>
-<script src="stays-data-osaka.js?v=128"></script>
-<script src="stays.js?v=128"></script>
+<script src="icons.js?v=129"></script>
+<script src="transit.js?v=129"></script>
+<script src="zoom.js?v=129"></script>
+<script src="stays-data.js?v=129"></script>
+<script src="stays-data-osaka.js?v=129"></script>
+<script src="stays.js?v=129"></script>
 </body>
 </html>
