@@ -81,6 +81,35 @@
   const cheap = (p) => p.person <= max, fits = (p) => cheap(p) && ofType(p, type), shown = () => places.filter(fits);
   const sorted = () => [...places].sort((a, b) => SORTS[sort][1](a) - SORTS[sort][1](b) || a.person - b.person);
 
+  // ---------- places ticked to remove ----------
+  // Kept in this browser only, as "osaka/koko". Nothing is removed here: the list is copied as text.
+  const CUT = "stays-remove";
+  let cuts = [], undone = null, copied = 0, stored = true;
+  const isCut = (id) => cuts.includes(`${here}/${id}`);
+  const cutPlace = (key) => { const [c, id] = key.split("/"); return Object.hasOwn(CITIES, c) ? CITIES[c].places.find((p) => p.id === id) : null; };
+  // A tick of a place that is no longer on the page is dropped.
+  const readCuts = () => { if (!stored) return; try { const list = JSON.parse(localStorage.getItem(CUT)); if (Array.isArray(list)) cuts = [...new Set(list)].filter((k) => typeof k === "string" && cutPlace(k)); else if (list === null) cuts = []; } catch { /* Ticks stay until the page closes. */ } };
+  const saveCuts = () => { try { localStorage.setItem(CUT, JSON.stringify(cuts)); stored = true; } catch { stored = false; /* Ticks stay until the page closes. */ } };
+  const cutCities = () => ["osaka", ...Object.keys(CITIES).filter((c) => c !== "osaka")].map((c) => [CITIES[c]?.city.name, cuts.filter((k) => k.startsWith(`${c}/`)).map(cutPlace)]).filter(([, list]) => list.length);
+  const cutText = () => ["Remove from the stays page:", ...cutCities().flatMap(([name, list]) => [name, ...list.map((p) => `- ${p.name} (${p.id})`)])].join("\n");
+  function drawCuts() {
+    places.forEach((p) => { const on = isCut(p.id), el = cardOf(p.id); el.classList.toggle("cut", on); el.querySelector("[data-cut]").checked = on; markers[p.id]?.getElement()?.firstElementChild?.classList.toggle("cut", on); });
+    const some = cuts.length > 0, cities = cutCities();
+    $("cutbar").hidden = !some && !undone; $("cuttext").hidden = true; clearTimeout(copied);
+    $("cutcount").textContent = some ? `${cuts.length} to remove` : undone ? `${undone.length} cleared` : "";
+    $("cutwhere").textContent = some && (cities.length > 1 || cities[0][0] !== city.name) ? cities.map(([name, list]) => `${list.length} in ${name}`).join(", ") : "";
+    $("cutcopy").textContent = "Copy list"; $("cutcopy").hidden = $("cutclear").hidden = !some; $("cutundo").hidden = $("cutclose").hidden = some;
+  }
+  // The stored list is read again first, because the other city may be open in another tab.
+  function setCuts(change) { readCuts(); cuts = [...new Set(change(cuts))]; saveCuts(); drawCuts(); }
+  async function copyCuts() {
+    const box = $("cuttext"), button = $("cutcopy");
+    if (!box.hidden) { box.hidden = true; button.textContent = "Copy list"; return; }
+    const text = cutText();
+    try { await navigator.clipboard.writeText(text); button.textContent = "Copied"; clearTimeout(copied); copied = setTimeout(() => { button.textContent = "Copy list"; }, 1800); }
+    catch { box.value = text; box.rows = Math.min(8, text.split("\n").length); box.hidden = false; button.textContent = "Hide text"; box.focus(); box.select(); }
+  }
+
   // ---------- rows ----------
   const row = (name, value) => (value ? `<div><dt>${name}</dt><dd>${value}</dd></div>` : "");
   // The closed row has the short facts: "3 full beds (2 in one room, 1 in the other)" is "3 full beds", "140 cm (55 in)" is "55 in".
@@ -113,7 +142,8 @@
       ${row("Rating", ratings(p).join("<br>") || noRating(p))}
       ${row("Baths and washer", esc(p.baths || (p.type === "hotel" ? "" : GAP)))}${row("Stairs", esc(p.stairs || (p.type === "hotel" ? "" : GAP)))}${row("Front desk", esc(p.desk))}</dl>
       <div class="acts">${actsHtml(p)}</div>`;
-  const placeHtml = (p) => `<article class="splace ${p.type}" data-id="${p.id}">${rowHtml(p)}<div class="sbody" id="body-${p.id}" role="region" aria-labelledby="row-${p.id}" hidden></div></article>`;
+  const cutHtml = (p) => `<label class="scut"><input type="checkbox" data-cut="${p.id}" ${isCut(p.id) ? "checked" : ""}><span>Remove<span class="hid"> ${esc(p.name)}</span></span></label>`;
+  const placeHtml = (p) => `<article class="splace ${p.type} ${isCut(p.id) ? "cut" : ""}" data-id="${p.id}"><div class="sline">${rowHtml(p)}${cutHtml(p)}</div><div class="sbody" id="body-${p.id}" role="region" aria-labelledby="row-${p.id}" hidden></div></article>`;
   const spaHtml = (o) => `<article class="stay1 spa ${o.id === chosen ? "on" : ""}" data-id="${o.id}"><div class="top1"><button type="button" class="face" data-open="${o.id}"><span class="mark">${glyph(o)}</span><span class="who"><span class="rate">${esc(o.area)}</span><b class="name1">${esc(o.name)}</b></span></button><span class="money1"><span class="cost"><b>${o.person}</b> per person</span><span class="cost"><b>${o.couple}</b> per couple</span></span></div>
     <p>${esc(o.when)}</p><p>${esc(o.water)} ${esc(o.way)}</p><p class="con"><b>Catch</b><span>${esc(o.bad)}</span></p><div class="acts"><a class="photos" href="${esc(o.url)}" target="_blank" rel="noopener">Photos on ${esc(o.on)}</a><button type="button" data-open="${o.id}">Show on the map</button></div></article>`;
   const cardOf = (id) => document.querySelector(`#content [data-id="${id}"]`);
@@ -184,7 +214,7 @@
   // ---------- compare ----------
   function drawTray() {
     $("tray").hidden = !picked.length;
-    $("tray").innerHTML = `<span>${picked.map((id) => esc(byId[id].name)).join(", ")}</span><button type="button" data-clear>Clear</button><button type="button" class="go1" data-compare ${picked.length < 2 ? "disabled" : ""}>${picked.length < 2 ? "Pick one more" : `Compare ${picked.length}`}</button>`;
+    $("tray").innerHTML = `<span>To compare: ${picked.map((id) => esc(byId[id].name)).join(", ")}</span><button type="button" data-clear aria-label="Clear the places to compare">Clear</button><button type="button" class="go1" data-compare ${picked.length < 2 ? "disabled" : ""}>${picked.length < 2 ? "Pick one more" : `Compare ${picked.length}`}</button>`;
   }
   function openCompare() {
     const list = picked.map((id) => byId[id]);
@@ -192,7 +222,7 @@
     const line = (name, of, none = NO) => { const cells = list.map(of); return cells.some(Boolean) ? `<tr><th scope="row">${name}</th>${cells.map((c) => `<td>${c || `<span class="none">${none}</span>`}</td>`).join("")}</tr>` : ""; };
     const sized = list.filter((p) => p.sqm), wide = Math.max(1, ...sized.map((p) => Math.sqrt(p.sqm * 1.55)));
     const column = (Math.min(1120, innerWidth * .94) - 150) / list.length - 34, k = Math.min(SCALE, column / wide);
-    $("cmptable").innerHTML = `<table><thead><tr><td></td>${list.map((p) => `<th scope="col" class="${p.type}"><span class="labels">${tag(p)}${star(p)}</span>${esc(p.name)}<button type="button" data-vs="${p.id}">Remove</button></th>`).join("")}</tr></thead><tbody>
+    $("cmptable").innerHTML = `<table><thead><tr><td></td>${list.map((p) => `<th scope="col" class="${p.type}"><span class="labels">${tag(p)}${star(p)}</span>${esc(p.name)}<button type="button" data-vs="${p.id}">Unpick</button></th>`).join("")}</tr></thead><tbody>
       ${line("Per person", (p) => price(p, "one", `<span class="cost"><b>${usd(p.person)}</b></span>`) + (p.note ? `<small>${esc(p.note)}</small>` : ""))}${line("Per couple", (p) => price(p, "two", `<span class="cost"><b>${usd(p.couple)}</b></span>`))}
       ${line("Good", (p) => `<span class="protext">${esc(p.good)}</span>`)}${line("Catch", (p) => `<span class="context">${esc(p.bad)}</span>`)}
       ${line("Beds", (p) => `<b>${esc(p.beds)}</b>${p.queen ? `<small>${queen(p)}</small>` : ""}`)}
@@ -221,7 +251,7 @@
 
   // ---------- map ----------
   let map = null, markers = {}, L = window.L;
-  const pinHtml = (p) => `<div class="spin ${p.type} ${p.side || ""} ${p.id === chosen ? "on" : ""}">${glyph(p)}<span>${esc(p.name)}<small>${typeof p.person === "number" ? usd(p.person) : p.person} per person</small></span>${p.star ? `<em>${svg(STAR)}</em>` : ""}</div>`;
+  const pinHtml = (p) => `<div class="spin ${p.type} ${p.side || ""} ${p.id === chosen ? "on" : ""} ${p.type !== "spa" && isCut(p.id) ? "cut" : ""}">${glyph(p)}<span><u>${esc(p.name)}</u><small>${typeof p.person === "number" ? usd(p.person) : p.person} per person</small></span>${p.star ? `<em>${svg(STAR)}</em>` : ""}</div>`;
   const FAR = 12.5; // Below this zoom the pins of the city become one.
   function startMap() {
     map = L.map("map", { zoomControl: false, minZoom: 5, maxZoom: 19, keyboard: false, scrollWheelZoom: false, zoomAnimation: false, bounceAtZoomLimits: false, zoomSnap: 0 }).setView(...city.view);
@@ -233,7 +263,7 @@
       const gl = vector.getMaplibreMap(), late = setTimeout(() => plain.addTo(map), 8000), dark = document.documentElement.dataset.theme === "dark";
       vector.getContainer().style.opacity = 0;
       map.on("resize", () => { vector._resizeContainer(); gl.resize(); vector._update(); });
-      const lines = window.TRIP_TRANSIT(map, gl, 131); // The same number as ?v= in stays.html.
+      const lines = window.TRIP_TRANSIT(map, gl, 132); // The same number as ?v= in stays.html.
       gl.once("style.load", () => { // The calm map of the trip page: no shops, English names, pale water.
         const latin = (f) => ["case", ["<", ["to-string", ["get", f]], "\u2e80"], ["to-string", ["get", f]], ""];
         gl.getStyle().layers.forEach((l) => {
@@ -319,7 +349,7 @@
   picked = [...new Set((saved.compare || "").split(","))].filter((id) => byId[id]).slice(0, MOST); if (byId[saved.stay]) { chosen = saved.stay; if (byId[chosen].type !== "spa") open.add(chosen); }
   try { startMap(); } catch (e) { console.warn("Map unavailable", e); map = null; $("map").replaceChildren(); $("nomap").textContent = "The map could not load"; $("nomap").hidden = false; }
   new ResizeObserver(() => $("app").style.setProperty("--barh", `${$("bar").offsetHeight}px`)).observe($("bar"));
-  draw(); whole(); if (chosen) { cardOf(chosen).classList.add("on"); bringUp(chosen); show(chosen); }
+  readCuts(); saveCuts(); draw(); drawCuts(); whole(); if (chosen) { cardOf(chosen).classList.add("on"); bringUp(chosen); show(chosen); }
   const tips = (keep) => document.querySelectorAll(".tipbox.open").forEach((x) => { if (x !== keep) x.classList.remove("open"); });
 
   const any = () => { max = HIGH; $("max").value = HIGH; filter(); };
@@ -339,6 +369,13 @@
     else if ("clear" in d) { picked = []; syncPicks(); }
     else openCompare();
   });
+  $("list").addEventListener("change", (e) => { const id = e.target.dataset.cut, on = e.target.checked; if (!id) return; undone = null; const key = `${here}/${id}`; setCuts((list) => (on ? [...list, key] : list.filter((k) => k !== key))); });
+  $("cutcopy").addEventListener("click", copyCuts);
+  $("cutclear").addEventListener("click", () => { setCuts((list) => { undone = list; return []; }); if (undone.length) $("cutundo").focus(); });
+  $("cutundo").addEventListener("click", () => { const back = undone; undone = null; setCuts((list) => [...back, ...list]); $("cutcopy").focus(); });
+  $("cutclose").addEventListener("click", () => { undone = null; drawCuts(); });
+  addEventListener("storage", (e) => { if (e.key === CUT || e.key === null) { readCuts(); drawCuts(); } });
+  addEventListener("pageshow", (e) => { if (e.persisted) { readCuts(); drawCuts(); } });
   $("sort").addEventListener("change", (e) => { sort = e.target.value; draw(); $("panel").scrollTop = 0; });
   $("content").addEventListener("mouseover", (e) => { const id = e.target.closest("[data-id]")?.dataset.id; document.querySelectorAll(".spin.near").forEach((x) => x.classList.remove("near")); if (id) markers[id]?.getElement()?.firstElementChild?.classList.add("near"); });
   $("content").addEventListener("mouseleave", () => document.querySelectorAll(".spin.near").forEach((x) => x.classList.remove("near")));
