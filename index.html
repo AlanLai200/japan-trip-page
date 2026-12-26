@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="lib/maplibre-gl-5.24.2/maplibre-gl.css">
 <link rel="stylesheet" href="style.css?v=153">
 <link rel="stylesheet" href="day.css?v=153">
+<link rel="stylesheet" href="home.css?v=5">
 </head>
 <body>
 <div id="app">
@@ -20,7 +21,7 @@
         <button id="home" class="round" type="button" data-go-page="trip" aria-label="Whole trip" title="Whole trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></button>
         <div id="daybox">
           <button id="before" type="button" aria-label="Previous day" title="Previous day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.500 4.500 8 12l7.500 7.500"/></svg></button>
-          <h1><button id="pick" type="button" aria-expanded="false" aria-controls="picker" title="Open the calendar"><span id="daytitle"></span><svg class="pdown" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></button></h1>
+          <h1><button id="pick" type="button" aria-expanded="false" aria-controls="picker" title="Open the calendar"><span id="daythumb" aria-hidden="true"></span><span id="daytitle"></span><svg class="pdown" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></button></h1>
           <button id="after" type="button" aria-label="Next day" title="Next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4.500 16 12l-7.500 7.500"/></svg></button>
         </div>
         <button id="find" class="round" type="button" aria-expanded="false" aria-controls="finder" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.470 6.470 0 0 0 16 9.500 6.500 6.500 0 1 0 9.500 16c1.610 0 3.090-.59 4.230-1.570l.27.28v.79l5 4.990L20.490 19zm-6 0a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9z"/></svg></button>
@@ -155,6 +156,6 @@
 <script src="zoom.js?v=153"></script>
 <script src="split.js?v=153"></script>
 <script src="viewer.js?v=153"></script>
-<script src="app.js?v=153"></script>
+<script src="app.js?v=h4"></script>
 </body>
 </html>
