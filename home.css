@@ -3,55 +3,49 @@
 @media (max-width: 559px) { #daythumb { display: none; } }
 .nights { display: none; }
 
-/* A day: its photos, then the date and the plan in a few words. */
-.tile { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 16px; color: var(--ink); background: var(--card); box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 4px 14px rgb(0 0 0 / .05); transition: transform var(--move) var(--spring), box-shadow var(--quick); }
-.shot { flex: 1; min-height: 0; display: grid; gap: 2px; overflow: hidden; background: var(--card); } .shot.n2 { grid-template-columns: 1.6fr 1fr; } .shot.n3 { grid-template: 1fr 1fr / 1.75fr 1fr; } .shot.n3 > :first-child { grid-row: 1 / 3; } .shot.n6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.shot img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; transition: transform .6s var(--spring); }
-.tile .cap { display: block; padding: 7px 12px 9px; background: color-mix(in srgb, var(--c) 17%, var(--card)); } .tile.every .cap { display: flex; align-items: baseline; gap: 12px; background: var(--card); }
-.tile .on { display: flex; align-items: baseline; gap: 5px; font-size: 14px; font-weight: 600; color: color-mix(in srgb, var(--c) 85%, var(--ink)); } .tile.every .on { color: var(--ink); } .tile em, .tile i { font-style: normal; } .tile .on b { font-size: 22px; line-height: 1.1; font-weight: 750; letter-spacing: -.02em; } .tile i { margin-left: auto; font-size: 13px; }
-.tile .what { display: block; margin-top: 1px; font-size: 15.5px; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .tile.every .what { color: var(--soft); font-weight: 500; }
-@media (hover: hover) { .tile:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgb(0 0 0 / .08), 0 14px 30px rgb(0 0 0 / .16); } .tile:hover .shot > :first-child { transform: scale(1.06); } } .tile:active { transform: scale(.97); }
+/* A day is one card in the color of its city: the date, one photo, then the plan. */
+.tile { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 14px; color: var(--ink); text-align: left; background: color-mix(in srgb, var(--c) 17%, var(--card)); transition: transform var(--move) var(--spring), box-shadow var(--quick); }
+.tile .on { display: flex; align-items: baseline; gap: 5px; padding: 6px 10px 5px; font-size: 14px; font-weight: 600; color: color-mix(in srgb, var(--c) 85%, var(--ink)); } .tile em { font-style: normal; } .tile .on b { font-size: 21px; line-height: 1.1; font-weight: 750; letter-spacing: -.02em; white-space: nowrap; }
+.tile .shot { flex: 1; min-height: 0; overflow: hidden; } .tile .shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--spring); }
+.tile .what { display: block; padding: 6px 10px 9px; font-size: 14px; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; } .tile .what span { display: block; }
+.tile:focus-visible, .tile:hover { box-shadow: 0 0 0 2.5px var(--c), 0 10px 24px rgb(0 0 0 / .16); outline: 0; } @media (hover: hover) { .tile:hover .shot img { transform: scale(1.06); } } .tile:active { transform: scale(.97); }
 
-.menu { position: relative; z-index: 6; display: flex; gap: 8px; padding: 12px 0; }
-.menu > button, .more > button { height: 44px; display: inline-flex; align-items: center; gap: 7px; padding: 0 18px; border-radius: 22px; background: var(--card); font-size: 16px; font-weight: 600; white-space: nowrap; } .menu > button .glyph { width: 20px; height: 20px; fill: var(--key); } .more > button svg { width: 22px; height: 22px; margin-right: -8px; transition: rotate var(--quick); } .more > button[aria-expanded=true] svg { rotate: 180deg; }
-@media (hover: hover) { .menu > button:hover, .more > button:hover { background: var(--key-wash); } }
-.more { position: relative; } .drop { position: absolute; right: 0; top: 52px; width: 220px; padding: 6px; border-radius: 18px; background: var(--card); box-shadow: 0 0 0 .5px var(--line), 0 18px 50px rgb(0 0 0 / .24); transform-origin: 85% 0; animation: drop var(--quick) ease-out; }
-.drop > * { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0 14px; border-radius: 12px; color: var(--ink); font-size: 16px; font-weight: 500; } .drop > :hover { background: var(--fill); text-decoration: none; } .drop b { min-width: 24px; padding: 0 7px; border-radius: 12px; background: var(--key); color: #fff; font-size: 13px; line-height: 24px; text-align: center; }
+/* The menu: plain round buttons, so it never looks like a day. */
+.menu button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 0; border-radius: 14px; font-size: 14px; line-height: 1.2; font-weight: 600; text-align: center; color: var(--ink); }
+.menu i { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 3px rgb(0 0 0 / .1); transition: background var(--quick); } .menu .glyph { width: 26px; height: 26px; fill: var(--key); } @media (hover: hover) { .menu button:hover i { background: var(--key-wash); } }
 .knowbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); overflow: clip; } .knowbox::backdrop { background: rgb(0 0 0 / .35); } .knowbox header button { width: 40px; height: 40px; border-radius: 50%; background: var(--fill); text-align: center; font-size: 24px; } .knowlist { overflow-y: auto; padding: 0 16px 20px; } .knowlist p { padding: 12px 14px; border-radius: 14px; background: var(--card); } .knowlist p + p { margin-top: 8px; } .knowlist b { display: block; }
 
 /* A list of places: all of them, or one city. */
 .ltowns { display: flex; gap: 6px; margin-bottom: 8px; } .ltowns button { flex: 1; min-height: 40px; border-radius: 13px; background: var(--card); color: var(--accent); font-size: 15px; font-weight: 600; text-align: center; } .ltowns [aria-pressed=true] { background: var(--accent); color: #fff; }
 
-/* Wide: everything on one screen. The bar takes the full width, and the four weeks share the rest equally. */
-#app.wide { display: block; } #app.wide :is(#split, #before, #after), #app.wide::after { display: none; }
-#app.wide #panel { scrollbar-width: none; height: 100dvh; margin: 0 !important; padding-bottom: 16px; display: flex; flex-direction: column; background: var(--ground); }
-#app.wide #bar { position: relative; z-index: 7; background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; padding-top: 14px; }
-#app.wide #days { gap: 12px; padding-right: 388px; } #app.wide #days .round { width: 56px; height: 56px; border-radius: 28px; margin: 0; } #app.wide #days .round svg { width: 27px; height: 27px; } #app.wide #daybox h1 { flex: 1; } #app.wide #days #pick { height: 72px; padding: 0 18px; border-radius: 20px; } #app.wide #pick #daytitle { display: flex; align-items: baseline; gap: 16px; }
-#app.wide #daytitle .theme { height: auto; font-size: 34px; line-height: 1.2; letter-spacing: -.025em; } #app.wide #daytitle .dated { height: auto; font-size: 22px; letter-spacing: -.015em; } #app.wide #daybox #pick .pdown { width: 30px; height: 30px; }
-#app.wide #trip { gap: 5px; margin-top: 10px; } #app.wide #trip .town { flex: var(--n) 1 0; height: 40px; border-radius: 10px; } #app.wide #trip .town:first-child { border-radius: 20px 10px 10px 20px; } #app.wide #trip .town:last-child { border-radius: 10px 20px 20px 10px; } #app.wide #trip button { height: 40px; font-size: 17px; } #app.wide #trip .town > button { padding: 0 18px; } #app.wide #trip .d { width: 44px; border-radius: 10px; font-size: 16px; } #app.wide .nights { display: inline; margin-left: 8px; font-style: normal; font-size: 15px; font-weight: 500; opacity: .85; }
-#app.wide #content { flex: 1; min-height: 0; display: flex; flex-direction: column; container: none; }
-#app.wide .menu { position: absolute; z-index: 8; top: 28px; right: 176px; padding: 0; }
-#app.wide #convert { left: auto; right: 20px; bottom: auto; top: 28px; width: 148px; justify-content: center; height: 44px; border-radius: 22px; background: var(--card); box-shadow: none; font-size: 16px; } #app.wide #convertbox { left: auto; right: 16px; bottom: auto; top: 80px; }
-#app.wide .month { flex: 1; min-height: 540px; display: grid; grid-template: auto repeat(4, minmax(0, 1fr)) / repeat(7, minmax(0, 1fr)); gap: 10px; }
-#app.wide .days7 { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; font-size: 14px; font-weight: 600; color: var(--soft); text-align: center; margin: 0 0 -6px; }
-#app.wide .mapseat { grid-column: span 4; } #app.wide .tile.every { grid-column: span 5; }
-#app.wide #mapwrap { height: 100%; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 4px 14px rgb(0 0 0 / .05); }
-#app.wide #mapwrap :is(#legend, #tools, #here, #tall, #sunbtn, #ridebtn, #step, #card, .leaflet-control-zoom) { display: none !important; }
-@media (max-width: 1399px) { #app.wide .tile .cap { padding-inline: 9px; } #app.wide .tile .what { font-size: 13.5px; letter-spacing: -.025em; } }
-@media (max-width: 1099px) { #app.wide #days { padding-right: 288px; } #app.wide #convert { width: 48px; } #app.wide #convert > b { display: none; } #app.wide .menu { right: 76px; } #app.wide .tile i { display: none; } #app.wide .tile .on b { font-size: 19px; } #app.wide .tile .what { font-size: 13px; } }
-@media (max-height: 800px) { #app.wide .month { gap: 8px; } #app.wide #days #pick { height: 60px; } #app.wide #daytitle .theme { font-size: 29px; } #app.wide .menu, #app.wide #convert { top: 22px; } #app.wide #trip .town, #app.wide #trip button { height: 32px; } #app.wide .tile .cap { padding-block: 5px 6px; } }
+/* Wide: four weeks on the left, the map on the right, all on one screen. */
+#app.wide { --gap: 8px; --edge: 16px; --row: calc((100dvh - 2 * var(--edge) - 3 * var(--gap)) / 4); grid-template-columns: 60% minmax(0, 1fr); } #app.wide::after { display: none; } #app.wide :is(#split, #before, #after, #home, .pdown, #convert) { display: none; }
+#app.wide #panel { height: 100dvh; margin: 0; padding: var(--edge); overflow: hidden; scrollbar-gutter: auto; scrollbar-width: none; } #app.wide #content { container: none; padding: 0; margin: 0; }
+#app.wide .month { height: calc(100dvh - 2 * var(--edge)); display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(7, minmax(0, 1fr)); gap: var(--gap); } #app.wide .month > .tile:first-child { grid-column-start: 5; }
+#app.wide .menu { grid-column: span 5; display: grid; grid-template-columns: subgrid; }
+#app.wide #bar { position: absolute; z-index: 3; top: var(--edge); left: var(--edge); width: calc((100% - 2 * var(--edge) - 6 * var(--gap)) * 4 / 7 + 3 * var(--gap)); height: var(--row); margin: 0; padding: 0 10px 0 4px; display: flex; flex-direction: column; justify-content: space-between; background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+#app.wide #days { margin: 0; align-items: flex-start; } #app.wide #daybox, #app.wide #daybox h1 { flex: 1; min-width: 0; } #app.wide #days #pick { height: auto; padding: 0; background: none; pointer-events: none; }
+#app.wide #days #pick #daytitle .theme { display: block; height: auto; font-size: clamp(38px, 3.7vw, 60px); line-height: 1.05; font-weight: 750; letter-spacing: -.035em; } #app.wide #days #pick #daytitle .dated { display: block; height: auto; margin-top: 6px; padding: 0; font-size: 20px; line-height: 1.3; }
+#app.wide #days .round { width: 48px; height: 48px; margin: 4px 0 0; background: var(--card); } #app.wide #trip { display: flex; gap: 4px; margin: 0; } #app.wide #trip .town { flex: 1 1 auto; height: 36px; } #app.wide #trip button { height: 36px; font-size: 15px; white-space: nowrap; } #app.wide #trip .town > button { padding: 0 10px; } #app.wide #trip .d { width: 34px; font-size: 14px; }
+#app.wide .nights { display: inline; margin-left: 5px; font-style: normal; font-weight: 500; font-size: 13px; opacity: .85; }
+#app.wide #convertbox { left: calc(60% - min(480px, 100vw) - 16px); bottom: calc(var(--row) + 24px); }
+#app.wide #mapwrap :is(#legend, #tools, #here, #tall, #sunbtn, #ridebtn, #step, #card) { display: none !important; }
+#dayside { position: absolute; z-index: 1100; left: 12px; right: 12px; bottom: 12px; padding: 12px; border-radius: 18px; background: var(--card); box-shadow: 0 0 0 .5px var(--line), 0 10px 30px rgb(0 0 0 / .2); pointer-events: none; } #dayside[hidden], #app:not(.wide) #dayside { display: none; }
+#dayside > b { font-size: 17px; } #dayside ol { list-style: none; counter-reset: n; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 10px; padding: 0; font-size: 14px; } #dayside li { counter-increment: n; } #dayside li::before { content: counter(n); display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 5px; border-radius: 50%; background: var(--c); color: #fff; font-size: 12px; font-weight: 700; }
+#dayside > div { display: flex; gap: 6px; height: clamp(110px, 17vh, 170px); } #dayside img { flex: 1; min-width: 0; height: 100%; object-fit: cover; border-radius: 10px; }
+@media (max-width: 1399px), (max-height: 800px) { #app.wide .tile .on { padding: 4px 8px 3px; } #app.wide .tile .on b { font-size: 18px; } #app.wide .tile .on em { font-size: 13px; } #app.wide .tile .what { padding: 4px 8px 6px; font-size: 12.5px; line-height: 1.2; letter-spacing: -.02em; } #app.wide .menu button { font-size: 13px; } #app.wide .menu i { width: 48px; height: 48px; } #app.wide .nights { display: none; } #app.wide #days #pick #daytitle .dated { font-size: 17px; } }
 
-/* Narrow: one line per day, the photos at its end. */
-#app.athome:not(.wide) :is(.days7, .mapseat) { display: none; } #app:not(.wide) .month { display: grid; gap: 8px; }
-#app:not(.wide) .menu > button, #app:not(.wide) .more { flex: 1; } #app:not(.wide) .more > button { width: 100%; } #app:not(.wide) :is(.menu > button, .more > button) { justify-content: center; }
-#app:not(.wide) .tile:not(.every) { flex-direction: row-reverse; height: 104px; } #app:not(.wide) .tile:not(.every) .shot { flex: 0 0 50%; } #app:not(.wide) .tile:not(.every) .cap { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; } #app:not(.wide) .tile .what { white-space: normal; } #app:not(.wide) .tile.every { height: 170px; } #app:not(.wide) .tile.every .cap { display: block; } #app:not(.wide) .shot.n6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } #app:not(.wide) .shot.n6 > :nth-child(n + 4) { display: none; }
+/* Narrow: one line per day, its photo at the end. */
+#app:not(.wide) .month { display: grid; gap: 8px; padding-top: 10px; } #app:not(.wide) .menu { order: -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px 0 6px; } #app:not(.wide) [data-convert] { display: none; } #app:not(.wide) .menu i { width: 48px; height: 48px; } #app:not(.wide) .menu button { font-size: 13px; gap: 5px; justify-content: flex-start; }
+#app:not(.wide) .tile { display: grid; grid-template: auto 1fr / 1fr 42%; min-height: 96px; } #app:not(.wide) .tile .on { padding: 12px 14px 0; } #app:not(.wide) .tile .what { grid-area: 2 / 1; padding: 2px 14px 10px; font-size: 16px; } #app:not(.wide) .tile .shot { grid-area: 1 / 2 / 3 / 3; position: relative; } #app:not(.wide) .tile .shot img { position: absolute; inset: 0; }
 
-/* From home into a page and back. */
-.crossing #mapwrap { view-transition-name: tripmap; }
+/* From home into a page and back: the day flies into the title, the rest fades, and the live map flies below. */
+.crossing #panel { background: var(--ground); view-transition-name: homepanel; }
 ::view-transition { pointer-events: none; }
 ::view-transition-group(*) { animation-duration: .55s; animation-timing-function: cubic-bezier(.3, .85, .25, 1); } ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
-::view-transition-old(tripmap), ::view-transition-new(tripmap), ::view-transition-old(dayname), ::view-transition-new(dayname), ::view-transition-old(dayphoto), ::view-transition-new(dayphoto) { width: 100%; height: 100%; object-fit: cover; }
-::view-transition-group(dayname) { z-index: 2; border-radius: 16px; overflow: clip; } ::view-transition-group(dayphoto) { z-index: 3; border-radius: 10px; overflow: clip; } ::view-transition-group(tripmap) { z-index: 1; border-radius: 16px; overflow: clip; }
+.crossing::view-transition-old(root) { display: none; } .crossing::view-transition-new(root) { animation: none; } ::view-transition-group(homepanel) { overflow: clip; } ::view-transition-old(homepanel), ::view-transition-new(homepanel) { height: 100%; width: auto; animation-duration: .3s; }
+::view-transition-old(dayname), ::view-transition-new(dayname), ::view-transition-old(dayphoto), ::view-transition-new(dayphoto) { width: 100%; height: 100%; object-fit: cover; }
+::view-transition-group(dayname) { z-index: 2; border-radius: 16px; overflow: clip; } ::view-transition-group(dayphoto) { z-index: 3; border-radius: 10px; overflow: clip; }
 
 /* From day to day: the plan slides, the bar stays, and the map below is live, so it can fly. */
 .turning #panel { background: var(--ground); view-transition-name: daypanel; } .turning #bar { view-transition-name: daybar; }
