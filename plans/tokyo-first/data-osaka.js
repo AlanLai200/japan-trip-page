@@ -86,7 +86,7 @@
     "billiken": { name: "Billiken", ja: "ビリケン", area: "Shinsekai", at: [34.65254, 135.50631], find: "statue luck tsutenkaku", card: { color: "#8a6a12", text: "Billiken", sub: "Tsutenkaku" }, about: "The golden god of luck on the 5th floor of Tsutenkaku. Rub his feet for luck." },
     "spa-world": { name: "Spa World", ja: "スパワールド 世界の大温泉", area: "Shinsekai", at: [34.6499, 135.50563], find: "onsen bath hot spring pool", card: { color: "#1f6f8b", text: "Spa World" }, site: "https://www.spaworld.co.jp/", about: "Big bathhouse with baths in the style of many countries. No tattoos." },
     "ikeda": { name: "Ikeda Station", ja: "池田駅", area: "Ikeda", at: [34.82162, 135.42584], errand: true, about: "The station of the Cup Noodles Museum." },
-    "tsutenkaku": { name: "Tsutenkaku", ja: "通天閣", area: "Shinsekai", at: [34.65254, 135.50631], site: "https://www.tsutenkaku.co.jp/", hours: "9:00 AM to 9:45 PM, last entry 9:15 PM. Slide 9:30 AM to 8:30 PM, last entry 8:00 PM", about: "The tower of Shinsekai, with a slide.",
+    "tsutenkaku": { name: "Tsutenkaku", ja: "通天閣", area: "Shinsekai", at: [34.65254, 135.50631], site: "https://www.tsutenkaku.co.jp/", hours: "9:30 AM to 9:45 PM, last entry 9:15 PM. Slide 9:30 AM to 8:30 PM, last entry 8:00 PM", about: "The tower of Shinsekai, with a slide.",
       story: "The old tower in the middle of Shinsekai. It has a small deck and a slide that wraps around the outside. Looking up at it lit at night may be enough." },
     "harukas": { name: "Abeno Harukas", ja: "あべのハルカス", area: "Tennoji", at: [34.64577, 135.51401], site: "https://www.abenoharukas-300.jp/en/", hours: "9:00 AM to 10:00 PM, last entry 9:30 PM", about: "300-meter skyscraper with a glass-walled deck.",
       story: "A 300-meter skyscraper with floor-to-ceiling glass on the 58th to 60th floors." },
@@ -142,10 +142,10 @@
           next: { mode: "train", min: "35 min", start: "15 min", arrive: "9:55 AM", how: "Yamanote line to Shinagawa",
             ride: [["JR Yamanote Line", "#9ACD32", "Shinjuku", "Shibuya and Shinagawa", "20 min"]], off: "Shinagawa" } },
       stops: [
-        { time: "10:07 AM", place: "shinagawa", title: "Bullet Train at Shinagawa", where: "Shinagawa", short: "Shinagawa", departs: true, fixed: true, vital: "Mt. Fuji side: sit on the right, seat E.",
+        { time: "10:07 AM", place: "shinagawa", title: "Bullet Train at Shinagawa", where: "Shinagawa", short: "Shinagawa", departs: true, fixed: true, vital: "Mt. Fuji side: sit on the right, seat E.", detail: "Shinagawa is easier to reach from Shinjuku than Tokyo Station.",
           next: { mode: "train", min: "2 h 50 min", change: "8 min", foot: "4 min", arrive: "About 1:00 PM", how: "Nozomi to Shin-Osaka, then the Midosuji subway to Namba",
             ride: [["Nozomi Bullet Train", "#6B7480", "Shinagawa", "Shin-Osaka", "2 h 23 min"], ["Midosuji Line", "#E5171F", "Shin-Osaka", "Nakamozu", "15 min"]], off: "Namba" } },
-        { time: "1:00 PM", end: "6:25 PM", place: "namba", title: "Drop Bags & Rest in Namba", where: "Namba", short: "Hotel", photos: [], story: "", detail: "Lunch near the hotel, then check in and rest.",
+        { time: "1:00 PM", end: "6:25 PM", place: "namba", title: "Drop Bags & Rest in Namba", where: "Namba", short: "Hotel", photos: [], story: "", detail: "Lunch near the hotel, then check in and rest. A slow afternoon after DisneySea and the move.",
           next: { mode: "walk", min: "5 min", how: "North to the canal", walk: "Walkable" } },
         { time: "6:30 PM", place: "dotonbori", title: "Dotonbori", kind: "eat", where: "", short: "Dotonbori", photos: [], story: "", detail: "Neon signs, street food and the canal at night.",
           todo: [
@@ -159,7 +159,7 @@
     { id: "thu22", tab: "Thu 22", title: "Thursday, April 22", theme: "Free Day in Namba", brief: "Free Day", hero: "doguyasuji",
       start: { time: "10:55 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, quiet: true, next: { mode: "walk", min: "4 min", walk: "Walkable" } },
       stops: [
-        { time: "11:00 AM", place: "ebisubashi", title: "Free Day in Namba", kind: "see", where: "Namba", short: "Namba", photos: [], story: "", note: "Most shops open about 11:00 AM.",
+        { time: "11:00 AM", place: "ebisubashi", title: "Free Day in Namba", kind: "see", free: true, where: "Namba", short: "Namba", photos: [], story: "", detail: "A day to rest before two busy ones. Pick anything, or nothing.", note: "Most shops open about 11:00 AM.",
           todo: [
             ["shinsaibashi", "Covered shopping street, 11 min walk.", "", true],
             ["kuromon", "Covered food market, 8 min walk.", "", true],
@@ -172,15 +172,15 @@
           next: { mode: "train", min: "1 h 21 min", start: "4 min", change: ["4 min", "2 min"], foot: "7 min", goal: "the shrine", arrive: "About 8:20 AM", how: "Midosuji line to Yodoyabashi, then the Keihan line, with a change at Tambabashi",
             ride: [["Midosuji Line", "#E5171F", "Namba", "Minoh-Kayano", "6 min"], ["Keihan Rapid Express", "#5BA094", "Yodoyabashi", "Demachiyanagi", "49 min"], ["Keihan Main Line", "#5BA094", "Tambabashi", "Demachiyanagi", "9 min"]], off: "Fushimi-Inari" } },
       stops: [
-        { time: "8:25 AM", place: "inari", title: "Fushimi Inari Gates", where: "Fushimi", short: "Inari",
+        { time: "8:25 AM", place: "inari", title: "Fushimi Inari Gates", where: "Fushimi", short: "Inari", detail: "Early, because the gates get crowded later in the morning.",
           todo: [
             ["yotsutsuji", "City view, 30 to 40 min up through the gates.", "", true],
             ["sekihoji", "Small quiet temple with a red gate.", "", true]
           ],
           next: { mode: "train", min: "30 min", leave: "10:40 AM", start: "10 min", leaves: "the shrine", foot: "12 min", goal: "MAIKOYA", arrive: "11:10 AM", how: "Keihan line from Fushimi-Inari to Gion-Shijo, then on foot",
             ride: [["Keihan Main Line", "#5BA094", "Fushimi-Inari", "Demachiyanagi", "8 min"]], off: "Gion-Shijo", walk: "Not walkable, 1 hour" } },
-        { time: "11:40 AM", end: "4:20 PM", place: "maikoya", out: "sannenzaka", title: "Old Kyoto in Kimono", kind: "culture", where: "Higashiyama", short: "Kimono", photos: [], story: "", fixed: true, detail: "Wear the kimono from the tea ceremony until 6:00 PM.",
-          steps: [["11:40 AM", "1:10 PM", "Kimono & Tea Ceremony", "Get dressed, then whisk your own matcha at MAIKOYA", "maikoya", { min: "16 min", how: "East and uphill past the shops" }], ["1:25 PM", "2:40 PM", "Kiyomizu Temple", "Big wooden stage over the valley", "kiyomizu", { min: "9 min", how: "Downhill on stone lanes and steps" }], ["2:50 PM", "4:20 PM", "Sannenzaka Streets", "Old stone lanes with tea shops", "sannenzaka"]],
+        { time: "11:40 AM", end: "4:15 PM", place: "maikoya", out: "sannenzaka", title: "Old Kyoto in Kimono", kind: "culture", where: "Higashiyama", short: "Kimono", photos: [], story: "", fixed: true, detail: "Wear the kimono from the tea ceremony until 6:00 PM.", note: "You arrive near Gion at 11:10 AM, so buy a snack first.",
+          steps: [["11:40 AM", "1:10 PM", "Kimono & Tea Ceremony", "Get dressed, then whisk your own matcha at MAIKOYA", "maikoya"], ["1:10 PM", "1:50 PM", "Time for lunch near the kimono shop", "", "", { min: "16 min", how: "East and uphill past the shops" }, false], ["2:05 PM", "3:05 PM", "Kiyomizu Temple", "Big wooden stage over the valley", "kiyomizu", { min: "9 min", how: "Downhill on stone lanes and steps" }], ["3:15 PM", "4:15 PM", "Sannenzaka Streets", "Old stone lanes with tea shops", "sannenzaka"]],
           groups: [["Near Sannenzaka", 6, "", "sannenzaka"]],
           todo: [
             ["gokago", "Matcha latte, whisked by hand."],
@@ -190,29 +190,29 @@
             ["donguri", "Studio Ghibli goods.", "", true],
             ["kodaiji", "Gardens and a bamboo grove.", "", true]
           ],
-          next: { mode: "walk", min: "14 min", leave: "4:20 PM", how: "Through Ninenzaka, then north", walk: "Walkable", via: "ninenzaka" } },
-        { time: "4:35 PM", place: "yasaka", title: "Yasaka Shrine", where: "Gion", short: "Yasaka",
+          next: { mode: "walk", min: "14 min", leave: "4:15 PM", how: "Through Ninenzaka, then north", walk: "Walkable", via: "ninenzaka" } },
+        { time: "4:30 PM", place: "yasaka", title: "Yasaka Shrine", where: "Gion", short: "Yasaka",
           todo: [["maruyama", "Park with ponds, right behind the shrine.", "", true]],
-          next: { mode: "walk", min: "13 min", leave: "5:10 PM", how: "South along Higashioji street", walk: "Walkable" } },
-        { time: "5:25 PM", place: "maikoya", title: "Return the Kimono", cost: false, kind: "culture", where: "Higashiyama", short: "Kimono back", photos: [], story: "", fixed: true, note: "MAIKOYA takes it back until 6:00 PM.",
-          next: { mode: "walk", min: "8 min", leave: "5:40 PM", how: "North into Gion", walk: "Walkable" } },
-        { time: "5:50 PM", place: "hanamikoji", title: "Hanamikoji Street", where: "Gion", short: "Hanamikoji",
-          next: { mode: "walk", min: "7 min", leave: "6:10 PM", how: "North across Shijo street", walk: "Walkable" } },
-        { time: "6:20 PM", place: "shirakawa", title: "Shirakawa Canal", where: "Gion", short: "Shirakawa",
-          next: { mode: "walk", min: "11 min", leave: "6:45 PM", how: "Over the river to Kiyamachi. No walk needed if you eat in Gion", walk: "Walkable" } },
-        { time: "7:00 PM", place: "kiyamachi", title: "Kiyamachi Street", where: "Downtown", short: "Kiyamachi",
+          next: { mode: "walk", min: "13 min", leave: "4:55 PM", how: "South along Higashioji street", walk: "Walkable" } },
+        { time: "5:10 PM", place: "maikoya", title: "Return the Kimono", cost: false, kind: "culture", where: "Higashiyama", short: "Kimono back", photos: [], story: "", fixed: true, note: "MAIKOYA takes it back until 6:00 PM.",
+          next: { mode: "walk", min: "8 min", leave: "5:25 PM", how: "North into Gion", walk: "Walkable" } },
+        { time: "5:35 PM", place: "hanamikoji", title: "Hanamikoji Street", where: "Gion", short: "Hanamikoji",
+          next: { mode: "walk", min: "7 min", leave: "5:55 PM", how: "North across Shijo street", walk: "Walkable" } },
+        { time: "6:05 PM", place: "shirakawa", title: "Shirakawa Canal", where: "Gion", short: "Shirakawa",
+          next: { mode: "walk", min: "11 min", leave: "6:30 PM", how: "Over the river to Kiyamachi. No walk needed if you eat in Gion", walk: "Walkable" } },
+        { time: "6:45 PM", place: "kiyamachi", title: "Kiyamachi Street", where: "Downtown", short: "Kiyamachi",
           todo: [
             ["kamo-river", "Sit by the water in the evening.", "", true],
             ["arcade", "Claw machines and rhythm games.", "", true]
           ],
-          next: { mode: "train", min: "1 h 12 min", leave: "8:45 PM", start: "6 min", leaves: "Kiyamachi", change: "7 min", foot: "4 min", arrive: "About 10:00 PM", how: "Keihan line from Gion-Shijo to Yodoyabashi, then the Midosuji subway to Namba",
+          next: { mode: "train", min: "1 h 12 min", leave: "8:15 PM", start: "6 min", leaves: "Kiyamachi", change: "7 min", foot: "4 min", arrive: "About 9:30 PM", how: "Keihan line from Gion-Shijo to Yodoyabashi, then the Midosuji subway to Namba",
             ride: [["Keihan Limited Express", "#5BA094", "Gion-Shijo", "Yodoyabashi", "50 min"], ["Midosuji Line", "#E5171F", "Yodoyabashi", "Nakamozu", "5 min"]], off: "Namba" } }
       ],
-      finish: { time: "10:00 PM", place: "namba", title: "Namba Hotel", short: "Hotel" } },
+      finish: { time: "9:30 PM", place: "namba", title: "Namba Hotel", short: "Hotel" } },
     { id: "sat24", tab: "Sat 24", title: "Saturday, April 24", theme: "Kuromon Market | Den Den Town | Umeda Sky", brief: "Kuromon | Umeda Sky", hero: "umeda-sky", skip: ["chitose"],
       start: { time: "10:50 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, quiet: true, next: { mode: "walk", min: "8 min", walk: "Walkable" } },
       stops: [
-        { time: "11:00 AM", end: "12:20 PM", place: "kuromon", title: "Kuromon Market", kind: "eat", where: "Namba", short: "Kuromon", photos: [], story: "", detail: "Covered market with seafood, fruit and snacks. Eat your way along the stalls.",
+        { time: "11:00 AM", end: "12:20 PM", place: "kuromon", title: "Kuromon Market", kind: "eat", where: "Namba", short: "Kuromon", photos: [], story: "", detail: "Covered market with seafood, fruit and snacks. Eat your way along the stalls.", note: "Many stalls close on Sundays.",
           next: { mode: "walk", min: "8 min", how: "South, straight down the main street", walk: "Walkable" } },
         { time: "12:30 PM", end: "2:30 PM", place: "denden", title: "Den Den Town Anime Shops", where: "Namba", short: "Den Den",
           todo: [["round1", "Sports, arcade or bowling, 12 min walk.", "", true], ["ninja-house", "Hidden doors and throwing stars. Edion Namba, 8th floor.", "", true]],
@@ -240,14 +240,14 @@
           next: { mode: "train", min: "1 h", start: "5 min", foot: "16 min", goal: "the park", alt: { of: "foot", why: "Past Kofuku-ji and into the deer park", from: "nara-station", to: "nara-park", mode: "bus", line: "Nara Kotsu Bus", min: "7 min", how: "3 min ride to the National Museum stop, then 3 min on foot", cost: "¥250 per person, ¥500 per couple" }, arrive: "9:30 AM", how: "Kintetsu line from Osaka-Namba to Kintetsu Nara", ride: [["Kintetsu Nara Line", "#C8102E", "Osaka-Namba", "Kintetsu Nara", "39 min"]], off: "Kintetsu Nara" } },
       stops: [
         { time: "9:30 AM", place: "todaiji", in: "nara-park", out: "nigatsudo", title: "Nara Park & Temples", where: "Nara", short: "Nara Park", photos: [], story: "",
-          steps: [["9:30 AM", "10:20 AM", "Nara Park Deer", "Over a thousand deer walk free", "nara-park", { min: "8 min", how: "North through the great gate" }], ["10:30 AM", "11:35 AM", "Todai-ji Buddha", "A 15-meter bronze Buddha in a vast wooden hall", "todaiji", { min: "8 min", how: "Up the stone lane behind the hall" }], ["11:45 AM", "12:30 PM", "Nigatsu-do View", "Free temple balcony above the city", "nigatsudo"]],
+          steps: [["9:30 AM", "10:20 AM", "Nara Park Deer", "Over a thousand deer walk free", "nara-park", { min: "8 min", how: "North through the great gate" }], ["10:30 AM", "11:35 AM", "Todai-ji Buddha", "A 15-meter bronze Buddha in a vast wooden hall", "todaiji", { min: "8 min", how: "Up the stone lane behind the hall" }], ["11:45 AM", "12:05 PM", "Nigatsu-do View", "Free temple balcony above the city", "nigatsudo"]],
           todo: [["kasuga", "Red shrine with thousands of lanterns, 15 min walk from Nigatsu-do.", "", true]],
           next: { mode: "walk", min: "35 min", how: "Down through the park and past the pond", walk: "Walkable", via: "sarusawa-pond",
               alt: { why: "Down through the deer park and past Sarusawa Pond", mode: "bus", line: "Gurutto Bus", min: "26 min", how: "12 min walk to the Daibutsuden stop, then a 12 min ride to Naramachi", cost: "¥250 per person, ¥500 per couple" } } },
-        { time: "1:05 PM", place: "naramachi", title: "Lunch in Naramachi", kind: "eat", where: "Nara", short: "Naramachi",
-          next: { mode: "train", min: "1 h 20 min", leave: "2:00 PM", start: "16 min", leaves: "Naramachi", change: "28 min", foot: "4 min", goal: "the park", arrive: "3:20 PM", how: "Kintetsu line to Ikoma, then the Ikoma Cable car up the mountain, with a change at Hozanji",
-            ride: [["Kintetsu Nara Line", "#C8102E", "Kintetsu Nara", "Kobe-Sannomiya", "16 min"], ["Ikoma Cable", "#2b8344", "Toriimae (next to Ikoma)", "Ikoma-Sanjo", "16 min"]], off: "Ikoma-Sanjo" } },
-        { time: "3:20 PM", end: "5:05 PM", place: "ikoma", title: "Ikoma Sanjo", where: "Mt Ikoma", photos: ["ikoma", "ikoma:1", "ikoma-cable"], short: "Ikoma Sanjo", note: "Flying Tower first. The park closes at 5:00 PM.",
+        { time: "12:40 PM", place: "naramachi", title: "Lunch in Naramachi", kind: "eat", where: "Nara", short: "Naramachi",
+          next: { mode: "train", min: "1 h 15 min", leave: "1:25 PM", start: "16 min", leaves: "Naramachi", change: ["23 min", "4 min"], foot: "4 min", goal: "the park", arrive: "2:40 PM", how: "Kintetsu line to Ikoma, then two cable cars up the mountain, with a change at Hozanji",
+            ride: [["Kintetsu Nara Line", "#C8102E", "Kintetsu Nara", "Kobe-Sannomiya", "16 min"], ["Ikoma Cable, lower car", "#2b8344", "Toriimae (next to Ikoma)", "Hozanji", "5 min", "Leaves at 2:20 PM"], ["Ikoma Cable, upper car", "#2b8344", "Hozanji", "Ikoma-Sanjo", "7 min", "Leaves at 2:29 PM"]], off: "Ikoma-Sanjo" } },
+        { time: "2:40 PM", end: "4:20 PM", place: "ikoma", title: "Ikoma Sanjo", where: "Mt Ikoma", photos: ["ikoma", "ikoma:1", "ikoma-cable"], short: "Ikoma Sanjo", vital: "Cable cars leave every 40 minutes. Take the 4:29 PM down. The next one is at 5:09 PM.", detail: "On the way back from Nara, on the same train line.", note: "Flying Tower first. The park closes at 5:00 PM.",
           todo: [
             ["flying-tower", "The ride with the view, from 1929."],
             ["ikoma-view", "The whole city from 640 meters up.", "", true],
@@ -256,9 +256,9 @@
             ["splash-boat", "Log boat with a splash at the end.", "", true],
             ["ikoma-cars", "The lower cable cars look like a dog and a cat.", "", true]
           ],
-          next: { mode: "train", min: "1 h 3 min", start: "4 min", leaves: "the park", change: "14 min", foot: "6 min", arrive: "6:08 PM", how: "Cable car down to Ikoma, then the Kintetsu line to Osaka-Namba",
-            ride: [["Ikoma Cable", "#2b8344", "Ikoma-Sanjo", "Toriimae (next to Ikoma)", "16 min"], ["Kintetsu Nara Line", "#C8102E", "Ikoma", "Osaka-Namba", "23 min"]], off: "Osaka-Namba" } },
-        { time: "6:10 PM", place: "namba", title: "Back in Namba", kind: "train", where: "Namba", short: "Namba", photos: [], story: "" }
+          next: { mode: "train", min: "1 h 8 min", start: "4 min", leaves: "the park", change: ["4 min", "14 min"], foot: "6 min", arrive: "About 5:30 PM", how: "Two cable cars down to Ikoma, then the Kintetsu line to Osaka-Namba",
+            ride: [["Ikoma Cable, upper car", "#2b8344", "Ikoma-Sanjo", "Hozanji", "7 min", "Leaves at 4:29 PM"], ["Ikoma Cable, lower car", "#2b8344", "Hozanji", "Toriimae (next to Ikoma)", "5 min", "Leaves at 4:40 PM"], ["Kintetsu Nara Line", "#C8102E", "Ikoma", "Osaka-Namba", "23 min"]], off: "Osaka-Namba" } },
+        { time: "5:30 PM", place: "namba", title: "Back in Namba", kind: "train", where: "Namba", short: "Namba", photos: [], story: "" }
       ] },
     { id: "mon26", tab: "Mon 26", title: "Monday, April 26", theme: "Namba | Shinsaibashi | Shinsekai", brief: "Namba | Shinsekai", hero: "shinsekai",
       start: { time: "10:55 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, quiet: true, next: { mode: "walk", min: "4 min", walk: "Walkable" } },
@@ -270,7 +270,7 @@
           steps: [["12:00 PM", "12:45 PM", "Namba Parks", "Rooftop garden, shops and lunch", "namba-parks", { min: "11 min", how: "West, under the train tracks" }], ["12:56 PM", "1:15 PM", "Lion Shrine", "A stage shaped like a giant lion head. The open mouth swallows bad luck", "namba-yasaka"]],
           todo: [["knot-namba", "Choose your watch, strap and buckle. In the mall, T-Terrace, 2nd floor.", "", true]],
           next: { mode: "walk", min: "11 min", leave: "1:15 PM", how: "Back north to the hotel", walk: "Walkable" } },
-        { time: "1:30 PM", end: "3:15 PM", place: "namba", title: "Head Massage & Rest", where: "Namba", short: "Massage", photos: [], story: "",
+        { time: "1:30 PM", end: "3:15 PM", place: "namba", title: "Head Massage & Rest", where: "Namba", short: "Massage", photos: [], story: "", detail: "A rest day after Nara.",
           appts: [["1:30 PM", null, "Head massage near Dotonbori", "For two people, 5 min walk from the hotel", "dotonbori", null, false]],
           next: { mode: "walk", min: "11 min", leave: "3:15 PM", how: "North, over the canal", walk: "Walkable" } },
         { time: "3:30 PM", place: "shinsaibashi", title: "Shinsaibashi", where: "Shinsaibashi", photos: ["shinsaibashi", "daimaru-s"], short: "Shinsaibashi", detail: "A long covered shopping street, with calmer streets of small shops to the west.", note: "Daimaru closes at 8:00 PM.",
@@ -294,7 +294,7 @@
           next: { mode: "train", min: "1 h 38 min", start: "7 min", change: ["9 min", "5 min"], foot: "22 min", goal: "the bamboo", alt: { of: "foot", why: "Over Togetsukyo Bridge", from: "hankyu-arashiyama", to: "bamboo", mode: "bus", line: "City Bus 28", min: "14 min", how: "5 min ride to Nonomiya, then 6 min on foot. A bus every 12 to 14 min", cost: "¥230 per person, ¥460 per couple" }, arrive: "About 8:50 AM", how: "Midosuji line to Umeda, then the Hankyu line, with a change at Katsura",
             ride: [["Midosuji Line", "#E5171F", "Namba", "Minoh-Kayano", "9 min"], ["Hankyu Kyoto Line", "#21AB36", "Osaka-Umeda", "Kyoto-Kawaramachi", "38 min"], ["Hankyu Arashiyama Line", "#21AB36", "Katsura", "Arashiyama", "8 min"]], off: "Arashiyama" } },
       stops: [
-        { time: "8:50 AM", place: "togetsukyo", in: "bamboo", out: "togetsukyo", title: "Bamboo Forest & Monkey Park", where: "Arashiyama", short: "Bamboo Forest", find: "Arashiyama", photos: [], story: "",
+        { time: "8:50 AM", place: "togetsukyo", in: "bamboo", out: "togetsukyo", title: "Bamboo Forest & Monkey Park", where: "Arashiyama", short: "Bamboo Forest", find: "Arashiyama", photos: [], story: "", detail: "Early, because the bamboo path fills up by mid-morning.",
           steps: [["8:50 AM", "9:15 AM", "Bamboo Path", "A short walk between tall bamboo", "bamboo", { min: "5 min" }], ["9:20 AM", "9:55 AM", "Tenryu-ji Temple", "Zen temple with a pond garden", "tenryuji", { min: "11 min", how: "Down the main street to the river" }], ["10:05 AM", "10:15 AM", "Togetsukyo Bridge", "Wide river with hills behind it", "togetsukyo", { min: "5 min", how: "Over the bridge to the park gate" }], ["10:20 AM", "11:55 AM", "Monkey Park", "Climb about 20 min up the hill to the monkeys", "monkey-park", { min: "15 min", how: "Down the hill and back over the bridge" }], ["12:10 PM", "1:05 PM", "Lunch by the River", "Restaurants around the bridge", "togetsukyo", null, false]],
           groups: [["Near the bamboo", 3, "", "bamboo"], ["Near the bridge", 2, "", "togetsukyo"]],
           todo: [
@@ -337,14 +337,14 @@
       start: { time: "8:15 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, eat: ["Before 8:15 AM", "Eat a big breakfast"],
           next: { mode: "train", min: "55 min", start: "4 min", change: "5 min", foot: "6 min", goal: "the museum", arrive: "9:10 AM", how: "Midosuji line to Umeda, then the Hankyu Takarazuka line to Ikeda", ride: [["Midosuji Line", "#E5171F", "Namba", "Minoh-Kayano", "8 min"], ["Hankyu Takarazuka Line", "#F26627", "Osaka-Umeda", "Takarazuka", "20 min"]], off: "Ikeda" } },
       stops: [
-        { time: "9:10 AM", place: "cup-noodles", title: "Cup Noodles Museum Osaka Ikeda", where: "Ikeda", short: "Cup Noodles", story: "", tip: "Be in line before 9:30 AM", detail: "Design your own cup and pick the soup and four toppings. It takes about 45 minutes.", today: "Be in line before 9:30 AM. Tickets to make your own cup are handed out that day until they run out.",
+        { time: "9:10 AM", place: "cup-noodles", title: "Cup Noodles Museum Osaka Ikeda", where: "Ikeda", short: "Cup Noodles", story: "", tip: "Be in line before 9:30 AM", detail: "Cup tickets are only sold on the day and can run out, so we line up before it opens. Design your own cup and pick the soup and four toppings, about 45 minutes. Closed on Tuesdays.", today: "Be in line before 9:30 AM.",
           next: { mode: "walk", min: "6 min", leave: "10:55 AM", how: "Back to the station", walk: "Walkable" } },
-        { time: "11:05 AM", place: "ikeda", title: "Quick Lunch in Ikeda", kind: "eat", where: "Ikeda", short: "Ikeda", photos: [], story: "", detail: "Restaurants are around the station, and the taxi leaves from there.",
+        { time: "11:05 AM", place: "ikeda", title: "Quick Lunch in Ikeda", kind: "eat", where: "Ikeda", short: "Ikeda", photos: [], story: "", detail: "Restaurants are around the station, and the taxi leaves from there. A taxi is quicker than the bus. No car? Take bus 30 from Minoh-Kayano, about 25 min, 2 or 3 an hour, ¥800 per person. It takes no cash.",
           next: { mode: "taxi", min: "30 min", leave: "11:50 AM", how: "Book it in the Uber app, with a few minutes to wait for the car. The drive is about 25 min" } },
         { time: "12:20 PM", place: "katsuoji", title: "Katsuo-ji Temple", where: "Minoh", short: "Katsuo-ji", detail: "Skip the falls: bus 30 to Minoh-Kayano, then one train to Namba, about 1 h 10 min. Take it too if no car comes.",
           steps: [["12:20 PM", "1:30 PM", "Stamp Rally", "Six stamps around the grounds, in order, build one daruma picture on the postcard you get with your ticket"], ["1:30 PM", "2:20 PM", "Small Daruma Dolls", "They sit on walls, steps and tree roots. Buy one, paint one eye and make a wish"]],
           next: { mode: "taxi", min: "20 min", leave: "2:20 PM", how: "Book it in the Uber app. About 6 min to the Dainichi parking lot, then 10 min down on foot" } },
-        { time: "2:40 PM", place: "minoh-falls", out: "minoh-station", title: "Minoh Falls & Forest Path", where: "Minoh", short: "Minoh Falls", photos: [], story: "", note: "Heavy rain can close the path.",
+        { time: "2:40 PM", place: "minoh-falls", out: "minoh-station", title: "Minoh Falls & Forest Path", where: "Minoh", short: "Minoh Falls", photos: [], story: "", detail: "From here the path only goes down, and ends at the train.", note: "Heavy rain can close the path.",
           steps: [["2:40 PM", "3:10 PM", "Minoh Falls", "A 33-meter waterfall. Watch your food around the monkeys", "minoh-falls"], ["3:10 PM", "4:05 PM", "Forest Path Down", "About 40 min to Minoh Station, past old snack shops with fried maple leaves", "minoh-station"]],
           next: { mode: "train", min: "55 min", leave: "4:05 PM", start: "2 min", leaves: "the path", change: "5 min", foot: "4 min", arrive: "5:00 PM", how: "Hankyu Minoh line, then the Takarazuka line to Umeda and the Midosuji line to Namba", ride: [["Hankyu Minoh Line", "#F26627", "Minoh", "Ishibashi Handai-mae", "7 min"], ["Hankyu Takarazuka Line", "#F26627", "Ishibashi Handai-mae", "Osaka-Umeda", "17 min"], ["Midosuji Line", "#E5171F", "Umeda", "Nakamozu", "8 min"]], off: "Namba" } },
         { time: "5:00 PM", place: "namba", title: "Free Evening in Namba", kind: "eat", where: "Namba", short: "Namba",
@@ -354,7 +354,7 @@
       alert: "Golden Week starts today, so expect crowds.",
       start: { time: "10:55 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, quiet: true, next: { mode: "walk", min: "4 min", walk: "Walkable" } },
       stops: [
-        { time: "11:00 AM", place: "ebisubashi", title: "Easy Day in Namba", kind: "see", where: "Namba", short: "Namba", photos: [], story: "", detail: "Shops, food and a rest after two big days.", note: "Most shops open about 11:00 AM.",
+        { time: "11:00 AM", place: "ebisubashi", title: "Easy Day in Namba", kind: "see", free: true, where: "Namba", short: "Namba", photos: [], story: "", detail: "Golden Week crowds start today, and we move tomorrow. Shops, food and a rest after two big days.", note: "Most shops open about 11:00 AM.",
           todo: [
             ["shinsaibashi", "Covered shopping street, 11 min walk.", "", true],
             ["doguyasuji", "Osaka's kitchen street, good for knives.", "", true],

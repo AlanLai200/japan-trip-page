@@ -9,9 +9,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h14v2H1zM2 7h12v2H2zM3 5h2v10H3zM11 5h2v10h-2z' fill='%23d6452a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="lib/leaflet-1.9.4/leaflet.css">
 <link rel="stylesheet" href="lib/maplibre-gl-5.24.2/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=151">
-<link rel="stylesheet" href="day.css?v=151">
-<link rel="stylesheet" href="stays.css?v=151">
+<link rel="stylesheet" href="style.css?v=152">
+<link rel="stylesheet" href="day.css?v=152">
+<link rel="stylesheet" href="stays.css?v=152">
 </head>
 <body>
 <div id="app" class="stays">
@@ -23,13 +23,14 @@
         <label class="max1"><span>Price</span><input id="max" type="range"><output id="maxtext" for="max"></output></label>
         <div class="fields"><select id="sort" aria-label="Sort"></select></div>
       </div>
+      <div id="versus" role="group" aria-label="Compare"></div>
     </header>
     <div id="content">
       <p id="how"></p>
       <p id="stars"></p>
       <p id="intro"></p>
       <div id="list"></div>
-      <p id="none" hidden>No place fits this price. <button type="button" data-any>Show any price</button></p>
+      <p id="none" hidden>No place fits this choice. <button type="button" data-any>Show more places</button></p>
       <details class="box solo"><summary>Drawings, beds and stations</summary>
         <p>Each <b>drawing</b> shows the listed size from above, all to the same scale: the bed, a typical bathroom and entry, open suitcases and people. It is not the real floor plan. A listed size normally includes the bathroom and the entry.</p>
         <figure class="size1"><div id="lot"></div><figcaption>One US parking space at the same scale: 9 by 18 ft, 162 sq ft</figcaption></figure>
@@ -61,19 +62,19 @@
 </div>
 <dialog id="compare" aria-labelledby="comparetitle">
   <div class="cmpbox">
-    <header><h2 id="comparetitle">Side by Side</h2><button id="cmpclose" type="button" aria-label="Close">&times;</button></header>
+    <header><h2 id="comparetitle">Side by Side</h2><select id="cmpadd" aria-label="Add a place to compare" hidden></select><button id="cmpclose" type="button" aria-label="Close">&times;</button></header>
     <div id="cmptable" tabindex="-1"></div>
   </div>
 </dialog>
 <script src="lib/leaflet-1.9.4/leaflet.js"></script>
 <script src="lib/maplibre-gl-5.24.2/maplibre-gl.js"></script>
 <script src="lib/maplibre-gl-leaflet-0.1.4/leaflet-maplibre-gl.js"></script>
-<script src="icons.js?v=151"></script>
-<script src="transit.js?v=151"></script>
-<script src="zoom.js?v=151"></script>
-<script src="split.js?v=151"></script>
-<script src="stays-data.js?v=151"></script>
-<script src="stays-data-osaka.js?v=151"></script>
-<script src="stays.js?v=151"></script>
+<script src="icons.js?v=152"></script>
+<script src="transit.js?v=152"></script>
+<script src="zoom.js?v=152"></script>
+<script src="split.js?v=152"></script>
+<script src="stays-data.js?v=152"></script>
+<script src="stays-data-osaka.js?v=152"></script>
+<script src="stays.js?v=152"></script>
 </body>
 </html>

@@ -125,3 +125,12 @@
 /* The filters scroll away with the list where they would cover half of it. */
 .stays #panel { container: list / inline-size; } @container list (max-width: 460px) { .stays #bar { position: static; } }
 .srow > .cname .sroom { display: block; white-space: normal; margin-top: 2px; font-weight: 600; color: var(--amber); }
+
+/* The place that every other one is compared with, the line of each row against it, and its buttons. */
+.srow > .vs1 { grid-column: 1 / -1; grid-row: 3; margin-top: 5px; font-size: 13px; line-height: 1.35; color: var(--soft); } .vs1 b { font-weight: 600; } .vs1 .better { font-weight: 600; color: #17784a; } [data-theme=dark] .vs1 .better { color: #6fd49c; }
+#versus { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } #versus:empty { display: none; } #versus button { flex: 1 1 auto; height: 34px; padding: 0 12px; border-radius: 12px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font-size: 13.5px; font-weight: 600; text-align: center; white-space: nowrap; } #versus [aria-pressed=true] { background: var(--solid); color: #fff; box-shadow: none; }
+.splace.base { box-shadow: inset 0 0 0 2px var(--ink); border-radius: 16px; } .spin.base { width: 34px; height: 34px; margin: -17px 0 0 -17px; box-shadow: 0 0 0 3px #1d1d1f, 0 2px 8px rgb(0 0 0 / .4); } .spin.base.on { box-shadow: 0 0 0 3px #1d1d1f, 0 0 0 7px #c23b22; } #keybox .base i { box-shadow: 0 0 0 2px #1d1d1f; }
+#cmpadd { height: 40px; max-width: 45%; margin-right: 10px; padding: 0 12px; border-radius: 12px; border: 0; background: var(--fill); color: inherit; font: 600 14px/1 inherit; font-family: inherit; } #cmpadd[hidden] { display: none; }
+@container plan (max-width: 869px) { .srow > .vs1 { grid-row: 5; margin-top: 7px; padding-right: 98px; } }
+@container plan (max-width: 539px) { .srow > .vs1 { margin-top: 0; } }
+@container plan (max-width: 330px) { .srow > .vs1 { grid-row: 6; } }

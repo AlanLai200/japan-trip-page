@@ -1,9 +1,9 @@
 // The bar between the list and the map, for both pages. The width is not remembered: each page opens at its own "first".
-// first: the opening share in percent. moving: on every step, the map takes its new size. moved: once at the end, with the share. Returns the function that goes back to "first".
-window.TRIP_SPLIT = ({ app, bar, stacked, still, first, moving, moved }) => {
+// above: the height of what comes before a stacked map, if anything. first: the opening share in percent. moving: on every step, the map takes its new size. moved: once at the end, with the share. Returns the function that goes back to "first".
+window.TRIP_SPLIT = ({ app, bar, stacked, still, above = () => 0, first, moving, moved }) => {
   let share, sliding = 0; // Percent of the screen: list width side by side, map height when stacked.
   const set = (v) => {
-    share = Math.min(75, Math.max(stacked.matches ? 18 : 25, v));
+    share = Math.min(stacked.matches ? 75 - above() / (app.clientHeight || 1) * 100 : 75, Math.max(stacked.matches ? 18 : 25, v));
     app.style.setProperty("--share", share + "%");
     bar.setAttribute("aria-valuenow", Math.round(share));
   };
@@ -12,7 +12,7 @@ window.TRIP_SPLIT = ({ app, bar, stacked, still, first, moving, moved }) => {
   bar.addEventListener("pointermove", (e) => {
     if (!bar.hasPointerCapture(e.pointerId)) return;
     const r = app.getBoundingClientRect();
-    set(stacked.matches ? (e.clientY - r.top) / r.height * 100 : (e.clientX - r.left) / r.width * 100);
+    set(stacked.matches ? (e.clientY - r.top - above()) / r.height * 100 : (e.clientX - r.left) / r.width * 100);
     moving();
   });
   bar.addEventListener("lostpointercapture", () => { app.classList.remove("dragging"); moved(share); });

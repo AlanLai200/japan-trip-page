@@ -31,11 +31,11 @@ Published at https://alanlai200.github.io/japan-trip-page/ from the `main` branc
 - `addresses.js`: the part of town, ward, city and postcode of each place, for its card. Never of a hotel. From OpenStreetMap, checked against the map of the Japanese government (GSI).
 - The card (`cardHtml` in `app.js`) is the one place for details: photo, text, cost, hours, address, tips, days, locations and links. A stop with steps, appointments or places opens the panel, and any other stop opens its card. The arrows go through steps only when a stop has two or more with a place.
 - `line` on a place: its one short line in the panel. Without it, the first sentence of the text is used. No prices or hours there.
-- `tools.js`: end times of stops, sunrise and sunset, the Eastern and Japan time converter (behind the "Yen / Time" button, with `money.js`).
+- `tools.js`: end times of stops, sunrise and sunset, the Eastern and Japan time converter (behind the "Yen / Time" button, with `money.js`). The button has its own strip under the list, so it never covers a row.
 - `guides.js`: our own drawings inside a stop. Not loaded at the moment.
 - `transit.js` and `transit/`: train and subway lines on the map, one file per city.
 - `credits.html`: the photo credits page.
-- `stays.html`, `stays.js`, `stays.css`, `stays-data.js`, `stays-data-osaka.js`: the page that compares hotels and Airbnbs in Shinjuku and Osaka (`stays.html?city=osaka`). The facts and prices are in the two data files, one for each city. Each place is one closed row; its video and Airbnb preview load when the row opens. `type` says how it is booked: `hotel` (book 2 rooms), `flat` (book 2 apartments) or `home` (book 1 for all four), with the same words, color and icon in the filter, the rows and on the map. The filter also says whether the two couples share the place, and `?show=home`, `own`, `hotel` or `flat` in the address opens the page with that choice. For hotels the price is the lowest across the hotel's own site, Expedia, Hotels.com, Booking.com, Priceline and Agoda: `site` names the seller, `url` is the page with that price and `photos` is the Booking.com page where that is another one. No copied photos: each place links to its listing, an open Airbnb row shows the preview that Airbnb offers under Share, Embed, when it loads, and hotels have a room video in the player of YouTube. The size drawings are made in `stays.js` from the listed size.
+- `stays.html`, `stays.js`, `stays.css`, `stays-data.js`, `stays-data-osaka.js`: the page that compares hotels and Airbnbs in Shinjuku and Osaka (`stays.html?city=osaka`). The facts and prices are in the two data files, one for each city. Each place is one closed row; its video and Airbnb preview load when the row opens. `type` says how it is booked: `hotel` (book 2 rooms), `flat` (book 2 apartments) or `home` (book 1 for all four), with the same words, color and icon in the filter, the rows and on the map. The filter also says whether the two couples share the place, and `?show=home`, `own`, `hotel` or `flat` in the address opens the page with that choice. For hotels the price is the lowest across the hotel's own site, Expedia, Hotels.com, Booking.com, Priceline and Agoda: `site` names the seller, `url` is the page with that price and `photos` is the Booking.com page where that is another one. No copied photos: each place links to its listing, an open Airbnb row shows the preview that Airbnb offers under Share, Embed, when it loads, and hotels have a room video in the player of YouTube. The size drawings are made in `stays.js` from the listed size. `city.base` in a data file names the place that every other one is compared with: it stays first in the list, each row says how it differs, and the filter gets three buttons for it. Without `base` the page has none of this.
 
 ## Change the plan
 
@@ -59,7 +59,7 @@ Each city has one list, `#tokyo-activities`. The data keeps two, places and food
 ## Before publishing
 
 GitHub Pages is public. Keep booking codes, ticket and seat numbers, hotel names, prices, points and other people's names out of every file.
-Exception: public ticket prices such as Tokyo Tower's, allowed by Alan on 2026-12-19. Never what anyone paid.
+Exception: public ticket prices such as Tokyo Tower's, allowed on 2026-12-19. Never what anyone paid.
 Flight numbers and times are allowed. Ask before adding more.
 
 ## Where the data came from (looked up 2026-12-16)

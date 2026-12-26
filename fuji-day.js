@@ -34,6 +34,7 @@
   window.TRIP.book = window.TRIP.book.filter((b) => !b.day || b.day === window.TRIP_DAY);
   if (window.TRIP_DAY !== "fuji") { Object.assign(home["fuji-trip"], { trip: JSON.parse(JSON.stringify(day.stops)), moving: day.moving }); return; } // The idea in Activities shows the same day.
   city.days[city.days.indexOf(old)] = day;
+  city.days.flatMap((d) => d.stops).forEach((s) => { if (Array.isArray(s.note)) s.note = s.note.map((t) => t.replace("we leave for Hakone at 6:40 AM", "we leave for Mt. Fuji at 7:10 AM")); });
   // The places of the Hakone day stay in Activities, now as not planned. What was a must do stays one.
   const pages = tokyo.flatMap((c) => c.lists), listed = new Set(pages.flatMap((l) => l.items.map((x) => x.place)));
   const add = (id, top) => { if (!id || listed.has(id)) return; listed.add(id); pages.find((l) => !!l.food === !!home[id].food).items.push({ place: id, top }); };
