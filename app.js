@@ -42,18 +42,10 @@
   const app = $("app"), bar = $("split"), stacked = matchMedia("(max-width: 559px), (max-width: 820px) and (orientation: portrait)");
   // Phones show one thing at a time: the plan or the map, each full screen. Wider screens show both.
   const phone = matchMedia("(max-width: 559px)");
-  let share; // Percent of the screen: list width side by side, map height when stacked.
-  function setShare(v) {
-    share = Math.min(75, Math.max(stacked.matches ? 18 : 25, v));
-    app.style.setProperty("--share", share + "%");
-    bar.setAttribute("aria-valuenow", Math.round(share));
-  }
   // On a computer the list is always 45% after a load, on an unfolded phone a little more. Only the height of the stacked map is remembered.
-  function loadShare() {
-    bar.setAttribute("aria-orientation", stacked.matches ? "horizontal" : "vertical");
-    setShare(stacked.matches ? +store.get("trip-map-height") || 38 : innerWidth < 1000 && matchMedia("(pointer: coarse)").matches ? 48 : 45);
-  }
-  loadShare();
+  const loadShare = window.TRIP_SPLIT({ app, bar, stacked, still,
+    first: () => (stacked.matches ? +store.get("trip-map-height") || 38 : innerWidth < 1000 && matchMedia("(pointer: coarse)").matches ? 48 : 45),
+    moving: () => map.invalidateSize(false), moved: (share) => { if (stacked.matches) store.set("trip-map-height", share); drawMap(); drawState(); } });
 
   document.querySelectorAll("[data-icon]").forEach((e) => { e.innerHTML = window.TRIP_KINDS.svg(e.dataset.icon); });
 
@@ -136,7 +128,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 148); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 149); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -2006,27 +1998,6 @@
     to.click();
   });
 
-  // ---------- drag the bar between the list and the map ----------
-  const saveShare = () => { if (stacked.matches) store.set("trip-map-height", share); drawMap(); drawState(); };
-  bar.addEventListener("pointerdown", (e) => { bar.setPointerCapture(e.pointerId); app.classList.add("dragging"); e.preventDefault(); });
-  bar.addEventListener("pointermove", (e) => {
-    if (!bar.hasPointerCapture(e.pointerId)) return;
-    const r = app.getBoundingClientRect();
-    setShare(stacked.matches ? (e.clientY - r.top) / r.height * 100 : (e.clientX - r.left) / r.width * 100);
-    map.invalidateSize(false);
-  });
-  bar.addEventListener("lostpointercapture", () => { app.classList.remove("dragging"); saveShare(); });
-  let sliding = 0;
-  function slideShare(to) {
-    const from = share, t0 = performance.now(), ms = still.matches ? 0 : 160;
-    cancelAnimationFrame(sliding);
-    const step = (now) => { const t = ms ? Math.min(1, Math.max(0, (now - t0) / ms)) : 1; setShare(from + (to - from) * t); map.invalidateSize(false); if (t < 1) sliding = requestAnimationFrame(step); else saveShare(); };
-    step(t0);
-  }
-  bar.addEventListener("keydown", (e) => {
-    const step = { ArrowLeft: -3, ArrowUp: -3, ArrowRight: 3, ArrowDown: 3 }[e.key];
-    if (step) { e.preventDefault(); slideShare(share + step); }
-  });
   stacked.addEventListener("change", relayout);
   addEventListener("resize", () => { map.invalidateSize(false); });
   // Left and right arrow keys step through the stops.

@@ -261,16 +261,16 @@
   const pinHtml = (p) => `<div class="spin ${p.type} ${p.side || ""} ${p.id === chosen ? "on" : ""} ${p.type !== "spa" && isCut(p.id) ? "cut" : ""}">${glyph(p)}<span><u>${esc(p.name)}</u><small>${typeof p.person === "number" ? usd(p.person) : p.person} per person</small></span>${p.star ? `<em>${svg(STAR)}</em>` : ""}</div>`;
   const FAR = 12.5; // Below this zoom the pins of the city become one.
   function startMap() {
-    map = L.map("map", { zoomControl: false, minZoom: 5, maxZoom: 19, keyboard: false, scrollWheelZoom: false, zoomAnimation: false, bounceAtZoomLimits: false, zoomSnap: 0 }).setView(...city.view);
+    map = L.map("map", { zoomControl: false, minZoom: 5, maxZoom: 20, keyboard: false, inertiaMaxSpeed: 600, scrollWheelZoom: false, zoomAnimation: false, bounceAtZoomLimits: false, zoomSnap: 0 }).setView(...city.view);
     L.control.zoom({ position: "topright" }).addTo(map);
-    const plain = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' });
+    const plain = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 20, maxNativeZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' });
     let vector = null;
     try {
       vector = L.maplibreGL({ style: "https://tiles.openfreemap.org/styles/liberty" }).addTo(map);
       const gl = vector.getMaplibreMap(), late = setTimeout(() => plain.addTo(map), 8000), dark = document.documentElement.dataset.theme === "dark";
       vector.getContainer().style.opacity = 0;
       map.on("resize", () => { vector._resizeContainer(); gl.resize(); vector._update(); });
-      const lines = window.TRIP_TRANSIT(map, gl, 148); // The same number as ?v= in stays.html.
+      const lines = window.TRIP_TRANSIT(map, gl, 149); // The same number as ?v= in stays.html.
       gl.once("style.load", () => { // The calm map of the trip page: no shops, English names, pale water.
         const latin = (f) => ["case", ["<", ["to-string", ["get", f]], "\u2e80"], ["to-string", ["get", f]], ""];
         gl.getStyle().layers.forEach((l) => {
@@ -297,11 +297,12 @@
     window.TRIP_ZOOM(L, map, still, () => (vector && map.hasLayer(vector) ? vector : null));
     keys.forEach(([name, at, side]) => L.marker(at, { icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<i class="dot1"></i><div class="spot1 ${side}">${esc(name)}</div>` }), interactive: false, keyboard: false, zIndexOffset: -500 }).addTo(map));
     L.marker(city.view[0], { icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="city1">${esc(city.name)} stays</div>` }), alt: `${city.name} stays` }).addTo(map).on("click", whole);
-    map.on("zoomend resize", spread);
+    map.on("zoomend resize", spread).on("dragstart zoomstart", () => { all = false; });
     const credits = map.attributionControl.getContainer(); map.attributionControl.setPrefix(false); credits.hidden = true;
     $("info").addEventListener("click", () => { credits.hidden = !credits.hidden; $("info").setAttribute("aria-expanded", !credits.hidden); });
   }
-  const whole = () => map && map.fitBounds(L.latLngBounds([...shown().map((p) => p.at), ...keys.map(([, at]) => at)]), { paddingTopLeft: [44, 96], paddingBottomRight: [44, 44], animate: false });
+  let all = false; // The map shows every place and nobody has moved it since.
+  const whole = () => { if (!map) return; map.fitBounds(L.latLngBounds([...shown().map((p) => p.at), ...keys.map(([, at]) => at)]), { paddingTopLeft: [44, 96], paddingBottomRight: [44, 44], animate: false }); all = true; };
   const rank = (id) => (id === chosen ? 2000 : byId[id].star ? 1000 : 0);
   function drawPins() {
     if (!map) return;
@@ -345,7 +346,7 @@
   $("sort").value = sort; // A browser may restore an older choice.
   $("max").min = LOW; $("max").max = HIGH; $("max").step = STEP; $("max").value = HIGH;
   $("onsen").innerHTML = onsen.map(spaHtml).join(""); $("lot").innerHTML = lot();
-  $("intro").innerHTML = `<b>${esc(city.dates)}, ${city.nights} nights.</b> Prices are for all ${city.nights} nights with tax, checked ${esc(city.checked)}.${city.intro ? ` ${city.intro}` : ""}`;
+  $("intro").innerHTML = `<b>${esc(city.dates)}, ${city.nights} nights.</b> Prices are for all ${city.nights} nights, checked ${esc(city.checked)}. They include tax, except Airbnb prices, which are before any tax added at checkout.${city.intro ? ` ${city.intro}` : ""}`;
   $("stars").innerHTML = `<b>Recommended</b>${places.filter((p) => p.star).map((p) => `<button type="button" data-go="${p.id}">${svg(STAR)}${esc(p.name)}</button>`).join("")}`;
   // The onsen are on the map, in its key and in its buttons only while their section is open. It is closed at the start of each visit.
   const drawKey = () => { const spas = $("spas").open;
@@ -358,6 +359,8 @@
 
   const saved = Object.fromEntries(location.hash.slice(1).split("&").map((x) => x.split("=")));
   picked = [...new Set((saved.compare || "").split(","))].filter((id) => byId[id]).slice(0, MOST); if (byId[saved.stay]) { chosen = saved.stay; if (byId[chosen].type === "spa") $("spas").open = true; else open.add(chosen); }
+  const small = matchMedia("(max-width: 820px)"); // The list is under the map, without a bar.
+  small.addEventListener("change", window.TRIP_SPLIT({ app: $("app"), bar: $("split"), stacked: small, still, first: () => (small.matches ? 38 : 50), moving: () => map?.invalidateSize(false), moved: () => { if (chosen) show(chosen); else if (all) whole(); } }));
   drawKey();
   try { startMap(); } catch (e) { console.warn("Map unavailable", e); map = null; $("map").replaceChildren(); $("nomap").textContent = "The map could not load"; $("nomap").hidden = false; }
   new ResizeObserver(() => $("app").style.setProperty("--barh", `${$("bar").offsetHeight}px`)).observe($("bar"));
