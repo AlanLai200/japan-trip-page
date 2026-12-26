@@ -21,9 +21,12 @@
   // The data keeps food in a list of its own. The page shows one list per city, see CATS.
   cities.forEach((c) => { if (c.lists.length) c.lists = [{ ...c.lists[0], tab: "Places", title: `${c.name} Places`, areas: [...new Set(c.lists.flatMap((l) => l.areas || []))], items: c.lists.flatMap((l) => l.items), foot: c.lists.map((l) => l.foot).filter(Boolean).join(" ") }]; });
   const pages = [HOME, ...cities.flatMap((c) => [...c.days, ...c.lists].map((v) => ({ key: `${c.id}-${v.id}`, city: c, view: v })))];
+  // One list with the places of every city. It has no days of its own.
+  const EVERY = { key: "places", city: { id: "places", name: "All", color: "#48484f", days: [], lists: [], places: {}, at: [35.2, 137.6] }, view: { id: "places", tab: "Places", title: "All Places", hero: "dotonbori", areas: [...new Set(cities.flatMap((c) => c.lists.flatMap((l) => l.areas)))], items: [] } };
+  pages.push(EVERY);
   const dayPages = pages.filter((p) => !p.view || p.view.stops);
   const isDayPage = (p) => !!p.view?.stops;
-  const listPages = pages.filter((p) => p.view && !p.view.stops);
+  const listPages = pages.filter((p) => p.view && !p.view.stops && p !== EVERY);
   let page = HOME, city = null, view = null, selected = null, filter = {}; // filter: what a list of places shows, as in its address.
 
   const ICONS = {
@@ -225,7 +228,7 @@
   const seriesOf = (id) => SERIES.find(([, , test]) => test.test(id))?.[0];
   const listOf = (town) => listPages.find((p) => p.city.name === town);
   // The heading of a list: "Everything in Tokyo", "Tokyo Food".
-  const listName = (p, kind) => (kind ? `${p.city.name} ${CATS[kind][0]}` : `Everything in ${p.city.name}`);
+  const listName = (p, kind) => (kind ? `${p.city.name} ${CATS[kind][0]}` : p === EVERY ? "All Places" : `Everything in ${p.city.name}`);
   // A chain is one entry with its shops near the plan, so it is in the area of each of them.
   const shopsOf = (id) => (place(id).branches || []).map(([name, at, hours, near, area], k) => ({ key: `${id}#${k}`, name, at, hours: hours || place(id).hours, near, area: area || place(id).area }));
   const actsOf = {}, mergedOf = {};
@@ -251,6 +254,7 @@
     return shops.length ? shops.map((b) => ({ ...b, id: it.place, near: b.near ? [b.near] : [], href: branchSpot(it.place, b), site: q.site })) : [{ id: it.place, name: CHAINS[c].places[it.place] || q.name, area: q.area, at: q.at, hours: q.hours, note: it.text || q.about, near: it.near || [], href: spot(it.place), site: q.site, top: it.top, days: it.days }]; })]).filter(([, list]) => list.length);
   function rawActs({ key, city: { name: town }, view: { items: more } }) {
     if (actsOf[key]) return actsOf[key];
+    if (key === EVERY.key) return (actsOf[key] = listPages.flatMap((p) => rawActs(p)));
     const all = new Map(), add = (id, must, p, i) => {
       if (owner[id].name !== town || !isThing(id) || place(id).errand) return;
       const it = all.get(id) || { place: id, area: place(id).area, areas: [...new Set([place(id).area, ...shopsOf(id).map((b) => b.area)])], cat: catOf(id), types: [typeOf(id)], series: seriesOf(id), top: false, days: [] };
@@ -749,13 +753,14 @@
   let clustered = "";
   // The part of the city with most of the places. Yokohama or Mt Fuji would shrink it to a few pixels.
   function dense(list) {
+    if (page === EVERY) return list;
     if (usedFilters() || filter.q) { const close = list.filter((it) => map.distance(spotAt(it.place), city.at) < 11000); return close.length ? close : list; }
     const mid = (k) => list.map((it) => spotAt(it.place)[k]).sort((a, b) => a - b)[list.length >> 1], near = list.filter((it) => map.distance(spotAt(it.place), [mid(0), mid(1)]) < 8000);
     return near.length > list.length / 3 ? near : list;
   }
   // Where an entry is on the map. A chain has a pin for each of its locations in this city, only in the chosen area.
-  const pointsOf = (it) => { const all = it.chain && (sitesOf(it.chain).find(([t]) => t === page.city.name)?.[1] || []).filter((b) => !filter.area || slug(b.area) === filter.area); return all?.length ? all : [{ id: it.place, at: spotAt(it.place) }]; };
-  const near15 = (pts) => { const close = pts.filter((p) => map.distance(p, city.at) < 15000); return close.length ? close : pts; }; // Yokohama would shrink the city.
+  const pointsOf = (it) => { const all = it.chain && ((page === EVERY ? sitesOf(it.chain).flatMap(([, b]) => b) : sitesOf(it.chain).find(([t]) => t === page.city.name)?.[1]) || []).filter((b) => !filter.area || slug(b.area) === filter.area); return all?.length ? all : [{ id: it.place, at: spotAt(it.place) }]; };
+  const near15 = (pts) => { if (page === EVERY) return pts; const close = pts.filter((p) => map.distance(p, city.at) < 15000); return close.length ? close : pts; }; // Yokohama would shrink the city.
   function drawActs(move) {
     const list = items(), sel = list[selected];
     clustered = ""; at = "part";
@@ -896,7 +901,10 @@
   // An arrow moves the map to its new place in one short flight. Everything is set at its end first, so the last press always wins and nothing waits in a line.
   // Taps on a pin, a stop or a search result do not come through here: they stay instant.
   let flown = 0;
-  function byArrow(run) {
+  function byArrow(run) { // At the first or the last stop the arrow can leave the day.
+    if (isDay() && (selected === 0 || selected === items().length - 1)) return turn(() => arrowed(run)); arrowed(run);
+  }
+  function arrowed(run) {
     markWay(null);
     const seen = mapSeen() && !quiet(), from = seen && camRaw(), midway = ride > 0, day = page, was = selected ?? -1, stepWas = stepAt;
     rail.classList.toggle("hop", !still.matches); clearTimeout(flown); flown = setTimeout(() => rail.classList.remove("hop"), 500);
@@ -957,15 +965,16 @@
   ["pointerdown", "wheel"].forEach((k) => $("map").addEventListener(k, () => { if (ride) stopCam(); riding = false; }, { passive: true }));
   $("whole").addEventListener("click", () => glideTo("whole")); $("part").addEventListener("click", () => glideTo("part"));
   // The overview map: one pin per stay.
+  const fitTrip = () => { map.invalidateSize(false); map.fitBounds(L.latLngBounds(cities.map((c) => c.at)), { paddingTopLeft: [70, 44], paddingBottomRight: [70, 24], animate: false }); };
   function drawTripMap(move) {
     // Two stays in one city share a pin with both numbers. Two cities close together: the northern label moves up on phones, so neither is covered.
     const towns = cities.filter((c) => cities.find((o) => o.name === c.name) === c), pinOf = (c) => towns.find((o) => o.name === c.name);
     const lift = (c) => towns.some((o) => o !== c && o.at[0] < c.at[0] && Math.hypot(o.at[0] - c.at[0], o.at[1] - c.at[1]) < 1);
     // A stay has its number. A city of day trips has only its name, and opens the first of those days.
     const first = (c) => dayPages.find((p) => p.view && (p.city === c || home(p) === c)).key;
-    towns.forEach((c) => { const n = stays.flatMap((x, i) => (x.name === c.name ? i + 1 : [])).join(", "), m = pin(c.at, `${n && `${n} &nbsp;`}${esc(c.name)}`, lift(c) ? "up" : "", c.name, 0).on("click", () => go(first(c))).addTo(pins); m.getElement()?.style.setProperty("--accent", c.color); });
+    towns.forEach((c) => { const n = stays.flatMap((x, i) => (x.name === c.name ? i + 1 : [])).join(", "), m = pin(c.at, `${n && `${n} &nbsp;`}${esc(c.name)}`, lift(c) ? "up" : "", c.name, 0).on("click", () => smooth(first(c))).addTo(pins); m.getElement()?.style.setProperty("--accent", c.color); });
     [...stays.slice(1).map((c, i) => [stays[i], c]), ...cities.filter((c) => !c.days.length).map((c) => [stayOf(c), c])].map((two) => two.map(pinOf)).filter(([x, y]) => x !== y).forEach(([x, y]) => L.polyline([x.at, y.at], { className: "cityline", weight: 4, opacity: .55, interactive: false }).addTo(lines));
-    if (move && app.classList.contains("wide")) { map.invalidateSize(false); map.fitBounds(L.latLngBounds(cities.map((c) => c.at)), { paddingTopLeft: [90, 46], paddingBottomRight: [90, 26], animate: false }); }
+    if (move && app.classList.contains("wide")) fitTrip();
     else if (move) frame(cities.map((c) => c.at));
   }
   // With "calm" on, the map stays still if everything is already in view at a useful zoom. slow: seconds to glide there.
@@ -1330,7 +1339,7 @@
         cells.push(`<button type="button" class="${a === b ? "" : "split"}" style="${colors(p)}" data-go-page="${p.key}" aria-pressed="${p === page}" aria-label="${dayNo(p)}, ${esc(p.view.title)}, ${p.view.theme === cityText(p) ? "" : `${said(cityText(p))}, `}${said(p.view.theme)}${sleeps(p)}"><span class="when"><em>${esc(p.view.tab.split(" ")[0])}</em><b>${n}</b><i>${dayNo(p)}${p.view.town ? `<u>, ${esc(cityOf(p.view.town).name)}</u>` : ""}</i></span><span class="plan2">${esc(p.view.brief).replace(" |", "&nbsp;|")}</span></button>`);
       }
     }
-    const lists = pages.filter((p) => p.view && !p.view.stops);
+    const lists = [EVERY];
     return `<div class="cal"><div class="week">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((x) => `<span>${x}</span>`).join("")}</div><div class="grid">${cells.join("")}</div><p class="ckey">${[...new Map([DC, ...cities, ...(dayPages.some((p) => p.view?.trip) ? [AWAY] : [])].map((c) => [c.name, c])).values()].map((c) => `<span style="--from:${c.color}">${esc(c.name)}</span>`).join("")}</p><p class="ckey two">Two colors: where the day starts, then where we go</p></div>
       <div class="chips">${lists.map((p) => `<button type="button" style="--accent:${p.city.color}" data-go-page="${p.key}" aria-pressed="${p === page}">${esc(p.city.name)} ${esc(p.view.tab)}</button>`).join("")}</div>`;
   }
@@ -1343,7 +1352,7 @@
     const now = dayPages.indexOf(page), open = stayOf(city) || null, of = (c) => dayPages.filter((p) => p.city === c);
     // A day that changes cities is one chip between the two, never a number in both.
     const chip = (p) => { const [a, b] = halves(p), split = a !== b, what = `${esc(p.view.theme)}${split && !named(p) ? `, ${esc(cityText(p))}` : ""}`; return `<button type="button" class="d ${split ? "split" : ""} ${now >= 0 && dayPages.indexOf(p) < now ? "past" : ""}" style="${split ? colors(p) : `--c:${a.color}`}" data-go-page="${p.key}" aria-pressed="${p === page}" aria-label="${esc(dayName(p.view))}, ${what.replaceAll(" | ", ", ")}" title="${esc(p.view.tab)}: ${what}">${p.view.tab.split(" ")[1]}</button>`; };
-    $("trip").innerHTML = stays.map((c) => { const [first, ...rest] = of(c), split = first.view.travel; return `${split ? chip(first) : ""}<span class="town ${c === open ? "open" : ""}" style="--c:${c.color};--n:${c.nights}"><button type="button" data-go-page="${first.key}" ${c === open ? 'aria-current="true"' : ""} title="${esc(stayName(c))}, ${esc(c.dates)}">${esc(c.part || c.name)}</button>${c === open ? (split ? rest : [first, ...rest]).map(chip).join("") : ""}</span>`; }).join("");
+    $("trip").innerHTML = stays.map((c) => { const [first, ...rest] = of(c), split = first.view.travel; return `${split ? chip(first) : ""}<span class="town ${c === open ? "open" : ""}" style="--c:${c.color};--n:${c.nights}"><button type="button" data-go-page="${first.key}" ${c === open ? 'aria-current="true"' : ""} title="${esc(stayName(c))}, ${esc(c.dates)}">${esc(c.part || c.name)}<i class="nights">${c.nights} nights</i></button>${c === open ? (split ? rest : [first, ...rest]).map(chip).join("") : ""}</span>`; }).join("");
   }
   // "Thu Apr 15, 12:30 PM" becomes the time with its day below.
   const flight = (f) => { const end = (word, at) => { const [day, time] = at.split(", "); return `<span class="fl"><small>${word}</small><b>${esc(time)}</b><small>${esc(day)}</small></span>`; };
@@ -1356,7 +1365,7 @@
   // The colors of the stays, each as wide as its nights.
   const band = () => { const all = stays.reduce((n, c) => n + c.nights, 0); let n = 0; return `linear-gradient(90deg, ${stays.map((c) => { const from = n; n += c.nights; return `${c.color} ${Math.round((from / all) * 100) + (from ? 1 : 0)}% ${Math.round((n / all) * 100) - (n < all ? 1 : 0)}%`; }).join(", ")})`; };
   // ---------- the home page ----------
-  // The calendar is the page. Its empty days hold what to book, before the trip, and the map, after it.
+  // The calendar is the page. The empty days before the trip hold the map, the empty days after it all places.
   const roomy = matchMedia("(min-width: 900px) and (min-height: 560px)"), mapHome = $("mapwrap").nextSibling;
   // The map is one element for the whole site. On the wide home page it sits in the calendar.
   function seatMap() {
@@ -1365,52 +1374,56 @@
     if (on && $("mapwrap").parentNode !== seat) seat.append($("mapwrap"));
     if (!on && $("mapwrap").parentNode !== app) app.insertBefore($("mapwrap"), mapHome);
   }
-  const SHOW = { "osaka-wed21": ["dotonbori", 1], "osaka-sat24": ["kuromon", 1] }, calmDay = (p) => /^(Free|Easy) Day/.test(p.view.brief), dayPhoto = (p) => { const [id, n] = SHOW[p.key] || [p.view.hero, 0]; return shots(id)[n] || shots(id)[0]; };
+  // The photos of each day on the home page, the main one first. Each is [place, number of its photo].
+  const COLLAGE = {
+    "tokyo-thu15": [["dulles"], ["haneda", 2]], "tokyo-fri16": [["shinjuku"], ["kabukicho"], ["omoide", 1]], "tokyo-sat17": [["sensoji"], ["skytree"], ["shibuya-sky"]],
+    "tokyo-sun18": window.TRIP_DAY === "fuji" ? [["chureito"], ["kawaguchiko"], ["lawson-fuji"]] : [["red-gate"], ["ashi-cruise", 1], ["hakone-ropeway"]],
+    "tokyo-mon19": [["tokyo-tower"], ["teamlab-planets"], ["tsukiji", 2]], "tokyo-tue20": [["disneysea"], ["journey"], ["fantasy-springs"]],
+    "osaka-wed21": [["dotonbori", 1], ["dotonbori"], ["shop-signs"]], "osaka-thu22": [["hozenji"], ["namba-yasaka"], ["doguyasuji", 1]], "osaka-fri23": [["inari"], ["kimono"], ["hanamikoji", 1]],
+    "osaka-sat24": [["kuromon"], ["kuromon", 1], ["umeda-sky", 2]], "osaka-sun25": [["nara-park"], ["todaiji"], ["flying-tower"]], "osaka-mon26": [["shinsekai"], ["shinsaibashi"], ["tsutenkaku", 1]],
+    "osaka-tue27": [["bamboo"], ["monkey-park"], ["nishiki"]], "osaka-wed28": [["katsuoji"], ["minoh-falls"], ["katsuoji", 1]], "osaka-thu29": [["glico"], ["round1", 1], ["yokocho", 1]],
+    "tokyo2-fri30": [["shibuya-crossing"], ["pokemon-shibuya"], ["nonbei"]], "tokyo2-sat1": [["takeshita"], ["meiji-gate"], ["akihabara"]], "tokyo2-sun2": [["shibuya-crossing", 1], ["center-gai"], ["takeshita", 1]], "tokyo2-mon3": [["haneda"], ["haneda", 2]]
+  };
+  const EVERYWHERE = [["osaka-castle"], ["yasaka-pagoda"], ["gyoza-lou"], ["cat-display"], ["nintendo"], ["gyoen"]];
+  const shotsAt = (list) => list.map(([id, n = 0]) => shots(id)[n] || photos[id]?.[n]).filter(Boolean), dayPhoto = (p) => shotsAt(COLLAGE[p.key] || [])[0] || shots(p.view.hero)[0];
+  const collage = (list, big = 1) => `<span class="shot n${list.length}">${list.map((f, i) => pic(f, i < big ? 500 : 330)).join("")}</span>`;
   function tile(p) {
-    const v = p.view, [wd, n] = v.tab.split(" "), fly = flies(p) || v.flight === 1, plain = fly || calmDay(p), f = !plain && dayPhoto(p), away = v.trip ? "Day trip" : v.town ? cityOf(v.town).name : "", c = fly ? DC : p.city, first = v.travel ? cityOf(v.travel[0]) || c : c;
-    const time = fly ? trip.flights.find((x) => x.go === p.key) : null, clock = (x) => esc(x.split(", ")[1]);
-    return `<button type="button" class="tile ${plain ? "calm" : ""}" style="--c:${c.color};--a:${first.color}" data-go-page="${p.key}" data-tile="${p.key}" aria-label="${esc(v.title)}, ${said(v.theme)}${sleeps(p)}">${f ? `<span class="shot">${pic(f)}</span>` : ""}<span class="cap"><span class="on"><em>${esc(wd)}</em><b>${n === "1" ? "May 1" : esc(n)}</b><i>${esc(away)}</i></span><span class="what">${esc(v.brief).replace(" |", "&nbsp;|")}</span>${time ? `<span class="hour">${clock(time.leave)} - ${clock(time.land)}</span>` : ""}</span></button>`;
+    const v = p.view, [wd, n] = v.tab.split(" "), fly = flies(p) || v.flight === 1, away = v.trip ? "Day trip" : v.town ? cityOf(v.town).name : "", time = fly && trip.flights.find((x) => x.go === p.key), clock = (x) => esc(x.split(", ")[1]);
+    return `<button type="button" class="tile" style="--c:${(fly ? DC : p.city).color}" data-go-page="${p.key}" data-tile="${p.key}" aria-label="${esc(v.title)}, ${said(v.theme)}${sleeps(p)}">${collage(shotsAt(COLLAGE[p.key] || [[v.hero]]))}<span class="cap"><span class="on"><em>${esc(wd)}</em><b>${n === "1" ? "May 1" : esc(n)}</b><i>${time ? `${clock(time.leave)}` : esc(away)}</i></span><span class="what">${esc(v.brief).replace(" |", "&nbsp;|")}</span></span></button>`;
   }
-  const shortWhen = (w) => w.replace(" Eastern", "").replace(/^\w{3} (?=[A-Z][a-z]{2} \d)/, "");
-  function nextUp() {
-    const d = ticks.all(), left = trip.book.filter((b) => !b.optional && !d[b.id]);
-    return `<header><h2>To Book</h2><button type="button" data-book="">See all ${left.length}</button></header>${left.length ? `<ul>${left.slice(0, 3).map((b) => `<li><label class="tick"><input type="checkbox" data-tick="${b.id}"><b>${esc(b.what)}</b><span>${esc(shortWhen(b.when))}</span></label></li>`).join("")}</ul>` : "<p>Everything is booked.</p>"}`;
-  }
-  const places3 = () => listPages.map((p) => `<button type="button" data-go-page="${p.key}">${esc(p.city.name)} places</button>`).join("");
+  const placesTile = () => { const n = (k) => acts(EVERY).filter((it) => it.cat === k).length; return `<button type="button" class="tile every" data-go-page="places" data-tile="places">${collage(shotsAt(EVERYWHERE), 6)}<span class="cap"><span class="on"><b>All places</b></span><span class="what">${Object.keys(CATS).map((k) => `${n(k)} ${CATS[k][0].toLowerCase()}`).join(", ")}</span></span></button>`; };
   function homeHtml() {
     const days = dayPages.filter((p) => p.view);
-    return `<nav class="menu" aria-label="More">${places3()}<a href="stays.html">Stays</a><button type="button" data-know>Good to know</button></nav>
+    return `<nav class="menu" aria-label="Menu"><button type="button" data-go-page="places">${KINDS.svg("photo_camera")}Places</button><div class="more"><button type="button" data-more aria-expanded="false">More<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></button><div class="drop" hidden><button type="button" data-book="">To Book<b data-left></b></button><a href="stays.html">Stays</a><button type="button" data-know>Good to know</button></div></div></nav>
       <div class="month"><div class="days7" aria-hidden="true">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((x) => `<span>${x}</span>`).join("")}</div>
-      <section class="next" aria-label="To Book">${nextUp()}</section>${days.map(tile).join("")}<div class="mapseat"></div></div>
+      <div class="mapseat"></div>${days.map(tile).join("")}${placesTile()}</div>
       <dialog class="knowbox" aria-label="Good to know"><div class="sheet"><header><h2>Good to know</h2><button type="button" data-know-close aria-label="Close">&times;</button></header><div class="knowlist">${trip.know.map(([t, x]) => `<p><b>${esc(t)}</b>${esc(x)}</p>`).join("")}</div></div></dialog>`;
   }
-  // A ticked line stays for a moment, then the next one moves up.
-  document.addEventListener("change", (e) => { if (e.target.closest?.(".next")) setTimeout(() => { const n = document.querySelector(".next"); if (n) n.innerHTML = nextUp(); }, 900); });
-  $("book").addEventListener("close", () => { const n = document.querySelector(".next"); if (n) n.innerHTML = nextUp(); });
+  const openMore = (on) => { const d = document.querySelector(".drop"); if (d) { d.hidden = !on; document.querySelector("[data-more]").setAttribute("aria-expanded", on); } };
+  document.addEventListener("click", (e) => { const d = document.querySelector(".drop"); if (d) openMore(!!e.target.closest("[data-more]") && d.hidden); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.querySelector(".drop:not([hidden])")) { openMore(false); document.querySelector("[data-more]").focus(); } });
   document.addEventListener("click", (e) => { const d = document.querySelector(".knowbox"); if (!d) return; if (e.target.closest("[data-know]")) d.showModal(); else if (e.target.closest("[data-know-close]") || e.target === d) d.close(); });
   roomy.addEventListener("change", () => { if (!view) { drawPanel(); drawMap(); } });
+  // From page to page: the plan slides like a sheet of paper while the map flies on its own below it.
+  let sliding = false, turns = 0;
+  function turn(run) {
+    const was = page, root = document.documentElement, mine = ++turns; if (still.matches || !was.view || !document.startViewTransition) return run();
+    root.classList.add("turning");
+    const t = document.startViewTransition(() => { sliding = true; try { run(); } finally { sliding = false; } const way = pages.indexOf(page) - pages.indexOf(was); if (way) root.dataset.pageway = way > 0 ? "on" : "back"; else t.skipTransition(); });
+    t.ready.catch(() => {}); t.finished.catch(() => {}).finally(() => { if (mine === turns) root.classList.remove("turning"); });
+  }
   // From home to a day: the day flies up into the title, and the map grows out of the calendar. Back home it is the other way.
   let crossing = false;
   function smooth(key, push = true) {
-    const to = pages.find((p) => p.key === key) || (key === "trip" ? HOME : null), from = page;
+    const to = pages.find((p) => p.key === key.split("?")[0]) || (key === "trip" ? HOME : null), from = page;
+    if (to?.view && from.view && to !== from) return turn(() => { const seen = mapSeen() && !quiet(), was = seen && camRaw(); go(key, push); if (seen) fly(was, camRaw()); });
     if (!to || to === from || !!to.view === !!from.view || still.matches || phone.matches || !document.startViewTransition || crossing) return go(key, push);
     const day = to.view ? to : from, root = document.documentElement;
-    const name = () => { const t = document.querySelector(`[data-tile="${day.key}"]`), at = page.view ? { box: $("pick"), img: $("daythumb") } : { box: t, img: t?.querySelector(".shot") }; if (!isDayPage(day)) return []; return [[at.box, "dayname"], [at.img, "dayphoto"]].filter(([e]) => e?.offsetWidth); };
+    const name = () => { const t = document.querySelector(`[data-tile="${day.key}"]`), at = page.view ? { box: $("pick"), img: $("daythumb") } : { box: t, img: t?.querySelector(".shot") }; return [[at.box, "dayname"], [at.img, "dayphoto"]].filter(([e]) => e?.offsetWidth); };
     const put = (list) => list.forEach(([e, n]) => { e.style.viewTransitionName = n; }), drop = (list) => list.forEach(([e]) => { e.style.viewTransitionName = ""; });
     crossing = true; root.classList.add("crossing"); const old = name(); put(old); let fresh = [];
     const t = document.startViewTransition(() => { drop(old); go(key, push); fresh = name(); put(fresh); });
     t.ready.catch(() => {}); t.finished.catch(() => {}).finally(() => { drop(fresh); crossing = false; root.classList.remove("crossing"); map.invalidateSize(false); });
-  }
-  function oldHomeHtml() { // The home page up to version 83.
-    const thumb = (c, v) => { const f = photo(v.hero); return f ? pic(f) : "<span></span>"; };
-    return `${hero("chureito")}<div class="sign"><h1>${esc(trip.title)}</h1><p>${esc(trip.dates)}. All times are local.</p><div class="band" style="background:${band()}"></div></div>
-      ${planSwitch()}${calendar()}<p class="note">${esc(trip.trying)}</p>
-      <div class="flights">${trip.flights.map((f) => `<button type="button" data-go-page="${f.go}">${flight(f)}</button>`).join("")}</div>
-      <button type="button" class="bookall" data-book="">${KINDS.svg("confirmation_number")}<span><b>To Book</b><span>What to reserve, and when it opens</span></span><i data-left></i></button>
-      <a class="bookall" href="stays.html" style="box-sizing:border-box;margin-top:-6px;color:inherit;text-decoration:none">${KINDS.svg("hotel")}<span><b>Stays</b><span>Shinjuku & Osaka: hotels and Airbnbs side by side</span></span></a>
-      <details class="box"><summary>Good to know</summary>${trip.know.map(([t, x]) => `<p><b>${esc(t)}.</b> ${esc(x)}</p>`).join("")}</details>
-      ${stays.map((c) => `<section class="stay" style="--accent:${c.color}"><h2>${esc(stayName(c))} <span>${esc(c.dates)}, ${c.nights} nights</span></h2>
-        ${c.days.map((v) => `<button type="button" class="day" data-go-page="${c.id}-${v.id}" style="--accent:${home(pages.find((p) => p.view === v)).color};${colors(pages.find((p) => p.view === v))}">${thumb(c, v)}<span><span class="time"><b>${dayNo(pages.find((p) => p.view === v))}</b> ${esc(v.tab)}${named({ view: v }) ? heard(pages.find((p) => p.view === v)) : v.travel ? `, ${esc(v.travel.map((id) => cityOf(id).name).join(" \u2192 "))}` : v.town || v.trip ? `, <b class="away">${esc(v.trip || cityOf(v.town).name)}</b>${heard(pages.find((p) => p.view === v))}` : ""}</span><span class="name">${esc(v.theme)}</span></span></button>`).join("")}</section>`).join("")}`;
   }
   // Under every day: the activities, food and shops of each city we spend time in. A travel day skips its first stop, which is the place it leaves.
   function nearbyHtml() {
@@ -1440,7 +1453,8 @@
   // Everything or one of the three groups, each with how many places the word and the other filters leave.
   const catsHtml = () => ["", ...Object.keys(CATS)].map((k) => `<button type="button" data-cat="${k}" aria-pressed="${filter.kind === k}">${k ? CATS[k][0] : "Everything"}<i>${acts(page).filter((it) => passes(it, { ...filter, kind: k, type: "", series: "" })).length}</i></button>`).join("");
   const countRow = () => `<span>${countHtml()}</span>${usedFilters() ? '<button type="button" data-clear>Clear filters</button>' : ""}`, fieldsHtml = () => (phone.matches ? filterButton("Filter") : `<div class="fields">${filterHtml()}</div>`);
-  const barHtml = () => `<div class="fbar"><div class="lcats" role="group" aria-label="Kind of place">${catsHtml()}</div><div class="lfind"><input id="listfind" type="search" value="${esc(filter.q)}" placeholder="Search this list" aria-label="Search this list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><div class="lfields">${fieldsHtml()}</div></div><p class="count" role="status">${countRow()}</p></div>`;
+  const townsHtml = () => `<div class="ltowns" role="group" aria-label="City">${[EVERY, ...listPages].map((p) => `<button type="button" style="--accent:${p.city.color}" data-go-page="${p.key}${filter.kind ? `?kind=${filter.kind}` : ""}" aria-pressed="${p === page}">${esc(p.city.name)}</button>`).join("")}</div>`;
+  const barHtml = () => `<div class="fbar">${townsHtml()}<div class="lcats" role="group" aria-label="Kind of place">${catsHtml()}</div><div class="lfind"><input id="listfind" type="search" value="${esc(filter.q)}" placeholder="Search this list" aria-label="Search this list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><div class="lfields">${fieldsHtml()}</div></div><p class="count" role="status">${countRow()}</p></div>`;
   // While a word is typed, only what is around its box is drawn again, so the box keeps the cursor.
   let typing = 0;
   document.addEventListener("input", (e) => {
@@ -1761,8 +1775,8 @@
     if (view?.stops) tools.setDay(dateOf(view));
     if (way) $("panel").scrollTop = 0; // A new filter on the same page keeps its place.
     drawPanel(); drawMap();
-    transit?.cities(!view ? [] : isDay() ? [view.start, ...view.stops].filter(Boolean).map((s) => owner[s.place].id) : [city.id]);
-    if (way && !still.matches && !crossing) $("content").animate([{ opacity: 0, transform: `translateX(${way * 40}px)` }, { opacity: 1, transform: "none" }], { duration: MOVE, easing: SPRING });
+    transit?.cities(!view ? [] : isDay() ? [view.start, ...view.stops].filter(Boolean).map((s) => owner[s.place].id) : page === EVERY ? cities.map((c) => c.id) : [city.id]);
+    if (way && !still.matches && !crossing && !sliding) $("content").animate([{ opacity: 0, transform: `translateX(${way * 40}px)` }, { opacity: 1, transform: "none" }], { duration: MOVE, easing: SPRING });
   }
   addEventListener("popstate", () => { if (skipPop) { skipPop = false; return; }
     // Back closes only the card, so the address behind it is put back.
@@ -1871,8 +1885,8 @@
   });
   document.addEventListener("click", (e) => { if (!e.target.closest("#picker, #pick")) closePicker(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("picker").hidden) { closePicker(); $("pick").focus(); } });
-  $("before").addEventListener("click", () => byArrow(() => go(nearestDay(-1))));
-  $("after").addEventListener("click", () => byArrow(() => go(nearestDay(1))));
+  $("before").addEventListener("click", () => turn(() => arrowed(() => go(nearestDay(-1)))));
+  $("after").addEventListener("click", () => (view ? turn(() => arrowed(() => go(nearestDay(1)))) : smooth(nearestDay(1))));
   function nearestDay(step) { // From an idea list, go to the closest day before or after it.
     let i = pages.indexOf(page) + step;
     while (pages[i] && !dayPages.includes(pages[i])) i += step;
@@ -2079,7 +2093,7 @@
   });
 
   stacked.addEventListener("change", relayout);
-  addEventListener("resize", () => { map.invalidateSize(false); });
+  addEventListener("resize", () => (app.classList.contains("wide") ? fitTrip() : map.invalidateSize(false)));
   // Left and right arrow keys step through the stops.
   addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("#split, #jump, #convertbox, input, select, .strip") || $("viewer").open || spotcard.open || $("filters").open || $("book").open) return;
@@ -2092,5 +2106,7 @@
     if (b) openPhotos(sets[b.dataset.set].list, +b.dataset.n, sets[b.dataset.set].name, b);
   });
   arrange();
-  go(location.hash.slice(1) || "trip", false);
+  // During the trip the page opens on the day itself.
+  const today = new Date(), todays = dayPages.find((p) => p.view && dateOf(p.view).join() === [today.getFullYear(), today.getMonth() + 1, today.getDate()].join());
+  go(location.hash.slice(1) || todays?.key || "trip", false);
 })();
