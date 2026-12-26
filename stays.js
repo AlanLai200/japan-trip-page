@@ -26,7 +26,8 @@
   const sellerOf = (p) => siteOf(p).replace(/^Hotel/, "the hotel");
   const priceLink = (p) => (`${siteOf(p) === "Hotel's own site" ? "Price" : "Price and photos"} on ${sellerOf(p)}`);
   const link = (url, words, more = "") => `<a class="photos${more}" href="${esc(url)}" target="_blank" rel="noopener">${words}</a>`;
-  const star = (p) => (p.star ? `<span class="star1">${svg(STAR)}Recommended</span>` : "");
+  const starRoom = (p) => (typeof p.star === "string" ? p.star : "");
+  const star = (p) => (p.star ? `<span class="star1">${svg(STAR)}Recommended${starRoom(p) ? `: ${esc(starRoom(p))}` : ""}</span>` : "");
   const score = ([site, n, of, count]) => `${site === "Airbnb" ? n.toFixed(2).replace(/0$/, "") : n.toFixed(1)} of ${of} on ${site}${count ? ` (${count.toLocaleString("en-US")} reviews)` : ""}`;
   const ratings = (p) => p.rating.map(score), noRating = (p) => (p.type === "home" ? "No reviews" : NO);
   const short = (i) => keys[i][0].replace(/ Station$/, ""), near = (p) => loopKeys.reduce((a, b) => (p.walk[b] < p.walk[a] ? b : a));
@@ -121,7 +122,7 @@
   const rateOf = (p) => { const [r] = p.rating; return r ? `${r[0] === "Airbnb" ? r[1].toFixed(2).replace(/0$/, "") : r[1].toFixed(1)} of ${r[2]}`.replace(" of ", "/") : noRating(p); };
   const colName = (i) => (i === "loop" ? `Nearest ${loopName}` : short(i)), colWalk = (p, i) => p.walk[i === "loop" ? near(p) : i];
   const rowHtml = (p) => `<h3><button type="button" class="srow" id="row-${p.id}" data-open="${p.id}" aria-expanded="false" aria-controls="body-${p.id}">
-      <span class="cname"><b>${p.star ? `<i class="gold">${svg(STAR)}<span class="hid">Recommended: </span></i>` : ""}${esc(p.name)}</b> <small>${rateOf(p)}</small></span>
+      <span class="cname"><b>${p.star ? `<i class="gold">${svg(STAR)}<span class="hid">Recommended: </span></i>` : ""}${esc(p.name)}</b> <small>${rateOf(p)}</small>${starRoom(p) ? `<small class="sroom">Recommended: ${esc(starRoom(p))}</small>` : ""}</span>
       ${tag(p)}
       <span class="cbed"><b>${esc(bedOf(p))}</b><small>${spaceOf(p)}</small></span>
       <span class="cwalks">${cols.map((i) => `<span class="cwalk"><b>${colWalk(p, i)}</b> min<span class="lab"> ${esc(colName(i))}</span></span>`).join("")}</span>
@@ -270,7 +271,7 @@
       const gl = vector.getMaplibreMap(), late = setTimeout(() => plain.addTo(map), 8000), dark = document.documentElement.dataset.theme === "dark";
       vector.getContainer().style.opacity = 0;
       map.on("resize", () => { vector._resizeContainer(); gl.resize(); vector._update(); });
-      const lines = window.TRIP_TRANSIT(map, gl, 149); // The same number as ?v= in stays.html.
+      const lines = window.TRIP_TRANSIT(map, gl, 150); // The same number as ?v= in stays.html.
       gl.once("style.load", () => { // The calm map of the trip page: no shops, English names, pale water.
         const latin = (f) => ["case", ["<", ["to-string", ["get", f]], "\u2e80"], ["to-string", ["get", f]], ""];
         gl.getStyle().layers.forEach((l) => {
@@ -312,7 +313,7 @@
       const icon = L.divIcon({ className: "", iconSize: [0, 0], html: pinHtml(p) });
       if (markers[p.id]) markers[p.id].setIcon(icon);
       else markers[p.id] = L.marker(p.at, { icon }).addTo(map).on("click", () => select(p.id, { scroll: true })).on("mouseover", () => mark(p.id, true)).on("mouseout", () => mark(p.id, false));
-      markers[p.id].getElement().setAttribute("aria-label", `${p.star ? "Recommended: " : ""}${p.name}, ${p.type === "spa" ? p.person : usd(p.person)} per person`);
+      markers[p.id].getElement().setAttribute("aria-label", `${p.star ? "Recommended: " : ""}${p.name}${starRoom(p) ? ` (${starRoom(p)})` : ""}, ${p.type === "spa" ? p.person : usd(p.person)} per person`);
       markers[p.id].setZIndexOffset(rank(p.id));
     });
     spread();
@@ -347,7 +348,7 @@
   $("max").min = LOW; $("max").max = HIGH; $("max").step = STEP; $("max").value = HIGH;
   $("onsen").innerHTML = onsen.map(spaHtml).join(""); $("lot").innerHTML = lot();
   $("intro").innerHTML = `<b>${esc(city.dates)}, ${city.nights} nights.</b> Prices are for all ${city.nights} nights, checked ${esc(city.checked)}. They include tax, except Airbnb prices, which are before any tax added at checkout.${city.intro ? ` ${city.intro}` : ""}`;
-  $("stars").innerHTML = `<b>Recommended</b>${places.filter((p) => p.star).map((p) => `<button type="button" data-go="${p.id}">${svg(STAR)}${esc(p.name)}</button>`).join("")}`;
+  $("stars").innerHTML = `<b>Recommended</b>${places.filter((p) => p.star).map((p) => `<button type="button" data-go="${p.id}">${svg(STAR)}${esc(p.name)}${starRoom(p) ? `, ${esc(starRoom(p))}` : ""}</button>`).join("")}`;
   // The onsen are on the map, in its key and in its buttons only while their section is open. It is closed at the start of each visit.
   const drawKey = () => { const spas = $("spas").open;
   $("keybox").innerHTML = `${[...types, ...(spas ? ["spa"] : [])].map((id) => `<span class="${id}"><i>${icon(id)}</i>${id === "spa" ? "Private onsen" : KINDS[id][0]}</span>`).join("")}<small>Airbnb pins are approximate.</small>`;

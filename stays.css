@@ -124,3 +124,4 @@
 @media (min-width: 821px) { @container list (max-width: 460px) { .top1 { flex-wrap: wrap; } .top1 .face { flex-basis: 100%; } .money1 { max-width: calc(100% - 48px); margin-left: 48px; text-align: left; } .money1 .cost { white-space: normal; } #tray { flex-wrap: wrap; } #tray span { flex-basis: calc(100% - 9px); } #tray button { flex: 1; text-align: center; } } }
 /* The filters scroll away with the list where they would cover half of it. */
 .stays #panel { container: list / inline-size; } @container list (max-width: 460px) { .stays #bar { position: static; } }
+.srow > .cname .sroom { display: block; white-space: normal; margin-top: 2px; font-weight: 600; color: var(--amber); }
