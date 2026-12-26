@@ -26,9 +26,9 @@ window.TRIP_TOOLS = (() => {
   // 75 to "1h 15m".
   const span = (n) => [n >= 60 ? `${Math.floor(n / 60)}h` : "", n % 60 ? `${n % 60}m` : ""].filter(Boolean).join(" ");
 
-  // Every length of time on the page is short: "1h 20m", "15 to 20m". A sentence with the full word "minutes" stays as it is.
+  // Every length of time on the page is short: "1h 20m", "15 to 20m". Only "24 hours" stays, for places that never close.
   function shorten(v) {
-    if (typeof v === "string") return v.replace(/(\d) h (\d+) min\b/g, "$1h $2m").replace(/(\d) h\b/g, "$1h").replace(/(\d) min\b/g, "$1m");
+    if (typeof v === "string") return v.replace(/\b(\d+(?:\.5)?)(?: (?:minutes?|hours?)\b|-(?:minute|hour)\b)/g, (all, n) => { const h = /hour/.test(all); return h && n >= 24 ? all : span(h ? n * 60 : +n); }).replace(/(\d) h (\d+) min\b/g, "$1h $2m").replace(/(\d) h\b/g, "$1h").replace(/(\d) min\b/g, "$1m");
     if (v && typeof v === "object") Object.keys(v).forEach((k) => { v[k] = shorten(v[k]); });
     return v;
   }

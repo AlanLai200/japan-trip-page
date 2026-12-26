@@ -17,7 +17,7 @@
   }));
   const owner = {};
   cities.forEach((c) => Object.keys(c.places).forEach((id) => { owner[id] ??= c; }));
-  tools.shorten(window.TRIP_CITIES);
+  tools.shorten(window.TRIP_CITIES); tools.shorten(window.TRIP.book);
   // The data keeps food in a list of its own. The page shows one list per city, see CATS.
   cities.forEach((c) => { if (c.lists.length) c.lists = [{ ...c.lists[0], tab: "Places", title: `${c.name} Places`, areas: [...new Set(c.lists.flatMap((l) => l.areas || []))], items: c.lists.flatMap((l) => l.items), foot: c.lists.map((l) => l.foot).filter(Boolean).join(" ") }]; });
   const pages = [HOME, ...cities.flatMap((c) => [...c.days, ...c.lists].map((v) => ({ key: `${c.id}-${v.id}`, city: c, view: v })))];
@@ -999,10 +999,12 @@
   const CHORE = /^(arrive|back|bullet|check|drop|fuji bus|leave|pack|pick|rest|slow)/i;
   // Arrivals, stations and trains: no photo and no text about the place.
   const moves = (s) => ["train", "bus", "flight"].includes(s.kind || KINDS.place(s.place).key) || /^(arrive|back|bullet) /i.test(s.title);
+  // When a trip starts: its set "leave", else when the stop before it ends.
+  const goAt = (s, next) => (s.departs ? tools.minutes(s.time) : tools.minutes(s.next?.leave) ?? tools.end(s, next));
   // The stop before a timed ticket, a train or a flight says when to go.
   function leaveBy(s, next) {
     if (!next?.fixed) return "";
-    const n = s.departs ? tools.minutes(s.time) : tools.end(s, next);
+    const n = goAt(s, next);
     return n === null ? "" : `<span class="by">Leave by ${tools.clock(n)}</span>`;
   }
   // Which line, where to get on, where to change. The sixth part of a ride says when it leaves and what it costs.
@@ -1010,7 +1012,9 @@
   const twoWays = (n, main, a, b) => { const x = n.alt, from = x.from || a, to = x.to || b, row = (w) => `<div class="wayto">${KINDS.svg(TRAVEL[w.mode])}<div><b>${esc(w.line)} <em>${esc(w.min)}</em></b>${[w.how, w.cost].filter(Boolean).map((t) => `<small>${nbsp(t)}</small>`).join("")}</div>${dirs(route(from, { mode: w.mode, via: w.via }, to), `${onGoogle(to)[0].split(",")[0]}${w.mode === "walk" ? ", on foot" : `, by ${w.line}`}`)}</div>`;
     return `<div class="ways">${row(main)}<div class="orway"><span>or</span></div>${row(x)}</div>`; };
   const onFoot = (n, line, min) => ({ mode: "walk", line, min, how: n.alt.why, via: n.via });
-  const rideHtml = (n, calm) => { const min = (t) => (t ? `<em>${esc(t)}</em>` : ""), swap = (k) => (Array.isArray(n.change) ? n.change[k - 1] : n.change); const first = n.alt?.of === "first"; return `<ol class="ride">${first ? `<li style="--line:${n.ride[0][1]}"><b>Leave ${esc(n.leaves)}</b>${twoWays(n, { mode: n.mode, line: n.ride[0][0], ...n.alt.main })}</li>` : n.start ? `<li class="foot"><b>Leave ${esc(n.leaves || "hotel")}</b>${n.alt?.of === "start" ? twoWays(n, onFoot(n, `Walk to ${n.ride[0][2]} Station`, n.start)) : `<span>Walk to ${esc(n.ride[0][2])} Station${min(n.start)}</span>`}</li>` : ""}${n.ride.map(([line, color, from, to, long, more], k) => first && !k ? "" : `<li style="--line:${color}"><b>${k ? "Transfer" : "Get on"} at ${esc(from)}</b>${k && swap(k) ? `<span>${esc(swap(k))} ${calm ? "between rides" : "to transfer"}</span>` : ""}<span><i>${esc(line)}</i>toward ${esc(to)}${min(long)}${Array.isArray(n.fun) && n.fun.includes(k) ? FUN : ""}</span>${more ? `<span>${nbsp(more)}</span>` : ""}</li>`).join("")}${n.foot ? `<li class="foot"><b>Get off at ${esc(n.off)}</b>${n.alt?.of === "foot" ? twoWays(n, onFoot(n, `Walk to ${n.goal}`, n.foot)) : `<span>Walk to ${esc(n.goal || "the hotel")}${min(n.foot)}${typeof n.fun === "string" ? FUN : ""}</span>`}</li><li class="off"><b>${esc((n.goal || "Hotel").replace(/^the /, "The "))}</b><span>${esc(n.arrive)}</span></li>` : `<li class="off"><b>Get off at ${esc(n.off)}</b>${n.arrive ? `<span>${esc(n.arrive)}</span>` : ""}</li>`}</ol>`; };
+  // The arrival is always worked out from the leaving time, so it can never differ from the row.
+  const arrival = (s, next) => { const a = goAt(s, next), d = tools.travel(s.next.min), to = tools.minutes(next?.time); if (a === null || d === null) return ""; return `${tools.clock(a + d)}${to - a - d >= 10 ? `, ${tools.span(to - a - d)} early` : ""}`; };
+  const rideHtml = (n, calm, arrive) => { const min = (t) => (t ? `<em>${esc(t)}</em>` : ""), swap = (k) => (Array.isArray(n.change) ? n.change[k - 1] : n.change); const first = n.alt?.of === "first"; return `<ol class="ride">${first ? `<li style="--line:${n.ride[0][1]}"><b>Leave ${esc(n.leaves)}</b>${twoWays(n, { mode: n.mode, line: n.ride[0][0], ...n.alt.main })}</li>` : n.start ? `<li class="foot"><b>Leave ${esc(n.leaves || "hotel")}</b>${n.alt?.of === "start" ? twoWays(n, onFoot(n, `Walk to ${n.ride[0][2]} Station`, n.start)) : `<span>Walk to ${esc(n.ride[0][2])} Station${min(n.start)}</span>`}</li>` : ""}${n.ride.map(([line, color, from, to, long, more], k) => first && !k ? "" : `<li style="--line:${color}"><b>${k ? "Transfer" : "Get on"} at ${esc(from)}</b>${k && swap(k) ? `<span>${esc(swap(k))} ${calm ? "between rides" : "to transfer"}</span>` : ""}<span><i>${esc(line)}</i>toward ${esc(to)}${min(long)}${Array.isArray(n.fun) && n.fun.includes(k) ? FUN : ""}</span>${more ? `<span>${nbsp(more)}</span>` : ""}</li>`).join("")}${n.foot ? `<li class="foot"><b>Get off at ${esc(n.off)}</b>${n.alt?.of === "foot" ? twoWays(n, onFoot(n, `Walk to ${n.goal}`, n.foot)) : `<span>Walk to ${esc(n.goal || "the hotel")}${min(n.foot)}${typeof n.fun === "string" ? FUN : ""}</span>`}</li><li class="off"><b>${esc((n.goal || "Hotel").replace(/^the /, "The "))}</b><span>${esc(arrive)}</span></li>` : `<li class="off"><b>Get off at ${esc(n.off)}</b>${arrive ? `<span>${esc(arrive)}</span>` : ""}</li>`}</ol>`; };
   // Where a stop is. Left out when the title already names it.
   const whereOf = (s) => { const a = s.where ?? place(s.place).area ?? ""; return s.title.includes(a) || / and /.test(a) ? "" : a; };
   const TRAVEL = { walk: "directions_walk", train: "train", bus: "bus_side", taxi: "taxi_side", boat: "sail_boat", lift: "gondola_lift", plane: "plane_side" };
@@ -1018,9 +1022,11 @@
   const whenOf = (s, next) => tools.range(s, next);
   const lasts = (s, next) => { const a = tools.minutes(s.time), b = tools.end(s, next); return a === null || b === null ? "" : tools.span(b - a); };
   // A trip starts when the stop before it ends. A flight crosses time zones, so its landing is written out as "land".
-  const goes = (s, next) => { const n = s.next, a = s.departs ? tools.minutes(s.time) : tools.end(s, next), d = tools.travel(n.min); return a === null || d === null ? "" : n.mode === "plane" ? [tools.clock(a), n.land].filter(Boolean).join(" - ") : tools.range({ time: tools.clock(a), end: tools.clock(a + d) }); };
+  const goes = (s, next) => { const n = s.next, a = goAt(s, next), d = tools.travel(n.min); return a === null || d === null ? "" : n.mode === "plane" ? [tools.clock(a), n.land].filter(Boolean).join(" - ") : tools.range({ time: tools.clock(a), end: tools.clock(a + d) }); };
   // On a day with "moving", a trip shows its rides and walks first, then the whole time where that is longer. The clock always uses "min".
   const moved = (n) => (n.ride ? [n.start, ...n.ride.map((x) => x[4]), n.foot].reduce((sum, t) => sum + (tools.travel(t) || 0), 0) : tools.travel(n.min)), idle = (n) => tools.travel(n.min) - moved(n);
+  // What is left of a trip after its rides, walks and changes is waiting. The opened trip names it, so the parts add up to the whole.
+  const waits = (n) => { const all = n.ride ? idle(n) - n.ride.slice(1).reduce((sum, _, k) => sum + (tools.travel(Array.isArray(n.change) ? n.change[k] : n.change) || 0), 0) : 0; return all > 0 ? `${tools.span(all)} of waiting` : ""; };
   const lengths = (n, on) => (on && idle(n) > 0 ? [tools.span(moved(n)), `${n.min} with ${n.ride.length > 1 ? "transfers" : "the wait"}`] : [n.min, ""]);
   // The rides and walks of a trip: [minutes, name, part of the fun]. "fun" in the data is a list of rides, or the name of the walk.
   const piecesOf = (n) => { const min = (t) => tools.travel(t) || 0, walk = typeof n.fun === "string" && n.fun; return n.ride ? [[min(n.start), "Short walks"], ...n.ride.map((x, k) => [min(x[4]), x[0].split(",")[0].replace(/ \d+$/, ""), !!n.fun?.includes?.(k) && !walk]), [min(n.foot), walk || "Short walks", !!walk]].filter(([t]) => t) : [[min(n.min), walk || "Short walks", !!walk]]; };
@@ -1041,7 +1047,7 @@
   }
   document.addEventListener("toggle", (e) => { if (e.target.matches?.(".msplit")) opened[e.target.open ? "add" : "delete"]("moves"); }, true);
   const movesHtml = () => (view.moving ? splitHtml() : "");
-  const starts = (s, next) => { const n = s.departs ? tools.minutes(s.time) : tools.end(s, next); return n === null ? "" : tools.clock(n); };
+  const starts = (s, next) => { const n = goAt(s, next); return n === null ? "" : tools.clock(n); };
   const glue = (t) => esc(t).replace(/ /g, "&nbsp;");
   // The time is one column with the length behind it: "3:55 - 5:50 PM (1h 55m)". A narrow plan shows the start with the length below it; the rest is inside the row. Set from the width of the list, see the observer below.
   let slim = false;
@@ -1068,9 +1074,9 @@
   function legHtml(s, i, next) {
     const n = s.next; if (!n) return "";
     const swaps = n.ride ? n.ride.length - 1 : 0, from = shortName(s), to = next && shortName(next), way = n.way || (from === to ? to : `${from} \u2192 ${to}`), change = swaps ? `${swaps} transfer${swaps > 1 ? "s" : ""}` : "", out = i < 0;
-    const how = n.mode === "walk" ? (n.alt ? twoWays(n, onFoot(n, "Walk", n.min), outOf(s), inOf(next)) : "") : n.ride ? rideHtml(n, view.moving) : n.how ? `<p>${n.to ? `To ${esc(n.to.name)}. ` : ""}${esc(n.how)}.${n.walk ? ` ${esc(n.walk)}.` : ""}</p>` : "";
+    const how = n.mode === "walk" ? (n.alt ? twoWays(n, onFoot(n, "Walk", n.min), outOf(s), inOf(next)) : "") : n.ride ? rideHtml(n, view.moving, arrival(s, next)) : n.how ? `<p>${n.to ? `To ${esc(n.to.name)}. ` : ""}${esc(n.how)}.${n.walk ? ` ${esc(n.walk)}.` : ""}</p>` : "";
     const go = n.mode !== "plane" ? route(outOf(s), n, next && inOf(next)) : "", mode = n.name || MODES[n.mode], key = out && s.detail ? `<p class="key">${coded(s.detail)}</p>` : "";
-    const inner = (how || key) && key + facts([change]) + how, extra = slim && inner ? key + facts([change], (go && !(n.alt && n.mode === "walk") ? pill(go, "Directions", "route") : "") + mapPill(`data-way="${i}"`)) + how : inner;
+    const inner = (how || key) && key + facts([change, waits(n)]) + how, extra = slim && inner ? key + facts([change, waits(n)], (go && !(n.alt && n.mode === "walk") ? pill(go, "Directions", "route") : "") + mapPill(`data-way="${i}"`)) + how : inner;
     const [long, more] = lengths(n, view.moving), all = slim && n.land ? `Lands ${n.land}` : more;
     return `<div class="leg ${n.mode}"><div class="row way" role="button" tabindex="0" ${extra ? expands(`h${i}`, true) : ""}>${rowHtml(slim ? starts(s, next) : goes(s, next), long, `<span class="by-what" title="${esc(mode)}">${KINDS.svg(TRAVEL[n.mode])}<span class="sr">${esc(mode)}</span></span>`, `<span class="name">${out ? '<em class="go">Leave</em>' : ""}<span>${fitting(way)}${funOf(n)}${slim && all ? `<small>${nbsp(all)}</small>` : ""}</span></span>`, slim ? "" : all)}</div>${go && !(slim && extra) ? dirs(go, next ? place(next.place).name : "") : ""}${extra ? chevron : ""}
       ${extra ? `<div id="h${i}" class="how" ${opened.has(`h${i}`) ? "" : "hidden"}>${extra}</div>` : ""}</div>`;

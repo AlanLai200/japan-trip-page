@@ -204,8 +204,8 @@
     "hozomon": { name: "Hozomon", ja: "宝蔵門", area: "Asakusa", at: [35.71365, 139.79665], about: "The inner gate of Senso-ji, with two guardian statues." },
     "pagoda": { name: "Five-Story Pagoda", ja: "五重塔", area: "Asakusa", at: [35.71397, 139.79607], about: "The red tower next to the main hall of Senso-ji." },
     "asakusa-shrine": { name: "Asakusa Shrine", ja: "浅草神社", area: "Asakusa", at: [35.7148, 139.79749], site: "https://asakusajinja.jp/english/", about: "Shinto shrine next to the main hall of Senso-ji." },
-    "tembo-deck": { name: "Tembo Deck", ja: "天望デッキ", area: "Skytree", at: [35.71005, 139.81071], find: "skytree 350 observation", site: "https://en.tokyo-skytree.jp/ticket/", hours: "10:00 AM to 10:00 PM, last entry 9:00 PM", about: "The lower deck of Tokyo Skytree, 350 m up. From ¥1,800." },
-    "tembo-both": { name: "Tembo Deck and Galleria", ja: "天望デッキ・天望回廊", area: "Skytree", at: [35.71005, 139.81071], find: "skytree 450 observation", site: "https://en.tokyo-skytree.jp/ticket/", hours: "10:00 AM to 10:00 PM, last entry 9:00 PM", about: "Both decks of Tokyo Skytree, 350 m and 450 m up. From ¥3,000." },
+    "tembo-deck": { name: "Tembo Deck", ja: "天望デッキ", area: "Skytree", at: [35.71005, 139.81071], find: "skytree 350 observation", site: "https://en.tokyo-skytree.jp/ticket/", hours: "10:00 AM to 10:00 PM, last entry 9:00 PM", about: "The lower deck of Tokyo Skytree, 350 meters up. From ¥1,800." },
+    "tembo-both": { name: "Tembo Deck and Galleria", ja: "天望デッキ・天望回廊", area: "Skytree", at: [35.71005, 139.81071], find: "skytree 450 observation", site: "https://en.tokyo-skytree.jp/ticket/", hours: "10:00 AM to 10:00 PM, last entry 9:00 PM", about: "Both decks of Tokyo Skytree, 350 and 450 meters up. From ¥3,000." },
     "chiikawa": { name: "Chiikawa Land", ja: "ちいかわらんど", area: "Skytree", at: [35.7102, 139.8124], card: { color: "#c2577a", text: "Chiikawa", sub: "Land" }, hours: "10:00 AM to 9:00 PM", about: "Chiikawa goods in Solamachi, East Yard, 3rd floor." },
     "ghibli-store": { name: "Donguri Republic", ja: "どんぐり共和国", area: "Skytree", at: [35.71081, 139.81286], find: "studio ghibli totoro store", card: { color: "#3f7a3a", text: "Donguri", sub: "Republic" }, hours: "10:00 AM to 9:00 PM", about: "Studio Ghibli goods in Solamachi, East Yard, 2nd floor." },
     "sanrio": { name: "Sanrio Solamachi", area: "Skytree", at: [35.7102, 139.8124], find: "hello kitty", card: { color: "#d6336c", text: "Sanrio", sub: "Solamachi" }, hours: "10:00 AM to 9:00 PM", about: "Hello Kitty and friends in Solamachi, East Yard, 4th floor." },
@@ -296,7 +296,7 @@
           { time: "3:55 PM", end: "5:50 PM", place: "haneda", photos: [], title: "Arrive at HND", where: "Tokyo", short: "HND", story: "", guide: ["Terminal 3 Map", "https://tokyo-haneda.com/en/flight/int/arr_step.html"],
             steps: [["3:55 PM", "4:15 PM", "Exit Plane"], ["4:15 PM", "5:15 PM", "Immigration"], ["5:15 PM", "5:45 PM", "Bags & Customs"], ["5:45 PM", "5:50 PM", "Keikyu Train Station", "Haneda Airport Terminal 3 Station", "keikyu-haneda"]],
             // min is door to door: every ride, the change and foot, the walk to the hotel. The parts must add up.
-            next: { mode: "train", min: "55 min", leave: "5:50 PM", change: "7 min", foot: "15 min", arrive: "6:45 PM", how: "Keikyu line to Shinagawa, then the Yamanote line to Shinjuku",
+            next: { mode: "train", min: "55 min", leave: "5:50 PM", change: "7 min", foot: "15 min", how: "Keikyu line to Shinagawa, then the Yamanote line to Shinjuku",
               ride: [["Keikyu Line", "#00A7DB", "Haneda Airport Terminal 3", "Shinagawa", "13 min"], ["JR Yamanote Line", "#9ACD32", "Shinagawa", "Shibuya and Shinjuku", "20 min"]], off: "Shinjuku" } },
           { time: "6:45 PM", place: "shinjuku", photos: [], title: "Check in at Shinjuku Hotel", where: "Shinjuku", short: "Hotel", story: "",
             next: { mode: "walk", min: "6 min", way: "Hotel → Omoide Yokocho", how: "The other places are 5 to 11 min away", walk: "Walkable" } },
@@ -312,7 +312,7 @@
         ] },
       { id: "sat17", tab: "Sat 17", title: "Saturday, April 17", theme: "Senso-ji Temple | Skytree | Shibuya Sky", brief: "Senso-ji | Shibuya Sky", hero: "shibuya-sky",
         start: { time: "8:10 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true, story: "",
-            next: { mode: "train", min: "50 min", start: "15 min", change: "8 min", foot: "5 min", goal: "Kaminarimon", arrive: "9:00 AM", how: "Chuo line to Kanda, then the Ginza line to Asakusa",
+            next: { mode: "train", min: "50 min", start: "15 min", change: "8 min", foot: "5 min", goal: "Kaminarimon", how: "Chuo line to Kanda, then the Ginza line to Asakusa",
               ride: [["JR Chuo Line Rapid", "#F15A22", "Shinjuku", "Tokyo", "11 min"], ["Ginza Line", "#FF9500", "Kanda", "Asakusa", "11 min"]], off: "Asakusa" } },
         stops: [
           { time: "9:00 AM", end: "11:00 AM", place: "sensoji", in: "nakamise", out: "sensoji", title: "Nakamise & Senso-ji Temple", where: "Asakusa", short: "Asakusa",
@@ -341,7 +341,7 @@
               ["chiikawa", "Chiikawa goods. East Yard, 3rd floor.", "", true],
               ["ghibli-store", "Studio Ghibli goods. East Yard, 2nd floor.", "", true]
             ],
-            next: { mode: "train", min: "45 min", start: "8 min", leaves: "Oshiage", foot: "4 min", goal: "the crossing", leave: "1:45 PM", arrive: "About 2:30 PM", how: "Hanzomon subway line, straight to Shibuya",
+            next: { mode: "train", min: "45 min", start: "8 min", leaves: "Oshiage", foot: "4 min", goal: "the crossing", leave: "1:45 PM", how: "Hanzomon subway line, straight to Shibuya",
               ride: [["Hanzomon Line", "#8F76D6", "Oshiage", "Shibuya", "33 min"]], off: "Shibuya" } },
           { time: "2:30 PM", end: "8:30 PM", set: "3:30 PM", place: "shibuya-sky", in: "shibuya-crossing", out: "shibuya-crossing", title: "Shibuya Sky & Shopping", where: "Shibuya", short: "Shibuya", photos: [], story: "", detail: "We go before Golden Week, when tickets sell out faster.", note: ["Bring your passport for Shibuya Sky.", "Early night: we leave for Hakone at 6:40 AM."],
             appts: [["3:30 PM", "5:00 PM", "Shibuya Sky", "Timed ticket for the open-air roof", "shibuya-sky"]],
@@ -361,7 +361,7 @@
               ["sega", "Sonic, Persona and other SEGA and Atlus games.", "", true],
               ["godzilla-store", "Godzilla figures and goods.", "", true]
             ],
-            next: { mode: "train", min: "25 min", start: "3 min", leaves: "the crossing", foot: "15 min", leave: "8:30 PM", arrive: "About 8:55 PM", how: "Yamanote line, three stops to Shinjuku",
+            next: { mode: "train", min: "25 min", start: "3 min", leaves: "the crossing", foot: "15 min", leave: "8:30 PM", how: "Yamanote line, three stops to Shinjuku",
               ride: [["JR Yamanote Line", "#9ACD32", "Shibuya", "Shinjuku and Ikebukuro", "7 min"]], off: "Shinjuku" } }
         ],
         finish: { time: "8:55 PM", place: "shinjuku", title: "Shinjuku Hotel", short: "Hotel" } },
@@ -371,49 +371,49 @@
         stops: [
           { time: "7:00 AM", place: "odakyu-shinjuku", title: "Romancecar from Shinjuku", kind: "train", where: "Shinjuku", short: "Shinjuku", photos: [], departs: true, fixed: true, detail: "Hakone No. 1, reserved seats. The 7:00 AM train catches the 8:58 AM bus, and everything after it.", note: "Buy the Hakone Freepass before you board.",
             next: { mode: "train", min: "1 h 26 min", how: "Romancecar to Hakone-Yumoto, reserved seats",
-              ride: [["Romancecar, Hakone No. 1", "#0D6FB8", "Shinjuku", "Hakone-Yumoto", "1 h 26 min"]], off: "Hakone-Yumoto", arrive: "8:26 AM" } },
+              ride: [["Romancecar, Hakone No. 1", "#0D6FB8", "Shinjuku", "Hakone-Yumoto", "1 h 26 min"]], off: "Hakone-Yumoto" } },
           { time: "8:26 AM", end: "8:50 AM", place: "hakone-yumoto", title: "Hakone-Yumoto Breakfast & Souvenirs", kind: "eat", where: "Hakone", short: "Yumoto", photos: ["yumoto-street"], story: "", detail: "Coffee and toast at Renoir, 1 min from the station, open from 8:00 AM. Most souvenir shops open at 9:00 AM or later.", note: "Be at the bus stop in front of the station by 8:50 AM. The bus to the lake leaves at 8:58 AM.",
             todo: [
               ["marushima", "Warm hot spring manju, open from 8:30 AM.", "", true]
             ],
-            next: { mode: "bus", min: "51 min", fun: "Walk along the lake", leave: "8:50 AM", start: "3 min", leaves: "the café", foot: "11 min", goal: "the red gate", arrive: "About 9:41 AM", how: "Hakone Tozan bus to Motohakone-ko, then on foot along the lake",
+            next: { mode: "bus", min: "51 min", fun: "Walk along the lake", leave: "8:50 AM", start: "3 min", leaves: "the café", foot: "11 min", goal: "the red gate", how: "Hakone Tozan bus to Motohakone-ko, then on foot along the lake",
               ride: [["Hakone Tozan Bus", "#5b6577", "Hakone-Yumoto", "Motohakone-ko", "32 min", "Leaves at 8:58 AM"]], off: "Motohakone-ko" } },
           { time: "9:50 AM", end: "11:10 AM", place: "hakone-shrine", in: "red-gate", out: "hakone-shrine", title: "Red Gate & Hakone Shrine", where: "Lake Ashi", short: "Hakone Shrine", note: "Take the gate photo first. The line gets long.", photos: ["red-gate", "hakone-shrine", "red-gate:1"],
             steps: [["9:50 AM", "10:30 AM", "Red Gate in the Lake", "Line up for a photo under the gate", "red-gate", { min: "2 min", how: "Up the stone steps" }], ["10:35 AM", "11:10 AM", "Hakone Shrine", "Red halls among giant cedars", "hakone-shrine"]],
             next: { mode: "walk", min: "12 min", fun: "Walk along the lake", leave: "11:10 AM", how: "Along the lake to Motohakone Port", walk: "Walkable" } },
           { time: "11:30 AM", place: "ashi-cruise", title: "Pirate Ship on Lake Ashi", cost: "Covered by the Hakone Freepass", where: "Motohakone", short: "Ship", departs: true, fixed: true, detail: "On a clear day you can see Mt. Fuji from the deck.",
-            next: { mode: "boat", min: "25 min", fun: [0], how: "To Togendai, at the north end of the lake", ride: [["Pirate Ship", "#5b6577", "Motohakone Port", "Togendai", "25 min"]], off: "Togendai", arrive: "11:55 AM" } },
+            next: { mode: "boat", min: "25 min", fun: [0], how: "To Togendai, at the north end of the lake", ride: [["Pirate Ship", "#5b6577", "Motohakone Port", "Togendai", "25 min"]], off: "Togendai" } },
           { time: "11:55 AM", place: "hakone-ropeway", title: "Hakone Ropeway", cost: "Covered by the Hakone Freepass", where: "Togendai", short: "Ropeway", detail: "The ropeway starts in the building at the pier. A cabin leaves about every minute.",
-            next: { mode: "lift", min: "15 min", fun: [0], leave: "12:05 PM", how: "Up to Owakudani", ride: [["Hakone Ropeway", "#5b6577", "Togendai", "Owakudani", "15 min"]], off: "Owakudani", arrive: "12:20 PM" } },
+            next: { mode: "lift", min: "15 min", fun: [0], leave: "12:05 PM", how: "Up to Owakudani", ride: [["Hakone Ropeway", "#5b6577", "Togendai", "Owakudani", "15 min"]], off: "Owakudani" } },
           { time: "12:20 PM", end: "1:20 PM", place: "owakudani", title: "Owakudani & Lunch", where: "Hakone", short: "Owakudani", tip: "Leave by 1:20 PM for the 3:15 PM bath", photos: ["owakudani", "owakudani:1", "owakudani:2"], show: true, detail: "Steaming valley. Try a black egg, boiled in the hot springs. The restaurant is on the 2nd floor of the station.",
-            next: { mode: "train", min: "1 h 40 min", fun: [0, 2], leave: "1:20 PM", change: ["16 min", "12 min", "11 min"], arrive: "About 3:00 PM", how: "Ropeway to Sounzan, cable car to Gora, mountain train to Hakone-Yumoto, then the free shuttle bus",
+            next: { mode: "train", min: "1 h 40 min", fun: [0, 2], leave: "1:20 PM", change: ["16 min", "12 min", "11 min"], how: "Ropeway to Sounzan, cable car to Gora, mountain train to Hakone-Yumoto, then the free shuttle bus",
               ride: [["Hakone Ropeway", "#5b6577", "Owakudani", "Sounzan", "10 min"], ["Hakone Tozan Cable Car", "#D9480F", "Sounzan", "Gora", "10 min", "Leaves at 1:46 PM"], ["Hakone Tozan Line", "#D9480F", "Gora", "Hakone-Yumoto", "38 min", "Leaves at 2:08 PM"], ["Free Shuttle Bus", "#5b6577", "Hakone-Yumoto", "Hakone Yuryo", "3 min", "One every 10 to 15 min"]], off: "Hakone Yuryo" } },
           { time: "3:15 PM", end: "5:15 PM", place: "hakone-yuryo", title: "Private Bath at Yuryo", cost: "¥11,400, for a private room, two hours", where: "Hakone", short: "Hot Spring", fixed: true, detail: "Two hours in your own room with an open-air bath, 3:15 to 5:15 PM.",
-            next: { mode: "bus", min: "5 min", leave: "5:25 PM", how: "Free shuttle bus to Hakone-Yumoto Station", ride: [["Free Shuttle Bus", "#5b6577", "Hakone Yuryo", "Hakone-Yumoto", "3 min"]], off: "Hakone-Yumoto", foot: "2 min", goal: "the street", arrive: "5:30 PM" } },
+            next: { mode: "bus", min: "5 min", leave: "5:25 PM", how: "Free shuttle bus to Hakone-Yumoto Station", ride: [["Free Shuttle Bus", "#5b6577", "Hakone Yuryo", "Hakone-Yumoto", "3 min"]], off: "Hakone-Yumoto", foot: "2 min", goal: "the street" } },
           { time: "5:30 PM", end: "6:35 PM", place: "yumoto-street", title: "Yumoto Souvenir Street", where: "Hakone", short: "Souvenirs", photos: ["yumoto-street", "yumoto-street:1"], show: true, detail: "Last stop, because the train home leaves from here.", note: ["Many shops close around 6:00 PM, so go to your favorites first.", "The last Romancecar leaves at 7:52 PM."],
             todo: [
               ["eva-yumoto", "Evangelion goods, inside the station building.", "", true],
               ["marushima", "Hot spring manju, small steamed buns with bean paste.", "", true]
             ],
             next: { mode: "train", min: "1 h 35 min", leave: "6:35 PM", start: "2 min", leaves: "the street", how: "Romancecar to Shinjuku at 6:45 PM, reserved seats",
-              ride: [["Romancecar, Hakone No. 28", "#0D6FB8", "Hakone-Yumoto", "Shinjuku", "1 h 25 min"]], off: "Shinjuku", arrive: "8:10 PM" } },
+              ride: [["Romancecar, Hakone No. 28", "#0D6FB8", "Hakone-Yumoto", "Shinjuku", "1 h 25 min"]], off: "Shinjuku" } },
           { time: "8:10 PM", place: "shinjuku", title: "Back in Shinjuku", kind: "train", where: "Shinjuku", short: "Shinjuku" }
         ] },
       { id: "mon19", tab: "Mon 19", title: "Monday, April 19", theme: "Tsukiji Market | teamLab | Tokyo Tower", brief: "Tsukiji | teamLab", hero: "tokyo-tower", skip: ["fuunji", "funabashiya"],
         start: { time: "8:20 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true,
-            next: { mode: "train", min: "40 min", start: "15 min", foot: "3 min", goal: "the market", arrive: "9:00 AM", how: "Oedo subway line to Tsukijishijo", ride: [["Oedo Line", "#B6007A", "Shinjuku", "Roppongi and Daimon", "22 min"]], off: "Tsukijishijo" } },
+            next: { mode: "train", min: "40 min", start: "15 min", foot: "3 min", goal: "the market", how: "Oedo subway line to Tsukijishijo", ride: [["Oedo Line", "#B6007A", "Shinjuku", "Roppongi and Daimon", "22 min"]], off: "Tsukijishijo" } },
         stops: [
           { time: "9:00 AM", place: "tsukiji", title: "Tsukiji Outer Market", where: "Tsukiji", short: "Tsukiji", detail: "Monday is a good day: many shops close on Sundays and Wednesdays. Saturday is the most crowded day.", note: "Bring cash. Most shops close by 2:00 PM.",
-            next: { mode: "train", min: "27 min", start: "11 min", leaves: "the market", foot: "12 min", goal: "teamLab", leave: "10:50 AM", arrive: "11:17 AM", how: "Yurakucho subway line to Toyosu, then on foot", ride: [["Yurakucho Line", "#C1A470", "Shintomicho", "Shin-Kiba", "4 min"]], off: "Toyosu" } },
+            next: { mode: "train", min: "27 min", start: "11 min", leaves: "the market", foot: "12 min", goal: "teamLab", leave: "10:50 AM", how: "Yurakucho subway line to Toyosu, then on foot", ride: [["Yurakucho Line", "#C1A470", "Shintomicho", "Shin-Kiba", "4 min"]], off: "Toyosu" } },
           { time: "11:30 AM", end: "1:30 PM", set: "11:30 AM", place: "teamlab-planets", title: "teamLab Planets", where: "Toyosu", short: "teamLab", fixed: true, detail: "Timed ticket. You walk barefoot, and part of it is in water. One subway line from the market, which winds down after lunch.", note: "Wear shorts or trousers that roll up.",
             extra: [["senkyaku-banrai", "45 min", "Food street, 10 min walk. The free foot bath is on the 8th floor."], ["lalaport-toyosu", "1 h", "Big mall by the water, 13 min walk."], ["gundam-base", "2 h", "The farther one: in Odaiba, 16 min by the Yurikamome line from Shin-Toyosu."]],
-            next: { mode: "train", min: "45 min", start: "2 min", leaves: "teamLab", alt: { of: "first", from: "teamlab-planets", to: "toyosu-station", mode: "walk", line: "Walk to Toyosu Station", min: "18 min", main: { min: "8 min", how: "One stop from Shin-Toyosu, next to teamLab, a 2 min ride. A train every 3 to 7 min", cost: "¥190 per person, ¥380 per couple" } }, change: ["5 min", "11 min"], foot: "8 min", goal: "the temple", arrive: "2:15 PM", how: "Yurikamome to Toyosu, Yurakucho subway line to Yurakucho, then the Mita line from Hibiya to Onarimon", ride: [["Yurikamome", "#1662B8", "Shin-Toyosu", "Toyosu", "2 min"], ["Yurakucho Line", "#C1A470", "Toyosu", "Wakoshi", "10 min"], ["Mita Line", "#0079C2", "Hibiya", "Meguro and Hiyoshi", "3 min"]], off: "Onarimon" } },
+            next: { mode: "train", min: "45 min", start: "2 min", leaves: "teamLab", alt: { of: "first", from: "teamlab-planets", to: "toyosu-station", mode: "walk", line: "Walk to Toyosu Station", min: "18 min", main: { min: "8 min", how: "One stop from Shin-Toyosu, next to teamLab, a 2 min ride. A train every 3 to 7 min", cost: "¥190 per person, ¥380 per couple" } }, change: ["5 min", "11 min"], foot: "8 min", goal: "the temple", how: "Yurikamome to Toyosu, Yurakucho subway line to Yurakucho, then the Mita line from Hibiya to Onarimon", ride: [["Yurikamome", "#1662B8", "Shin-Toyosu", "Toyosu", "2 min"], ["Yurakucho Line", "#C1A470", "Toyosu", "Wakoshi", "10 min"], ["Mita Line", "#0079C2", "Hibiya", "Meguro and Hiyoshi", "3 min"]], off: "Onarimon" } },
           { time: "2:15 PM", place: "zojoji", title: "Zojo-ji Temple", where: "Shiba Park", short: "Zojo-ji", detail: "The old temple with Tokyo Tower right behind it.",
             next: { mode: "walk", min: "7 min", leave: "3:00 PM", how: "Up behind the temple", walk: "Walkable" } },
           { time: "3:10 PM", end: "4:10 PM", place: "tokyo-tower", title: "Tokyo Tower", where: "Shiba Park", short: "Tokyo Tower", detail: "Main Deck. Buy the ticket there.",
             next: { mode: "walk", min: "14 min", how: "Downhill to the southwest", walk: "Walkable" } },
           { time: "4:25 PM", place: "azabujuban", title: "Azabu-Juban", where: "Azabu", short: "Azabu-Juban", detail: "Food and small old shops along one main street.",
-            next: { mode: "train", min: "23 min", start: "6 min", leaves: "Azabu-Juban", change: "5 min", foot: "3 min", goal: "the main street", leave: "5:25 PM", arrive: "5:48 PM", how: "Namboku subway line to Tameike-Sanno, then the Ginza line to Ginza", ride: [["Namboku Line", "#00AC9B", "Azabu-juban", "Urawa-Misono", "4 min"], ["Ginza Line", "#FF9500", "Tameike-sanno", "Asakusa", "5 min"]], off: "Ginza" } },
+            next: { mode: "train", min: "23 min", start: "6 min", leaves: "Azabu-Juban", change: "5 min", foot: "3 min", goal: "the main street", leave: "5:25 PM", how: "Namboku subway line to Tameike-Sanno, then the Ginza line to Ginza", ride: [["Namboku Line", "#00AC9B", "Azabu-juban", "Urawa-Misono", "4 min"], ["Ginza Line", "#FF9500", "Tameike-sanno", "Asakusa", "5 min"]], off: "Ginza" } },
           { time: "5:50 PM", end: "8:00 PM", place: "ginza", title: "Explore Ginza", kind: "shop", where: "Ginza", short: "Ginza", note: "Gentle Monster and Mitsukoshi close at 8:00 PM, GINZA SIX at 8:30 PM, Uniqlo and Muji at 9:00 PM.",
             todo: [
               ["gentle-monster", "Eyewear in a store like an art gallery.", "", true],
@@ -423,7 +423,7 @@
               ["itoya", "A whole tower of pens and paper.", "", true],
               ["mitsukoshi", "Department store at the main crossing.", "", true]
             ],
-            next: { mode: "train", min: "26 min", start: "5 min", leaves: "Ginza", foot: "5 min", goal: "the lights", leave: "8:00 PM", arrive: "8:26 PM", how: "Marunouchi subway line to Shinjuku", ride: [["Marunouchi Line", "#F62E36", "Ginza", "Shinjuku and Ogikubo", "16 min"]], off: "Shinjuku" } },
+            next: { mode: "train", min: "26 min", start: "5 min", leaves: "Ginza", foot: "5 min", goal: "the lights", leave: "8:00 PM", how: "Marunouchi subway line to Shinjuku", ride: [["Marunouchi Line", "#F62E36", "Ginza", "Shinjuku and Ogikubo", "16 min"]], off: "Shinjuku" } },
           { time: "8:30 PM", place: "shinjuku-night", title: "Dinner & Explore Shinjuku", where: "Shinjuku", short: "Shinjuku",
             todo: [
               ["omoide", "Tiny grill counters by the tracks.", "", true],
@@ -435,7 +435,7 @@
         ] },
       { id: "tue20", tab: "Tue 20", title: "Tuesday, April 20", theme: "DisneySea", brief: "DisneySea", trip: "DisneySea", hero: "disneysea",
         start: { time: "6:50 AM", place: "shinjuku", title: "Leave Shinjuku Hotel", where: "Shinjuku", short: "Hotel", photos: [], departs: true,
-            next: { mode: "train", min: "1 h 10 min", start: "15 min", change: ["8 min", "4 min"], foot: "9 min", goal: "the gate", arrive: "8:00 AM", how: "Chuo line to Tokyo Station, Keiyo line to Maihama, then the resort monorail",
+            next: { mode: "train", min: "1 h 10 min", start: "15 min", change: ["8 min", "4 min"], foot: "1 min", goal: "the gate", how: "Chuo line to Tokyo Station, Keiyo line to Maihama, then the resort monorail",
               ride: [["JR Chuo Line Rapid", "#F15A22", "Shinjuku", "Tokyo", "14 min"], ["JR Keiyo Line", "#C9242F", "Tokyo", "Maihama and Soga", "16 min"], ["Disney Resort Line", "#5B7FB5", "Resort Gateway", "Tokyo DisneySea", "9 min"]], off: "Tokyo DisneySea" } },
         stops: [
           { time: "8:00 AM", place: "disneysea", title: "Tokyo DisneySea", cost: "¥10,900, for Tuesday, April 20", where: "Tokyo Disney Resort", short: "DisneySea", tip: "Opens 9:00 AM, sometimes earlier", today: "Only on the day: get Fantasy Springs passes in the Disney app as soon as you are in the park.", detail: "After the passes, go to one big ride. The harbor show is after dark. Some big rides close their lines hours before the park closes, so ride them first. A normal weekday is usually less crowded than a weekend.", note: "Be at the gate by 8:00 AM.",
@@ -448,8 +448,8 @@
               ["tower-terror", "A drop ride with its own story.", "", true],
               ["disney-popcorn", "A different popcorn flavor in each land.", "", true]
             ],
-            next: { mode: "train", min: "1 h 15 min", leave: "9:00 PM", start: "9 min", leaves: "the park", change: ["4 min", "8 min"], foot: "15 min", arrive: "About 10:15 PM", how: "Resort monorail to Maihama, Keiyo line to Tokyo Station, then the Chuo line",
-              ride: [["Disney Resort Line", "#5B7FB5", "Tokyo DisneySea", "Resort Gateway", ""], ["JR Keiyo Line", "#C9242F", "Maihama", "Tokyo", "16 min"], ["JR Chuo Line Rapid", "#F15A22", "Tokyo", "Shinjuku and Takao", "14 min"]], off: "Shinjuku" } }
+            next: { mode: "train", min: "1 h 15 min", leave: "9:00 PM", start: "9 min", leaves: "the park", change: ["4 min", "8 min"], foot: "15 min", how: "Resort monorail to Maihama, Keiyo line to Tokyo Station, then the Chuo line",
+              ride: [["Disney Resort Line", "#5B7FB5", "Tokyo DisneySea", "Resort Gateway", "4 min"], ["JR Keiyo Line", "#C9242F", "Maihama", "Tokyo", "16 min"], ["JR Chuo Line Rapid", "#F15A22", "Tokyo", "Shinjuku and Takao", "14 min"]], off: "Shinjuku" } }
         ],
         finish: { time: "10:15 PM", place: "shinjuku", title: "Shinjuku Hotel", short: "Hotel" } }
     ],
@@ -583,11 +583,11 @@
       { id: "fri30", tab: "Fri 30", title: "Friday, April 30", theme: "Train to Tokyo | Shibuya Shopping", brief: "Train | Shibuya", hero: "shibuya-crossing", travel: ["osaka", "tokyo2"],
         alert: "Golden Week, so trains and stations are crowded.",
         start: { time: "9:30 AM", place: "namba", title: "Check Out of Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true,
-            next: { mode: "train", min: "25 min", start: "4 min", arrive: "About 9:55 AM", how: "Midosuji subway line to Shin-Osaka",
+            next: { mode: "train", min: "25 min", start: "4 min", how: "Midosuji subway line to Shin-Osaka",
               ride: [["Midosuji Line", "#E5171F", "Namba", "Minoh-Kayano", "15 min"]], off: "Shin-Osaka" } },
         stops: [
           { time: "10:30 AM", place: "shin-osaka", title: "Bullet Train at Shin-Osaka", where: "Shin-Osaka", short: "Shin-Osaka", departs: true, fixed: true, set: "Seat E", vital: "Mt. Fuji side: sit on the left, seat E.", note: "Get off at Shinagawa, not Tokyo Station.",
-            next: { mode: "train", min: "2 h 40 min", change: "8 min", arrive: "About 1:10 PM", how: "Nozomi to Shinagawa, then the Yamanote line to Shibuya",
+            next: { mode: "train", min: "2 h 40 min", change: "8 min", how: "Nozomi to Shinagawa, then the Yamanote line to Shibuya",
               ride: [["Nozomi Bullet Train", "#6B7480", "Shin-Osaka", "Tokyo", "2 h 19 min"], ["JR Yamanote Line", "#9ACD32", "Shinagawa", "Shibuya and Shinjuku", "12 min"]], off: "Shibuya" } },
           { time: "1:15 PM", place: "shibuya", title: "Drop Bags in Shibuya", where: "Shibuya", short: "Shibuya", photos: [],
             next: { mode: "walk", min: "4 min", leave: "1:55 PM", how: "North to the crossing", walk: "Walkable" } },
@@ -614,7 +614,7 @@
       { id: "sat1", tab: "Sat 1", title: "Saturday, May 1", theme: "Meiji Shrine | Harajuku | Akihabara", brief: "Harajuku | Akihabara", hero: "meiji-jingu",
         alert: "Golden Week, so expect crowds.",
         start: { time: "8:40 AM", place: "shibuya", title: "Leave Shibuya Hotel", where: "Shibuya", short: "Hotel", photos: [], departs: true, story: "",
-            next: { mode: "train", min: "17 min", start: "9 min", foot: "5 min", goal: "the South Gate", arrive: "About 9:00 AM", how: "Yamanote line, one stop to Harajuku",
+            next: { mode: "train", min: "17 min", start: "9 min", foot: "5 min", goal: "the South Gate", how: "Yamanote line, one stop to Harajuku",
               ride: [["JR Yamanote Line", "#9ACD32", "Shibuya", "Shinjuku and Ikebukuro", "3 min"]], off: "Harajuku", walk: "Walkable, 21 min" } },
         stops: [
           { time: "9:00 AM", end: "10:15 AM", place: "meiji-jingu", title: "Explore Meiji Shrine", cost: "Free. Only the Inner Garden is ¥500.", where: "Harajuku", short: "Meiji Shrine", photos: [],
@@ -652,7 +652,7 @@
               ["tower", "The big yellow music store.", "", true],
               ["knot-shibuya", "Watches you put together yourself. Scramble Square, 11th floor.", "", true]
             ],
-            next: { mode: "train", min: "40 min", start: "8 min", leaves: "Miyashita Park", foot: "8 min", goal: "the main street", leave: "4:20 PM", arrive: "5:00 PM", how: "Ginza subway line, straight to Suehirocho",
+            next: { mode: "train", min: "40 min", start: "8 min", leaves: "Miyashita Park", foot: "8 min", goal: "the main street", leave: "4:20 PM", how: "Ginza subway line, straight to Suehirocho",
               ride: [["Ginza Line", "#FF9500", "Shibuya", "Asakusa", "24 min"]], off: "Suehirocho" } },
           { time: "5:00 PM", end: "8:30 PM", place: "akihabara", title: "Akihabara Anime Shops", where: "Akihabara", short: "Akihabara", detail: "Best after dark, when the signs are on. Yodobashi Akiba stays open until 10:00 PM, with restaurants upstairs. For a drink afterward, Nonbei Yokocho is 4 min on foot from Shibuya Station.", note: "Shops first: many close at 8:00 PM.",
             todo: [
@@ -662,7 +662,7 @@
               ["animate", "Anime goods in buildings 1 and 2.", "", true],
               ["yodobashi", "Electronics and toys. Restaurants on the 8th floor.", "", true]
             ],
-            next: { mode: "train", min: "39 min", start: "9 min", leaves: "Akihabara", foot: "6 min", arrive: "About 9:10 PM", how: "Ginza subway line from Suehirocho, straight to Shibuya",
+            next: { mode: "train", min: "39 min", start: "9 min", leaves: "Akihabara", foot: "6 min", how: "Ginza subway line from Suehirocho, straight to Shibuya",
               ride: [["Ginza Line", "#FF9500", "Suehirocho", "Shibuya", "24 min"]], off: "Shibuya" } }
         ],
         finish: { time: "9:10 PM", place: "shibuya", title: "Shibuya Hotel", short: "Hotel" } },
@@ -688,7 +688,7 @@
       { id: "mon3", tab: "Mon 3", title: "Monday, May 3", theme: "HND → IAD", brief: "HND → IAD", hero: "haneda", route: "Tokyo → Washington DC", cal: ["tokyo2", "DC"], flight: 1,
         stops: [
           { time: "9:00 AM", place: "shibuya", title: "Breakfast & Last Shopping", kind: "eat", where: "Shibuya", short: "Shibuya", photos: [], story: "", detail: "All near the hotel.", note: "Check out before 11:15 AM.",
-            next: { mode: "train", min: "45 min", leave: "11:15 AM", change: "8 min", arrive: "12:00 PM", how: "Yamanote line to Shinagawa, then the Keikyu line to Terminal 3",
+            next: { mode: "train", min: "45 min", leave: "11:15 AM", change: "8 min", how: "Yamanote line to Shinagawa, then the Keikyu line to Terminal 3",
               ride: [["JR Yamanote Line", "#9ACD32", "Shibuya", "Shinagawa and Tokyo", "12 min"], ["Keikyu Line", "#00A7DB", "Shinagawa", "Haneda Airport", "19 min"]], off: "Haneda Airport Terminal 3" } },
           { time: "12:00 PM", place: "haneda", title: "Arrive at HND", where: "Terminal 3", short: "HND", find: "flight fly plane home IAD Washington", fixed: true, end: "3:45 PM", detail: "UA804 leaves at 3:45 PM and lands at IAD at 3:40 PM the same day.", note: "Tax refund first, then check in your bags." }
         ] }
