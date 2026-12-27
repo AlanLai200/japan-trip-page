@@ -1365,7 +1365,7 @@
   // The colors of the stays, each as wide as its nights.
   const band = () => { const all = stays.reduce((n, c) => n + c.nights, 0); let n = 0; return `linear-gradient(90deg, ${stays.map((c) => { const from = n; n += c.nights; return `${c.color} ${Math.round((from / all) * 100) + (from ? 1 : 0)}% ${Math.round((n / all) * 100) - (n < all ? 1 : 0)}%`; }).join(", ")})`; };
   // ---------- the home page ----------
-  // The calendar on the left, the map on the right, as on every day. The empty days before the trip hold the title, the ones after it the menu.
+  // The calendar on the left, the map on the right, as on every day. The empty days before the trip hold the title and the menu.
   const roomy = matchMedia("(min-width: 1100px) and (min-height: 600px)");
   function seatMap() { app.classList.toggle("wide", !view && roomy.matches); app.classList.toggle("athome", !view); $("dayside").hidden = true; peeked = ""; clearTimeout(peekSoon); }
   // The photos of each day on the home page, the main one first. Each is [place, number of its photo].
@@ -1385,8 +1385,7 @@
   }
   function homeHtml() {
     const item = (attr, icon, text) => `<button type="button" ${attr}><i>${KINDS.svg(icon)}</i>${text}</button>`;
-    return `<div class="month">${dayPages.filter((p) => p.view).map(tile).join("")}
-      <nav class="menu" aria-label="Menu">${item('data-go-page="places"', "photo_camera", "Places")}${item("data-stays", "hotel", "Stays")}${item('data-book=""', "confirmation_number", "To Book")}${item("data-know", "info", "Good to know")}${item("data-convert", "currency_exchange", "Yen / Time")}</nav></div>
+    return `<div class="month"><nav class="menu" aria-label="Menu">${item('data-go-page="places"', "photo_camera", "Places")}${item("data-stays", "hotel", "Stays")}${item('data-book=""', "confirmation_number", "To Book")}${item("data-know", "info", "Good to know")}${item("data-convert", "currency_exchange", "Yen / Time")}</nav>${dayPages.filter((p) => p.view).map(tile).join("")}</div>
       <dialog class="knowbox" aria-label="Good to know"><div class="sheet"><header><h2>Good to know</h2><button type="button" data-know-close aria-label="Close">&times;</button></header><div class="knowlist">${trip.know.map(([t, x]) => `<p><b>${esc(t)}</b>${esc(x)}</p>`).join("")}</div></div></dialog>`;
   }
   document.addEventListener("click", (e) => { if (view) return; if (e.target.closest("[data-stays]")) location.href = "stays.html"; else if (e.target.closest("[data-convert]")) $("convert").click(); });
@@ -1506,17 +1505,19 @@
   const dayName = (v) => `${v.tab.slice(0, 3)}, ${v.title.split(", ")[1]}`; // "Fri, April 16"
   // The box has one size on every day. A title too long for its line takes two smaller ones, split only at a bar.
   const bits = (x) => x.split(" | ").map((w, i, all) => `<span class="bit">${coded(w)}${all[i + 1] ? " |" : ""}</span>`).join(" ");
+  // Every day has the same size: the largest at which the longest title of the trip fits on two lines.
+  let sized = "";
   function fitTitle() {
-    const box = $("daytitle"), words = box.querySelector(".theme"), full = (e) => e.scrollWidth > e.clientWidth;
-    if (!words || !isDay()) return;
-    words.innerHTML = bits(view.theme); words.classList.remove("two"); words.style.fontSize = "";
-    const size = parseFloat(getComputedStyle(words).fontSize); let px = size;
-    while (px > size - 2 && full(words)) words.style.fontSize = `${px -= .5}px`;
-    if (!full(words)) return;
-    words.classList.add("two"); words.style.fontSize = ""; px = parseFloat(getComputedStyle(words).fontSize);
-    const cut = () => full(words) || words.scrollHeight > words.clientHeight + 1;
-    while (px > 12.5 && cut()) words.style.fontSize = `${px -= .5}px`;
-    if (cut()) words.innerHTML = coded(view.brief); // Only on a very small phone.
+    const words = $("daytitle").querySelector(".theme"); if (!words || !isDay()) return;
+    const key = `${words.clientWidth}`; words.classList.add("two");
+    if (sized.split(":")[0] !== key) {
+      words.style.fontSize = ""; let px = parseFloat(getComputedStyle(words).fontSize); const line = parseFloat(getComputedStyle(words).lineHeight);
+      const long = dayPages.filter((p) => p.view).map((p) => p.view.theme).sort((x, y) => y.length - x.length).slice(0, 8);
+      const cut = () => long.some((t) => { words.innerHTML = bits(t); return words.scrollWidth > words.clientWidth || words.scrollHeight > line * 2 + 2; });
+      while (px > 12.5 && cut()) words.style.fontSize = `${px -= .5}px`;
+      sized = `${key}:${px}`;
+    }
+    words.style.fontSize = `${sized.split(":")[1]}px`; words.innerHTML = bits(view.theme);
   }
   const dateOf = (v) => { const d = new Date(`${v.title.split(", ")[1]}, 2027`); return [d.getFullYear(), d.getMonth() + 1, d.getDate()]; };
   // The sun of a day trip is the sun of the place in "dusk", not of the city.
@@ -1858,9 +1859,19 @@
     select(f.i, true); if (opens(f.i)) openDetail(f.i); else if (hasCard(f.i)) openCard({ stop: f.i });
     if (f.rank === 1 && f.id) { mark(f.id); detail.querySelector(`[data-tile="${f.id}"]`)?.scrollIntoView({ block: "center" }); }
   }
-  function closeFind() { $("finder").hidden = true; $("find").setAttribute("aria-expanded", false); }
-  function openFinder() { closePicker(); closeConvert(); $("finder").hidden = false; $("find").setAttribute("aria-expanded", true); $("findtext").focus(); $("findtext").select(); }
-  $("find").addEventListener("click", () => ($("finder").hidden ? openFinder() : closeFind()));
+  // The search button grows into the field, over the title, and shrinks back into it.
+  let growing = null;
+  function grow(open) {
+    const box = $("finder"), from = $("find").offsetWidth; growing?.cancel(); growing = null; $("bar").classList.toggle("finding", open);
+    if (still.matches) { box.hidden = !open; return; }
+    const full = box.offsetWidth, a = growing = box.animate([{ width: `${from}px` }, { width: `${full}px` }], { duration: open ? 380 : 240, easing: "cubic-bezier(.3, .85, .25, 1)", direction: open ? "normal" : "reverse" });
+    a.onfinish = () => { if (growing === a) growing = null; if (!open) box.hidden = true; };
+  }
+  const finding = () => $("bar").classList.contains("finding");
+  function closeFind() { if (!finding()) return; $("find").setAttribute("aria-expanded", false); $("findtext").blur(); grow(false); }
+  function openFinder() { closePicker(); closeConvert(); if (!finding()) { $("finder").hidden = false; grow(true); } $("find").setAttribute("aria-expanded", true); $("findtext").focus(); $("findtext").select(); }
+  $("find").addEventListener("click", () => (finding() ? closeFind() : openFinder()));
+  $("findclose").addEventListener("click", () => { closeFind(); $("find").focus({ preventScroll: true }); });
   $("findtext").addEventListener("input", drawFinds);
   $("findtext").addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); aim(picked + (e.key === "ArrowDown" ? 1 : -1)); }
@@ -1869,7 +1880,7 @@
   $("found").addEventListener("click", (e) => { const li = e.target.closest("[data-find]"); if (li) openFind(found[+li.dataset.find]); });
   document.addEventListener("click", (e) => { if (!e.target.closest("#finder, #find")) closeFind(); });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !$("finder").hidden) { closeFind(); $("find").focus(); }
+    if (e.key === "Escape" && finding()) { closeFind(); $("find").focus(); }
     else if ((e.key === "/" && !e.metaKey && !e.ctrlKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) || (e.key === "k" && (e.metaKey || e.ctrlKey))) { e.preventDefault(); openFinder(); }
   });
 
