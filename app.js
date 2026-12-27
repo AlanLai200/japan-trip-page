@@ -498,7 +498,7 @@
     const least = view?.focus === false ? 0 : 5;
     if (map.getZoom() < least) map.setView(city?.at || firstPlace, least, { animate: false }); // Leaflet would glide there and undo the framing below.
     map.setMinZoom(least);
-    if (!view) { zoomButtons(); return drawTripMap(move); }
+    if (!view) { zoomButtons(); return app.classList.contains("wide") ? showDay(homeDay()) : drawTripMap(move); }
     if (!isDay()) return drawActs(move);
     const list = items(), here = new Map(), start = view.start, homes = hotels(view);
     // Stops at the same spot share one pin, such as "2, 7".
@@ -915,12 +915,12 @@
     if (!leg) return fly(from, to, midway);
     // The last step of a stop can be a short walk from where the way starts.
     const s = stopAt(i), end = !fresh && (now < was ? stepAt : stepWas) !== null ? trailOf(s).at(-1).id : outOf(s), lead = end !== outOf(s) && (pathOf(end, outOf(s)) || [spotAt(end), spotAt(outOf(s))]);
-    setRaw(from); rideTo(to, lead ? { ...leg, segs: [{ kind: "walk", color: tone(end), pts: lead }, ...leg.segs] } : leg, !fresh && now < was);
+    setRaw(from); rideTo(to, lead ? { ...leg, segs: [{ kind: "walk", color: tone(end), pts: lead }, ...leg.segs] } : leg, !fresh && now < was, fresh);
   }
   // An arrow to the next or the previous stop takes the traveler along the way between them, and the camera goes with it: out until the way fits, along, and in again.
-  function rideTo(b, leg, back) {
+  function rideTo(b, leg, back, fresh) {
     const a = camRaw(), pts = leg.segs.flatMap((s) => s.pts), all = fit(pts, 17), z = Math.min(a.z, b.z, all.z), p = pads(), shift = (v) => ({ z: v.z, c: v.c.subtract([0, (p.low - p.top) / 2 / 2 ** v.z]) }), from = shift(a), to = shift(b);
-    const far = pts.slice(1).reduce((n, q, k) => n + map.distance(q, pts[k]), 0), ms = far > 40000 ? 1500 : leg.mode === "walk" ? 1150 : 1350, t0 = performance.now();
+    const far = pts.slice(1).reduce((n, q, k) => n + map.distance(q, pts[k]), 0), ms = fresh ? 800 : far > 40000 ? 1500 : leg.mode === "walk" ? 1150 : 1350, t0 = performance.now();
     const step = (now) => {
       const t = Math.max(0, Math.min(1, (now - t0) / ms)); riding = true;
       if (t >= 1) { setRaw(b); rider?.remove(); rider = null; ride = 0; riding = false; $("map").classList.remove("moving"); return respread(); }
@@ -938,7 +938,7 @@
     const size = map.getSize(), full = Math.max(size.x, size.y), za = Math.max(map.getMinZoom(), a.z), far = b.c.distanceTo(a.c), w0 = full / 2 ** za, w1 = full / 2 ** b.z;
     if (far * 2 ** b.z < 2 && Math.abs(za - b.z) < .02) return;
     const R = 1.42, d = Math.max(far, 1e-9), bend = (end) => { const t = (w1 * w1 - w0 * w0 + (end ? -1 : 1) * R ** 4 * d * d) / (2 * (end ? w1 : w0) * R * R * d), q = Math.sqrt(t * t + 1) - t; return q < 1e-9 ? -18 : Math.log(q); };
-    const r0 = bend(false), way = (bend(true) - r0) / R, ms = Math.min(L.CRS.EPSG3857.distance(map.unproject(a.c, 0), map.unproject(b.c, 0)) > 40000 ? 1200 : 800, 420 + Math.abs(way) * 90), t0 = performance.now();
+    const r0 = bend(false), way = (bend(true) - r0) / R, ms = Math.min(L.CRS.EPSG3857.distance(map.unproject(a.c, 0), map.unproject(b.c, 0)) > 40000 ? 700 : 520, 260 + Math.abs(way) * 55), t0 = performance.now();
     const step = (now) => {
       const t = Math.max(0, Math.min(1, (now - t0) / ms)), s = (midway ? 1 - (1 - t) ** 3 : soft(t)) * way;
       riding = true;
@@ -964,18 +964,15 @@
   // A hand on the map takes over until the plan moves again.
   ["pointerdown", "wheel"].forEach((k) => $("map").addEventListener(k, () => { if (ride) stopCam(); riding = false; }, { passive: true }));
   $("whole").addEventListener("click", () => glideTo("whole")); $("part").addEventListener("click", () => glideTo("part"));
-  // The overview map: one pin per stay.
-  const fitTrip = (pts = cities.map((c) => c.at), low = 60) => { map.invalidateSize(false); map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [64, 70], paddingBottomRight: [64, low], maxZoom: 15, animate: false }); };
+  // The overview map, on a narrow screen: one pin per city we sleep in. fitTrip also frames the day on the wide home page.
+  const fitTrip = (pts, low) => { map.invalidateSize(false); map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [64, 70], paddingBottomRight: [64, low], maxZoom: 15, animate: false }); };
   function drawTripMap(move) {
-    // Two stays in one city share a pin with both numbers. Two cities close together: the northern label moves up on phones, so neither is covered.
-    const towns = cities.filter((c) => cities.find((o) => o.name === c.name) === c), pinOf = (c) => towns.find((o) => o.name === c.name);
+    // Two cities close together: the northern label moves up on phones, so neither is covered.
+    const towns = stays.filter((c) => stays.find((o) => o.name === c.name) === c), pinOf = (c) => towns.find((o) => o.name === c.name);
     const lift = (c) => towns.some((o) => o !== c && o.at[0] < c.at[0] && Math.hypot(o.at[0] - c.at[0], o.at[1] - c.at[1]) < 1);
-    // A stay has its number. A city of day trips has only its name, and opens the first of those days.
-    const first = (c) => dayPages.find((p) => p.view && (p.city === c || home(p) === c)).key;
-    towns.forEach((c) => { const n = stays.flatMap((x, i) => (x.name === c.name ? i + 1 : [])).join(", "), m = pin(c.at, `${n && `${n} &nbsp;`}${esc(c.name)}`, lift(c) ? "up" : "", c.name, 0).on("click", () => smooth(first(c))).addTo(pins); m.getElement()?.style.setProperty("--accent", c.color); });
-    [...stays.slice(1).map((c, i) => [stays[i], c]), ...cities.filter((c) => !c.days.length).map((c) => [stayOf(c), c])].map((two) => two.map(pinOf)).filter(([x, y]) => x !== y).forEach(([x, y]) => L.polyline([x.at, y.at], { className: "cityline", weight: 4, opacity: .55, interactive: false }).addTo(lines));
-    if (move && app.classList.contains("wide")) fitTrip();
-    else if (move) frame(cities.map((c) => c.at));
+    towns.forEach((c) => { const m = pin(c.at, esc(c.name), lift(c) ? "up" : "", c.name, 0).on("click", () => smooth(dayPages.find((p) => p.city === c).key)).addTo(pins); m.getElement()?.style.setProperty("--accent", c.color); });
+    stays.slice(1).map((c, i) => [stays[i], c]).map((two) => two.map(pinOf)).filter(([x, y]) => x !== y).forEach(([x, y]) => L.polyline([x.at, y.at], { className: "cityline", weight: 4, opacity: .55, interactive: false }).addTo(lines));
+    if (move) frame(towns.map((c) => c.at));
   }
   // With "calm" on, the map stays still if everything is already in view at a useful zoom. slow: seconds to glide there.
   function frame(pts, calm, slow) {
@@ -1367,7 +1364,7 @@
   // ---------- the home page ----------
   // The calendar on the left, the map on the right, as on every day. The empty days before the trip hold the title and the menu.
   const roomy = matchMedia("(min-width: 1100px) and (min-height: 600px)");
-  function seatMap() { app.classList.toggle("wide", !view && roomy.matches); app.classList.toggle("athome", !view); $("dayside").hidden = true; peeked = ""; clearTimeout(peekSoon); }
+  function seatMap() { app.classList.toggle("wide", !view && roomy.matches); app.classList.toggle("athome", !view); $("dayside").hidden = true; peeked = ""; clearTimeout(peekSoon); if (isDay()) lastDay = page; }
   // The photos of each day on the home page, the main one first. Each is [place, number of its photo].
   const COLLAGE = {
     "tokyo-thu15": [["dulles"], ["haneda", 2]], "tokyo-fri16": [["shinjuku"], ["kabukicho"], ["omoide", 1]], "tokyo-sat17": [["sensoji"], ["skytree"], ["shibuya-sky"]],
@@ -1385,27 +1382,31 @@
   }
   function homeHtml() {
     const item = (attr, icon, text) => `<button type="button" ${attr}><i>${KINDS.svg(icon)}</i>${text}</button>`;
-    return `<div class="month"><nav class="menu" aria-label="Menu">${item('data-go-page="places"', "photo_camera", "Places")}${item("data-stays", "hotel", "Stays")}${item("data-budget", "wallet", "Budget")}${item('data-book=""', "confirmation_number", "To Book")}${item("data-know", "info", "Good to know")}${item("data-convert", "currency_exchange", "Yen / Time")}</nav>${dayPages.filter((p) => p.view).map(tile).join("")}</div>
-      <dialog class="knowbox" aria-label="Good to know"><div class="sheet"><header><h2>Good to know</h2><button type="button" data-know-close aria-label="Close">&times;</button></header><div class="knowlist">${trip.know.map(([t, x]) => `<p><b>${esc(t)}</b>${esc(x)}</p>`).join("")}</div></div></dialog>`;
+    return `<div class="month"><nav class="menu" aria-label="Menu">${item('data-go-page="places"', "place", "Places")}${item("data-stays", "hotel", "Stays")}${item("data-budget", "wallet", "Budget")}${item('data-book=""', "confirmation_number", "To Book")}${item("data-know", "info", "Tips")}${item("data-convert", "currency_exchange", "Yen / Time")}</nav>${dayPages.filter((p) => p.view).map(tile).join("")}</div>
+      <dialog class="knowbox" aria-label="Tips"><div class="sheet"><header><h2>Tips</h2><button type="button" data-know-close aria-label="Close">&times;</button></header><div class="knowlist">${trip.know.map(([t, x]) => `<p><b>${esc(t)}</b>${esc(x)}</p>`).join("")}</div></div></dialog>`;
   }
   document.addEventListener("click", (e) => { if (view) return; if (e.target.closest("[data-stays]")) location.href = "stays.html"; else if (e.target.closest("[data-budget]")) location.href = "budget.html"; else if (e.target.closest("[data-convert]")) $("convert").click(); });
   document.addEventListener("click", (e) => { const d = document.querySelector(".knowbox"); if (!d) return; if (e.target.closest("[data-know]")) d.showModal(); else if (e.target.closest("[data-know-close]") || e.target === d) d.close(); });
   roomy.addEventListener("change", () => { if (!view) { drawPanel(); drawMap(); } });
-  // Pointing at a day shows it on the map: its stops in order, and its photos below them.
-  let peeked = "", peekSoon = 0;
-  function peek(p) {
-    if (view || noMap || (p?.key || "") === peeked) return;
-    peeked = p?.key || ""; const was = camRaw(), side = $("dayside");
+  // Home on a wide screen: the map always shows one day, its stops in order, with the day at a glance below. Pointing at another day shows that one.
+  // It starts with today during the trip, else the last day opened, else the first day in Japan.
+  let peeked = "", peekSoon = 0, lastDay = null;
+  const homeDay = () => { const n = new Date(), date = [n.getFullYear(), n.getMonth() + 1, n.getDate()].join(), today = dayPages.find((p) => p.view && dateOf(p.view).join() === date); return lastDay || today || dayPages[2]; }; // [0] is home, [1] the flight.
+  function showDay(p) {
+    peeked = p.key; const side = $("dayside"), v = p.view, c = dayColor(p);
     stopCam(); [pins, lines].forEach((l) => l.clearLayers());
-    if (!p) { side.hidden = true; drawTripMap(true); return quiet() ? null : fly(was, camRaw(), true); }
-    const v = p.view, inJapan = (id) => spotAt(id)[1] < 150, stops = [...(v.travel && v.start ? [v.start] : []), ...v.stops].filter((s) => s.place && inJapan(s.place)), spots = new Map(); // The flight itself is left out.
-    stops.forEach((s) => { if (!spots.has(s.place)) spots.set(s.place, s); });
-    stops.slice(1).forEach((s, i) => { const a = stops[i], pts = routes[wayKey(a, s)]?.flatMap((x) => x.pts) || pathOf(a.place, s.place) || []; if (a.place !== s.place) L.polyline([spotAt(a.place), ...pts, spotAt(s.place)], { className: "", weight: 5, opacity: .75, color: p.city.color, interactive: false }).addTo(lines); });
-    [...spots].forEach(([id, s], i) => { const m = pin(spotAt(id), `${i + 1}`, "spot", place(id).name, 0).addTo(pins); m.getElement().style.setProperty("--accent", p.city.color); });
-    side.innerHTML = `<b>${esc(dayName(v))}</b><ol style="--c:${p.city.color}">${[...spots.keys()].map((id) => `<li>${esc(shortName(spots.get(id)))}</li>`).join("")}</ol><div>${dayShots(p).map((f) => pic(f, 500)).join("")}</div>`; side.hidden = false;
-    if (!spots.size) drawTripMap(true); else { fitTrip([...spots.keys()].map(spotAt), side.offsetHeight + 60); if (!quiet()) fly(was, camRaw(), true); }
+    document.querySelectorAll(".tile").forEach((t) => t.classList.toggle("now", t.dataset.tile === p.key));
+    const all = [...(v.travel && v.start ? [v.start] : []), ...v.stops].filter((s) => s.place), stops = all.filter((s) => spotAt(s.place)[1] < 150), spots = new Map(); // The flight itself is left out.
+    stops.forEach((s) => { if (!spots.has(s.place)) spots.set(s.place, s); }); if (!spots.size) spots.set("haneda", { place: "haneda" });
+    const ids = [...spots.keys()];
+    stops.slice(1).forEach((s, i) => { const a = stops[i], pts = routes[wayKey(a, s)]?.flatMap((x) => x.pts) || pathOf(a.place, s.place) || []; if (a.place !== s.place) L.polyline([spotAt(a.place), ...pts, spotAt(s.place)], { className: "", weight: 5, opacity: .75, color: c, interactive: false }).addTo(lines); });
+    ids.forEach((id, i) => { const m = pin(spotAt(id), `${i + 1}`, "spot", place(id).name, 0).addTo(pins); m.getElement().style.setProperty("--accent", c); });
+    side.style.setProperty("--c", c);
+    side.innerHTML = `<h2><small>${esc(dayName(v))}</small>${bits(v.theme)}</h2><div>${dayShots(p).map((f) => pic(f, 500)).join("")}</div><ol>${all.map((s) => `<li>${spots.has(s.place) ? `<i>${ids.indexOf(s.place) + 1}</i>` : ""}<span>${esc(s.time || "")}</span><b>${esc(shortName(s))}</b></li>`).join("")}</ol>`; side.hidden = false;
+    fitTrip(ids.map(spotAt), side.offsetHeight + 60);
   }
-  const peekAt = (e) => { if (view || !roomy.matches) return; const t = e.target.closest?.(".tile"); clearTimeout(peekSoon); peekSoon = setTimeout(() => peek(t ? dayPages.find((p) => p.key === t.dataset.tile) : null), t ? 140 : 350); };
+  function peek(p) { if (view || noMap || p.key === peeked) return; const was = camRaw(); showDay(p); if (!quiet()) fly(was, camRaw(), true); }
+  const peekAt = (e) => { const t = e.target.closest?.(".tile"); clearTimeout(peekSoon); if (!view && roomy.matches && t) peekSoon = setTimeout(() => peek(dayPages.find((p) => p.key === t.dataset.tile)), 140); };
   $("mapwrap").addEventListener("pointerenter", () => clearTimeout(peekSoon)); // The day stays while the pointer is on the map.
   $("panel").addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") peekAt(e); }); $("panel").addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) peekAt(e); });
   // From page to page: the plan slides like a sheet of paper while the map flies on its own below it.
@@ -1781,7 +1782,7 @@
     if (way) $("panel").scrollTop = 0; // A new filter on the same page keeps its place.
     drawPanel(); drawMap();
     transit?.cities(!view ? [] : isDay() ? [view.start, ...view.stops].filter(Boolean).map((s) => owner[s.place].id) : page === EVERY ? cities.map((c) => c.id) : [city.id]);
-    if (way && !still.matches && !crossing && !sliding) $("content").animate([{ opacity: 0, transform: `translateX(${way * 40}px)` }, { opacity: 1, transform: "none" }], { duration: MOVE, easing: SPRING });
+    if (way && !still.matches && !crossing && !sliding) $("content").animate([{ opacity: 0, transform: `translateX(${way * 40}px)` }, { opacity: 1, transform: "none" }], { duration: 260, easing: SPRING });
   }
   addEventListener("popstate", () => { if (skipPop) { skipPop = false; return; }
     // Back closes only the card, so the address behind it is put back.
@@ -1859,12 +1860,12 @@
     select(f.i, true); if (opens(f.i)) openDetail(f.i); else if (hasCard(f.i)) openCard({ stop: f.i });
     if (f.rank === 1 && f.id) { mark(f.id); detail.querySelector(`[data-tile="${f.id}"]`)?.scrollIntoView({ block: "center" }); }
   }
-  // The search button grows into the field, over the title, and shrinks back into it.
+  // The search field opens as a card below the title, so it never covers the name of the page.
   let growing = null;
   function grow(open) {
-    const box = $("finder"), from = $("find").offsetWidth; growing?.cancel(); growing = null; $("bar").classList.toggle("finding", open);
+    const box = $("finder"); growing?.cancel(); growing = null; $("bar").classList.toggle("finding", open);
     if (still.matches) { box.hidden = !open; return; }
-    const full = box.offsetWidth, a = growing = box.animate([{ width: `${from}px` }, { width: `${full}px` }], { duration: open ? 380 : 240, easing: "cubic-bezier(.3, .85, .25, 1)", direction: open ? "normal" : "reverse" });
+    const a = growing = box.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: open ? 200 : 140, easing: "ease-out", direction: open ? "normal" : "reverse" });
     a.onfinish = () => { if (growing === a) growing = null; if (!open) box.hidden = true; };
   }
   const finding = () => $("bar").classList.contains("finding");
@@ -2108,7 +2109,7 @@
   });
 
   stacked.addEventListener("change", relayout);
-  addEventListener("resize", () => (app.classList.contains("wide") && !peeked ? fitTrip() : map.invalidateSize(false)));
+  addEventListener("resize", () => (app.classList.contains("wide") && peeked ? showDay(dayPages.find((p) => p.key === peeked)) : map.invalidateSize(false)));
   // Left and right arrow keys step through the stops.
   addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("#split, #jump, #convertbox, input, select, .strip") || $("viewer").open || spotcard.open || $("filters").open || $("book").open) return;
