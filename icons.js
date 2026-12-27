@@ -1,5 +1,8 @@
 // One icon set for the whole page: Material Icons Round by Google, with a few from Material Design Icons (both Apache License 2.0).
 window.TRIP_ICONS = {
+  wallet: "M3 7a3 3 0 0 1 3-3h11a1 1 0 0 1 1 1v1H6a1 1 0 0 0 0 2h13a2 2 0 0 1 2 2v1.500h-4a2.500 2.500 0 0 0 0 5h4V18a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V7zM17 13h4.500v2H17a1 1 0 0 1 0-2z",
+  phone: "M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8 5v13h8V5z",
+  suitcase: "M9 3h6a1 1 0 0 1 1 1v2h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2V4a1 1 0 0 1 1-1zM10 5v1h4V5z",
   // Rides are side views. The train and the taxi's roof sign are our own; the bus, car, boat and plane are from Material Design Icons.
   train: "M3 5h10.5C18.2 5 22.5 9 22.500 13.500V15a2 2 0 0 1-2 2H3a1.500 1.500 0 0 1-1.500-1.500v-9A1.500 1.500 0 0 1 3 5zM4 8v3.500h3.500V8zM9 8v3.500h3.500V8zM14 8v3.500h5.700C18.800 9.600 16.900 8.200 14.600 8zM1.500 19h21v1.800h-21z",
   bus_side: "M3,6C1.89,6 1,6.89 1,8V15H3A3,3 0 0,0 6,18A3,3 0 0,0 9,15H15A3,3 0 0,0 18,18A3,3 0 0,0 21,15H23V8C23,6.89 22.11,6 21,6H3M2.5,7.5H6.5V10H2.5V7.5M8,7.5H12V10H8V7.5M13.5,7.5H17.5V10H13.5V7.5M19,7.5H21.5V13L19,11V7.5M6,13.5A1.5,1.5 0 0,1 7.5,15A1.5,1.5 0 0,1 6,16.5A1.5,1.5 0 0,1 4.5,15A1.5,1.5 0 0,1 6,13.5M18,13.5A1.5,1.5 0 0,1 19.5,15A1.5,1.5 0 0,1 18,16.5A1.5,1.5 0 0,1 16.5,15A1.5,1.5 0 0,1 18,13.5Z",

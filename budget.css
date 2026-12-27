@@ -1,0 +1,35 @@
+/* The budget page, on top of style.css. Left: the total and what it is made of. Right: one card per part. */
+.budget { --alt: #f7f7fa; min-height: 100dvh; } .budget output { font-variant-numeric: tabular-nums; }
+.page { display: grid; grid-template-columns: 340px minmax(0, 720px); justify-content: center; gap: 40px; padding: 24px 24px 64px; }
+aside { position: sticky; top: 24px; align-self: start; max-height: calc(100dvh - 48px); overflow-y: auto; scrollbar-width: none; }
+.top { display: flex; align-items: center; gap: 14px; } .top h1 { font-size: 26px; letter-spacing: -.02em; } #back { padding: 8px 14px; border-radius: 18px; background: var(--fill); color: var(--ink); font-size: 15px; font-weight: 600; }
+.pair { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--fill); } .pair button { flex: 1; min-height: 36px; padding: 4px 8px; border-radius: 9px; font-size: 14px; line-height: 1.2; font-weight: 600; text-align: center; transition: background var(--quick); } .pair button[aria-pressed=true] { background: var(--card); box-shadow: 0 1px 4px rgb(0 0 0 / .14); }
+#unit { margin-top: 18px; } .sum { margin: 18px 2px 14px; } #total { display: block; font-size: 64px; line-height: 1; font-weight: 750; letter-spacing: -.045em; } #under { margin-top: 8px; font-size: 15px; color: var(--soft); }
+.budget #share { position: static; display: flex; gap: 2px; height: 14px; margin: 0; padding: 0; border: 0; border-radius: 7px; overflow: hidden; background: none; } #share i { flex: 0 1 0; min-width: 0; transition: flex-grow var(--move) var(--spring); }
+#parts { margin-top: 10px; } #parts button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 29px; padding: 0 8px; margin: 0; border-radius: 9px; font-size: 15px; } #parts i { width: 10px; height: 10px; border-radius: 50%; } #parts span { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sets { margin-top: 10px; } .sets b { display: block; margin: 0 2px 6px; font-size: 14px; }
+.acts { display: flex; gap: 8px; margin-top: 14px; } .acts button { flex: 1; height: 42px; border-radius: 12px; background: var(--fill); font-weight: 600; text-align: center; } .acts #copy { flex: 2; background: var(--key); color: #fff; }
+.fine { margin: 12px 2px 0; font-size: 13px; color: var(--soft); }
+.all { text-align: right; height: 34px; } .all button { padding: 4px 6px; font-size: 15px; font-weight: 600; color: var(--key); }
+
+.cat { border-radius: 20px; background: var(--card); scroll-margin-top: 16px; } .cat + .cat { margin-top: 10px; }
+.cat > summary { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 20px; } .cat > summary > i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: color-mix(in srgb, var(--c) 13%, var(--card)); } .cat > summary svg { width: 23px; height: 23px; fill: var(--c); }
+summary span { flex: 1; min-width: 0; } .cat > summary b { font-size: 18px; letter-spacing: -.015em; } summary small, .choose small { display: block; font-size: 14px; line-height: 1.35; color: var(--soft); }
+summary output { font-weight: 700; } .cat > summary output { font-size: 21px; letter-spacing: -.02em; }
+summary::after { content: ""; flex: none; width: 8px; height: 8px; border: solid var(--soft); border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; transition: rotate var(--quick); } details[open] > summary::after { rotate: 225deg; translate: 0 2px; }
+.in { padding: 0 18px 14px; }
+.group { border-top: .5px solid var(--line); } .group > summary { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 7px 0; } .group > summary b { font-size: 16px; }
+.lines { border-top: .5px solid var(--line); } .group .lines { margin-bottom: 12px; padding: 2px 14px 6px; border: 0; border-radius: 14px; background: var(--alt); }
+.line { display: flex; align-items: center; gap: 12px; padding: 9px 0; } .line + .line { border-top: .5px solid var(--line); } .choose { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; } label.choose { cursor: pointer; } .choose b { font-weight: 600; } .choose > input:not(.own) { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--key); }
+.line.out :is(b, .amt) { color: var(--soft); font-weight: 500; } .line.out .amt { opacity: .7; }
+.amt { flex: none; display: flex; align-items: center; width: 96px; height: 38px; padding: 0 10px; border-radius: 10px; background: var(--fill); font-weight: 600; cursor: text; } .amt input { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: inherit; text-align: right; font-variant-numeric: tabular-nums; } .amt:focus-within { box-shadow: 0 0 0 2px var(--key); background: var(--card); }
+input.own { flex: 1; min-width: 0; height: 38px; padding: 0 10px; border: 0; border-radius: 10px; background: var(--fill); font: inherit; color: inherit; } [data-drop] { flex: none; width: 28px; height: 38px; margin-left: -4px; font-size: 22px; text-align: center; color: var(--soft); }
+.plus { min-height: 40px; font-size: 15px; font-weight: 600; color: var(--key); }
+#shared { position: sticky; top: 0; z-index: 9; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; padding: 10px 16px; background: var(--ink); color: #fff; font-size: 15px; } #shared button { padding: 6px 14px; border-radius: 16px; background: rgb(255 255 255 / .18); font-weight: 600; }
+@media (hover: hover) { #parts button:hover { background: var(--fill); } .cat > summary:hover b { color: var(--key); } }
+@supports (interpolate-size: allow-keywords) { :root { interpolate-size: allow-keywords; } details::details-content { height: 0; overflow: clip; transition: height var(--move) var(--spring), content-visibility var(--move) allow-discrete; } details[open]::details-content { height: auto; } }
+@media (max-width: 860px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 14px calc(48px + env(safe-area-inset-bottom)); } aside { position: static; max-height: none; overflow: visible; } #total { font-size: 56px; }
+  .cat > summary { padding: 12px 14px; gap: 12px; } .in { padding: 0 14px 12px; } .group .lines { margin-inline: -4px; padding-inline: 10px; } .amt { width: 84px; }
+}
+@media (prefers-reduced-motion: reduce) { .budget * { transition: none !important; } .budget details::details-content { transition: none; } }

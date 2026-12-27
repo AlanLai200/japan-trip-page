@@ -1385,10 +1385,10 @@
   }
   function homeHtml() {
     const item = (attr, icon, text) => `<button type="button" ${attr}><i>${KINDS.svg(icon)}</i>${text}</button>`;
-    return `<div class="month"><nav class="menu" aria-label="Menu">${item('data-go-page="places"', "photo_camera", "Places")}${item("data-stays", "hotel", "Stays")}${item('data-book=""', "confirmation_number", "To Book")}${item("data-know", "info", "Good to know")}${item("data-convert", "currency_exchange", "Yen / Time")}</nav>${dayPages.filter((p) => p.view).map(tile).join("")}</div>
+    return `<div class="month"><nav class="menu" aria-label="Menu">${item('data-go-page="places"', "photo_camera", "Places")}${item("data-stays", "hotel", "Stays")}${item("data-budget", "wallet", "Budget")}${item('data-book=""', "confirmation_number", "To Book")}${item("data-know", "info", "Good to know")}${item("data-convert", "currency_exchange", "Yen / Time")}</nav>${dayPages.filter((p) => p.view).map(tile).join("")}</div>
       <dialog class="knowbox" aria-label="Good to know"><div class="sheet"><header><h2>Good to know</h2><button type="button" data-know-close aria-label="Close">&times;</button></header><div class="knowlist">${trip.know.map(([t, x]) => `<p><b>${esc(t)}</b>${esc(x)}</p>`).join("")}</div></div></dialog>`;
   }
-  document.addEventListener("click", (e) => { if (view) return; if (e.target.closest("[data-stays]")) location.href = "stays.html"; else if (e.target.closest("[data-convert]")) $("convert").click(); });
+  document.addEventListener("click", (e) => { if (view) return; if (e.target.closest("[data-stays]")) location.href = "stays.html"; else if (e.target.closest("[data-budget]")) location.href = "budget.html"; else if (e.target.closest("[data-convert]")) $("convert").click(); });
   document.addEventListener("click", (e) => { const d = document.querySelector(".knowbox"); if (!d) return; if (e.target.closest("[data-know]")) d.showModal(); else if (e.target.closest("[data-know-close]") || e.target === d) d.close(); });
   roomy.addEventListener("change", () => { if (!view) { drawPanel(); drawMap(); } });
   // Pointing at a day shows it on the map: its stops in order, and its photos below them.

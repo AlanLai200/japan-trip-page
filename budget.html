@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Budget, Japan 2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h14v2H1zM2 7h12v2H2zM3 5h2v10H3zM11 5h2v10h-2z' fill='%23d6452a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=155">
+<link rel="stylesheet" href="budget.css?v=155">
+</head>
+<body class="budget">
+<div id="shared" role="status" hidden><p>This is a shared version of the budget.</p><button type="button" id="keep">Use this one</button><button type="button" id="mine">Show mine</button></div>
+<div class="page">
+  <aside>
+    <div class="top"><a id="back" href="./">&#8249; Trip</a><h1>Budget</h1></div>
+    <div id="unit" class="pair" role="group" aria-label="Show prices"><button type="button" data-unit="1">Per person</button><button type="button" data-unit="2">Per couple</button></div>
+    <div class="sum"><output id="total" aria-live="polite"></output><p id="under"></p></div>
+    <div id="share" aria-hidden="true"></div>
+    <nav id="parts" aria-label="Parts of the budget"></nav>
+    <div class="sets"><b>Flight and Shibuya hotel</b><div id="sets" class="pair" role="group" aria-label="How the flight and the Shibuya hotel are paid"></div><p class="fine" id="now"></p></div>
+    <div class="acts"><button type="button" id="copy" aria-live="polite">Copy link</button><button type="button" id="reset">Reset</button></div>
+    <p class="fine">Change any amount or untick a line. Changes stay on this device, and the link shares them.</p>
+  </aside>
+  <main>
+    <div class="all"><button type="button" id="openall">Open all</button></div>
+    <div id="cats"></div>
+    <p class="fine" id="foot"></p>
+  </main>
+</div>
+<script src="icons.js?v=155"></script>
+<script src="budget-data.js?v=155"></script>
+<script src="budget.js?v=155"></script>
+</body>
+</html>
