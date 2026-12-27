@@ -25,6 +25,7 @@
 <script src="kinds.js?v=157"></script>
 <script src="photos-kyoto.js?v=157"></script>
 <script src="photos-tokyo-osaka.js?v=157"></script>
+<script src="photos-budget.js?v=157"></script>
 <script src="photos-food.js?v=157"></script>
 <script>
 (() => {
@@ -46,6 +47,8 @@
     const key = ref.split(":")[0], list = (photos[key] || []).slice(0, 3);
     if (!seen.has(key) && list.length && groups.has(c.name)) { seen.add(key); groups.get(c.name).rows.push({ name: s.title, list }); }
   })));
+  // Photos that only the budget page uses.
+  groups.set("Budget", { color: "#6a4ce2", rows: Object.values(window.BUDGET_PHOTOS).map((list) => ({ name: list[0].name, list })) });
   // Logos of places without a free photo, each linked to the site it comes from.
   const logos = window.TRIP_CITIES.flatMap((c) => Object.values(c.places)).filter((p, i, all) => p.card?.logo && all.indexOf(p) === i);
   const brands = Object.entries(window.TRIP_KINDS.brands);
