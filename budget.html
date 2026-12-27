@@ -14,22 +14,22 @@
 <div id="shared" role="status" hidden><p>This is a shared version of the budget.</p><button type="button" id="keep">Use this one</button><button type="button" id="mine">Show mine</button></div>
 <div class="page">
   <aside>
-    <div class="top"><a id="back" href="./">&#8249; Trip</a><h1>Budget</h1></div>
-    <div id="unit" class="pair" role="group" aria-label="Show prices"><button type="button" data-unit="1">Per person</button><button type="button" data-unit="2">Per couple</button></div>
-    <div class="sum"><output id="total" aria-live="polite"></output><p id="under"></p></div>
-    <div id="share" aria-hidden="true"></div>
+    <div class="top"><a id="back" href="./">&#8249; Trip</a><h1>Budget</h1><div class="pair" role="group" aria-label="Currency"><button type="button" data-cur="usd" aria-label="Dollars">$</button><button type="button" data-cur="yen" aria-label="Yen">&yen;</button></div></div>
+    <div id="who" role="group" aria-label="Whose budget"></div>
+    <div class="chart"><svg id="ring" viewBox="0 0 220 220" aria-hidden="true"></svg><div id="mid" aria-live="polite"></div></div>
+    <p id="under"></p>
     <nav id="parts" aria-label="Parts of the budget"></nav>
-    <div class="sets"><b>Flight and Shibuya hotel</b><div id="sets" class="pair" role="group" aria-label="How the flight and the Shibuya hotel are paid"></div><p class="fine" id="now"></p></div>
+    <div id="paid" class="pair" role="group" aria-label="How flights and Shibuya are paid"><button type="button" data-cash="0">With points</button><button type="button" data-cash="1">All cash</button></div>
     <div class="acts"><button type="button" id="copy" aria-live="polite">Copy link</button><button type="button" id="reset">Reset</button></div>
-    <p class="fine">Change any amount or untick a line. Changes stay on this device, and the link shares them.</p>
   </aside>
   <main>
-    <div class="all"><button type="button" id="openall">Open all</button></div>
     <div id="cats"></div>
-    <p class="fine" id="foot"></p>
+    <p id="foot"></p>
   </main>
 </div>
 <script src="icons.js?v=156"></script>
+<script src="photos-kyoto.js?v=156"></script>
+<script src="photos-tokyo-osaka.js?v=156"></script>
 <script src="budget-data.js?v=156"></script>
 <script src="budget.js?v=156"></script>
 </body>
