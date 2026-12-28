@@ -98,7 +98,7 @@
   // The converters for money and time, in one box under their button.
   const closeConvert = () => { $("convertbox").hidden = true; $("convert").setAttribute("aria-expanded", false); };
   $("convert").addEventListener("click", () => { const open = $("convertbox").hidden; $("convertbox").hidden = !open; $("convert").setAttribute("aria-expanded", open); });
-  document.addEventListener("click", (e) => { if (!e.target.closest("#convertbox, #convert")) closeConvert(); });
+  document.addEventListener("click", (e) => { if (!e.target.closest("#convertbox, #convert, [data-convert]")) closeConvert(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("convertbox").hidden) { closeConvert(); $("convert").focus(); } });
 
   // ---------- map ----------
@@ -1812,17 +1812,21 @@
   }
   const FILLER = new Set(["the", "a", "of", "in", "at", "to", "and", "when", "where", "is", "are", "we", "doing", "day"]);
   let finds = null;
-  // Everything on the page by name: the stops, what is in them, then the activities.
+  // Everything on the page by name: the days, the stops, what is in them, then the lists of places. rank: 0 a day or a stop, 1 inside a stop, 2 in a list.
+  // name: what it is called. kind: other words for it, such as "ramen". area: where it is. text: what is written about it.
   function findIndex() {
-    const list = [], add = (p, i, id, name, text, time, rank) => { const q = id && place(id); list.push({ p, i, id, name, text, time, rank, called: ` ${plain(`${name} ${q?.name || ""}`)}`, head: plain(`${name} ${q?.name || ""} ${q?.find || ""} ${q?.ja || ""}`), rest: plain(`${text} ${q?.area || ""} ${q?.about || ""}`) }); };
-    dayPages.filter((p) => p.view?.stops).forEach((p) => p.view.stops.forEach((s, i) => {
-      const time = tools.minutes(s.time) === null ? "" : s.time;
-      add(p, i, s.place, place(s.place).name && !s.out && !s.departs && !/^(dinner|lunch|coffee|check|back)/i.test(s.title) ? (s.title.includes(place(s.place).name) ? s.title : `${place(s.place).name}`) : s.title, `${s.title} ${s.where || ""} ${s.short || ""} ${s.find || ""} ${s.detail || ""} ${[s.note || ""].flat().join(" ")}`, time, 0);
-      stepsOf(s).filter((x) => x.own).forEach((x) => add(p, i, x.id, place(x.id).name, x.note, x.from, 1));
-      (s.extra || []).forEach(([id, , note]) => add(p, i, id, place(id).name, note, time, 1));
-      lettered(s).forEach((t) => add(p, i, t.id, t.name, `${t.text} ${s.title}`, time, 1));
-    }));
-    listPages.forEach((p) => rawActs(p).forEach((it) => add(p, 0, it.place, place(it.place).name, `${wordsOf(it.place)} ${(place(it.place).food || []).join(" ")} ${(it.near || []).join(" ")} ${shopsOf(it.place).map((b) => `${b.name} ${b.area}`).join(" ")}`, "", 2)));
+    const list = [], add = (p, i, id, name, text, time, rank, more = "") => { const q = id && place(id); list.push({ p, i, id, name, time, rank, group: rank < 2 ? "days" : catOf(id), in: { name: plain(`${name} ${q?.name || ""}`), kind: plain(`${q?.find || ""} ${q?.ja || ""} ${(q?.food || []).join(" ")} ${more}`), area: plain(q?.area), text: plain(`${text} ${q?.about || ""}`) } }); };
+    dayPages.filter((p) => p.view?.stops).forEach((p) => {
+      const v = p.view; list.push({ p, day: true, name: v.theme.replaceAll(" | ", ", "), time: "", rank: 0, group: "days", in: { name: plain(`${v.brief} ${v.theme} ${v.title} ${v.tab}`), kind: "", area: "", text: "" } });
+      v.stops.forEach((s, i) => {
+        const time = tools.minutes(s.time) === null ? "" : s.time;
+        add(p, i, s.place, place(s.place).name && !s.out && !s.departs && !/^(dinner|lunch|coffee|check|back)/i.test(s.title) ? (s.title.includes(place(s.place).name) ? s.title : `${place(s.place).name}`) : s.title, `${s.where || ""} ${s.short || ""} ${s.find || ""} ${s.detail || ""} ${[s.note || ""].flat().join(" ")}`, time, 0, s.title);
+        stepsOf(s).filter((x) => x.own).forEach((x) => add(p, i, x.id, place(x.id).name, x.note, x.from, 1));
+        (s.extra || []).forEach(([id, , note]) => add(p, i, id, place(id).name, note, time, 1));
+        lettered(s).forEach((t) => add(p, i, t.id, t.name, `${t.text} ${s.title}`, time, 1));
+      });
+    });
+    listPages.forEach((p) => rawActs(p).forEach((it) => add(p, 0, it.place, place(it.place).name, `${(it.near || []).join(" ")} ${it.text || ""}`, "", 2, `${wordsOf(it.place)} ${shopsOf(it.place).map((b) => b.name).join(" ")}`)));
     return list;
   }
   const searchWords = (text) => { const words = plain(text).split(" ").filter(Boolean), use = words.filter((w) => !FILLER.has(w)); return use.length ? use : words; };
@@ -1833,25 +1837,36 @@
     const max = w.length > 7 ? 2 : w.length > 4 ? 1 : 0;
     return max && hay.split(" ").some((h) => h[0] === w[0] && typos(w, h, max) <= max) ? 2 : 9;
   };
+  // Where a word is found, the best place first: 0 name, 1 kind, 2 area, 3 at the end of a word of the name or with a typing error, 4 only in the text, 9 nowhere. A number must be the whole word.
+  const fits = (hay, w) => (/^\d+$/.test(w) ? ` ${hay} `.includes(` ${w} `) : ` ${hay}`.includes(` ${w}`) || (w.length > 3 && hay.split(" ").some((_, k, all) => all.slice(k, k + 3).join("").startsWith(w))));
+  const level = (f, w) => {
+    const at = ["name", "kind", "area"].findIndex((k) => fits(f.in[k], w)); if (at >= 0) return at;
+    const max = w.length > 7 ? 2 : w.length > 4 ? 1 : 0;
+    if (w.length > 3 && !/^\d/.test(w) && f.in.name.split(" ").some((h) => h.endsWith(w) || (max && h[0] === w[0] && typos(w, h, max) <= max))) return 3;
+    return w.length > 3 && fits(f.in.text, w) ? 4 : 9;
+  };
+  // Only the best level is shown, so a place that fits the whole search is never lost between places that only mention a word of it. One word may also be a kind: "sushi".
+  // Each group has its own best level, but one that has no name or kind to show stays out when another group does better.
   function search(text) {
     finds ||= findIndex();
-    const q = searchWords(text);
-    if (!q.length) return [];
-    const hits = finds.map((f) => {
-      const each = q.map((w) => { const a = score(` ${f.head}`, w); return a < 9 ? a : 10 + score(` ${f.rest}`, w); });
-      const other = q.every((w) => score(f.called, w) < 9) ? 0 : 5; // A place with the word in its own name comes before one that only sells or holds it.
-      return each.some((n) => n >= 19) ? null : { f, n: each.reduce((a, b) => a + b, 0) * 10 + other + f.rank };
-    }).filter(Boolean).sort((a, b) => a.n - b.n);
-    // One line per place and day. Activities are left out when the place is already planned.
-    const named = hits.some((h) => h.n < 100); // A name matched, so activities that only mention the word are noise.
-    const seen = new Set(), planned = new Set(hits.filter((h) => h.f.rank < 2 && h.f.id).map((h) => h.f.id));
-    return hits.filter(({ f, n }) => { if (named && n >= 100 && f.rank === 2) return false; const k = `${f.p.key}|${f.id || f.name}`; return !(f.rank === 2 && planned.has(f.id)) && !seen.has(k) && seen.add(k); }).slice(0, 12).map((h) => h.f);
+    const q = searchWords(text), whole = plain(text); if (!q.length) return [];
+    const hits = finds.map((f) => ({ f, n: Math.max(...q.map((w) => level(f, w))) })).filter((h) => h.n < 9), top = {}, seen = new Set(); let best = 9;
+    hits.forEach(({ f, n }) => { top[f.group] = Math.min(top[f.group] ?? 9, n); best = Math.min(best, n); });
+    const shown = ({ f, n }) => { const t = top[f.group]; return t > 1 ? n === best : n === t || (q.length === 1 && n === 1); };
+    const order = ({ f, n }) => n * 10 + (f.in.name.startsWith(whole) ? 0 : 3) + (f.day ? 0 : f.rank === 1 ? 2 : 1);
+    return hits.filter(shown).sort((a, b) => order(a) - order(b)).map((h) => h.f).filter((f) => { const k = `${f.rank < 2 ? f.p.key : "list"}|${f.id || f.name}`; return !seen.has(k) && seen.add(k); });
   }
-  let found = [], picked = 0;
+  // The results stand under a heading each: the days, then the lists. A long group shows its first five.
+  const GROUPS = [["days", "Days"], ...Object.entries(CATS).map(([k, c]) => [k, c[0]])], FEW = 5;
+  let found = [], picked = 0, allOf = new Set();
   function drawFinds() {
-    const text = $("findtext").value; found = search(text); picked = 0;
-    $("found").innerHTML = found.map((f, k) => `<li id="find${k}" role="option" aria-selected="${!k}" data-find="${k}" style="--accent:${f.p.city.color}"><b>${esc(f.name)}</b><span>${f.rank === 2 ? esc(listName(f.p, catOf(f.id))) : `${esc(dayName(f.p.view))}${f.time ? `<i>${glue(f.time)}</i>` : ""}`}</span></li>`).join("") || (plain(text) ? '<li class="none">No match. Try one word of the name.</li>' : "");
-    $("findtext").setAttribute("aria-expanded", !!found.length); aim(0);
+    const text = $("findtext").value, hits = search(text); found = []; picked = 0;
+    const line = (f) => { const k = found.push(f) - 1; return `<li id="find${k}" role="option" aria-selected="${!k}" data-find="${k}" style="--accent:${f.p.city.color}"><b>${esc(f.name)}</b><span>${f.rank === 2 ? esc(f.p.city.name) : `${esc(dayName(f.p.view))}${f.time ? `<i>${glue(f.time)}</i>` : ""}`}</span></li>`; };
+    $("found").innerHTML = GROUPS.map(([key, name]) => {
+      const all = hits.filter((f) => f.group === key), some = allOf.has(key) ? all : all.slice(0, FEW), rest = all.length - some.length;
+      return all.length ? `<li class="fhead" role="presentation">${name}</li>${some.map(line).join("")}${rest ? `<li class="fmore" role="presentation"><button type="button" data-findall="${key}">Show ${rest} More</button></li>` : ""}` : "";
+    }).join("") || (plain(text) ? '<li class="none">No match. Try one word of the name.</li>' : "");
+    $("findtext").setAttribute("aria-expanded", !!found.length); aim(0); $("found").scrollTop = 0;
   }
   function aim(k) {
     const was = picked; picked = Math.max(0, Math.min(found.length - 1, k));
@@ -1861,7 +1876,7 @@
   }
   // Go to that day, open the stop and point at the place inside it.
   function openFind(f) {
-    closeFind(); show("plan"); go(f.p.key); if (f.rank === 2) { select(items().findIndex((it) => holds(it, f.id)), true); return openCard({ id: f.id, list: true }); }
+    closeFind(); show("plan"); go(f.p.key); if (f.day) return; if (f.rank === 2) { select(items().findIndex((it) => holds(it, f.id)), true); return openCard({ id: f.id, list: true }); }
     select(f.i, true); if (opens(f.i)) openDetail(f.i); else if (hasCard(f.i)) openCard({ stop: f.i });
     if (f.rank === 1 && f.id) { mark(f.id); detail.querySelector(`[data-tile="${f.id}"]`)?.scrollIntoView({ block: "center" }); }
   }
@@ -1881,12 +1896,12 @@
   $("findtext").addEventListener("focus", () => { if (docked() && !finding()) openFinder(); });
   $("find").addEventListener("click", () => (finding() ? closeFind() : openFinder()));
   $("findclose").addEventListener("click", () => { closeFind(); $("find").focus({ preventScroll: true }); });
-  $("findtext").addEventListener("input", drawFinds);
+  $("findtext").addEventListener("input", () => { allOf = new Set(); drawFinds(); });
   $("findtext").addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); aim(picked + (e.key === "ArrowDown" ? 1 : -1)); }
     if (e.key === "Enter" && !e.isComposing && found[picked]) { e.preventDefault(); openFind(found[picked]); }
   });
-  $("found").addEventListener("click", (e) => { const li = e.target.closest("[data-find]"); if (li) openFind(found[+li.dataset.find]); });
+  $("found").addEventListener("click", (e) => { const all = e.target.closest("[data-findall]"); if (all) { const top = $("found").scrollTop; e.stopPropagation(); allOf.add(all.dataset.findall); drawFinds(); $("found").scrollTop = top; $("findtext").focus(); return; } const li = e.target.closest("[data-find]"); if (li) openFind(found[+li.dataset.find]); });
   document.addEventListener("click", (e) => { if (!e.target.closest("#finder, #find")) closeFind(); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && finding()) { closeFind(); $("find").focus(); }

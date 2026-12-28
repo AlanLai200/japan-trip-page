@@ -8,15 +8,15 @@
 
   const items = new Map(), choices = new Map();
   B.cats.forEach((c) => c.rows.forEach((r) => { if (r.options) choices.set(r.id, r); (r.options || [r]).forEach((l) => { if (items.has(l.id)) console.error("Budget id used twice:", l.id); items.set(l.id, l); }); }));
-  const base = (l, p) => (l.usd ?? (l.couple !== undefined ? l.couple / 2 : l.yen / B.rate)) / (l.half?.includes(p) ? 2 : 1);
+  const coupleOf = (p) => B.couples.findIndex((c) => c.includes(p)), dealOf = (i, l) => (l.deal?.for === i ? l.deal : null);
+  const base = (l, p) => (l.usd ?? (l.couple !== undefined ? (dealOf(coupleOf(p), l) || l).couple / 2 : l.yen / B.rate)) / (l.half?.includes(p) ? 2 : 1);
 
   const each = (f) => Object.fromEntries(ALL.map((p) => [p, f(p)]));
-  const fresh = () => ({ view: 0, cur: "usd", v: each(() => ({})), on: each(() => ({})), pick: [{}, {}], num: [{}, {}], add: [] });
+  const fresh = () => ({ view: 0, v: each(() => ({})), on: each(() => ({})), pick: [{}, {}], num: [{}, {}], add: [] });
   // Only known ids, sane numbers and short names get in, because a link can come from anyone.
   const clean = (raw) => {
     const s = fresh(), num = (n) => typeof n === "number" && n >= 0 && n <= 1e6; if (!raw || typeof raw !== "object") return s;
     if (B.views[raw.view]) s.view = +raw.view;
-    if (raw.cur === "yen") s.cur = "yen";
     ALL.forEach((p) => {
       for (const [k, n] of Object.entries(raw.v?.[p] || {})) if (items.has(k) && num(n)) s.v[p][k] = n;
       for (const [k, b] of Object.entries(raw.on?.[p] || {})) if (items.has(k)) s.on[p][k] = !!b;
@@ -31,68 +31,65 @@
   const unpack = (t) => { try { return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)))); } catch { return null; } };
 
   let linked = location.hash.startsWith("#c=") ? unpack(location.hash.slice(3)) : null, state = clean(linked || saved());
-  const tips = new Set();
+  // The parts and groups that are closed. Only this browser keeps them.
+  const SHUT = "trip-budget-shut", shut = new Set((() => { try { return JSON.parse(localStorage.getItem(SHUT)) || []; } catch { return []; } })());
+  const fold = (id, on) => { if (on) shut.delete(id); else shut.add(id); try { localStorage.setItem(SHUT, JSON.stringify([...shut])); } catch {} };
   const save = () => { if (linked) return; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
 
   // What one person pays. A line costs its price times its count, divided by the people who share it.
-  const coupleOf = (p) => B.couples.findIndex((c) => c.includes(p));
   const val = (p, l) => state.v[p][l.id] ?? base(l, p), isOn = (p, l) => state.on[p][l.id] ?? !l.off;
   const count = (i, r) => (r.step && state.num[i][r.id]) ?? r.n ?? 1, times = (i, r) => count(i, r) / (r.share || 1);
   const chosen = (i, r) => items.get(state.pick[i][r.id] || r.pick[i]);
   const cost = (p, r) => r.options ? val(p, chosen(coupleOf(p), r)) : isOn(p, r) ? val(p, r) * times(coupleOf(p), r) : 0;
   const costCat = (p, c) => sum(c.rows, (r) => cost(p, r)) + sum(state.add, (a) => a.c === c.id && a.w.includes(p) ? a.n : 0);
   const costAll = (p) => sum(B.cats, (c) => costCat(p, c));
-  const inCash = (p) => B.yenCash.day * B.yenCash.days / B.rate + sum(B.cats, (c) => sum(c.rows, (r) => r.cash ? cost(p, r) : 0));
 
   // Every view is one person or one couple, so all people shown share the same choices.
   const who = () => B.views[state.view], pair = () => coupleOf(who()[0]), label = (ps) => ps.map((p) => NAMES[p]).join(" + ");
-  const figure = (n) => (state.cur === "yen" ? Math.round(n * B.rate / 10) * 10 : Math.round(n)).toLocaleString("en-US");
-  const sign = () => state.cur === "yen" ? "¥" : "$", money = (n) => sign() + figure(n);
+  const money = (n) => `$${Math.round(n).toLocaleString("en-US")}`;
   const out = (key, html, cls = "") => `<output data-o="${key}"${cls ? ` class="${cls}"` : ""}>${html}</output>`;
   // Every single price can be typed over after a double click. n: the amount shown. w: whose price it is. by: the amount shown, divided by the sum of the prices of w.
   const num = (key, n, attr, name) => `<span class="edit1" role="button" tabindex="0" data-o="${key}" ${attr} title="Double-click to change" aria-label="${esc(name)}, change the price">${money(n)}</span>`;
   const price = (key, l, ps, w = ps, by = 1) => num(key, sum(w, (p) => val(p, l)) * by, `data-v="${l.id}" data-w="${w.join("")}" data-by="${by}"`, l.name || "Flight");
-  const more = (id, name, text) => text ? `<button type="button" class="tip" data-tip="${id}" aria-expanded="${tips.has(id)}" aria-label="About ${esc(name)}">i</button>` : "";
-  const tipBox = (id, text) => text && tips.has(id) ? `<div class="info">${text}</div>` : "";
+  const texts = new Map(), more = (id, name, text) => { if (!text) return ""; texts.set(id, text); return `<button type="button" class="tip" data-tip="${id}" aria-expanded="false" aria-controls="pop" aria-label="About ${esc(name)}">i</button>`; };
   const check = (r) => `<input type="checkbox" class="check" data-on="${r.id}"${who().every((p) => isOn(p, r)) ? " checked" : ""} aria-label="Count ${esc(r.name)}">`;
 
   function simple(r) {
     const ps = who(), i = pair(), on = !r.tick || ps.some((p) => isOn(p, r));
     const step = r.step ? `<span class="step"><button type="button" data-step="${r.id}" data-by="-1" aria-label="Less">&minus;</button><b>${count(i, r)}</b><button type="button" data-step="${r.id}" data-by="1" aria-label="More">+</button> ${r.step}</span>` : "";
     const note = [r.note && esc(r.note), r.per && `${price(`${r.id}-n`, r, ps, ps, r.car ? 1 / ps.length : 1)} ${r.per}`, step].filter(Boolean).join(" | ");
-    return `<div class="row${on ? "" : " off"}">${r.tick ? check(r) : ""}<span class="what"><b>${esc(r.name)}</b>${note ? `<small>${note}</small>` : ""}</span>${more(r.id, r.name, r.info)}${on ? price(r.id, r, ps, ps, times(i, r)) : out(r.id, money(0))}</div>${tipBox(r.id, r.info)}`;
+    return `<div class="row${on ? "" : " off"}">${r.tick ? check(r) : ""}<span class="what"><b>${esc(r.name)}</b>${note ? `<small>${note}</small>` : ""}</span>${more(r.id, r.name, r.info)}${on ? price(r.id, r, ps, ps, times(i, r)) : out(r.id, money(0))}</div>`;
   }
   // A choice of hotel or eSIM belongs to the couple. A hotel price is typed for both of them, whoever is shown.
   function choice(r, open) {
     const ps = who(), i = pair(), now = chosen(i, r), rooms = !!r.nights, w = rooms ? B.couples[i] : ps, by = ps.length / w.length, total = sum(ps, (p) => cost(p, r));
     const link = (l) => l.url ? ` <a href="${esc(l.url)}" target="_blank" rel="noopener">See Plan</a>` : "";
-    const note = rooms ? `${r.nights} Nights | ${total ? `${price(`${r.id}-n`, now, ps, w, by / r.nights)} a Night` : esc(now.brief || now.note)}` : `${esc(now.note)}${link(now)}`;
-    return `<details class="pickone" data-k="${r.id}"${open.has(r.id) ? " open" : ""}><summary class="row"><span class="what"><b>${esc(r.name)} - ${esc(now.name)}</b><small>${note}</small></span>${price(r.id, now, ps, w, by)}</summary><div class="opts">${r.options.map((l) => `<div class="opt${l === now ? " on" : ""}"><label><input type="radio" name="${r.id}" data-pick="${r.id}" value="${l.id}"${l === now ? " checked" : ""}><span>${esc(l.name)}<small>${esc(l.note)}${link(l)}</small></span></label>${price(`o-${l.id}`, l, ps, w, by)}</div>`).join("")}</div></details>`;
+    const deal = (l) => { const d = dealOf(i, l); return d ? ` | ${esc(d.note)}` : ""; };
+    const note = rooms ? `${r.nights} Nights | ${total ? `${price(`${r.id}-n`, now, ps, w, by / r.nights)} a Night${deal(now)}` : esc(now.brief || now.note)}` : `${esc(now.note)}${link(now)}`;
+    return `<details class="pickone" data-k="${r.id}"${open.has(r.id) ? " open" : ""}><summary class="row"><span class="what"><b>${esc(r.name)} - ${esc(now.name)}</b><small>${note}</small></span>${more(r.id, `the price of ${now.name}`, now.deal?.info)}${price(r.id, now, ps, w, by)}</summary><div class="opts">${r.options.map((l) => `<div class="opt${l === now ? " on" : ""}"><label><input type="radio" name="${r.id}" data-pick="${r.id}" value="${l.id}"${l === now ? " checked" : ""}><span>${esc(l.name)}<small>${esc(l.note)}${deal(l)}${link(l)}</small></span></label>${price(`o-${l.id}`, l, ps, w, by)}</div>`).join("")}</div></details>`;
   }
   const own = (c) => { const ps = who(); return state.add.map((a, i) => { const here = ps.filter((p) => a.w.includes(p)); return a.c === c.id && here.length ? `<div class="row"><button type="button" data-drop="${i}" aria-label="Remove this line">&times;</button><input class="own" data-t="${i}" value="${esc(a.t)}" maxlength="60" placeholder="What Is It?" aria-label="Name">${num(`add-${i}`, a.n * here.length, `data-n="${i}" data-c="${here.length}"`, a.t || "New line")}</div>` : ""; }).join("") + `<button type="button" class="plus" data-add="${c.id}">+ Add</button>`; };
   // An activity: a checkbox, a photo that opens its window, and its price. Off, it shows the price it would add.
   const shot = (id) => window.TRIP_PHOTOS?.[id]?.[0], img = (f) => f ? `<img src="${esc(f.src)}" alt="" loading="lazy"${f.focus ? ` style="object-position: ${f.focus}"` : ""}>` : "";
   const thing = (r) => { const ps = who(), has = ps.filter((p) => isOn(p, r)); return `<div class="row thing${has.length ? "" : " off"}">${check(r)}<button type="button" class="pic" data-show="${r.id}" aria-label="About ${esc(r.name)}">${img(shot(r.photo))}</button><button type="button" class="name" data-show="${r.id}"><b>${esc(r.name)}</b>${has.length && has.length < ps.length ? `<small>${label(has)}</small>` : ""}</button>${price(r.id, r, has.length ? has : ps)}</div>`; };
   function list(c) {
-    const ps = who(), all = c.rows.filter((r) => !r.last), group = (name, f) => { const l = all.filter(f); return l.length ? `<h3>${name}</h3><div class="box things">${l.map(thing).join("")}</div>` : ""; }, on = (r) => ps.some((p) => isOn(p, r));
+    const ps = who(), all = c.rows.filter((r) => !r.last), group = (name, f) => { const l = all.filter(f); return l.length ? `<details class="pile" data-fold="${name}"${shut.has(name) ? "" : " open"}><summary>${name} <small>${l.length}</small>${name === "Confirmed" ? out("sure", money(sum(ps, (p) => sum(l, (r) => cost(p, r))))) : ""}</summary><div class="box things">${l.map(thing).join("")}</div></details>` : ""; }, on = (r) => ps.some((p) => isOn(p, r));
     return `${group("Confirmed", on)}${group("Optional", (r) => !on(r))}<div class="box rest">${c.rows.filter((r) => r.last).map(simple).join("")}${own(c)}</div><p class="free"><b>Free</b> ${c.free.map(esc).join(", ")}</p>`;
   }
   // Two cards have one line, so it stands in the header.
   function solo(c) {
     const r = c.rows[0], ps = who(), i = pair();
-    if (!r.swap) return [price(r.id, r, ps), "", ""];
+    if (!r.swap) return [price(r.id, r, ps), ""];
     const now = chosen(i, r);
-    return [price(r.id, now, ps), `<label class="switch"><input type="checkbox" class="check" data-swap="${r.id}"${now.id === r.swap[i][0] ? " checked" : ""}>Use Points</label>${more(r.id, "the flight price", now.info)}`, tipBox(r.id, now.info)];
+    return [price(r.id, now, ps), `<label class="switch"><input type="checkbox" class="check" data-swap="${r.id}"${now.id === r.swap[i][0] ? " checked" : ""}>Use Points</label>${more(r.id, "the flight price", now.info)}`];
   }
   function card(c, open) {
-    const [end, extra, below] = c.solo || c.rows[0].swap ? solo(c) : [out(`c-${c.id}`, money(sum(who(), (p) => costCat(p, c)))), "", c.free ? list(c) : `<div class="box">${c.rows.map((r) => r.options ? choice(r, open) : simple(r)).join("")}</div>`];
-    return `<section class="card" id="c-${c.id}" style="--c:${c.color}"><header><i>${icon(c.icon)}</i><h2>${esc(c.name)}</h2>${extra}${end}</header>${below}</section>`;
+    const head = (extra, end) => `<i>${icon(c.icon)}</i><h2>${esc(c.name)}</h2>${extra}${end}`, look = `class="card" id="c-${c.id}" style="--c:${c.color}"`;
+    if (c.solo || c.rows[0].swap) { const [end, extra] = solo(c); return `<section ${look}><header>${head(extra, end)}</header></section>`; }
+    return `<details ${look} data-fold="${c.id}"${shut.has(c.id) ? "" : " open"}><summary class="head">${head("", out(`c-${c.id}`, money(sum(who(), (p) => costCat(p, c)))))}</summary>${c.free ? list(c) : `<div class="box">${c.rows.map((r) => r.options ? choice(r, open) : simple(r)).join("")}</div>`}</details>`;
   }
-  // The total, split by how it is paid, so the yen cash reads as a part of it and not as extra money.
-  function paid() {
-    const ps = who(), all = sum(ps, costAll), cash = Math.min(all, Math.ceil(sum(ps, inCash) * B.rate / 1000) * 1000 / B.rate), text = B.yenCash.info;
-    return `<section class="card" id="paid"><header><i>${icon("wallet")}</i><h2>Total</h2>${out("all", money(all))}</header><div class="box"><div class="row"><span class="what"><b>Paid by Card</b></span>${out("bycard", money(all - cash))}</div><div class="row"><span class="what"><b>Paid in Yen Cash</b><small>${out("yen", `¥${Math.round(cash * B.rate).toLocaleString("en-US")}`)} to Bring</small></span>${more("yen", "the yen cash", text)}${out("bycash", money(cash))}</div>${tipBox("yen", text)}</div></section>`;
-  }
+  // How much cash to bring, as three shares of the total.
+  const cash = (total) => `<h2>Cash to Bring</h2><p>From the ${money(total)} Total</p><div>${B.cash.map((x) => `<span>${Math.round(x * 100)}%<b>${money(Math.round(total * x / 10) * 10)}</b></span>`).join("")}</div>`;
 
   // The ring: one arc per part, with its name and amount beside it. Pointing at an arc or a name shows its share in the middle.
   const W = 384, H = 280, R = 77, ROUND = 2 * Math.PI * R, EDGE = R + 19, STEP = 35;
@@ -110,7 +107,7 @@
     };
     $("ring").setAttribute("viewBox", `${-W / 2} ${-H / 2} ${W} ${H}`);
     $("ring").innerHTML = arcs.map((o) => `<circle data-go="${o.c.id}" r="${R}" transform="rotate(-90)" stroke="${o.c.color}" stroke-dasharray="${Math.max(o.part * ROUND - 2, .8)} ${ROUND}" stroke-dashoffset="${-o.at * ROUND}"/>`).join("") + arcs.map(text).join("");
-    point();
+    point(); $("cash").innerHTML = cash(total);
     $("under").textContent = ps.length > 1 ? `${money(total / ps.length)} Per Person` : "";
     $("who").innerHTML = B.views.map((v, i) => `<button type="button" data-view="${i}" aria-pressed="${i === state.view}" class="of${v.length}">${label(v)}<small>${money(sum(v, costAll))}</small></button>`).join("");
   }
@@ -121,15 +118,14 @@
     $("mid").innerHTML = `<b>${money(n)}</b><small>${c ? `${total ? Math.round(n / total * 100) : 0}% of Total` : label(ps)}</small>`;
   }
 
-  // Two columns: side 1 and 2 in budget-data.js. The total closes the first one.
-  const build = () => { const open = new Set([...document.querySelectorAll(".pickone[open]")].map((d) => d.dataset.k)); return [1, 2].map((n) => `<div class="col">${B.cats.filter((c) => c.side === n).map((c) => card(c, open)).join("")}${n === 1 ? paid() : ""}</div>`).join(""); };
+  // Two columns: side 1 and 2 in budget-data.js.
+  const build = () => { const open = new Set([...document.querySelectorAll(".pickone[open]")].map((d) => d.dataset.k)); return [1, 2].map((n) => `<div class="col">${B.cats.filter((c) => c.side === n).map((c) => card(c, open)).join("")}</div>`).join(""); };
   const same = (el) => el?.dataset && [...el.attributes].filter((a) => a.name.startsWith("data-")).map((a) => `[${a.name}="${a.value}"]`).join("");
   function draw() {
     const focus = same(document.activeElement);
-    hush(); $("cats").innerHTML = build(); ring();
+    hush(); closeTip(); $("cats").innerHTML = build(); ring();
     // A checkbox that only some of the people shown have ticked.
     document.querySelectorAll("input[data-on]").forEach((b) => { const has = who().filter((p) => isOn(p, items.get(b.dataset.on))).length; b.indeterminate = has > 0 && has < who().length; });
-    document.querySelectorAll("[data-cur]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cur === state.cur));
     $("shared").hidden = !linked;
     if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
   }
@@ -142,10 +138,10 @@
   function type(el) {
     if (el.classList.contains("typing")) return;
     before = JSON.stringify(state); const now = el.textContent.slice(1);
-    el.classList.add("typing"); el.innerHTML = `${sign()}<input inputmode="decimal" autocomplete="off" size="${Math.max(3, now.length)}" value="${now}" aria-label="New price">`; el.firstElementChild.select();
+    el.classList.add("typing"); el.innerHTML = `$<input inputmode="decimal" autocomplete="off" size="${Math.max(3, now.length)}" value="${now}" aria-label="New price">`; el.firstElementChild.select();
   }
   function typed(input) {
-    const d = input.parentElement.dataset, x = parseFloat(input.value.replace(/[^\d.]/g, "")), n = Math.min(Number.isFinite(x) ? x : 0, 1e8) / (state.cur === "yen" ? B.rate : 1);
+    const d = input.parentElement.dataset, x = parseFloat(input.value.replace(/[^\d.]/g, "")), n = Math.min(Number.isFinite(x) ? x : 0, 1e8);
     input.size = Math.max(3, input.value.length);
     if (d.n !== undefined) state.add[d.n].n = Math.min(n / d.c, 1e6);
     else [...d.w].forEach((p) => { state.v[p][d.v] = Math.min(n / (d.w.length * d.by), 1e6); });
@@ -176,6 +172,22 @@
     else t.closest("#ring g")?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
   });
 
+  // The text of an i button. Pointing at it shows the text, a click keeps it open until a click anywhere else, Escape or a scroll.
+  let tipAt = null, kept = false;
+  const closeTip = () => { $("pop").hidden = true; tipAt?.setAttribute("aria-expanded", false); tipAt = null; kept = false; };
+  function openTip(b, keep) {
+    if (tipAt !== b) closeTip();
+    tipAt = b; kept = keep; b.setAttribute("aria-expanded", true); const pop = $("pop"), at = b.getBoundingClientRect(); pop.innerHTML = texts.get(b.dataset.tip); pop.hidden = false;
+    const w = pop.offsetWidth, h = pop.offsetHeight, low = at.bottom + 8;
+    pop.style.left = `${Math.max(12, Math.min(at.left + at.width / 2 - w / 2, innerWidth - w - 12))}px`; pop.style.top = `${low + h > innerHeight - 12 ? Math.max(12, at.top - h - 8) : low}px`;
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest(".tip"); if (b) { e.preventDefault(); if (tipAt === b && kept) closeTip(); else openTip(b, true); } else if (!e.target.closest("#pop")) closeTip(); });
+  document.addEventListener("pointerover", (e) => { if (e.pointerType !== "mouse" || kept) return; const b = e.target.closest(".tip"); if (b) openTip(b, false); else if (tipAt) closeTip(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && tipAt) closeTip(); });
+  document.addEventListener("scroll", () => { if (tipAt) closeTip(); }, true);
+  // A part or group that is opened or closed stays that way.
+  document.addEventListener("toggle", (e) => { const id = e.target.dataset?.fold; if (id && e.target.isConnected) { fold(id, e.target.open); if (tipAt) closeTip(); } }, true);
+
   // Pointing at the photo of an activity shows it large, a click opens its window.
   const hush = () => { $("zoom").hidden = true; };
   document.addEventListener("pointerover", (e) => {
@@ -202,14 +214,12 @@
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("button, #ring [data-go]"); if (!b) return; const d = b.dataset;
     if (d.view) { state.view = +d.view; done(); }
-    else if (d.cur) { state.cur = d.cur; done(); }
     else if (d.show) show(items.get(d.show));
     else if (d.step) { const i = pair(), r = items.get(d.step); state.num[i][r.id] = Math.max(0, Math.min(20, count(i, r) + +d.by)); done(); }
-    else if (d.tip) { tips.has(d.tip) ? tips.delete(d.tip) : tips.add(d.tip); draw(); }
-    else if (d.go) $(`c-${d.go}`).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    else if (d.go) { const to = $(`c-${d.go}`); if (to.dataset.fold) to.open = true; to.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
     else if (d.add) { state.add.push({ c: d.add, t: "", n: 0, w: [...who()] }); done(); document.querySelector(`[data-t="${state.add.length - 1}"]`).focus(); }
     else if (d.drop) { state.add.splice(+d.drop, 1); done(); }
-    else if (b.id === "reset") { if (confirm("Go back to the suggested numbers? Your changes on this device are removed.")) { state = { ...fresh(), view: state.view, cur: state.cur }; done(); } }
+    else if (b.id === "reset") { if (confirm("Go back to the suggested numbers? Your changes on this device are removed.")) { state = { ...fresh(), view: state.view }; done(); } }
     else if (b.id === "keep") { linked = null; history.replaceState(null, "", location.pathname); done(); }
     else if (b.id === "mine") { linked = null; state = clean(saved()); history.replaceState(null, "", location.pathname); draw(); }
     else if (b.id === "copy") {
@@ -221,6 +231,6 @@
   document.querySelector("aside").addEventListener("pointerover", (e) => { const g = e.target.closest("[data-go]"); point(g?.dataset.go); });
   document.querySelector("aside").addEventListener("pointerleave", () => point());
   addEventListener("hashchange", () => { if (location.hash.startsWith("#c=")) location.reload(); });
-  $("foot").innerHTML = `<b>Double-click any price to change it.</b> Prices From December 2026, ¥${B.rate} to $1. <a href="credits.html">Photo Credits</a>`;
+  $("foot").innerHTML = `<b>Double-click any price to change it.</b> Prices From December 2026. <a href="credits.html">Photo Credits</a>`;
   draw();
 })();

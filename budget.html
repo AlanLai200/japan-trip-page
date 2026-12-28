@@ -14,10 +14,11 @@
 <div id="shared" role="status" hidden><p>This is a shared version of the budget.</p><button type="button" id="keep">Use This One</button><button type="button" id="mine">Show Mine</button></div>
 <div class="page">
   <aside>
-    <div class="top"><a id="back" href="./">&#8249; Trip</a><h1>Budget</h1><div class="pair" role="group" aria-label="Currency"><button type="button" data-cur="usd" aria-label="Dollars">$</button><button type="button" data-cur="yen" aria-label="Yen">&yen;</button></div></div>
+    <div class="top"><a id="back" href="./">&#8249; Trip</a><h1>Budget</h1></div>
     <div id="who" role="group" aria-label="Whose budget"></div>
     <div class="chart"><svg id="ring" viewBox="0 0 220 220" aria-label="Parts of the budget"></svg><div id="mid" aria-live="polite"></div></div>
     <p id="under"></p>
+    <section id="cash"></section>
     <div class="acts"><button type="button" id="copy" aria-live="polite">Copy Link</button><button type="button" id="reset">Reset</button></div>
     <p id="foot"></p>
   </aside>
@@ -26,6 +27,7 @@
   </main>
 </div>
 <div id="zoom" aria-hidden="true" hidden></div>
+<div id="pop" role="status" hidden></div>
 <dialog id="about" aria-label="Activity"></dialog>
 <script src="icons.js?v=160"></script>
 <script src="photos-kyoto.js?v=160"></script>
