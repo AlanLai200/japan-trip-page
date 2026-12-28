@@ -1364,7 +1364,7 @@
   // ---------- the home page ----------
   // The calendar on the left, the map on the right, as on every day. The empty days before the trip hold the title and the menu.
   const roomy = matchMedia("(min-width: 1100px) and (min-height: 600px)");
-  function seatMap() { app.classList.toggle("wide", !view && roomy.matches); app.classList.toggle("athome", !view); $("dayside").hidden = true; peeked = ""; clearTimeout(peekSoon); if (isDay()) lastDay = page; }
+  function seatMap() { app.classList.toggle("wide", !view && roomy.matches); app.classList.toggle("athome", !view); seatFind(); $("dayside").hidden = true; peeked = ""; clearTimeout(peekSoon); if (isDay()) lastDay = page; }
   // The photos of each day on the home page, the main one first. Each is [place, number of its photo].
   const COLLAGE = {
     "tokyo-thu15": [["dulles"], ["haneda", 2]], "tokyo-fri16": [["shinjuku"], ["kabukicho"], ["omoide", 1]], "tokyo-sat17": [["sensoji"], ["skytree"], ["shibuya-sky"]],
@@ -1405,8 +1405,13 @@
     side.innerHTML = `<h2><small>${esc(dayName(v))}</small>${bits(v.theme)}</h2><div>${dayShots(p).map((f) => pic(f, 500)).join("")}</div><ol>${all.map((s) => `<li>${spots.has(s.place) ? `<i>${ids.indexOf(s.place) + 1}</i>` : ""}<span>${esc(s.time || "")}</span><b>${esc(shortName(s))}</b></li>`).join("")}</ol>`; side.hidden = false;
     fitTrip(ids.map(spotAt), side.offsetHeight + 60);
   }
-  function peek(p) { if (view || noMap || p.key === peeked) return; const was = camRaw(); showDay(p); if (!quiet()) fly(was, camRaw(), true); }
-  const peekAt = (e) => { const t = e.target.closest?.(".tile"); clearTimeout(peekSoon); if (!view && roomy.matches && t) peekSoon = setTimeout(() => peek(dayPages.find((p) => p.key === t.dataset.tile)), 140); };
+  // The map waits until the pointer rests on a day, then fades from one day to the other.
+  function peek(p) {
+    if (view || noMap || p.key === peeked) return; if (still.matches) return showDay(p);
+    const both = [$("map"), $("dayside")], fade = (from, to, ms) => both.map((el) => el.animate({ opacity: [from, to] }, { duration: ms, easing: "ease-in-out", fill: "forwards" })), out = fade(1, 0, 160);
+    out[0].finished.then(() => { if (!view && !crossing) showDay(p); const back = fade(0, 1, 300); return back[0].finished.then(() => [...out, ...back].forEach((a) => a.cancel())); }).catch(() => {});
+  }
+  const peekAt = (e) => { const t = e.target.closest?.(".tile"); clearTimeout(peekSoon); if (!view && roomy.matches && t) peekSoon = setTimeout(() => peek(dayPages.find((p) => p.key === t.dataset.tile)), 320); };
   $("mapwrap").addEventListener("pointerenter", () => clearTimeout(peekSoon)); // The day stays while the pointer is on the map.
   $("panel").addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") peekAt(e); }); $("panel").addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) peekAt(e); });
   // From page to page: the plan slides like a sheet of paper while the map flies on its own below it.
@@ -1860,17 +1865,20 @@
     select(f.i, true); if (opens(f.i)) openDetail(f.i); else if (hasCard(f.i)) openCard({ stop: f.i });
     if (f.rank === 1 && f.id) { mark(f.id); detail.querySelector(`[data-tile="${f.id}"]`)?.scrollIntoView({ block: "center" }); }
   }
-  // The search field opens as a card below the title, so it never covers the name of the page.
+  // The search field opens as a card below the title. On a wide home page it always stands in the empty corner of the calendar.
+  const docked = () => $("finder").parentElement === $("panel");
+  function seatFind() { const box = $("finder"), wide = app.classList.contains("wide"); if (wide === docked()) return; (wide ? $("panel") : $("days")).append(box); box.hidden = !wide; box.classList.remove("open"); $("bar").classList.remove("finding"); $("findtext").value = ""; $("found").innerHTML = ""; }
   let growing = null;
   function grow(open) {
-    const box = $("finder"); growing?.cancel(); growing = null; $("bar").classList.toggle("finding", open);
+    const box = $("finder"); growing?.cancel(); growing = null; $("bar").classList.toggle("finding", open); box.classList.toggle("open", open); if (docked()) { if (!open) { $("findtext").value = ""; drawFinds(); } return; }
     if (still.matches) { box.hidden = !open; return; }
     const a = growing = box.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: open ? 200 : 140, easing: "ease-out", direction: open ? "normal" : "reverse" });
-    a.onfinish = () => { if (growing === a) growing = null; if (!open) box.hidden = true; };
+    a.onfinish = () => { if (growing === a) growing = null; if (!open && !docked()) box.hidden = true; };
   }
   const finding = () => $("bar").classList.contains("finding");
   function closeFind() { if (!finding()) return; $("find").setAttribute("aria-expanded", false); $("findtext").blur(); grow(false); }
   function openFinder() { closePicker(); closeConvert(); if (!finding()) { $("finder").hidden = false; grow(true); } $("find").setAttribute("aria-expanded", true); $("findtext").focus(); $("findtext").select(); }
+  $("findtext").addEventListener("focus", () => { if (docked() && !finding()) openFinder(); });
   $("find").addEventListener("click", () => (finding() ? closeFind() : openFinder()));
   $("findclose").addEventListener("click", () => { closeFind(); $("find").focus({ preventScroll: true }); });
   $("findtext").addEventListener("input", drawFinds);
