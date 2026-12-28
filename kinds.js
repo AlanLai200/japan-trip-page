@@ -16,7 +16,7 @@ window.TRIP_KINDS = (() => {
     animal: ["pets", "Animals", "#b8307f", "moffu capyba-asakusa capyba-hikifune cappiness-oshiage cappiness-shinjuku capyneko mipig monkey-park kaiyukan", "Do"],
     show: ["theater_comedy", "Show", "#b8307f", "samurai-show sumo-osaka miyako-odori harbor-show", "Do"],
     game: ["sports_esports", "Games", "#b8307f", "gigo pachinko new-star shateki arcade round1 noa ninja-house", "Do"],
-    bath: ["hot_tub", "Hot spring", "#b8307f", "hakone-yuryo spa-world", "Do"],
+    bath: ["hot_tub", "Hot spring", "#b8307f", "hakone-yuryo spa-world mod-salon", "Do"],
     art: ["auto_awesome", "Digital art", "#b8307f", "teamlab teamlab-planets", "Do"],
     boat: ["sail_boat", "Boat ride", "#b8307f", "ashi-cruise river-cruise", "Do"],
     lift: ["gondola_lift", "Cable car", "#b8307f", "hakone-ropeway fuji-ropeway", "Do"],

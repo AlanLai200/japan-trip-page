@@ -372,6 +372,7 @@ window.TRIP_ADDRESS = {
   "yotsutsuji": "Fushimi Ward, Kyoto",
   "yoyogi": "Yoyogi Kamizono-cho, Shibuya, Tokyo 151-0052",
   "yumoto-street": "Hakone, Kanagawa",
+  "mod-salon": "Nipponbashi 1-4-16, August Building II, 3rd floor, Chuo Ward, Osaka 542-0073",
   "zauo-namba": "Nipponbashi 1-chome, Chuo Ward, Osaka 542-0073",
   "zerotokyo": "Kabukicho 1-chome, Shinjuku, Tokyo 160-0021",
   "zojoji": "Shibakoen 4-chome, Minato, Tokyo 105-8511",

@@ -79,7 +79,7 @@ window.BUDGET = {
       { id: "todaiji", name: "Todai-ji Buddha", yen: 800, photo: "todaiji", day: "osaka-sun25", about: "A 15-meter bronze Buddha in a vast wooden hall, next to the deer of Nara." },
       { id: "ikoma", name: "Ikoma Rides", yen: 2400, photo: "ikoma", day: "osaka-sun25", about: "Retro rides in an amusement park on top of a mountain." },
       { id: "tsutenkaku", name: "Tsutenkaku and Slide", yen: 2700, photo: "tsutenkaku", day: "osaka-mon26", about: "The tower of Shinsekai, with a slide down from it." },
-      { id: "massage", name: "Head Massage", usd: 142, only: ["m", "g"], photo: "head-massage", day: "osaka-mon26", about: "A Japanese head spa in Osaka: a long scalp massage and hair wash." },
+      { id: "massage", name: "Head Massage", usd: 142, only: ["m", "g"], photo: "head-massage", day: "osaka-mon26", about: "A long scalp massage and hair wash at Total Beauty Salon MOD in Osaka, 3 min walk from IAM Hotel. Closed Friday to Sunday." },
       { id: "tenryuji", name: "Tenryu-ji Garden", yen: 500, photo: "tenryuji", day: "osaka-tue27", about: "A Zen temple with a pond garden, next to the bamboo grove." },
       { id: "monkey", name: "Monkey Park", yen: 800, photo: "monkey-park", day: "osaka-tue27", about: "Monkeys roam free on top of a hill, with a view over Kyoto." },
       { id: "noodles", name: "Cup Noodles Museum", yen: 500, photo: "cup-noodles", day: "osaka-wed28", about: "Design your own cup of noodles and pick what goes in it." },
