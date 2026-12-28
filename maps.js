@@ -36,6 +36,7 @@ window.TRIP_STATIONS = {"shinjuku>disneysea":[["Shinjuku","Tokyo"],["Tokyo","Mai
   "osaka-castle>tenjinbashi":[["Tanimachi 4-chome","Minamimorimachi"]],
   "tenjinbashi>lucua":[["Temma","Osaka"]],
   "umeda-sky>namba":[["Umeda","Namba"]],
+  "ikoma>hiraoka-slide":[["Ikoma-Sanjo","Hozanji"],["Hozanji","Toriimae"],["Ikoma","Nukata"]],"hiraoka-slide>namba":[["Nukata","Osaka-Namba"]],
   "ikoma>namba":[["Ikoma-Sanjo","Hozanji"],["Hozanji","Toriimae"],["Ikoma","Osaka-Namba"]],
   "namba>shin-osaka":[["Namba","Shin-Osaka"]],
   "shin-osaka>shibuya":[["Shin-Osaka","Shinagawa"],["Shinagawa","Shibuya"]],

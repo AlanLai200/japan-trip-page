@@ -128,7 +128,7 @@
     "jump-daimaru": { name: "Jump Shop Shinsaibashi", ja: "ジャンプショップ 大阪心斎橋店", area: "Shinsaibashi & Dotonbori", at: [34.67343, 135.50128], find: "one piece shonen jump daimaru", card: { color: "#c4161c", text: "JUMP SHOP", sub: "Shinsaibashi" }, hours: "10:00 AM to 8:00 PM", about: "Shonen Jump store in Daimaru, 9th floor.", site: "https://jumpshop-benelic.com/pages/shop" },
     "jump-tennoji": { name: "Jump Shop Tennoji", ja: "ジャンプショップ 大阪天王寺店", area: "Tennoji", at: [34.64706, 135.51347], find: "one piece shonen jump mio", card: { color: "#c4161c", text: "JUMP SHOP", sub: "Tennoji" }, hours: "10:30 AM to 8:30 PM", about: "Shonen Jump store in Tennoji MIO, 6th floor.", site: "https://jumpshop-benelic.com/pages/shop" },
     "sumo-osaka": { name: "Osaka Sumo Shinsekai", ja: "大阪相撲 新世界", area: "Shinsekai", at: [34.65027, 135.50287], find: "sumo show wrestling", card: { color: "#7a1f2b", text: "Osaka Sumo", sub: "Shinsekai" }, site: "https://www.osaka-sumo-shinsekai.com/", hours: "Shows at 6:00 PM and 8:00 PM", about: "English sumo show, about an hour. Book ahead." },
-    "hiraoka-slide": { name: "Hiraoka Park Roller Slide", ja: "枚岡公園 森のおもちゃ箱", area: "Farther out", at: [34.67377, 135.6541], find: "long slide view playground nukata", card: { color: "#b8552f", text: "Hiraoka Park", sub: "Roller slide" }, site: "https://hiraoka.osaka-park.or.jp/yugu", hours: "9:00 AM to 5:00 PM", about: "A 68-meter roller slide down a hillside, with a view over Osaka. 10 min walk uphill from Nukata Station. Made for ages 6 to 12." },
+    "hiraoka-slide": { name: "Hiraoka Park Roller Slide", ja: "枚岡公園 森のおもちゃ箱", area: "Farther out", at: [34.67377, 135.6541], find: "long slide view playground nukata", card: { color: "#b8552f", text: "Hiraoka Park", sub: "Roller slide" }, site: "https://hiraoka.osaka-park.or.jp/yugu", about: "A 68-meter roller slide down a hillside, with a view over Osaka. 12 min walk uphill from Nukata Station. Made for ages 6 to 12." },
     "ikoma": { photos: ["ikoma:0"], find: "theme park sanjo", name: "Ikoma Sanjo Amusement Park", ja: "生駒山上遊園地", area: "Mt Ikoma", at: [34.67913, 135.6791], site: "https://www.ikomasanjou.com/", hours: "10:00 AM to 5:00 PM", about: "Retro rides on a mountain. Usually closed Thursdays.",
       story: "A small retro amusement park on top of a mountain, reached by a cable car shaped like a cat or a dog. Entry is free, rides cost extra, and the view over Osaka is huge." },
     "sumiyoshi": { name: "Sumiyoshi Taisha", ja: "住吉大社", area: "Farther out", at: [34.613, 135.4931], about: "Old shrine with a steep red bridge.",
@@ -249,7 +249,7 @@
         { time: "12:40 PM", place: "naramachi", title: "Lunch in Naramachi", kind: "eat", where: "Nara", short: "Naramachi",
           next: { mode: "train", min: "1 h 15 min", leave: "1:25 PM", start: "16 min", leaves: "Naramachi", change: ["23 min", "4 min"], foot: "4 min", goal: "the park", how: "Kintetsu line to Ikoma, then two cable cars up the mountain, with a change at Hozanji",
             ride: [["Kintetsu Nara Line", "#C8102E", "Kintetsu Nara", "Kobe-Sannomiya", "16 min"], ["Ikoma Cable, lower car", "#2b8344", "Toriimae (next to Ikoma)", "Hozanji", "5 min", "Leaves at 2:20 PM"], ["Ikoma Cable, upper car", "#2b8344", "Hozanji", "Ikoma-Sanjo", "7 min", "Leaves at 2:29 PM"]], off: "Ikoma-Sanjo" } },
-        { time: "2:40 PM", end: "4:20 PM", place: "ikoma", title: "Ikoma Sanjo", where: "Mt Ikoma", photos: ["ikoma", "ikoma:1", "ikoma-cable"], short: "Ikoma Sanjo", vital: "Cable cars leave every 40 minutes. Take the 4:29 PM down. The next one is at 5:09 PM.", detail: "On the way back from Nara, on the same train line.", note: "Flying Tower first. The park closes at 5:00 PM.", extra: [["hiraoka-slide", "1 h", "Long roller slide with a city view, by Nukata Station on the way back. Leave Ikoma on the 3:49 PM cable car to get there before 5:00 PM."]],
+        { time: "2:40 PM", end: "5:00 PM", place: "ikoma", title: "Ikoma Sanjo", where: "Mt Ikoma", photos: ["ikoma", "ikoma:1", "ikoma-cable"], short: "Ikoma Sanjo", vital: "Cable cars leave every 40 minutes. Take the 5:09 PM down. The next one misses the sunset.", detail: "On the way back from Nara, on the same train line.", note: "Flying Tower first. The park closes at 5:00 PM.",
           todo: [
             ["flying-tower", "The ride with the view, from 1929."],
             ["ikoma-view", "The whole city from 640 meters up.", "", true],
@@ -258,9 +258,12 @@
             ["splash-boat", "Log boat with a splash at the end.", "", true],
             ["ikoma-cars", "The lower cable cars look like a dog and a cat.", "", true]
           ],
-          next: { mode: "train", min: "1 h 8 min", start: "4 min", leaves: "the park", change: ["4 min", "14 min"], foot: "6 min", how: "Two cable cars down to Ikoma, then the Kintetsu line to Osaka-Namba",
-            ride: [["Ikoma Cable, upper car", "#2b8344", "Ikoma-Sanjo", "Hozanji", "7 min", "Leaves at 4:29 PM"], ["Ikoma Cable, lower car", "#2b8344", "Hozanji", "Toriimae (next to Ikoma)", "5 min", "Leaves at 4:40 PM"], ["Kintetsu Nara Line", "#C8102E", "Ikoma", "Osaka-Namba", "23 min"]], off: "Osaka-Namba" } },
-        { time: "5:30 PM", place: "namba", title: "Back in Namba", kind: "train", where: "Namba", short: "Namba", photos: [], story: "" }
+          next: { mode: "train", min: "1 h", start: "4 min", leaves: "the park", change: ["4 min", "13 min"], foot: "12 min", goal: "the slide", how: "Two cable cars down to Ikoma, the Kintetsu line to Nukata, then 12 min uphill on foot. Only local and suburban semi-express trains stop at Nukata",
+            ride: [["Ikoma Cable, upper car", "#2b8344", "Ikoma-Sanjo", "Hozanji", "7 min", "Leaves at 5:09 PM"], ["Ikoma Cable, lower car", "#2b8344", "Hozanji", "Toriimae (next to Ikoma)", "5 min", "Leaves at 5:20 PM"], ["Kintetsu Nara Line", "#C8102E", "Ikoma", "Osaka-Namba", "6 min", "Leaves at 5:38 PM"]], off: "Nukata" } },
+        { time: "6:00 PM", end: "6:40 PM", place: "hiraoka-slide", title: "Hiraoka Slide at Sunset", where: "Higashiosaka", photos: [], short: "Hiraoka Slide", detail: "A long roller slide on the hillside, with Osaka spread out below.", note: "Slide first. Sunset is about 6:36 PM.",
+          next: { mode: "train", min: "45 min", start: "10 min", leaves: "the slide", foot: "6 min", how: "Downhill to Nukata, then the Kintetsu line straight to Osaka-Namba",
+            ride: [["Kintetsu Nara Line", "#C8102E", "Nukata", "Osaka-Namba", "25 min", "Leaves at 6:53 PM"]], off: "Osaka-Namba" } },
+        { time: "7:25 PM", place: "namba", title: "Back in Namba", kind: "train", where: "Namba", short: "Namba", photos: [], story: "" }
       ] },
     { id: "mon26", tab: "Mon 26", title: "Monday, April 26", theme: "Namba | Shinsaibashi | Shinsekai", brief: "Namba | Shinsekai", hero: "shinsekai",
       start: { time: "10:55 AM", place: "namba", title: "Leave Namba Hotel", where: "Namba", short: "Hotel", photos: [], departs: true, quiet: true, next: { mode: "walk", min: "4 min", walk: "Walkable" } },
@@ -397,7 +400,7 @@
           { place: "sumiyoshi", near: ["Half a day or more"] },
           { place: "chain-tower" },
           { place: "hozanji", near: ["Halfway down the cable car from Ikoma Sanjo, Sun 25"] },
-          { place: "hiraoka-slide", near: ["On the train line back from Ikoma Sanjo, Sun 25"] },
+          { place: "hiraoka-slide", near: ["After Ikoma Sanjo, Sun 25"] },
           { place: "doguyasuji", near: ["Near Kuromon Market, Sat 24, 6 min walk", "Near Den Den Town, Sat 24, 8 min walk"] },
           { place: "kofukuji", near: ["Near the deer in Nara Park, Sun 25, 14 min walk", "Near Naramachi, Sun 25, 11 min walk"] },
           { place: "shinsaibashi", near: ["Near Dotonbori, evening of Wed 21, 6 min walk"] },
