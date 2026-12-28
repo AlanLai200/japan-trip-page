@@ -1933,8 +1933,14 @@
   }
   // The search opens inside the title row: the round button widens into the field, the title makes room, and the results unfold out of the bar. On a wide home page the field always stands in the empty corner of the calendar.
   const docked = () => $("finder").parentElement === $("panel");
-  function seatFind() { const box = $("finder"), wide = app.classList.contains("wide"); if (wide === docked()) return; growing.forEach((a) => a.cancel()); growing = []; (wide ? $("panel") : $("days")).append(box); box.hidden = !wide; box.classList.remove("open"); $("bar").classList.remove("finding"); $("findtext").value = ""; $("found").innerHTML = ""; }
+  function seatFind() { const box = $("finder"), wide = app.classList.contains("wide"); if (wide === docked()) return; growing.forEach((a) => a.cancel()); growing = []; (wide ? $("panel") : $("days")).append(box); $("findtext").placeholder = "Search days, activities, food and shops"; box.hidden = !wide; box.classList.remove("open"); $("bar").classList.remove("finding"); $("findtext").value = ""; $("found").innerHTML = ""; }
   let growing = [], unfolding = null;
+  // The field widens only into the open space beside the title. Where that is too narrow to type in, it takes the whole row.
+  function seatRoom() {
+    const days = $("days").getBoundingClientRect(), used = Math.max($("pick").getBoundingClientRect().right, $("after").getBoundingClientRect().right), room = $("find").getBoundingClientRect().right - used - 10, beside = room >= 240;
+    $("bar").classList.toggle("beside", beside); $("finder").style.setProperty("--from", beside ? `${used + 10 - days.left}px` : "0px");
+    $("findtext").placeholder = beside && room < 400 ? "Search" : "Search days, activities, food and shops";
+  }
   // The results take the full width of the bar and at most the rest of the panel.
   function seatFound() {
     if (docked()) return; const bar = $("bar").getBoundingClientRect(), box = $("finder").getBoundingClientRect(), low = Math.min(innerHeight, $("panel").getBoundingClientRect().bottom);
@@ -1947,7 +1953,7 @@
   function grow(open) {
     const box = $("finder"), list = $("found"), high = list.offsetHeight; growing.forEach((a) => a.cancel()); growing = []; unfolding?.cancel(); unfolding = null;
     if (docked()) { $("bar").classList.toggle("finding", open); box.classList.toggle("open", open); if (!open) { $("findtext").value = ""; drawFinds(); } return; }
-    const b = $("find").getBoundingClientRect(), f = box.getBoundingClientRect(), done = () => { $("bar").classList.toggle("finding", open); box.classList.toggle("open", open); box.hidden = !open; };
+    if (open) seatRoom(); const b = $("find").getBoundingClientRect(), f = box.getBoundingClientRect(), done = () => { $("bar").classList.toggle("finding", open); box.classList.toggle("open", open); box.hidden = !open; };
     if (still.matches) { done(); seatFound(); return; }
     if (open) done(); else $("bar").classList.remove("finding"); // On the way back the results fold up while the title returns.
     seatFound();
@@ -1960,6 +1966,7 @@
     const mine = growing; mine[0].onfinish = () => { if (growing !== mine) return; if (!open) done(); mine.forEach((a) => a.cancel()); growing = []; };
   }
   const finding = () => $("bar").classList.contains("finding");
+  new ResizeObserver(() => { if (finding() && !docked() && !growing.length) { seatRoom(); seatFound(); } }).observe($("days"));
   function closeFind() { if (!finding()) return; $("find").setAttribute("aria-expanded", false); $("findtext").blur(); grow(false); }
   function openFinder() { closePicker(); closeConvert(); if (!finding()) { $("finder").hidden = false; grow(true); } $("find").setAttribute("aria-expanded", true); $("findtext").focus(); $("findtext").select(); }
   $("findtext").addEventListener("focus", () => { if (docked() && !finding()) openFinder(); });
