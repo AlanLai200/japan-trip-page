@@ -2,8 +2,8 @@
 // This is the only page that may show first names and points (the owner asked for both on 2026-12-27). Never put last names, booking codes, ticket or seat numbers here.
 // An id is the key of saved edits and shared links: never reuse or rename one.
 // n: how many of it, "share" divides it by the people who split it. per: shows what one of n costs. car: that price is for the whole car. step: a - and + change n for the couple. half: these people pay half of it. tick: a checkbox turns the line on and off. info: the text behind the i button.
-// deal: a lower price that only one couple gets, { for: its number in "couples", couple: the price, note: the reason under the name, info: the text behind the i button }.
-// credit: a checkbox that takes money off the chosen hotel, for one couple. The list keeps the full prices. bilt: the price it is taken off, where that site asks another one.
+// terms: a word beside the price of a hotel, for its cancellation. until: the last part of it, only in the list.
+// credit: a checkbox that takes money off the chosen hotel, for one couple. The list keeps the full prices. off: dollars for the couple, or back: [share, up to this price, share of the rest]. site: the price it is taken off, where that card's site asks another one.
 // only: the people who have it ticked at the start, for something that not all four do.
 // day: the page of the trip where an activity stands, about: its text in the window.
 window.BUDGET = {
@@ -19,18 +19,20 @@ window.BUDGET = {
         { id: "mix", usd: 439, info: "<b>88,000 points and $439.</b> In cash it is $1,566." },
         { id: "cash", usd: 1566, info: "<b>$1,566 in cash,</b> both ways." }] }] },
     { id: "hotels", name: "Hotels", icon: "hotel", color: "#d95d1a", side: 1, rows: [
-      { id: "shinjuku", name: "Shinjuku", nights: 5, pick: ["gracery-sup", "gracery-sup"], options: [
-        { id: "gracery-sup", name: "Hotel Gracery", couple: 1276, note: "Superior Double Room, 215 sq ft", deal: { for: 0, couple: 1102, note: "15% Back", info: "<b>Alan and Melly pay $1,102:</b> $1,297 with 15% cash back from a card offer.<br><b>Thomas and Megan pay $1,276:</b> the hotel's own price, because they do not have that offer." } },
-        { id: "gracery", name: "Hotel Gracery", couple: 1067, note: "Double Room, 194 sq ft", deal: { for: 0, couple: 907, note: "15% Back", info: "<b>Alan and Melly pay $907:</b> $1,067 with 15% cash back from a card offer.<br><b>Thomas and Megan pay $1,067,</b> because they do not have that offer." } },
+      { id: "shinjuku", name: "Shinjuku", nights: 5, pick: ["gracery", "gracery"],
+        credit: { id: "bilt-sj", name: "$300", for: 0, off: 300, info: "<b>$300 off with the Bilt card,</b> which only Alan and Melly have. It works for one hotel booked on Bilt, from Jan 1, 2027.<ul><li>Double Room: $1,067, so $767</li><li>Superior Double Room: $1,318 on Bilt, so $1,018</li></ul>" }, options: [
+        { id: "gracery", name: "Hotel Gracery", couple: 1067, note: "Double, 194 sq ft", terms: "Refundable", until: "Before Apr 13" },
+        { id: "gracery-sup", name: "Hotel Gracery", couple: 1276, note: "Superior Double Room, 215 sq ft", site: 1318 },
         { id: "villa", name: "Villa Fontaine", couple: 1174, note: "Superior Queen Room, 194 sq ft" },
         { id: "granbell-sj", name: "Granbell Hotel", couple: 958, note: "Superior Double Room, 183 sq ft" },
         { id: "apa", name: "APA Kabukicho Chuo", couple: 956, note: "Standard Double Room, 118 sq ft" },
         { id: "via-sj", name: "Via Inn", couple: 895, note: "Room for 2, 137 sq ft" }] },
-      { id: "osaka", name: "Osaka", nights: 9, pick: ["iam", "iam"],
-        credit: { id: "bilt", name: "Bilt Credit", for: 0, off: 300, info: "<b>$300 off with the Bilt card,</b> which only Alan and Melly have. It works for one hotel booked on Bilt, from Jan 1, 2027.<ul><li>IAM Hotel, Queen Bed: $1,063 on Bilt, so $763</li><li>Other hotels: $300 off the price shown</li></ul>" }, options: [
-        { id: "iam", name: "IAM Hotel", couple: 993, note: "Queen Bed Room, 155 sq ft", bilt: 1063 },
+      { id: "osaka", name: "Osaka", nights: 9, pick: ["cross-flex", "cross-flex"],
+        credit: { id: "back15", name: "15%", for: 0, back: [.15, 1333.33, .05], info: "<b>15% back with Melly's card offer,</b> on one hotel booking. It is 15% of the first $1,333 and 5% of the rest.<ul><li>Refundable: $1,795, so $1,572</li><li>Nonrefundable: $1,633, so $1,418</li></ul>" }, options: [
+        { id: "cross-flex", name: "Cross Hotel", couple: 1795, note: "Standard, 258 sq ft", terms: "Refundable", until: "Before Apr 19" },
+        { id: "cross", name: "Cross Hotel", couple: 1633, note: "Standard, 258 sq ft", terms: "Nonrefundable" },
+        { id: "iam", name: "IAM Hotel", couple: 993, note: "Queen Bed Room, 155 sq ft" },
         { id: "iam-sup", name: "IAM Hotel", couple: 1548, note: "Superior Double Room, 178 sq ft" },
-        { id: "cross", name: "Cross Hotel", couple: 1549, note: "Standard Double Room, 258 sq ft" },
         { id: "vista", name: "Hotel Vista Namba", couple: 623, note: "Twin Room, Two Single Beds" },
         { id: "via-os", name: "Via Inn Shinsaibashi", couple: 556, note: "Double Room, 140 sq ft" }] },
       { id: "shibuya", name: "Shibuya", nights: 3, pick: ["hyatt-points", "granbell"], options: [
@@ -58,7 +60,7 @@ window.BUDGET = {
       { id: "shop", name: "Shopping", usd: 1000 }] },
     { id: "misc", name: "Miscellaneous", icon: "suitcase", color: "#3f7d20", side: 1, rows: [
       { id: "ship", name: "Suitcase Shipping", yen: 3160, n: 4, note: "2 Bags, 2 Moves", tick: true },
-      { id: "wash", name: "Laundry at IAM Hotel", yen: 600, n: 4, step: "Loads", share: 2, tick: true, info: "<b>$3.71 a load,</b> washed and dried, split by two.<ul><li>2 loads after we arrive in Osaka</li><li>2 loads before we leave</li></ul>" },
+      { id: "wash", name: "Laundry in Osaka", yen: 600, n: 4, step: "Loads", share: 2, tick: true, info: "<b>$3.71 a load,</b> washed and dried, split by two.<ul><li>2 loads after we arrive in Osaka</li><li>2 loads before we leave</li></ul>" },
       { id: "esim", name: "eSIM", pick: ["iij50", "iij50"], options: [
         { id: "iij50", name: "IIJ, 50 GB", usd: 30, note: "30 Days, Docomo", url: "https://mobimatter.com/travel-esim/iij-japan-50-gb-esim" },
         { id: "airalo", name: "Airalo, 20 GB", usd: 25, note: "30 Days", url: "https://www.airalo.com/japan-esim" },
@@ -79,7 +81,7 @@ window.BUDGET = {
       { id: "todaiji", name: "Todai-ji Buddha", yen: 800, photo: "todaiji", day: "osaka-sun25", about: "A 15-meter bronze Buddha in a vast wooden hall, next to the deer of Nara." },
       { id: "ikoma", name: "Ikoma Rides", yen: 2400, photo: "ikoma", day: "osaka-sun25", about: "Retro rides in an amusement park on top of a mountain." },
       { id: "tsutenkaku", name: "Tsutenkaku and Slide", yen: 2700, photo: "tsutenkaku", day: "osaka-mon26", about: "The tower of Shinsekai, with a slide down from it." },
-      { id: "massage", name: "Head Massage", usd: 142, only: ["m", "g"], photo: "head-massage", day: "osaka-mon26", about: "A long scalp massage and hair wash at Total Beauty Salon MOD in Osaka, 3 min walk from IAM Hotel. Closed Friday to Sunday." },
+      { id: "massage", name: "Head Massage", usd: 142, only: ["m", "g"], photo: "head-massage", day: "osaka-mon26", about: "A long scalp massage and hair wash at Total Beauty Salon MOD in Osaka, 10 min walk from Cross Hotel. Closed Friday to Sunday." },
       { id: "tenryuji", name: "Tenryu-ji Garden", yen: 500, photo: "tenryuji", day: "osaka-tue27", about: "A Zen temple with a pond garden, next to the bamboo grove." },
       { id: "monkey", name: "Monkey Park", yen: 800, photo: "monkey-park", day: "osaka-tue27", about: "Monkeys roam free on top of a hill, with a view over Kyoto." },
       { id: "noodles", name: "Cup Noodles Museum", yen: 500, photo: "cup-noodles", day: "osaka-wed28", about: "Design your own cup of noodles and pick what goes in it." },

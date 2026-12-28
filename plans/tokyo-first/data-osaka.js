@@ -276,7 +276,7 @@
           todo: [["knot-namba", "Choose your watch, strap and buckle. In the mall, T-Terrace, 2nd floor.", "", true]],
           next: { mode: "walk", min: "11 min", leave: "1:15 PM", how: "Back north to the hotel", walk: "Walkable" } },
         { time: "1:30 PM", end: "3:15 PM", place: "namba", title: "Head Massage & Rest", where: "Namba", short: "Massage", photos: [], story: "", detail: "A rest day after Nara.",
-          appts: [["1:30 PM", null, "Head massage at Salon MOD", "For two people, 3 min walk from the hotel", "mod-salon", null, false]],
+          appts: [["1:30 PM", null, "Head massage at Salon MOD", "For two people, 10 min walk from the hotel", "mod-salon", null, false]],
           next: { mode: "walk", min: "11 min", leave: "3:15 PM", how: "North, over the canal", walk: "Walkable" } },
         { time: "3:30 PM", place: "shinsaibashi", title: "Shinsaibashi", where: "Shinsaibashi", photos: ["shinsaibashi", "daimaru-s"], short: "Shinsaibashi", detail: "A long covered shopping street, with calmer streets of small shops to the west.", note: "Daimaru closes at 8:00 PM.",
           todo: [

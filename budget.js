@@ -8,8 +8,8 @@
 
   const items = new Map(), choices = new Map();
   B.cats.forEach((c) => c.rows.forEach((r) => { if (r.options) choices.set(r.id, r); (r.credit ? [...r.options, { ...r.credit, off: true }] : r.options || [r]).forEach((l) => { if (items.has(l.id)) console.error("Budget id used twice:", l.id); items.set(l.id, l); }); }));
-  const coupleOf = (p) => B.couples.findIndex((c) => c.includes(p)), dealOf = (i, l) => (l.deal?.for === i ? l.deal : null);
-  const base = (l, p) => (l.usd ?? (l.couple !== undefined ? (dealOf(coupleOf(p), l) || l).couple / 2 : l.yen / B.rate)) / (l.half?.includes(p) ? 2 : 1);
+  const coupleOf = (p) => B.couples.findIndex((c) => c.includes(p));
+  const base = (l, p) => (l.usd ?? (l.couple !== undefined ? l.couple / 2 : l.yen / B.rate)) / (l.half?.includes(p) ? 2 : 1);
 
   const each = (f) => Object.fromEntries(ALL.map((p) => [p, f(p)]));
   const fresh = () => ({ view: 0, v: each(() => ({})), on: each(() => ({})), pick: [{}, {}], num: [{}, {}], add: [] });
@@ -41,7 +41,8 @@
   const count = (i, r) => (r.step && state.num[i][r.id]) ?? r.n ?? 1, times = (i, r) => count(i, r) / (r.share || 1);
   const chosen = (i, r) => items.get(state.pick[i][r.id] || r.pick[i]);
   const credited = (p, r) => r.credit?.for === coupleOf(p) && !!state.on[p][r.credit.id];
-  const net = (p, r) => { const l = chosen(coupleOf(p), r); return credited(p, r) ? Math.max(0, (state.v[p][l.id] ?? (l.bilt ?? l.couple) / 2) - r.credit.off / 2) : val(p, l); };
+  const saving = (c, n) => (c.back ? Math.min(n, c.back[1]) * c.back[0] + Math.max(0, n - c.back[1]) * c.back[2] : c.off); // n: what the couple pays.
+  const net = (p, r) => { const l = chosen(coupleOf(p), r); if (!credited(p, r)) return val(p, l); const n = state.v[p][l.id] ?? (l.site ?? l.couple) / 2; return Math.max(0, n - saving(r.credit, n * 2) / 2); };
   const cost = (p, r) => r.options ? net(p, r) : isOn(p, r) ? val(p, r) * times(coupleOf(p), r) : 0;
   const costCat = (p, c) => sum(c.rows, (r) => cost(p, r)) + sum(state.add, (a) => a.c === c.id && a.w.includes(p) ? a.n : 0);
   const costAll = (p) => sum(B.cats, (c) => costCat(p, c));
@@ -66,11 +67,11 @@
   function choice(r, open) {
     const ps = who(), i = pair(), now = chosen(i, r), rooms = !!r.nights, w = rooms ? B.couples[i] : ps, by = ps.length / w.length, total = sum(ps, (p) => cost(p, r));
     const link = (l) => l.url ? ` <a href="${esc(l.url)}" target="_blank" rel="noopener">See Plan</a>` : "";
-    const deal = (l) => { const d = dealOf(i, l); return d ? ` | ${esc(d.note)}` : ""; };
+    const terms = (l) => (l.terms ? ` | ${esc(l.terms)}` : "");
     const cut = credited(ps[0], r); // The price after a credit is a sum, so it cannot be typed over. The full one in the list can.
     const use = r.credit?.for === i ? `<label class="switch"><input type="checkbox" class="check" data-credit="${r.id}"${cut ? " checked" : ""}>${esc(r.credit.name)}</label>${more(r.credit.id, r.credit.name, r.credit.info)}` : "";
-    const note = rooms ? `${r.nights} Nights | ${total ? `${cut ? out(`${r.id}-n`, money(total / r.nights)) : price(`${r.id}-n`, now, ps, w, by / r.nights)} a Night${deal(now)}` : esc(now.brief || now.note)}` : `${esc(now.note)}${link(now)}`;
-    return `<details class="pickone" data-k="${r.id}"${open.has(r.id) ? " open" : ""}><summary class="row"><span class="what"><b>${esc(r.name)} - ${esc(now.name)}</b><small>${note}</small></span>${more(r.id, `the price of ${now.name}`, now.deal?.info)}${use}${cut ? out(r.id, money(total)) : price(r.id, now, ps, w, by)}</summary><div class="opts">${r.options.map((l) => `<div class="opt${l === now ? " on" : ""}"><label><input type="radio" name="${r.id}" data-pick="${r.id}" value="${l.id}"${l === now ? " checked" : ""}><span>${esc(l.name)}<small>${esc(l.note)}${deal(l)}${link(l)}</small></span></label>${price(`o-${l.id}`, l, ps, w, by)}</div>`).join("")}</div></details>`;
+    const note = rooms ? `${r.nights} Nights | ${total ? `${cut ? out(`${r.id}-n`, money(total / r.nights)) : price(`${r.id}-n`, now, ps, w, by / r.nights)} a Night${terms(now)}` : esc(now.brief || now.note)}` : `${esc(now.note)}${link(now)}`;
+    return `<details class="pickone" data-k="${r.id}"${open.has(r.id) ? " open" : ""}><summary class="row"><span class="what"><b>${esc(r.name)} - ${esc(now.name)}</b><small>${note}</small></span>${use}${cut ? out(r.id, money(total)) : price(r.id, now, ps, w, by)}</summary><div class="opts">${r.options.map((l) => `<div class="opt${l === now ? " on" : ""}"><label><input type="radio" name="${r.id}" data-pick="${r.id}" value="${l.id}"${l === now ? " checked" : ""}><span>${esc(l.name)}<small>${esc(l.note)}${terms(l)}${l.until ? ` ${esc(l.until)}` : ""}${link(l)}</small></span></label>${price(`o-${l.id}`, l, ps, w, by)}</div>`).join("")}</div></details>`;
   }
   const own = (c) => { const ps = who(); return state.add.map((a, i) => { const here = ps.filter((p) => a.w.includes(p)); return a.c === c.id && here.length ? `<div class="row"><button type="button" data-drop="${i}" aria-label="Remove this line">&times;</button><input class="own" data-t="${i}" value="${esc(a.t)}" maxlength="60" placeholder="What Is It?" aria-label="Name">${num(`add-${i}`, a.n * here.length, `data-n="${i}" data-c="${here.length}"`, a.t || "New line")}</div>` : ""; }).join("") + `<button type="button" class="plus" data-add="${c.id}">+ Add</button>`; };
   // An activity: a checkbox, a photo that opens its window, and its price. Off, it shows the price it would add.
