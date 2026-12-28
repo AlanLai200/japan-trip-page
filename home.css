@@ -61,7 +61,7 @@
 .turning::view-transition-old(daypanel) { animation-name: page-out; } .turning::view-transition-new(daypanel) { z-index: 1; }
 .turning[data-pageway=back]::view-transition-old(daypanel) { animation-name: page-in; animation-direction: reverse; z-index: 2; animation-timing-function: cubic-bezier(.75, 0, .7, .15); } .turning[data-pageway=back]::view-transition-new(daypanel) { animation-name: page-out; animation-direction: reverse; animation-timing-function: cubic-bezier(.75, 0, .7, .15); }
 @keyframes page-in { from { transform: translateX(100%); } to { transform: none; } } @keyframes page-out { from { transform: none; filter: none; } to { transform: translateX(-30%); filter: brightness(.88); } }
-@media (max-height: 800px) { #app.wide { --find: 42px; } #app.wide .menu button { font-size: 15px; } #app.wide #days { padding-top: 12px; } #app.wide #trip { bottom: 12px; } #app.wide #trip .town > button { height: 36px; } }
+@media (max-height: 800px) { #app.wide { --find: 42px; } #app.wide .menu button { font-size: 15px; } #app.wide #days { padding-top: 12px; } #app.wide #trip { bottom: 12px; } }
 
 /* One size for the title of every day, in a slightly shorter box. */
 #daybox h1 { flex: 0 1 430px; } #app:not(.athome) #daybox #pick #daytitle .theme.two { height: auto; max-height: 2lh; }
