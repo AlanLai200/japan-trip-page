@@ -20,6 +20,13 @@ window.TRIP_SHORT = {
   shinsaibashi: "Shinsaibashi", doguyasuji: "Doguyasuji", "tower-knives": "Tower Knives", "ura-namba": "Ura-Namba", "zauo-namba": "Zauo", denden: "Den Den Town", "namba-yasaka": "Lion Shrine", "kushikatsu-daruma": "Daruma", "new-star": "Smart Ball", shateki: "Shooting", janjan: "Jan Jan Yokocho", ikeda: "Ikeda", round1: "Round1", tenjinbashi: "Tenjinbashi", "grand-front": "Grand Front", "umeda-sky": "Umeda Sky", "hoshi-buranko": "Hoshi no Buranko", "cup-noodles": "Cup Noodles", "ninja-house": "Ninja House", "ikoma-view": "Osaka View", "ikoma-cars": "Cable Cars", "sumo-osaka": "Sumo Show", ikoma: "Ikoma Park", sumiyoshi: "Sumiyoshi Taisha", kaiyukan: "Kaiyukan Aquarium", kiyomizu: "Kiyomizu Temple", hozenji: "Hozenji Alley", kuromon: "Kuromon Market"
 };
 
+// The hotels on every map. home: the area where the plan starts that day. walk: the way on foot between the hotel and that area.
+window.TRIP_HOTELS = [
+  { id: "gracery", home: "shinjuku", name: "Gracery", full: "Hotel Gracery Shinjuku", dates: "Apr 16 to 21", color: "#b45309", at: [35.69536, 139.70207], walk: [[35.69528,139.70241],[35.69478,139.70224],[35.69488,139.70184],[35.69474,139.70182],[35.69375,139.70146],[35.69371,139.70138],[35.69347,139.70131],[35.69337,139.70133],[35.69306,139.70116],[35.69259,139.7009],[35.69246,139.70083],[35.69234,139.70093],[35.69206,139.70097],[35.69203,139.70105],[35.69191,139.70107],[35.69175,139.70102],[35.69101,139.70116],[35.69083,139.70114],[35.69081,139.70098],[35.69074,139.70086],[35.69063,139.70072],[35.69045,139.70074],[35.6904,139.7005],[35.6901,139.70057]] },
+  { id: "iam", home: "namba", name: "IAM Hotel", full: "IAM Hotel Osaka", dates: "Apr 21 to 30", color: "#b45309", at: [34.667821, 135.504327], walk: [[34.66782,135.50426],[34.66766,135.50426],[34.66765,135.50314],[34.66729,135.50314],[34.6673,135.50218],[34.66732,135.50136],[34.66694,135.50138],[34.66637,135.50141],[34.66588,135.50145],[34.66585,135.50118]] },
+  { id: "hyatt", home: "shibuya", name: "Hyatt House", full: "Hyatt House Tokyo Shibuya", dates: "Apr 30 to May 3", color: "#0b7a4b", at: [35.65555, 139.70222], walk: [[35.6556,139.70194],[35.65569,139.70197],[35.65577,139.70137],[35.65619,139.70147],[35.65674,139.7016],[35.65685,139.70174],[35.65709,139.70235],[35.65729,139.70223],[35.65739,139.70209],[35.658,139.70175],[35.65821,139.70164]] }
+];
+
 // Where each train of a way starts and ends, for the ways without a list of rides. A third entry is a change on the way: name and place.
 window.TRIP_STATIONS = {"shinjuku>disneysea":[["Shinjuku","Tokyo"],["Tokyo","Maihama"],["Maihama","Tokyo DisneySea"]],
   "disneysea>shinjuku":[["Tokyo DisneySea","Maihama"],["Maihama","Tokyo"],["Tokyo","Shinjuku"]],

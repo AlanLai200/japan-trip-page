@@ -494,7 +494,7 @@
 
   const SAME = 3; // Meters: only places at the same address share one pin. The others part as soon as there is room.
   function drawMap(move = true) {
-    stopCam(); map.closePopup(); [pins, lines, sideLine, pickLine, nearPins].forEach((l) => l.clearLayers()); stopPins = []; legs = []; startLeg = null; tags = []; traced = []; rider = null; onWay = null; stepAt = null; stations = [];
+    stopCam(); map.closePopup(); [pins, lines, sideLine, pickLine, nearPins].forEach((l) => l.clearLayers()); drawInns(); stopPins = []; legs = []; startLeg = null; tags = []; traced = []; rider = null; onWay = null; stepAt = null; stations = [];
     const least = view?.focus === false ? 0 : 5;
     if (map.getZoom() < least) map.setView(city?.at || firstPlace, least, { animate: false }); // Leaflet would glide there and undo the framing below.
     map.setMinZoom(least);
@@ -506,7 +506,7 @@
     homes.forEach((id) => here.has(id) || here.set(id, [])); // The hotel in the morning and at night: a house, no number.
     here.forEach((idx, id) => {
       const home = homes.includes(id), spot = idx.length ? homeOf(list[idx[0]]) : spotAt(id), m = pin(spot, idx.map((i) => i + 1).join(", "), "spot", place(id).name, 0).addTo(pins);
-      const own = { m, idx, home, air: view.finish?.air && view.finish.place === id, at: spot, group: null };
+      const own = { m, id, idx, home, air: view.finish?.air && view.finish.place === id, at: spot, group: null };
       m.on("click", () => {
         if (own.group?.length > 1) { at = ""; zoomButtons(); return frame(own.group.map((p) => p.at)); }
         if (!idx.length) return openPin(id);
@@ -589,14 +589,64 @@
     });
     groups.forEach((g) => g.forEach((p, k) => {
       const nums = [...new Set(g.flatMap((q) => q.idx))].sort((x, y) => x - y).map((n) => n + 1), run = nums.length > 2 && nums.at(-1) - nums[0] === nums.length - 1;
-      const el = p.m.getElement().firstChild; p.group = g; el.classList.toggle("gone", k > 0);
-      if (!k) { const home = g.some((q) => q.home); el.classList.toggle("home", home && !nums.length); el.innerHTML = (home ? (g.some((q) => q.air) ? KINDS.svg(TRAVEL.plane).replace("<svg", '<svg data-air') : HOUSE) : "") + (run ? `${nums[0]}-${nums.at(-1)}` : nums.join(", ")); }
+      const el = p.m.getElement().firstChild; p.group = g; const inn = g.every((q) => q.air || !q.home || innOf(q.id)); el.classList.toggle("gone", k > 0 || (!nums.length && inn && !g.some((q) => q.air))); // The hotel has its own house.
+      if (!k) { const home = g.some((q) => q.home); el.classList.toggle("home", home && !nums.length); el.innerHTML = (home ? (g.some((q) => q.air) ? KINDS.svg(TRAVEL.plane).replace("<svg", '<svg data-air') : inn ? "" : HOUSE) : "") + (run ? `${nums[0]}-${nums.at(-1)}` : nums.join(", ")); }
     }));
     paintPins(); aimWays();
   }
   const over = (p, q, gap = 4) => Math.max(0, Math.min(p.right, q.right) - Math.max(p.left, q.left) + gap) * Math.max(0, Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) + gap);
-  const CONTROLS = "#dock, #ridebtn, #tall:not([hidden]), #sunbtn:not([hidden]), #convert, #zoomto:not([hidden]), #legend:not([hidden]), #near:not([hidden]), #here, .leaflet-control-zoom, #step, #card, #info";
+  const CONTROLS = "#dayside:not([hidden]), #dock, #ridebtn, #tall:not([hidden]), #sunbtn:not([hidden]), #convert, #zoomto:not([hidden]), #legend:not([hidden]), #near:not([hidden]), #here, .leaflet-control-zoom, #step, #card, #info";
   const rects = (what) => [...document.querySelectorAll(what)].map((e) => e.getBoundingClientRect()).filter((r) => r.width);
+  // ---------- hotels ----------
+  // Every map shows where we sleep: a day the hotels it starts from or comes back to, a list those of its city. A hotel outside the view waits at the edge, on its side, with the distance.
+  const innPins = L.layerGroup().addTo(map), innEdge = $("map").parentElement.appendChild(Object.assign(document.createElement("div"), { id: "innedge" }));
+  let inns = [];
+  const innOf = (id) => window.TRIP_HOTELS.find((h) => h.home === id);
+  const innsHere = (v) => (v ? [...new Set([...hotels(v), ...v.stops.map((s) => s.place)].map(innOf).filter(Boolean))] : !view ? [] : window.TRIP_HOTELS.filter((h) => page === EVERY || (h.home === "namba") === !/^tokyo/.test(city.id)));
+  function drawInns(v = isDay() ? view : null) { // v: the day that a wide home page shows
+    innPins.clearLayers(); innEdge.replaceChildren(); if (noMap) { inns = []; return; }
+    inns = innsHere(v).map((h) => {
+      if (v) [["#fff", 7, .85], [h.color, 4, 1]].forEach(([color, weight, opacity], k) => L.polyline(h.walk, { color, weight, opacity, interactive: false, lineCap: "round", dashArray: k ? "1 8" : null }).addTo(innPins));
+      const m = pin(h.at, `${HOUSE}<span>${esc(h.name)}</span>`, "inn", h.full, 900).addTo(innPins), el = m.getElement();
+      el.style.setProperty("--accent", h.color); el.firstChild.style.setProperty("--accent", h.color);
+      m.on("click", () => L.popup({ offset: [0, -10], minWidth: 236 }).setLatLng(h.at).setContent(`<b>${esc(h.full)}</b><br>${esc(h.dates)}<br><a href="${esc(mapsLink("search", { query: h.full }))}" target="_blank" rel="noopener">Open in Google Maps</a>`).openOn(map));
+      const chip = innEdge.appendChild(document.createElement("button")); chip.type = "button"; chip.hidden = true; chip.style.setProperty("--accent", h.color); chip.innerHTML = `<i></i>${HOUSE}<b>${esc(h.name)}</b><em></em>`;
+      chip.addEventListener("click", () => { const c = map.getCenter(), v = fit([innFrom() || [c.lat, c.lng], h.at], 16); lookAt(v); });
+      return { h, pin: el.firstChild, chip };
+    });
+  }
+  // The distance counts from the chosen place, else from the middle of the map.
+  const innFrom = () => { const s = view && selected !== null && items()[selected]; return s && !(isDay() && at !== "part") ? isDay() ? homeOf(s) : spotAt(s.place) : null; };
+  const milesTo = (h) => { const mi = map.distance(innFrom() || map.getCenter(), h.at) / 1609.34; return `${mi < 10 ? mi.toFixed(1) : Math.round(mi)} mi`; };
+  let buttons = [], buttonsAt = -1e9; // Read a few times a second at most: the map moves in every frame.
+  const FAR = 100000; // Meters: from the next city a hotel says nothing.
+  function edgeInns() {
+    if (!inns.length) return; const size = map.getSize(), small = phone.matches, low = small ? covered() : 0, mid = L.point(size.x / 2, (size.y - low) / 2), box = $("map").getBoundingClientRect(), now = performance.now(); if (now - buttonsAt > 250) { buttons = rects(CONTROLS); buttonsAt = now; } const taken = [...buttons];
+    inns.forEach(({ h, chip }) => {
+      const q = map.latLngToContainerPoint(h.at), out = q.x < 6 || q.y < 6 || q.x > size.x - 6 || q.y > size.y - low - 6;
+      chip.hidden = !out || map.distance(map.getCenter(), h.at) > FAR; if (chip.hidden) return;
+      chip.lastChild.textContent = milesTo(h); const w = chip.offsetWidth / 2 + 10, t = chip.offsetHeight / 2 + 10, d = q.subtract(mid), k = Math.min((mid.x - w) / Math.max(1, Math.abs(d.x)), (mid.y - t) / Math.max(1, Math.abs(d.y))), p = mid.add(d.multiplyBy(k));
+      const side = (mid.x - w) / Math.max(1, Math.abs(d.x)) <= (mid.y - t) / Math.max(1, Math.abs(d.y)), at = (o, n) => (side ? L.point(p.x - Math.sign(d.x) * n, p.y + o) : L.point(p.x + o, p.y - Math.sign(d.y) * n)), rect = (c) => ({ left: box.left + c.x - w + 8, right: box.left + c.x + w - 8, top: box.top + c.y - t + 8, bottom: box.top + c.y + t - 8 });
+      const fits = (c) => c.x >= w - 1 && c.x <= size.x - w + 1 && c.y >= t - 1 && c.y <= size.y - low - t + 1 && !taken.some((b) => over(rect(c), b)); // Along the edge, or in from it, to the nearest free spot.
+      let spot = p; for (let o = 0; o < 600; o += 12) { const c = [at(o, 0), at(-o, 0), at(0, o)].find(fits); if (c) { spot = c; break; } }
+      taken.push(rect(spot)); chip.style.transform = `translate(${spot.x}px, ${spot.y}px) translate(-50%, -50%)`; chip.firstChild.style.rotate = `${Math.atan2(q.y - spot.y, q.x - spot.x)}rad`;
+      chip.setAttribute("aria-label", `${h.full}, ${chip.lastChild.textContent} away. Show it on the map`);
+    });
+  }
+  // The house steps aside for a pin on the same spot, and its name takes a side that covers nothing.
+  function placeInns() {
+    const box = $("map").getBoundingClientRect(), sel = innFrom(), blocks = rects(`#map .pin:not(.gone):not(.inn):not(.todo), #map .pin.kindpin:not(.gone):not(.mute), ${CONTROLS}`);
+    inns.forEach(({ h, pin: el }) => {
+      const name = el.querySelector("span"), was = el.style.transition; el.style.transition = "none"; name.innerHTML = `${esc(h.name)}${sel ? `<em>${milesTo(h)}</em>` : ""}`;
+      const free = (r) => !blocks.some((b) => over(r, b, 1)), put = ([x, y]) => { el.style.setProperty("--x", `${x}px`); el.style.setProperty("--y", `${y}px`); return el.getBoundingClientRect(); };
+      const steps = [[0, 0], ...[26, 40].flatMap((n) => [[0, -n], [n, 0], [-n, 0], [0, n], [n * .75, -n * .75], [-n * .75, -n * .75]])]; if (!steps.some((s) => free(put(s)))) put([0, 0]);
+      blocks.push(el.getBoundingClientRect());
+      const side = ["east", "west", "north", "south"].find((s) => { el.dataset.side = s; const r = name.getBoundingClientRect(); return r.left > box.left + 4 && r.right < box.right - 4 && r.top > box.top + 4 && r.bottom < box.bottom - 4 && free(r); });
+      if (side) blocks.push(name.getBoundingClientRect()); else el.dataset.side = "none"; el.style.transition = was;
+    });
+    edgeInns();
+  }
+  map.on("move", edgeInns);
   // Does the line from a to b touch the box? Liang-Barsky clipping.
   const cuts = (a, b, r) => { let lo = 0, hi = 1; const dx = b.x - a.x, dy = b.y - a.y; for (const [p, q] of [[-dx, a.x - r.left], [dx, r.right - a.x], [-dy, a.y - r.top], [dy, r.bottom - a.y]]) { if (!p) { if (q < 0) return false; } else { const t = q / p; if (p < 0) lo = Math.max(lo, t); else hi = Math.min(hi, t); if (lo > hi) return false; } } return true; };
   const drawn = () => traced.filter((t) => map.hasLayer(t.layer) && shownWay(t.way)).map((t) => t.pts.map((p) => map.latLngToContainerPoint(p)));
@@ -717,11 +767,12 @@
     });
   }
   let settle = 0;
-  const respread = tidyMap = () => { const run = !view ? () => {} : isDay() ? spread : drawClusters; run(); clearTimeout(settle); settle = setTimeout(run, 500); }; // Once more when a fold has settled.
+  const redraw = () => { if (view) (isDay() ? spread : drawClusters)(); placeInns(); };
+  const respread = tidyMap = () => { const run = redraw; run(); clearTimeout(settle); settle = setTimeout(run, 500); }; // Once more when a fold has settled.
   // While the plan scrolls the map moves on every frame, so tidying up waits for a pause.
   // One zoom ends with two events and tidies up once.
   let calmAt = 0;
-  map.on("zoomend moveend resize", () => { clearTimeout(calmAt); calmAt = setTimeout(() => { riding = false; if (view) (isDay() ? spread : drawClusters)(); }, riding ? 140 : 0); });
+  map.on("zoomend moveend resize", () => { clearTimeout(calmAt); calmAt = setTimeout(() => { riding = false; redraw(); }, riding ? 140 : 0); });
   // The chosen thing to do is marked on both sides. From the map, the plan moves to it.
   function mark(id, move, at = id && spotAt(id)) {
     if (view && !isDay()) return;
@@ -1394,7 +1445,7 @@
   const homeDay = () => { const n = new Date(), date = [n.getFullYear(), n.getMonth() + 1, n.getDate()].join(), today = dayPages.find((p) => p.view && dateOf(p.view).join() === date); return lastDay || today || dayPages[2]; }; // [0] is home, [1] the flight.
   function showDay(p) {
     peeked = p.key; const side = $("dayside"), v = p.view, c = dayColor(p);
-    stopCam(); [pins, lines].forEach((l) => l.clearLayers());
+    stopCam(); [pins, lines].forEach((l) => l.clearLayers()); drawInns(v);
     document.querySelectorAll(".tile").forEach((t) => t.classList.toggle("now", t.dataset.tile === p.key));
     const all = [...(v.travel && v.start ? [v.start] : []), ...v.stops].filter((s) => s.place), stops = all.filter((s) => spotAt(s.place)[1] < 150), spots = new Map(); // The flight itself is left out.
     stops.forEach((s) => { if (!spots.has(s.place)) spots.set(s.place, s); }); if (!spots.size) spots.set("haneda", { place: "haneda" });
@@ -1403,7 +1454,7 @@
     ids.forEach((id, i) => { const m = pin(spotAt(id), `${i + 1}`, "spot", place(id).name, 0).addTo(pins); m.getElement().style.setProperty("--accent", c); });
     side.style.setProperty("--c", c);
     side.innerHTML = `<h2><small>${esc(dayName(v))}</small>${bits(v.theme)}</h2><div>${dayShots(p).map((f) => pic(f, 500)).join("")}</div><ol>${all.map((s) => `<li>${spots.has(s.place) ? `<i>${ids.indexOf(s.place) + 1}</i>` : ""}<span>${esc(s.time || "")}</span><b>${esc(shortName(s))}</b></li>`).join("")}</ol>`; side.hidden = false;
-    fitTrip(ids.map(spotAt), side.offsetHeight + 60);
+    fitTrip(ids.map(spotAt), side.offsetHeight + 60); placeInns();
   }
   // The map waits until the pointer rests on a day, then fades from one day to the other.
   function peek(p) {
@@ -1860,13 +1911,13 @@
   const GROUPS = [["days", "Days"], ...Object.entries(CATS).map(([k, c]) => [k, c[0]])], FEW = 5;
   let found = [], picked = 0, allOf = new Set();
   function drawFinds() {
-    const text = $("findtext").value, hits = search(text); found = []; picked = 0;
+    const text = $("findtext").value, hits = search(text), was = $("found").offsetHeight; found = []; picked = 0;
     const line = (f) => { const k = found.push(f) - 1; return `<li id="find${k}" role="option" aria-selected="${!k}" data-find="${k}" style="--accent:${f.p.city.color}"><b>${esc(f.name)}</b><span>${f.rank === 2 ? esc(f.p.city.name) : `${esc(dayName(f.p.view))}${f.time ? `<i>${glue(f.time)}</i>` : ""}`}</span></li>`; };
     $("found").innerHTML = GROUPS.map(([key, name]) => {
       const all = hits.filter((f) => f.group === key), some = allOf.has(key) ? all : all.slice(0, FEW), rest = all.length - some.length;
       return all.length ? `<li class="fhead" role="presentation">${name}</li>${some.map(line).join("")}${rest ? `<li class="fmore" role="presentation"><button type="button" data-findall="${key}">Show ${rest} More</button></li>` : ""}` : "";
     }).join("") || (plain(text) ? '<li class="none">No match. Try one word of the name.</li>' : "");
-    $("findtext").setAttribute("aria-expanded", !!found.length); aim(0); $("found").scrollTop = 0;
+    $("findtext").setAttribute("aria-expanded", !!found.length); aim(0); $("found").scrollTop = 0; if (finding() && !growing.length) unfold(was);
   }
   function aim(k) {
     const was = picked; picked = Math.max(0, Math.min(found.length - 1, k));
@@ -1880,15 +1931,33 @@
     select(f.i, true); if (opens(f.i)) openDetail(f.i); else if (hasCard(f.i)) openCard({ stop: f.i });
     if (f.rank === 1 && f.id) { mark(f.id); detail.querySelector(`[data-tile="${f.id}"]`)?.scrollIntoView({ block: "center" }); }
   }
-  // The search field opens as a card below the title. On a wide home page it always stands in the empty corner of the calendar.
+  // The search opens inside the title row: the round button widens into the field, the title makes room, and the results unfold out of the bar. On a wide home page the field always stands in the empty corner of the calendar.
   const docked = () => $("finder").parentElement === $("panel");
-  function seatFind() { const box = $("finder"), wide = app.classList.contains("wide"); if (wide === docked()) return; (wide ? $("panel") : $("days")).append(box); box.hidden = !wide; box.classList.remove("open"); $("bar").classList.remove("finding"); $("findtext").value = ""; $("found").innerHTML = ""; }
-  let growing = null;
+  function seatFind() { const box = $("finder"), wide = app.classList.contains("wide"); if (wide === docked()) return; growing.forEach((a) => a.cancel()); growing = []; (wide ? $("panel") : $("days")).append(box); box.hidden = !wide; box.classList.remove("open"); $("bar").classList.remove("finding"); $("findtext").value = ""; $("found").innerHTML = ""; }
+  let growing = [], unfolding = null;
+  // The results take the full width of the bar and at most the rest of the panel.
+  function seatFound() {
+    if (docked()) return; const bar = $("bar").getBoundingClientRect(), box = $("finder").getBoundingClientRect(), low = Math.min(innerHeight, $("panel").getBoundingClientRect().bottom);
+    Object.entries({ left: bar.left - box.left, right: box.right - bar.right, top: bar.bottom - box.top, most: Math.max(180, low - bar.bottom) }).forEach(([k, v]) => $("finder").style.setProperty(`--found-${k}`, `${v}px`));
+  }
+  function unfold(from) {
+    const list = $("found"), to = list.offsetHeight; unfolding?.cancel(); unfolding = null; if (still.matches || from === to) return;
+    unfolding = list.animate([{ height: `${from}px`, overflow: "hidden" }, { height: `${to}px`, overflow: "hidden" }], { duration: 300, easing: "cubic-bezier(.2, .9, .3, 1)" });
+  }
   function grow(open) {
-    const box = $("finder"); growing?.cancel(); growing = null; $("bar").classList.toggle("finding", open); box.classList.toggle("open", open); if (docked()) { if (!open) { $("findtext").value = ""; drawFinds(); } return; }
-    if (still.matches) { box.hidden = !open; return; }
-    const a = growing = box.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: open ? 200 : 140, easing: "ease-out", direction: open ? "normal" : "reverse" });
-    a.onfinish = () => { if (growing === a) growing = null; if (!open && !docked()) box.hidden = true; };
+    const box = $("finder"), list = $("found"), high = list.offsetHeight; growing.forEach((a) => a.cancel()); growing = []; unfolding?.cancel(); unfolding = null;
+    if (docked()) { $("bar").classList.toggle("finding", open); box.classList.toggle("open", open); if (!open) { $("findtext").value = ""; drawFinds(); } return; }
+    const b = $("find").getBoundingClientRect(), f = box.getBoundingClientRect(), done = () => { $("bar").classList.toggle("finding", open); box.classList.toggle("open", open); box.hidden = !open; };
+    if (still.matches) { done(); seatFound(); return; }
+    if (open) done(); else $("bar").classList.remove("finding"); // On the way back the results fold up while the title returns.
+    seatFound();
+    const small = `inset(${b.top - f.top}px ${f.right - b.right}px ${f.bottom - b.bottom}px ${b.left - f.left}px round ${b.height / 2}px)`, icon = box.querySelector("svg"), i = icon.getBoundingClientRect(), way = { duration: open ? 420 : 300, easing: "cubic-bezier(.3, .9, .25, 1)", direction: open ? "normal" : "reverse", fill: "both" };
+    const run = (el, frames, more) => growing.push(el.animate(frames, { ...way, ...more }));
+    run(box, [{ clipPath: small }, { clipPath: "inset(0 0 0 0 round 23px)" }], { pseudoElement: "::before" });
+    run(icon, [{ transform: `translateX(${b.left + b.width / 2 - i.left - i.width / 2}px)`, fill: "var(--ink)" }, { transform: "none", fill: "var(--soft)" }]);
+    [$("findtext"), $("findclose")].forEach((el) => run(el, [{ opacity: 0 }, { opacity: 0, offset: .55 }, { opacity: 1 }]));
+    if (list.children.length) run(list, [{ height: 0, overflow: "hidden", opacity: 0 }, { height: `${open ? list.offsetHeight : high}px`, overflow: "hidden", opacity: 1 }]);
+    const mine = growing; mine[0].onfinish = () => { if (growing !== mine) return; if (!open) done(); mine.forEach((a) => a.cancel()); growing = []; };
   }
   const finding = () => $("bar").classList.contains("finding");
   function closeFind() { if (!finding()) return; $("find").setAttribute("aria-expanded", false); $("findtext").blur(); grow(false); }
