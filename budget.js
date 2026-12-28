@@ -163,7 +163,7 @@
     else if (e.target.closest(".typing")) typed(e.target);
   });
   document.addEventListener("focusout", (e) => {
-    const el = e.target.closest?.(".typing"); if (!el) return; const d = el.dataset;
+    const el = e.target.closest?.(".typing"); if (!el || e.target === el) return; const d = el.dataset; // The price itself also loses focus, when its field opens.
     if (!e.target.value.trim() && d.v !== undefined) { [...d.w].forEach((p) => { delete state.v[p][d.v]; }); save(); }
     el.classList.remove("typing"); results();
   });
