@@ -3,7 +3,7 @@
 // An id is the key of saved edits and shared links: never reuse or rename one.
 // n: how many of it, "share" divides it by the people who split it. per: shows what one of n costs. car: that price is for the whole car. step: a - and + change n for the couple. half: these people pay half of it. tick: a checkbox turns the line on and off. info: the text behind the i button.
 // terms: a word beside the price of a hotel, for its cancellation. until: the last part of it, only in the list.
-// credit: a checkbox that takes money off the chosen hotel, for one couple. The list keeps the full prices. off: dollars for the couple, or back: [share, up to this price, share of the rest]. site: the price it is taken off, where that card's site asks another one.
+// offers: card offers for one couple (for: its number in "couples"). Each works on one hotel booking, and a hotel takes one. off: dollars for the couple, or back: [share, up to this price, share of the rest]. A hotel row names the id of its checkbox for each offer, and site has the price of a hotel on the travel portal of each offer. The list keeps the full prices.
 // only: the people who have it ticked at the start, for something that not all four do.
 // day: the page of the trip where an activity stands, about: its text in the window.
 window.BUDGET = {
@@ -11,6 +11,10 @@ window.BUDGET = {
   people: { a: "Alan", m: "Melly", t: "Thomas", g: "Megan" },
   couples: [["a", "m"], ["t", "g"]],
   views: [["a"], ["m"], ["t"], ["g"], ["a", "m"], ["t", "g"]],
+  offers: {
+    bilt: { name: "$300", for: 0, off: 300, portal: "the Bilt travel portal" },
+    back: { name: "15%", for: 0, back: [.15, 1333.33, .05], portal: "that card's travel portal", more: ", then 5% above $1,333" }
+  },
   // side: the column. solo: the only line stands in the header. short: a shorter name. pick: [first couple, second couple]. swap: one checkbox instead of a list, [ticked, not ticked] for each couple.
   cats: [
     { id: "flights", name: "Flights", icon: "plane_side", color: "#257de0", side: 1, rows: [
@@ -20,21 +24,12 @@ window.BUDGET = {
         { id: "cash", usd: 1566, info: "<b>$1,566 in cash,</b> both ways." }] }] },
     { id: "hotels", name: "Hotels", icon: "hotel", color: "#d95d1a", side: 1, rows: [
       { id: "shinjuku", name: "Shinjuku", nights: 5, pick: ["gracery", "gracery"],
-        credit: { id: "bilt-sj", name: "$300", for: 0, off: 300, info: "<b>$300 off with the Bilt card,</b> which only Alan and Melly have. It works for one hotel booked on Bilt, from Jan 1, 2027.<ul><li>Double Room: $1,067, so $767</li><li>Superior Double Room: $1,318 on Bilt, so $1,018</li></ul>" }, options: [
-        { id: "gracery", name: "Hotel Gracery", couple: 1067, note: "Double, 194 sq ft", terms: "Refundable", until: "Before Apr 13" },
-        { id: "gracery-sup", name: "Hotel Gracery", couple: 1276, note: "Superior Double Room, 215 sq ft", site: 1318 },
-        { id: "villa", name: "Villa Fontaine", couple: 1174, note: "Superior Queen Room, 194 sq ft" },
-        { id: "granbell-sj", name: "Granbell Hotel", couple: 958, note: "Superior Double Room, 183 sq ft" },
-        { id: "apa", name: "APA Kabukicho Chuo", couple: 956, note: "Standard Double Room, 118 sq ft" },
-        { id: "via-sj", name: "Via Inn", couple: 895, note: "Room for 2, 137 sq ft" }] },
+        offers: { bilt: "bilt-sj", back: "back15-sj" }, options: [
+        { id: "gracery", name: "Hotel Gracery", couple: 1067, site: { bilt: 1067, back: 1067 }, note: "Double, 194 sq ft", terms: "Refundable", until: "Before Apr 13" }] },
       { id: "osaka", name: "Osaka", nights: 9, pick: ["cross-flex", "cross-flex"],
-        credit: { id: "back15", name: "15%", for: 0, back: [.15, 1333.33, .05], info: "<b>15% back with Melly's card offer,</b> on one hotel booking. It is 15% of the first $1,333 and 5% of the rest.<ul><li>Refundable: $1,795, so $1,572</li><li>Nonrefundable: $1,633, so $1,418</li></ul>" }, options: [
-        { id: "cross-flex", name: "Cross Hotel", couple: 1795, note: "Standard, 258 sq ft", terms: "Refundable", until: "Before Apr 19" },
-        { id: "cross", name: "Cross Hotel", couple: 1633, note: "Standard, 258 sq ft", terms: "Nonrefundable" },
-        { id: "iam", name: "IAM Hotel", couple: 993, note: "Queen Bed Room, 155 sq ft" },
-        { id: "iam-sup", name: "IAM Hotel", couple: 1548, note: "Superior Double Room, 178 sq ft" },
-        { id: "vista", name: "Hotel Vista Namba", couple: 623, note: "Twin Room, Two Single Beds" },
-        { id: "via-os", name: "Via Inn Shinsaibashi", couple: 556, note: "Double Room, 140 sq ft" }] },
+        offers: { bilt: "bilt-os", back: "back15" }, options: [
+        { id: "cross-flex", name: "Cross Hotel", couple: 1795, site: { bilt: 1999, back: 1795 }, note: "Standard, 258 sq ft", terms: "Refundable", until: "Before Apr 19" },
+        { id: "cross", name: "Cross Hotel", couple: 1633, site: { bilt: 1747, back: 1633 }, note: "Standard, 258 sq ft", terms: "Nonrefundable" }] },
       { id: "shibuya", name: "Shibuya", nights: 3, pick: ["hyatt-points", "granbell"], options: [
         { id: "hyatt-points", name: "Hyatt House", couple: 0, note: "King Bed Room, 75K Points", brief: "75K Points" },
         { id: "hyatt-cash", name: "Hyatt House", couple: 1523, note: "King Bed Room, Cash" },

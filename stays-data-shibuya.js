@@ -1,4 +1,15 @@
-// The Shibuya hotels on stays.html, for the couple that still needs a room. stays-data.js explains the fields. Everything is compared with Hyatt House, where the other couple stays.
+// The places on stays.html. Prices are US dollars with tax (Airbnb: before any tax added at checkout), one price per place: the lowest for a room with a bed for two. For hotels that is across the hotel's own site, Expedia, Hotels.com, Booking.com, Priceline, Agoda, Trip.com, Rakuten and Ikyu.com. A value the listing did not give is left out, never guessed.
+// type: "hotel" (a room for one couple, book 2), "flat" (a whole apartment for one couple, book 2) or "home" (a whole place for all four, book 1). An apartment is here only if two can be booked for the dates, or if one fits all four. kind: "house" or "apartment" for a home, where the listing says which.
+// beds: the full text. bed: a shorter text for the closed row, only where the first words of "beds" are not enough.
+// google: the hotel's page on Google Hotels, the first link. The "google" of the city holds our dates in Google's own code: checkin and checkout in the address do not work, Google then shows the last dates searched.
+// site: the seller of the price. url: the page with that price. With "google" it is there only where Google does not list that seller. photos: the Booking.com page, where url is not that page.
+// couple, person: price for all nights. note: a condition of the price. queen: dollars more per person for the room with a queen bed. star: recommended, and "good" says why. A room name instead of true: that room is recommended, not the one in the row.
+// second: what is different for the second couple. all: the price of both, where it is not twice the price of one.
+// sqm: listed size. draw: width of each bed in the drawing, in cm (140 where no width is listed). walk: minutes on foot, in the order of "keys". rating: [site, score, out of, reviews].
+// video: [YouTube number, first second, what it shows]. airbnb: the number of the Airbnb listing.
+// city: the city and its explanations.
+// The places of the walks: name, point, side of the label on the map. loop: the ones on the loop line, called loopName. show: the walks of an open place ("loop" is the nearest of those). cols: the walks in the closed row. sort: the walks that sort.
+// The Shibuya hotels on stays.html, for the couple that still needs a room. Everything is compared with Hyatt House, where the other couple stays.
 // one: only one couple books here, so no text says "book 2". The first walk is the one to Hyatt House, from a walking route at 75 m a minute.
 (window.STAYS = window.STAYS || {}).shibuya = {
   city: { name: "Shibuya", google: "CAEaNQoXEhUKDC9nLzFweHh5bjlqdDoFT3Nha2ESGhIUCgcI6w8QBBgeEgcI6w8QBRgDGAMyAggBKgcKBToDVVNE", dates: "Apr 30 to May 3, 2027", nights: 3, checked: "Dec 25 to 27, 2026", view: [[35.6588, 139.6995], 15.3], trains: ["tokyo"], base: "hyatt", baseName: "Hyatt House", one: true,

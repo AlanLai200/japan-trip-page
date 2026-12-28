@@ -7,7 +7,7 @@
   const sum = (l, f) => l.reduce((n, x) => n + f(x), 0);
 
   const items = new Map(), choices = new Map();
-  B.cats.forEach((c) => c.rows.forEach((r) => { if (r.options) choices.set(r.id, r); (r.credit ? [...r.options, { ...r.credit, off: true }] : r.options || [r]).forEach((l) => { if (items.has(l.id)) console.error("Budget id used twice:", l.id); items.set(l.id, l); }); }));
+  B.cats.forEach((c) => c.rows.forEach((r) => { if (r.options) choices.set(r.id, r); [...(r.options || [r]), ...Object.values(r.offers || {}).map((id) => ({ id, off: true }))].forEach((l) => { if (items.has(l.id)) console.error("Budget id used twice:", l.id); items.set(l.id, l); }); }));
   const coupleOf = (p) => B.couples.findIndex((c) => c.includes(p));
   const base = (l, p) => (l.usd ?? (l.couple !== undefined ? l.couple / 2 : l.yen / B.rate)) / (l.half?.includes(p) ? 2 : 1);
 
@@ -40,9 +40,10 @@
   const val = (p, l) => state.v[p][l.id] ?? base(l, p), isOn = (p, l) => state.on[p][l.id] ?? (l.only ? l.only.includes(p) : !l.off);
   const count = (i, r) => (r.step && state.num[i][r.id]) ?? r.n ?? 1, times = (i, r) => count(i, r) / (r.share || 1);
   const chosen = (i, r) => items.get(state.pick[i][r.id] || r.pick[i]);
-  const credited = (p, r) => r.credit?.for === coupleOf(p) && !!state.on[p][r.credit.id];
-  const saving = (c, n) => (c.back ? Math.min(n, c.back[1]) * c.back[0] + Math.max(0, n - c.back[1]) * c.back[2] : c.off); // n: what the couple pays.
-  const net = (p, r) => { const l = chosen(coupleOf(p), r); if (!credited(p, r)) return val(p, l); const n = state.v[p][l.id] ?? (l.site ?? l.couple) / 2; return Math.max(0, n - saving(r.credit, n * 2) / 2); };
+  const offered = (i, r) => Object.keys(r.offers || {}).filter((k) => B.offers[k].for === i), used = (p, r) => offered(coupleOf(p), r).find((k) => state.on[p][r.offers[k]]);
+  const after = (k, n) => { const o = B.offers[k]; return Math.max(0, n - (o.back ? Math.min(n, o.back[1]) * o.back[0] + Math.max(0, n - o.back[1]) * o.back[2] : o.off)); }; // n: what the couple pays.
+  const net = (p, r) => { const l = chosen(coupleOf(p), r), k = used(p, r); return k ? after(k, asked(p, l, k)) / 2 : val(p, l); };
+  const asked = (p, l, k) => (state.v[p][l.id] !== undefined ? state.v[p][l.id] * 2 : l.site?.[k] ?? l.couple); // The price on the portal of the offer, for the couple. A price that was typed over wins.
   const cost = (p, r) => r.options ? net(p, r) : isOn(p, r) ? val(p, r) * times(coupleOf(p), r) : 0;
   const costCat = (p, c) => sum(c.rows, (r) => cost(p, r)) + sum(state.add, (a) => a.c === c.id && a.w.includes(p) ? a.n : 0);
   const costAll = (p) => sum(B.cats, (c) => costCat(p, c));
@@ -68,10 +69,10 @@
     const ps = who(), i = pair(), now = chosen(i, r), rooms = !!r.nights, w = rooms ? B.couples[i] : ps, by = ps.length / w.length, total = sum(ps, (p) => cost(p, r));
     const link = (l) => l.url ? ` <a href="${esc(l.url)}" target="_blank" rel="noopener">See Plan</a>` : "";
     const terms = (l) => (l.terms ? ` | ${esc(l.terms)}` : "");
-    const cut = credited(ps[0], r); // The price after a credit is a sum, so it cannot be typed over. The full one in the list can.
-    const use = r.credit?.for === i ? `<label class="switch"><input type="checkbox" class="check" data-credit="${r.id}"${cut ? " checked" : ""}>${esc(r.credit.name)}</label>${more(r.credit.id, r.credit.name, r.credit.info)}` : "";
+    const cut = used(ps[0], r), offers = offered(i, r); // The price after a credit is a sum, so it cannot be typed over. The full one in the list can.
+    const use = offers.map((k) => `<label class="switch"><input type="checkbox" class="check" data-offer="${k}" data-row="${r.id}"${cut === k ? " checked" : ""}>${esc(B.offers[k].name)}</label>`).join("") + (offers.length ? more(`${r.id}-offers`, "the card offers", `<b>One offer for each hotel, and each offer works once.</b><ul>${offers.map((k) => `<li>${esc(B.offers[k].name)}${esc(B.offers[k].more || "")}: ${money(asked(ps[0], now, k))} on ${esc(B.offers[k].portal)}, so ${money(after(k, asked(ps[0], now, k)))}</li>`).join("")}</ul>`) : "");
     const note = rooms ? `${r.nights} Nights | ${total ? `${cut ? out(`${r.id}-n`, money(total / r.nights)) : price(`${r.id}-n`, now, ps, w, by / r.nights)} a Night${terms(now)}` : esc(now.brief || now.note)}` : `${esc(now.note)}${link(now)}`;
-    return `<details class="pickone" data-k="${r.id}"${open.has(r.id) ? " open" : ""}><summary class="row"><span class="what"><b>${esc(r.name)} - ${esc(now.name)}</b><small>${note}</small></span>${use}${cut ? out(r.id, money(total)) : price(r.id, now, ps, w, by)}</summary><div class="opts">${r.options.map((l) => `<div class="opt${l === now ? " on" : ""}"><label><input type="radio" name="${r.id}" data-pick="${r.id}" value="${l.id}"${l === now ? " checked" : ""}><span>${esc(l.name)}<small>${esc(l.note)}${terms(l)}${l.until ? ` ${esc(l.until)}` : ""}${link(l)}</small></span></label>${price(`o-${l.id}`, l, ps, w, by)}</div>`).join("")}</div></details>`;
+    return `<details class="pickone" data-k="${r.id}"${open.has(r.id) ? " open" : ""}><summary class="row"><span class="what"><b>${esc(r.name)} - ${esc(now.name)}</b>${use ? `<span class="offers">${use}</span>` : ""}<small>${note}</small></span>${cut ? out(r.id, money(total)) : price(r.id, now, ps, w, by)}</summary><div class="opts">${r.options.map((l) => `<div class="opt${l === now ? " on" : ""}"><label><input type="radio" name="${r.id}" data-pick="${r.id}" value="${l.id}"${l === now ? " checked" : ""}><span>${esc(l.name)}<small>${esc(l.note)}${terms(l)}${l.until ? ` ${esc(l.until)}` : ""}${link(l)}</small></span></label>${price(`o-${l.id}`, l, ps, w, by)}</div>`).join("")}</div></details>`;
   }
   const own = (c) => { const ps = who(); return state.add.map((a, i) => { const here = ps.filter((p) => a.w.includes(p)); return a.c === c.id && here.length ? `<div class="row"><button type="button" data-drop="${i}" aria-label="Remove this line">&times;</button><input class="own" data-t="${i}" value="${esc(a.t)}" maxlength="60" placeholder="What Is It?" aria-label="Name">${num(`add-${i}`, a.n * here.length, `data-n="${i}" data-c="${here.length}"`, a.t || "New line")}</div>` : ""; }).join("") + `<button type="button" class="plus" data-add="${c.id}">+ Add</button>`; };
   // An activity: a checkbox, a photo that opens its window, and its price. Off, it shows the price it would add.
@@ -212,7 +213,8 @@
     const d = e.target.dataset, i = pair();
     if (d.pick) state.pick[i][d.pick] = e.target.value;
     else if (d.swap) state.pick[i][d.swap] = choices.get(d.swap).swap[i][e.target.checked ? 0 : 1];
-    else if (d.credit) B.couples[i].forEach((p) => { state.on[p][choices.get(d.credit).credit.id] = e.target.checked; });
+    // An offer works on one booking, so it leaves the other hotel, and it takes the place of the other offer here.
+    else if (d.offer) { const row = choices.get(d.row).offers; B.couples[i].forEach((p) => { if (e.target.checked) { Object.values(row).forEach((id) => { state.on[p][id] = false; }); choices.forEach((x) => { if (x.offers) state.on[p][x.offers[d.offer]] = false; }); } state.on[p][row[d.offer]] = e.target.checked; }); }
     else if (d.on) who().forEach((p) => { state.on[p][d.on] = e.target.checked; });
     else return;
     done();

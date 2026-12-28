@@ -1,6 +1,6 @@
-// The page that compares places to stay. The facts are in one stays-data file for each city. The address picks the city: ?city=osaka.
+// The page that compares places to stay. The facts are in one stays-data file for each city. The address picks the city: ?city=shibuya. FIRST is the city without one.
 (() => {
-  const CITIES = window.STAYS, asked = new URLSearchParams(location.search).get("city"), here = Object.hasOwn(CITIES, asked) ? asked : "shinjuku";
+  const CITIES = window.STAYS, FIRST = Object.keys(CITIES)[0], asked = new URLSearchParams(location.search).get("city"), here = Object.hasOwn(CITIES, asked) ? asked : FIRST;
   const { city, places, keys, loop: loopKeys, loopName, show: walkRows, cols, sort: walkSorts, onsen } = CITIES[here], $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   onsen.forEach((o) => { o.type = "spa"; });
@@ -98,7 +98,7 @@
   const sorted = () => [...places].sort((a, b) => SORTS[sort][1](a) - SORTS[sort][1](b) || a.person - b.person);
 
   // ---------- places ticked to remove ----------
-  // Kept in this browser only, as "osaka/koko". Nothing is removed here: the list is copied as text.
+  // Kept in this browser only, as "shibuya/rei". Nothing is removed here: the list is copied as text.
   const CUT = "stays-remove";
   let cuts = [], undone = null, copied = 0, stored = true;
   const isCut = (id) => cuts.includes(`${here}/${id}`);
@@ -106,7 +106,7 @@
   // A tick of a place that is no longer on the page is dropped.
   const readCuts = () => { if (!stored) return; try { const list = JSON.parse(localStorage.getItem(CUT)); if (Array.isArray(list)) cuts = [...new Set(list)].filter((k) => typeof k === "string" && cutPlace(k)); else if (list === null) cuts = []; } catch { /* Ticks stay until the page closes. */ } };
   const saveCuts = () => { try { localStorage.setItem(CUT, JSON.stringify(cuts)); stored = true; } catch { stored = false; /* Ticks stay until the page closes. */ } };
-  const cutCities = () => ["osaka", ...Object.keys(CITIES).filter((c) => c !== "osaka")].map((c) => [CITIES[c]?.city.name, cuts.filter((k) => k.startsWith(`${c}/`)).map(cutPlace)]).filter(([, list]) => list.length);
+  const cutCities = () => Object.keys(CITIES).map((c) => [CITIES[c]?.city.name, cuts.filter((k) => k.startsWith(`${c}/`)).map(cutPlace)]).filter(([, list]) => list.length);
   const cutText = () => ["Remove from the stays page:", ...cutCities().flatMap(([name, list]) => [name, ...list.map((p) => `- ${p.name} (${p.id})`)])].join("\n");
   function drawCuts() {
     places.forEach((p) => { const on = isCut(p.id), el = cardOf(p.id); el.classList.toggle("cut", on); el.querySelector("[data-cut]").checked = on; markers[p.id]?.getElement()?.firstElementChild?.classList.toggle("cut", on); });
@@ -211,7 +211,7 @@
       <button ${press("home")} class="home one"><b>${SHARE.home}</b><span><i>${icon("home")}</i>Whole home, book 1 <u>(${count("home")})</u></span></button>
       ${lone ? types.filter((t) => t !== "home").map((t) => `<button ${press(t)} class="${t} one"><b>${SHARE[t]}</b><span><i>${icon(t)}</i><span>${t === "flat" ? "Apartments" : "Hotel rooms"}, book 2 <u>(${count(t)})</u></span></span></button>`).join("") : `<div class="own" role="group" aria-label="${SHARE.hotel}"><button ${press("own")}><b>${SHARE.hotel}</b><span>Book 2 <u>(${count("own")})</u></span></button>
         <div>${types.filter((t) => t !== "home").map((t) => `<button ${press(t)} class="${t}"><i>${icon(t)}</i>${t === "flat" ? "Apartments" : "Hotel rooms"} <u>(${count(t)})</u></button>`).join("")}</div></div>`}`;
-    $("cities").innerHTML = Object.entries(CITIES).map(([id, c]) => `<a href="${pageOf(id)}" ${id === here ? "aria-current=\"page\"" : ""}>${esc(c.city.name)}</a>`).join("");
+    $("cities").hidden = Object.keys(CITIES).length < 2; $("cities").innerHTML = Object.entries(CITIES).map(([id, c]) => `<a href="${pageOf(id)}" ${id === here ? "aria-current=\"page\"" : ""}>${esc(c.city.name)}</a>`).join("");
     $("maxtext").textContent = max >= HIGH ? "Any price" : `Up to ${usd(max)} per person`; $("max").setAttribute("aria-valuetext", $("maxtext").textContent);
     [...open].filter((id) => !seen(byId[id])).forEach((id) => { open.delete(id); face(id); if (chosen === id) { chosen = null; address(); } });
     places.forEach((p) => { cardOf(p.id).hidden = !seen(p); });
@@ -271,7 +271,7 @@
     document.querySelectorAll("#list [data-vs]").forEach((b) => { const on = picked.includes(b.dataset.vs), full = picked.length >= MOST && !on; if (!base) b.setAttribute("aria-pressed", on); b.disabled = full; b.title = full ? `Up to ${MOST} places` : ""; });
     drawTray(); address();
   }
-  const pageOf = (id) => { const q = new URLSearchParams(); if (id !== "shinjuku") q.set("city", id); if (type !== "all") q.set("show", type); return `stays.html${q.size ? `?${q}` : ""}`; };
+  const pageOf = (id) => { const q = new URLSearchParams(); if (id !== FIRST) q.set("city", id); if (type !== "all") q.set("show", type); return `stays.html${q.size ? `?${q}` : ""}`; };
   // The address keeps the filter, the open place and the picked ones, so a link shows the same.
   const address = () => { const q = [chosen && `stay=${chosen}`, picked.length && `compare=${picked.join(",")}`].filter(Boolean).join("&"); history.replaceState(null, "", pageOf(here) + (q && `#${q}`)); };
 
@@ -289,7 +289,7 @@
       const gl = vector.getMaplibreMap(), late = setTimeout(() => plain.addTo(map), 8000), dark = document.documentElement.dataset.theme === "dark";
       vector.getContainer().style.opacity = 0;
       map.on("resize", () => { vector._resizeContainer(); gl.resize(); vector._update(); });
-      const lines = window.TRIP_TRANSIT(map, gl, 169); // The same number as ?v= in stays.html.
+      const lines = window.TRIP_TRANSIT(map, gl, 170); // The same number as ?v= in stays.html.
       gl.once("style.load", () => { // The calm map of the trip page: no shops, English names, pale water.
         const latin = (f) => ["case", ["<", ["to-string", ["get", f]], "\u2e80"], ["to-string", ["get", f]], ""];
         gl.getStyle().layers.forEach((l) => {

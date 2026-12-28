@@ -49,7 +49,7 @@
 .spin.near > span, .spin.on > span { display: block; } .spin.near { scale: 1.15; } .spin.on { width: 36px; height: 36px; margin: -18px 0 0 -18px; box-shadow: 0 0 0 4px #c23b22, 0 2px 8px rgb(0 0 0 / .4); } .spin.on svg { width: 21px; height: 21px; } .spin.on > span { bottom: 43px; background: #c23b22; color: #fff; }
 
 /* The bar: the kinds of booking are the filter and the key of the colors. */
-.seg { flex: 1; display: flex; gap: 3px; padding: 3px; border-radius: 14px; background: var(--fill); } .seg a { flex: 1; display: grid; place-items: center; height: 34px; border-radius: 11px; font-size: 14px; font-weight: 600; color: inherit; text-decoration: none; } .seg [aria-current] { background: var(--solid); color: #fff; }
+.seg[hidden] { display: none !important; } .seg { flex: 1; display: flex; gap: 3px; padding: 3px; border-radius: 14px; background: var(--fill); } .seg a { flex: 1; display: grid; place-items: center; height: 34px; border-radius: 11px; font-size: 14px; font-weight: 600; color: inherit; text-decoration: none; } .seg [aria-current] { background: var(--solid); color: #fff; }
 .hotel { --tone: var(--hotel); } .flat { --tone: var(--flat); } .home { --tone: var(--home); }
 #types[hidden] { display: none; } #types { display: grid; grid-template-columns: 58px minmax(0, 220px) minmax(0, 1fr); gap: 8px; margin-top: 10px; } #types u { text-decoration: none; opacity: .8; }
 #types b { display: block; font-size: 15px; line-height: 1.25; letter-spacing: -.01em; } #types small { font-size: 13px; color: var(--soft); }
