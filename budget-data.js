@@ -3,6 +3,8 @@
 // An id is the key of saved edits and shared links: never reuse or rename one.
 // n: how many of it, "share" divides it by the people who split it. per: shows what one of n costs. car: that price is for the whole car. step: a - and + change n for the couple. half: these people pay half of it. tick: a checkbox turns the line on and off. info: the text behind the i button.
 // deal: a lower price that only one couple gets, { for: its number in "couples", couple: the price, note: the reason under the name, info: the text behind the i button }.
+// credit: a checkbox that takes money off the chosen hotel, for one couple. The list keeps the full prices. bilt: the price it is taken off, where that site asks another one.
+// only: the people who have it ticked at the start, for something that not all four do.
 // day: the page of the trip where an activity stands, about: its text in the window.
 window.BUDGET = {
   rate: 161.68,
@@ -24,9 +26,10 @@ window.BUDGET = {
         { id: "granbell-sj", name: "Granbell Hotel", couple: 958, note: "Superior Double Room, 183 sq ft" },
         { id: "apa", name: "APA Kabukicho Chuo", couple: 956, note: "Standard Double Room, 118 sq ft" },
         { id: "via-sj", name: "Via Inn", couple: 895, note: "Room for 2, 137 sq ft" }] },
-      { id: "osaka", name: "Osaka", nights: 9, pick: ["iam", "iam"], options: [
-        { id: "iam", name: "IAM Hotel", couple: 993, note: "Queen Bed Room, 155 sq ft", deal: { for: 0, couple: 763, note: "$300 Bilt Credit", info: "<b>Alan and Melly pay $763:</b> $1,063 on Bilt, minus $300 in Bilt credits.<br><b>Thomas and Megan pay $993</b> on Expedia, because they do not have the Bilt card." } },
-        { id: "iam-sup", name: "IAM Hotel", couple: 1548, note: "Superior Double Room, 178 sq ft", deal: { for: 0, couple: 1248, note: "$300 Bilt Credit", info: "<b>Alan and Melly pay $1,248:</b> $1,548 on Bilt, minus $300 in Bilt credits.<br><b>Thomas and Megan pay $1,548,</b> because they do not have the Bilt card." } },
+      { id: "osaka", name: "Osaka", nights: 9, pick: ["iam", "iam"],
+        credit: { id: "bilt", name: "Bilt Credit", for: 0, off: 300, info: "<b>$300 off with the Bilt card,</b> which only Alan and Melly have. It works for one hotel booked on Bilt, from Jan 1, 2027.<ul><li>IAM Hotel, Queen Bed: $1,063 on Bilt, so $763</li><li>Other hotels: $300 off the price shown</li></ul>" }, options: [
+        { id: "iam", name: "IAM Hotel", couple: 993, note: "Queen Bed Room, 155 sq ft", bilt: 1063 },
+        { id: "iam-sup", name: "IAM Hotel", couple: 1548, note: "Superior Double Room, 178 sq ft" },
         { id: "cross", name: "Cross Hotel", couple: 1549, note: "Standard Double Room, 258 sq ft" },
         { id: "vista", name: "Hotel Vista Namba", couple: 623, note: "Twin Room, Two Single Beds" },
         { id: "via-os", name: "Via Inn Shinsaibashi", couple: 556, note: "Double Room, 140 sq ft" }] },
@@ -49,7 +52,7 @@ window.BUDGET = {
     { id: "move", name: "Transportation", icon: "train", color: "#b97a00", side: 1, rows: [
       { id: "bullet", name: "Bullet Train", yen: 29840, note: "Apr 21 and Apr 30" },
       { id: "airport-bus", name: "Airport Bus", yen: 2700, note: "Apr 16 and May 3", info: "<b>No reservation.</b> Pay and get on if the bus has an open seat, or take the next one.<ul><li>Apr 16: Haneda to Shinjuku, $9</li><li>May 3: Shibuya to Haneda, $8</li></ul>" },
-      { id: "trains", name: "Trains and Subway", usd: 125, note: "Tokyo, Osaka, Kyoto, Nara", info: "<b>One Suica card on the phone</b> works in every city.<ul><li>City ride: $1 to $2</li><li>Kyoto or Nara and back: $12</li></ul>" },
+      { id: "trains", name: "Trains and Subway", usd: 125, note: "Tokyo, Osaka, Kyoto, Nara", info: "<b>One Suica card on the phone</b> works in every city.<ul><li>City ride: $1 to $2</li><li>Kyoto or Nara: $12</li></ul>" },
       { id: "cars", name: "Uber Taxi", usd: 20, n: 8, share: 4, per: "a Car", car: true, note: "8 Rides", info: "<b>One car for all four, one way.</b><ul><li>Kyoto: Apr 23 and Apr 27</li><li>Nara: Apr 25</li><li>North Osaka: Apr 28, to Katsuo-ji Temple</li><li>4 late rides home after the last train</li></ul>" }] },
     { id: "shopping", name: "Shopping", icon: "shopping_bag", color: "#c23b8a", side: 1, solo: true, rows: [
       { id: "shop", name: "Shopping", usd: 1000 }] },
@@ -69,19 +72,19 @@ window.BUDGET = {
       { id: "teamlab", name: "teamLab Planets", yen: 3800, photo: "teamlab-planets", day: "tokyo-mon19", about: "Digital art you walk through barefoot, partly in water." },
       { id: "tower", name: "Tokyo Tower", yen: 1500, photo: "tokyo-tower", day: "tokyo-mon19", about: "The red and white tower from 1958. The ticket is for the Main Deck." },
       { id: "disney", name: "DisneySea", yen: 10900, photo: "disneysea", day: "tokyo-tue20", about: "The Disney park that exists only in Japan." },
-      { id: "passes", name: "4 Disney Fast Passes", yen: 9000, photo: "fantasy-springs", day: "tokyo-tue20", about: "Paid passes that skip the longest lines, for four rides." },
+      { id: "passes", name: "DisneySea Fast Pass for 4 Rides", yen: 9000, photo: "fantasy-springs", day: "tokyo-tue20", about: "Paid passes that skip the longest lines, for four rides." },
       { id: "kimono", name: "Kimono and Tea", yen: 5000, photo: "kimono", day: "osaka-fri23", about: "Rent a kimono near Kiyomizu Temple, walk through old Kyoto, and stop for tea." },
       { id: "kiyomizu", name: "Kiyomizu Temple", yen: 500, photo: "kiyomizu", day: "osaka-fri23", about: "A hillside temple with a huge wooden stage and a view over Kyoto." },
       { id: "umeda", name: "Umeda Sky", yen: 2000, photo: "umeda-sky", day: "osaka-sat24", about: "An open-air ring on top of two towers in Osaka." },
       { id: "todaiji", name: "Todai-ji Buddha", yen: 800, photo: "todaiji", day: "osaka-sun25", about: "A 15-meter bronze Buddha in a vast wooden hall, next to the deer of Nara." },
       { id: "ikoma", name: "Ikoma Rides", yen: 2400, photo: "ikoma", day: "osaka-sun25", about: "Retro rides in an amusement park on top of a mountain." },
       { id: "tsutenkaku", name: "Tsutenkaku and Slide", yen: 2700, photo: "tsutenkaku", day: "osaka-mon26", about: "The tower of Shinsekai, with a slide down from it." },
+      { id: "massage", name: "Head Massage", usd: 142, only: ["m", "g"], photo: "head-massage", day: "osaka-mon26", about: "A Japanese head spa in Osaka: a long scalp massage and hair wash." },
       { id: "tenryuji", name: "Tenryu-ji Garden", yen: 500, photo: "tenryuji", day: "osaka-tue27", about: "A Zen temple with a pond garden, next to the bamboo grove." },
       { id: "monkey", name: "Monkey Park", yen: 800, photo: "monkey-park", day: "osaka-tue27", about: "Monkeys roam free on top of a hill, with a view over Kyoto." },
       { id: "noodles", name: "Cup Noodles Museum", yen: 500, photo: "cup-noodles", day: "osaka-wed28", about: "Design your own cup of noodles and pick what goes in it." },
       { id: "katsuoji", name: "Katsuo-ji Temple", yen: 500, photo: "katsuoji", day: "osaka-wed28", about: "A mountain temple full of little red daruma dolls." },
       { id: "capybara", name: "Capybara Cafe", yen: 4000, photo: "capybara", about: "About 30 to 40 minutes with capybaras, drink included. There are several in Tokyo." },
-      { id: "massage", name: "Head Massage", yen: 11000, off: true, photo: "head-massage", about: "A Japanese head spa: a long scalp massage and hair wash." },
       { id: "sumo", name: "Sumo Show", yen: 12000, off: true, photo: "sumo", about: "A show with former sumo wrestlers, made for visitors." },
       { id: "kart", name: "Street Go-Karts", yen: 12000, off: true, photo: "go-kart", about: "Drive a go-kart in a costume on real streets. An international driving permit is needed." },
       { id: "samurai", name: "Samurai Show", yen: 7000, off: true, photo: "samurai-drums", about: "A loud samurai and festival show in Shinjuku, with lights and drums." },
