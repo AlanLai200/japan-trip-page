@@ -131,7 +131,7 @@
     const gl = english.getMaplibreMap();
     // MapLibre ignores the first size change after it starts. Without this the map is cut off and the pins sit in the wrong place.
     map.on("resize", () => { english._resizeContainer(); gl.resize(); english._update(); });
-    transit = window.TRIP_TRANSIT?.(map, gl, 174); // The same number as ?v= in index.html.
+    transit = window.TRIP_TRANSIT?.(map, gl, 175); // The same number as ?v= in index.html.
     gl.once("style.load", () => {
       Object.entries(CLOSE_ONLY).forEach(([id, z]) => gl.getLayer(id) && gl.setLayerZoomRange(id, ...z));
       gl.getStyle().layers.filter((l) => NEVER.test(l.id)).forEach((l) => gl.setLayoutProperty(l.id, "visibility", "none"));
@@ -2126,11 +2126,40 @@
   });
 
   // ---------- to book ----------
-  // One list for the whole trip, reached from the trip page.
+  // One list for the whole trip, reached from the trip page: what can be booked now, then month by month, then what is done.
   let booker = null;
+  const eastern = (t) => tools.instant(t.includes("T") ? t : `${t}T00:00`, "America/New_York");
+  // "now" once booking has opened, "shut" after the last day of a lottery.
+  const bookState = (b, done) => (done[b.id] ? "done" : b.closes && Date.now() > eastern(`${b.closes}T23:59`) ? "shut" : b.opens && Date.now() < eastern(b.opens) ? "wait" : "now");
+  function bookDate(b, state) {
+    if (state === "now") return `<b class="open">Now</b>${b.closes ? `<small>until ${esc(shortDay(b.closes))}</small>` : ""}`;
+    if (!b.opens) return "";
+    if (b.about) return `<b class="open">${esc(b.about)}</b><small>${esc(shortDay(b.opens).split(" ")[0])}</small>`;
+    const [d, t] = b.opens.split("T"), day = new Date(`${d}T12:00Z`), part = (o) => day.toLocaleDateString("en-US", { ...o, timeZone: "UTC" });
+    return `<small>${part({ weekday: "short" })}</small><b>${day.getUTCDate()}</b><small>${t ? nbsp(tools.clock(+t.slice(0, 2) * 60 + +t.slice(3))) : part({ month: "short" })}</small>`;
+  }
+  const shortDay = (d) => new Date(`${d.slice(0, 10)}T12:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  function bookRow(b, state) {
+    const f = (window.BUDGET_PHOTOS?.[b.photo] || photos[b.photo])?.[0], p = pages.find((q) => q.key === b.at?.[0].split("/")[0]), name = b.name || b.what, on = b.on || b.when;
+    const picture = f ? pic(f) : b.photo ? face(b.photo) : KINDS.svg(b.icon || "confirmation_number"), until = state === "wait" && b.closes ? `Open until ${shortDay(b.closes)}. ` : "";
+    return `<div class="bookrow ${state}" data-row="${b.id}"><div class="opens">${bookDate(b, state)}</div><div class="shot">${picture}</div>
+      <div class="what"><b>${esc(name)}${optional(b)}</b>${on ? (p ? `<button type="button" class="on" data-book-day="${b.at[0]}" title="Show the day">${KINDS.svg("event_available")}${nbsp(on)}</button>` : `<span class="on">${nbsp(on)}</span>`) : ""}${b.cost ? `<span class="cost">${nbsp(b.cost)}</span>` : ""}${b.vital ? `<span class="vital">${KINDS.svg("landscape")}${esc(b.vital)}</span>` : ""}${b.note ? `<span class="hint">${until}${nbsp(b.note)}</span>` : ""}</div>
+      <div class="do"><label class="tick"><input type="checkbox" data-tick="${b.id}" aria-label="${esc(name)}, done" ${state === "done" ? "checked" : ""}></label>${b.site && state !== "shut" ? `<a class="get" href="${esc(b.site)}" target="_blank" rel="noopener" aria-label="${state === "now" ? "Book" : "Site of"} ${esc(name)}">${state === "now" ? "Book" : "Site"}</a>` : ""}</div></div>`;
+  }
   function drawBook() {
-    const done = ticks.all();
-    $("booklist").innerHTML = `${trip.book.map((b) => { const p = pages.find((q) => q.key === b.at?.[0].split("/")[0]); return `<div class="bookrow" data-row="${b.id}"><label class="tick"><input type="checkbox" data-tick="${b.id}" ${done[b.id] ? "checked" : ""}><span><span class="time">${esc(b.when)}</span><b>${esc(b.what)}${optional(b)}</b>${b.vital ? `<span class="vital">${KINDS.svg("landscape")}${esc(b.vital)}</span>` : ""}<span>${esc(b.note)}</span></span></label>${b.at?.every((a) => a.split("/")[0] === p.key) ? `<button type="button" class="site" data-book-day="${b.at[0]}">${KINDS.svg("event_available")}${esc(p.view.tab)}</button>` : ""}</div>`; }).join("")}<p class="small">Ticks stay after a refresh, but only in this browser on this device.</p>`;
+    const done = ticks.all(), groups = new Map([["Book Now", []]]);
+    trip.book.forEach((b) => {
+      const state = bookState(b, done), title = state === "done" ? "Done" : state === "now" ? "Book Now" : new Date(`${b.opens.slice(0, 10)}T12:00Z`).toLocaleDateString("en-US", { month: "long", timeZone: "UTC" });
+      groups.set(title, [...(groups.get(title) || []), bookRow(b, state)]);
+    });
+    const last = groups.get("Done"); groups.delete("Done"); if (last) groups.set("Done", last);
+    $("booklist").innerHTML = `${[...groups].filter(([, rows]) => rows.length).map(([title, rows]) => `<section><h3>${title}</h3><div class="group">${rows.join("")}</div></section>`).join("")}<p class="small">Opening times are Eastern. Ticks are saved only in this browser.</p>`;
+    bookCount();
+  }
+  // How far we are, without the optional ones.
+  function bookCount() {
+    const d = ticks.all(), must = trip.book.filter((b) => !b.optional), n = must.filter((b) => d[b.id]).length;
+    $("bookcount").innerHTML = `<span>${n} of ${must.length} done</span><i><i style="width:${(n / must.length) * 100}%"></i></i>`;
   }
   function openBook(b, id) {
     booker = b; closePicker(); closeConvert(); closeFind(); drawBook(); $("book").showModal(); $("booklist").focus({ preventScroll: true }); $("booklist").scrollTop = 0;
@@ -2149,7 +2178,7 @@
     if (b) openBook(b, b.dataset.book);
     if (d) { const [key, id, n] = d.dataset.bookDay.split("/"), p = pages.find((q) => q.key === key); booker = null; $("book").close(); openFind({ p, i: visit(p.view.stops, id, n), id, rank: 0 }); }
   });
-  document.addEventListener("change", (e) => { if (e.target.dataset?.tick) { ticks.set(e.target.dataset.tick, e.target.checked); countLeft(); } });
+  document.addEventListener("change", (e) => { if (e.target.dataset?.tick) { ticks.set(e.target.dataset.tick, e.target.checked); countLeft(); if ($("book").open) { e.target.closest(".bookrow")?.classList.toggle("done", e.target.checked); bookCount(); } } });
 
   // ---------- phone: switch between the plan and the map ----------
   // stay: keep the map where it is, for a move that starts from there.
