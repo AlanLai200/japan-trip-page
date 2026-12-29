@@ -40,9 +40,9 @@
   const val = (p, l) => state.v[p][l.id] ?? base(l, p), isOn = (p, l) => state.on[p][l.id] ?? (l.only ? l.only.includes(p) : !l.off);
   const count = (i, r) => (r.step && state.num[i][r.id]) ?? r.n ?? 1, times = (i, r) => count(i, r) / (r.share || 1);
   const chosen = (i, r) => items.get(state.pick[i][r.id] || r.pick[i]);
-  // What a card offer takes off the price that the couple pays for one hotel. No offer for the other couple.
-  const cut = (i, r, n) => { const o = B.offers[r.offer]; return !o || o.for !== i ? 0 : o.back ? Math.min(n, o.back[1]) * o.back[0] + Math.max(0, n - o.back[1]) * o.back[2] : Math.min(n, o.off); };
-  const net = (p, r, l = chosen(coupleOf(p), r)) => { const i = coupleOf(p); return val(p, l) - cut(i, r, sum(B.couples[i], (q) => val(q, l))) / 2; };
+  // What an offer takes off the price that the couple pays for one hotel. Nothing for the other couple.
+  const cut = (i, r, n) => { const o = B.offers[r.offer]; return o?.for === i ? Math.min(n, o.off) : 0; };
+  const net = (p, r) => { const i = coupleOf(p), l = chosen(i, r); return val(p, l) - cut(i, r, sum(B.couples[i], (q) => val(q, l))) / 2; };
   const cost = (p, r) => r.options ? net(p, r) : isOn(p, r) ? val(p, r) * times(coupleOf(p), r) : 0;
   const costCat = (p, c) => sum(c.rows, (r) => cost(p, r)) + sum(state.add, (a) => a.c === c.id && a.w.includes(p) ? a.n : 0);
   const costAll = (p) => sum(B.cats, (c) => costCat(p, c));
@@ -68,18 +68,9 @@
     const ps = who(), i = pair(), now = chosen(i, r), rooms = !!r.nights, w = rooms ? B.couples[i] : ps, by = ps.length / w.length, total = sum(ps, (p) => cost(p, r));
     const link = (l) => l.url ? ` <a href="${esc(l.url)}" target="_blank" rel="noopener">See Plan</a>` : "";
     const note = rooms ? `${r.nights} Nights | ${total ? `${price(`${r.id}-n`, now, ps, w, by / r.nights)} a Night` : esc(now.brief || now.note)}` : `${esc(now.note)}${link(now)}`;
-    return `<details class="pickone" data-k="${r.id}"${open.has(r.id) ? " open" : ""}><summary class="row"><span class="what"><b>${esc(r.name)} - ${esc(now.name)}</b><small>${note}</small></span>${price(r.id, now, ps, w, by)}</summary><div class="opts">${r.options.map((l) => `<div class="opt${l === now ? " on" : ""}"><label><input type="radio" name="${r.id}" data-pick="${r.id}" value="${l.id}"${l === now ? " checked" : ""}><span>${esc(l.name)}<small>${esc(l.note)}${link(l)}</small></span></label>${price(`o-${l.id}`, l, ps, w, by)}</div>`).join("")}</div></details>`;
-  }
-  // The hotels of "versus" side by side: one column for each option of the last one, with the card offers and the total.
-  function versus(c) {
-    const ps = who(), i = pair(), w = B.couples[i], by = ps.length / w.length, rows = c.versus.of.map((id) => choices.get(id)), main = rows.at(-1), cols = main.options, now = chosen(i, main);
-    const at = (r, o) => (r === main ? o : chosen(i, r)), cells = (f) => cols.map((o) => `<td${o === now ? ' class="on"' : ""}>${f(o)}</td>`).join("");
-    const line = (r) => {
-      const o = B.offers[r.offer], couple = (l) => sum(w, (p) => val(p, l));
-      return `<tr><th scope="row">${esc(chosen(i, r).name)}<small>${esc(r.name)}, ${r.nights} Nights</small></th>${cells((l) => price(`vs-${r.id}-${l.id}`, at(r, l), ps, w, by))}</tr>${o?.for === i ? `<tr class="less"><th scope="row">${esc(o.name)}${o.note ? `<small>${esc(o.note)}</small>` : ""}</th>${cells((l) => out(`cut-${r.id}-${l.id}`, `&minus;${money(cut(i, r, couple(at(r, l))) * by)}`))}</tr>` : ""}`;
-    };
-    const pay = (l) => Math.round(sum(ps, (p) => sum(rows, (r) => net(p, r, at(r, l))))), top = Math.max(...cols.map(pay)); // The cheaper column also says how much less it is.
-    return `<table class="versus"><thead><tr><th><span>2 Hotels ${more("versus", "canceling", c.versus.info)}</span></th>${cols.map((o) => `<th scope="col"${o === now ? ' class="on"' : ""}><label><input type="radio" name="versus" data-pick="${main.id}" value="${o.id}"${o === now ? " checked" : ""}>${esc(o.terms)}</label></th>`).join("")}</tr></thead><tbody>${rows.map(line).join("")}</tbody><tfoot><tr><th scope="row">You Pay</th>${cells((l) => out(`pay-${l.id}`, money(pay(l)) + (top - pay(l) >= 1 ? `<small>${money(top - pay(l))} Less</small>` : "")))}</tr></tfoot></table>`;
+    const row = `<span class="what"><b>${esc(r.name)} - ${esc(now.name)}</b><small>${note}</small></span>${more(r.id, now.name, r.info)}${price(r.id, now, ps, w, by)}`, off = cut(i, r, sum(w, (p) => val(p, now))) * by;
+    if (r.options.length === 1) return `<div class="row">${row}</div>${off ? `<div class="row less"><span class="what">${esc(B.offers[r.offer].name)}</span>${out(`cut-${r.id}`, `&minus;${money(off)}`)}</div>` : ""}`;
+    return `<details class="pickone" data-k="${r.id}"${open.has(r.id) ? " open" : ""}><summary class="row">${row}</summary><div class="opts">${r.options.map((l) => `<div class="opt${l === now ? " on" : ""}"><label><input type="radio" name="${r.id}" data-pick="${r.id}" value="${l.id}"${l === now ? " checked" : ""}><span>${esc(l.name)}<small>${esc(l.note)}${link(l)}</small></span></label>${price(`o-${l.id}`, l, ps, w, by)}</div>`).join("")}</div></details>`;
   }
   const own = (c) => { const ps = who(); return state.add.map((a, i) => { const here = ps.filter((p) => a.w.includes(p)); return a.c === c.id && here.length ? `<div class="row"><button type="button" data-drop="${i}" aria-label="Remove this line">&times;</button><input class="own" data-t="${i}" value="${esc(a.t)}" maxlength="60" placeholder="What Is It?" aria-label="Name">${num(`add-${i}`, a.n * here.length, `data-n="${i}" data-c="${here.length}"`, a.t || "New line")}</div>` : ""; }).join("") + `<button type="button" class="plus" data-add="${c.id}">+ Add</button>`; };
   // An activity: a checkbox, a photo that opens its window, and its price. Off, it shows the price it would add.
@@ -99,7 +90,7 @@
   function card(c, open) {
     const head = (extra, end) => `<i>${icon(c.icon)}</i><h2>${esc(c.name)}</h2>${extra}${end}`, look = `class="card" id="c-${c.id}" style="--c:${c.color}"`;
     if (c.solo || c.rows[0].swap) { const [end, extra] = solo(c); return `<section ${look}><header>${head(extra, end)}</header></section>`; }
-    return `<details ${look} data-fold="${c.id}"${shut.has(c.id) ? "" : " open"}><summary class="head">${head("", out(`c-${c.id}`, money(sum(who(), (p) => costCat(p, c)))))}</summary>${c.free ? list(c) : `<div class="box">${c.versus ? versus(c) : ""}${c.rows.filter((r) => !c.versus?.of.includes(r.id)).map((r) => r.options ? choice(r, open) : simple(r)).join("")}</div>`}</details>`;
+    return `<details ${look} data-fold="${c.id}"${shut.has(c.id) ? "" : " open"}><summary class="head">${head("", out(`c-${c.id}`, money(sum(who(), (p) => costCat(p, c)))))}</summary>${c.free ? list(c) : `<div class="box">${c.rows.map((r) => r.options ? choice(r, open) : simple(r)).join("")}</div>`}</details>`;
   }
   // How much cash to bring, as three shares of the total.
   const cash = (total) => `<h2>Cash to Bring</h2><p>From the ${money(total)} Total</p><div>${B.cash.map((x) => `<span>${Math.round(x * 100)}%<b>${money(Math.round(total * x / 10) * 10)}</b></span>`).join("")}</div>`;
