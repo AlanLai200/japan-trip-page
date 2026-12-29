@@ -2,7 +2,7 @@
 // This is the only page that may show first names and points (the owner asked for both on 2026-12-27). Never put last names, booking codes, ticket or seat numbers here.
 // An id is the key of saved edits and shared links: never reuse or rename one.
 // n: how many of it, "share" divides it by the people who split it. per: shows what one of n costs. car: that price is for the whole car. step: a - and + change n for the couple. half: these people pay half of it. tick: a checkbox turns the line on and off. info: the text behind the i button.
-// offer: money off a hotel that only one couple gets (for: its number in "couples", off: dollars for the couple). It stands under the hotel. A place with one option has no list.
+// offer: money off a hotel that only one couple gets (for: its number in "couples", off: dollars for the couple). It stands under the hotel. A place with one option has no list. for on an option: only that couple (0 or 1) gets it. info on an option goes before the info of its line.
 // only: the people who have it ticked at the start, for something that not all four do.
 // day: the page of the trip where an activity stands, about: its text in the window.
 window.BUDGET = {
@@ -23,8 +23,9 @@ window.BUDGET = {
     { id: "hotels", name: "Hotels", icon: "hotel", color: "#d95d1a", side: 1, rows: [
       { id: "shinjuku", name: "Shinjuku", nights: 5, pick: ["gracery", "gracery"], offer: "bilt", info: "<b>Double, 194 sq ft.</b> Free to cancel before Apr 13.", options: [
         { id: "gracery", name: "Hotel Gracery", couple: 1063, note: "Double, 194 sq ft" }] },
-      { id: "osaka", name: "Osaka", nights: 9, pick: ["cross-flex", "cross-flex"], info: "<b>Standard Double, 258 sq ft.</b> Free to cancel through Apr 19.", options: [
-        { id: "cross-flex", name: "Cross Hotel", couple: 1726, note: "Standard, 258 sq ft" }] },
+      { id: "osaka", name: "Osaka", nights: 9, pick: ["cross-lounge", "cross-flex"], options: [
+        { id: "cross-lounge", for: 0, name: "Cross Hotel", couple: 1981, note: "Superior, 291 sq ft", info: "<b>Cross Floor Superior Double, 291 sq ft.</b> Breakfast and lounge included. Free to cancel through Apr 19." },
+        { id: "cross-flex", for: 1, name: "Cross Hotel", couple: 1726, note: "Standard, 258 sq ft", info: "<b>Standard Double, 258 sq ft.</b> Free to cancel through Apr 19." }] },
       { id: "shibuya", name: "Shibuya", nights: 3, pick: ["hyatt-points", "granbell"], options: [
         { id: "hyatt-points", name: "Hyatt House", couple: 0, note: "King Bed Room, 75K Points", brief: "75K Points" },
         { id: "hyatt-cash", name: "Hyatt House", couple: 1523, note: "King Bed Room, Cash" },

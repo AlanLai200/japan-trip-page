@@ -13,6 +13,8 @@
 
   const each = (f) => Object.fromEntries(ALL.map((p) => [p, f(p)]));
   const fresh = () => ({ view: 0, v: each(() => ({})), on: each(() => ({})), pick: [{}, {}], num: [{}, {}], add: [] });
+  // The options that couple i can have.
+  const opts = (i, r) => r.options.filter((l) => l.for === undefined || l.for === i);
   // Only known ids, sane numbers and short names get in, because a link can come from anyone.
   const clean = (raw) => {
     const s = fresh(), num = (n) => typeof n === "number" && n >= 0 && n <= 1e6; if (!raw || typeof raw !== "object") return s;
@@ -21,7 +23,7 @@
       for (const [k, n] of Object.entries(raw.v?.[p] || {})) if (items.has(k) && num(n)) s.v[p][k] = n;
       for (const [k, b] of Object.entries(raw.on?.[p] || {})) if (items.has(k)) s.on[p][k] = !!b;
     });
-    [0, 1].forEach((i) => { for (const [k, o] of Object.entries(raw.pick?.[i] || {})) { const r = choices.get(k); if (r && (r.swap ? r.swap[i].includes(o) : r.options.some((x) => x.id === o))) s.pick[i][k] = o; } });
+    [0, 1].forEach((i) => { for (const [k, o] of Object.entries(raw.pick?.[i] || {})) { const r = choices.get(k); if (r && (r.swap ? r.swap[i].includes(o) : opts(i, r).some((x) => x.id === o))) s.pick[i][k] = o; } });
     [0, 1].forEach((i) => { for (const [k, n] of Object.entries(raw.num?.[i] || {})) if (items.get(k)?.step && Number.isInteger(n) && n >= 0 && n <= 20) s.num[i][k] = n; });
     if (Array.isArray(raw.add)) s.add = raw.add.slice(0, 60).filter((a) => a && B.cats.some((c) => c.id === a.c && c.add) && Array.isArray(a.w) && num(a.n)).map((a) => ({ c: a.c, t: String(a.t ?? "").slice(0, 60), n: a.n, w: ALL.filter((p) => a.w.includes(p)) }));
     return s;
@@ -68,9 +70,9 @@
     const ps = who(), i = pair(), now = chosen(i, r), rooms = !!r.nights, w = rooms ? B.couples[i] : ps, by = ps.length / w.length, total = sum(ps, (p) => cost(p, r));
     const link = (l) => l.url ? ` <a href="${esc(l.url)}" target="_blank" rel="noopener">See Plan</a>` : "";
     const note = rooms ? `${r.nights} Nights | ${total ? `${price(`${r.id}-n`, now, ps, w, by / r.nights)} a Night` : esc(now.brief || now.note)}` : `${esc(now.note)}${link(now)}`;
-    const row = `<span class="what"><b>${esc(r.name)} - ${esc(now.name)}</b><small>${note}</small></span>${more(r.id, now.name, r.info)}${price(r.id, now, ps, w, by)}`, off = cut(i, r, sum(w, (p) => val(p, now))) * by;
-    if (r.options.length === 1) return `<div class="row">${row}</div>${off ? `<div class="row less"><span class="what">${esc(B.offers[r.offer].name)}</span>${out(`cut-${r.id}`, `&minus;${money(off)}`)}</div>` : ""}`;
-    return `<details class="pickone" data-k="${r.id}"${open.has(r.id) ? " open" : ""}><summary class="row">${row}</summary><div class="opts">${r.options.map((l) => `<div class="opt${l === now ? " on" : ""}"><label><input type="radio" name="${r.id}" data-pick="${r.id}" value="${l.id}"${l === now ? " checked" : ""}><span>${esc(l.name)}<small>${esc(l.note)}${link(l)}</small></span></label>${price(`o-${l.id}`, l, ps, w, by)}</div>`).join("")}</div></details>`;
+    const row = `<span class="what"><b>${esc(r.name)} - ${esc(now.name)}</b><small>${note}</small></span>${more(r.id, now.name, now.info || r.info)}${price(r.id, now, ps, w, by)}`, off = cut(i, r, sum(w, (p) => val(p, now))) * by;
+    if (opts(i, r).length === 1) return `<div class="row">${row}</div>${off ? `<div class="row less"><span class="what">${esc(B.offers[r.offer].name)}</span>${out(`cut-${r.id}`, `&minus;${money(off)}`)}</div>` : ""}`;
+    return `<details class="pickone" data-k="${r.id}"${open.has(r.id) ? " open" : ""}><summary class="row">${row}</summary><div class="opts">${opts(i, r).map((l) => `<div class="opt${l === now ? " on" : ""}"><label><input type="radio" name="${r.id}" data-pick="${r.id}" value="${l.id}"${l === now ? " checked" : ""}><span>${esc(l.name)}<small>${esc(l.note)}${link(l)}</small></span></label>${price(`o-${l.id}`, l, ps, w, by)}</div>`).join("")}</div></details>`;
   }
   const own = (c) => { const ps = who(); return state.add.map((a, i) => { const here = ps.filter((p) => a.w.includes(p)); return a.c === c.id && here.length ? `<div class="row"><button type="button" data-drop="${i}" aria-label="Remove this line">&times;</button><input class="own" data-t="${i}" value="${esc(a.t)}" maxlength="60" placeholder="What Is It?" aria-label="Name">${num(`add-${i}`, a.n * here.length, `data-n="${i}" data-c="${here.length}"`, a.t || "New line")}</div>` : ""; }).join("") + `<button type="button" class="plus" data-add="${c.id}">+ Add</button>`; };
   // An activity: a checkbox, a photo that opens its window, and its price. Off, it shows the price it would add.
