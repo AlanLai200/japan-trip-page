@@ -1,6 +1,72 @@
 // Pictures of the restaurants from the list of 2026-12-23, from Wikimedia Commons under open licenses. Our own copies are in photos/: 500px- for the page, 1280px- for the large view.
 // "note" is shown on the photo and says what it is. A dish from somewhere else starts with "Example photo". Keep the name and license of each one: credits.html lists them.
 window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
+  "menchirashi": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/%E9%87%9C%E7%8E%89%E3%81%86%E3%81%A9%E3%82%93.jpg/500px-%E9%87%9C%E7%8E%89%E3%81%86%E3%81%A9%E3%82%93.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%87%9C%E7%8E%89%E3%81%86%E3%81%A9%E3%82%93.jpg",
+      "by": "ume-y",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "r": 1.5,
+      "note": "Example photo: udon with raw egg"
+    }
+  ],
+  "jambo-hanare": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Beef_meat_at_yakiniku_restaurant_just_outside_Moon_Beach.jpg/500px-Beef_meat_at_yakiniku_restaurant_just_outside_Moon_Beach.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Beef_meat_at_yakiniku_restaurant_just_outside_Moon_Beach.jpg",
+      "by": "Syced",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "r": 1.33,
+      "note": "Example photo: beef for the grill"
+    }
+  ],
+  "ginza-sand": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/KatsuSando6515.jpg/500px-KatsuSando6515.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:KatsuSando6515.jpg",
+      "by": "Fg2",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "r": 1.51,
+      "note": "Example photo: pork cutlet sandwiches"
+    }
+  ],
+  "edw": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Hamburg_and_omelet_with_rice_%286226144008%29.jpg/500px-Hamburg_and_omelet_with_rice_%286226144008%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hamburg_and_omelet_with_rice_%286226144008%29.jpg",
+      "by": "pelican from Tokyo, Japan",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "r": 1.5,
+      "note": "Example photo: omelet rice"
+    }
+  ],
+  "ao-plus": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Hakata_Kori_Uji_Kintoki.JPG/500px-Hakata_Kori_Uji_Kintoki.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Hakata_Kori_Uji_Kintoki.JPG",
+      "by": "Nissy-KITAQ",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "r": 1.33,
+      "note": "Example photo: matcha shaved ice"
+    }
+  ],
+  "tsuboyaki-imo": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Gungoguma_%28roasted_sweet_potatoes%29_2.jpg/500px-Gungoguma_%28roasted_sweet_potatoes%29_2.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Gungoguma_%28roasted_sweet_potatoes%29_2.jpg",
+      "by": "국립국어원",
+      "license": "CC BY-SA 2.0 KR",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+      "r": 1.24,
+      "note": "Example photo: roasted sweet potatoes"
+    }
+  ],
   "fuunji": [
     {
       "src": "photos/500px-fuunji.jpg",

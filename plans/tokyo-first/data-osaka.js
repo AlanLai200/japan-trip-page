@@ -40,6 +40,8 @@
     "izakaya-toyo": { name: "Izakaya Toyo", ja: "居酒屋とよ", area: "Kyobashi", at: [34.69721, 135.53513], food: ["Bars"], find: "standing bar tuna cheek seafood", card: { color: "#7a2f1a", text: "Izakaya Toyo", sub: "Standing bar" }, site: "https://explore.osaka/food/izakaya-toyo-osaka-kyobashi/", hours: "Opens at 1:00 PM on Tuesdays, closed Sundays, Mondays, Thursdays and holidays", about: "Standing seafood bar known for its grilled tuna cheek.", reserve: "None, line up before it opens", seats: "Standing only, fine for four" },
     "jiyuken": { name: "Jiyuken", ja: "自由軒 難波本店", area: "Namba", at: [34.66634, 135.50241], food: ["Curry"], find: "curry rice egg", site: "https://www.jiyuken.co.jp/international/english.html", hours: "11:00 AM to 7:35 PM, closed Mondays", about: "Osaka's famous curry since 1910, mixed with the rice and topped with a raw egg.", reserve: "None, walk in", seats: "38, fine for four" },
     "toki-sushi": { name: "Toki Sushi", ja: "ときすし 本店", area: "Namba", at: [34.66442, 135.50408], food: ["Sushi"], find: "cheap budget sushi", site: "http://www.tokisushi.jp/", hours: "11:00 AM to 3:00 PM and 5:00 PM to 10:00 PM", about: "Cheap, filling sushi in the middle of Namba, with an English menu.", reserve: ["Online, or walk in.", "Tabelog", "https://tabelog.com/en/osaka/A2701/A270202/27015959/"], seats: "39, easy for four" },
+    "idaten": { name: "Wagyu Idaten", ja: "匠のお重 和牛 韋駄天", area: "Namba", at: [34.66776, 135.50105], food: ["Restaurants"], find: "wagyu beef bowl box sukiyaki kobe steak", card: { color: "#5a1f1a", text: "Wagyu Idaten", sub: "Beef Over Rice" }, site: "https://wagyu-idaten.com/", hours: "11:30 AM to 2:30 PM and 5:00 PM to 9:30 PM, closed Mondays. It closes early when sold out", about: "Wagyu beef over rice in a lacquer box. The top one adds sea urchin and salmon roe.", seats: "23" },
+    "iroha": { name: "Mizutaki Iroha Soemoncho", ja: "博多味処 水たき いろは 宗右衛門町店", area: "Shinsaibashi & Dotonbori", at: [34.66936, 135.50446], food: ["Hot Pot", "Sukiyaki"], find: "hotpot nabe chicken hakata", card: { color: "#8a5a1e", text: "Mizutaki Iroha", sub: "Chicken Hot Pot" }, site: "https://hakata-iroha.net/shop/souemoncho.php", hours: "5:00 PM to midnight, last order 11:30 PM, closed Sundays", about: "Chicken hot pot in the style of Hakata, cooked at the table. It also has sukiyaki.", reserve: ["Book online.", "Restaurant page", "https://hakata-iroha.net/shop/souemoncho.php"] },
     "denden": { name: "Den Den Town", ja: "でんでんタウン", area: "Namba", at: [34.6603, 135.5058], about: "Osaka's Akihabara: anime, games, figures.",
       story: "Osaka's version of Akihabara, but calmer. Figures, cards, retro games and arcades line one long street." },
     "namba-yasaka": { name: "Lion Shrine", ja: "難波八阪神社", find: "namba yasaka", area: "Namba", at: [34.66148, 135.49673], about: "A stage shaped like a giant lion head.",
@@ -436,6 +438,8 @@
           { place: "sushimasa" },
           { place: "jiyuken", near: ["Near Namba, Thu 22", "Near Namba, Thu 29"] },
           { place: "toki-sushi", near: ["Near Namba, any day"] },
+          { place: "idaten", near: ["Near Namba, Thu 22", "Near Namba, evening of Sun 25", "Near Namba, Thu 29"] },
+          { place: "iroha", near: ["Near Dotonbori, evening of Wed 21", "Near Namba, evening of Thu 22", "Near Namba, evening of Tue 27", "Near Namba, evening of Thu 29"] },
           { place: "motomura-osaka" },
           { place: "katsugyu-osaka" }
       ] }
