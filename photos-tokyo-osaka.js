@@ -2382,6 +2382,34 @@ window.TRIP_PHOTOS = Object.assign(window.TRIP_PHOTOS || {}, {
       "r": 1.51
     }
   ],
+  "tempozan-wheel": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Grand_ferris_wheel_of_Tempozan_Harbor_Village_3.jpg/500px-Grand_ferris_wheel_of_Tempozan_Harbor_Village_3.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Grand_ferris_wheel_of_Tempozan_Harbor_Village_3.jpg",
+      "by": "そらみみ",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.33
+    },
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Night-time_view_from_Tempozan_Ferris_Wheel_to_Osaka.jpg/500px-Night-time_view_from_Tempozan_Ferris_Wheel_to_Osaka.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Night-time_view_from_Tempozan_Ferris_Wheel_to_Osaka.jpg",
+      "by": "Rwendland",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.5
+    }
+  ],
+  "usj": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Universal_Studios_in_Japan.jpg/500px-Universal_Studios_in_Japan.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Universal_Studios_in_Japan.jpg",
+      "by": "Leeyj0401",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "r": 1.78
+    }
+  ],
   "kaiyukan": [
     {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Two_whale-sharks_kayukan.JPG/500px-Two_whale-sharks_kayukan.JPG",
