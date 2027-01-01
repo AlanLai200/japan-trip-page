@@ -22,7 +22,7 @@ window.BUDGET = {
         { id: "cash", usd: 1566, info: "<b>$1,566 in cash,</b> both ways." }] }] },
     { id: "hotels", name: "Hotels", icon: "hotel", color: "#d95d1a", side: 1, rows: [
       { id: "shinjuku", name: "Shinjuku", nights: 5, pick: ["gracery", "gracery"], offer: "bilt", info: "<b>Double, 194 sq ft.</b> Free to cancel before Apr 13.", options: [
-        { id: "gracery", name: "Hotel Gracery", couple: 1063, note: "Double, 194 sq ft" }] },
+        { id: "gracery", name: "Hotel Gracery", couple: 1069, note: "Double, 194 sq ft" }] },
       { id: "osaka", name: "Osaka", nights: 9, pick: ["cross-lounge", "cross-flex"], options: [
         { id: "cross-lounge", for: 0, name: "Cross Hotel", couple: 1981, note: "Superior, 291 sq ft", info: "<b>Cross Floor Superior Double, 291 sq ft.</b> Breakfast and lounge included. Free to cancel through Apr 19." },
         { id: "cross-flex", for: 1, name: "Cross Hotel", couple: 1726, note: "Standard, 258 sq ft", info: "<b>Standard Double, 258 sq ft.</b> Free to cancel through Apr 19." }] },
